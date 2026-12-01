@@ -6,7 +6,7 @@ Ouvert le 01/12/2026. Chef de projet : conversation principale (Opus).
 | id | titre | exécutant | taille | UX | testeur Opus | statut |
 |---|---|---|---|---|---|---|
 | 001 | Lint ESLint (`npm run lint`) | dev-moteur | M | non | non | done (fusionné 7df0943) |
-| 002 | Test de bout en bout Playwright (5 parcours) | dev-moteur | M | non | non | ready |
+| 002 | Test de bout en bout Playwright (5 parcours) | dev-moteur | M | non | non | done (fusionné 4241474) |
 | 003 | `npm test` unique, aussi depuis la racine | dev-moteur | S | non | non | ready |
 | 004 | Inventaire du code mort (rapport) | dev-moteur | M | non | non | ready |
 
@@ -27,5 +27,12 @@ Ordre imposé par les dépendances : 001 → 002 → 003 → 004.
 - Lint → 0 erreur, 21 avertissements (`react/no-unescaped-entities`) ; 73 tests unitaires verts ; build 0 erreur, 0 alerte (relancés par le chef de projet sur la fusion).
 - Écarts acceptés par le testeur : `react/prop-types` en `off` (projet sans PropTypes, 1 274 messages) ; `ignoreRestSiblings` et `skipRegExps` (règles toujours en `error`).
 - Aucun vrai bogue détecté. Testeur : `done` sans réserve. Fusion : 7df0943.
+
+### 002 — Tests de bout en bout Playwright (dev-moteur)
+- `front/playwright.config.js` (Chrome du Mac, `PW_CHROMIUM=1` pour le Chromium de Playwright, 390 × 844, fr-FR, `vite preview` sur 4173) et `front/tests/e2e/parcours.spec.js` (5 parcours, fixture stricte « 0 erreur de console / 0 `pageerror` ») ; script `test:e2e` ; `tests/` couvert par le lint (`front/eslint.config.js` ajouté au périmètre).
+- Écarts acceptés : un nouveau joueur est redirigé vers `#/bienvenue` (tests 2 et 5 touchent « Passer ») ; « Jouer » est un lien ; barre de progression vérifiée par son titre « carte N / M » ; nom accessible « Lancer la lecture des phases ».
+- Relancé par le chef de projet sur la fusion : lint 0 erreur, 73 tests unitaires, build OK, e2e 5/5 en 10,7 s.
+- Testeur : `done` sans réserve (mutations « Carthago » et `#/reviserX` vérifiées). Fusion : 4241474.
+- Idée créée : 006 (polices hébergées dans l'app : les e2e dépendent du réseau à cause de Google Fonts).
 
 ## Bilan

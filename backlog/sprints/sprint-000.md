@@ -8,7 +8,7 @@ Ouvert le 01/12/2026. Chef de projet : conversation principale (Opus).
 | 001 | Lint ESLint (`npm run lint`) | dev-moteur | M | non | non | done (fusionné 7df0943) |
 | 002 | Test de bout en bout Playwright (5 parcours) | dev-moteur | M | non | non | done (fusionné 4241474) |
 | 003 | `npm test` unique, aussi depuis la racine | dev-moteur | S | non | non | done (fusionné 48fcadb) |
-| 004 | Inventaire du code mort (rapport) | dev-moteur | M | non | non | ready |
+| 004 | Inventaire du code mort (rapport) | dev-moteur | M | non | non | done (fusionné 655964b) |
 
 Ordre imposé par les dépendances : 001 → 002 → 003 → 004.
 
@@ -42,4 +42,16 @@ Ordre imposé par les dépendances : 001 → 002 → 003 → 004.
 - Testeur : `done` sans réserve. Fusion : 48fcadb.
 - Pilotage mis à jour sur `main` : `CLAUDE.md`, `GEMINI.md`, agents `dev-moteur`, `dev-front`, `testeur`, commande `ticket`, `docs/ARCHITECTURE.md` (`npm test` = la vérification de référence). En-tête de `playwright.config.js` à corriger : ajouté au ticket 005.
 
+### 004 — Inventaire du code mort (dev-moteur)
+- Rapport `docs/audit/code-mort.md` (knip 6.49 et depcheck 1.4.7 via `npx`, sans rien ajouter au projet ; chaque résultat vérifié à la main, plus un script d'atteignabilité hors dépôt qui suit `import()` et `import.meta.glob`).
+- Résultats : 0 fichier de `src/` jamais importé (sur 1 360) ; 6 exports morts + 3 éléments du store à supprimer ; 4 champs sauvegardés jamais relus (à décider : `VERSION` 6 + migration) ; repli `autoCards` inutile ; 1 script sans appel ; 2 classes CSS mortes ; 0 dépendance inutile, mais `d3-transition` utilisée sans être déclarée.
+- Testeur : contre-vérification par `grep` de chaque élément « à supprimer », aucun faux positif ; `done` sans réserve. Relancé par le chef de projet sur la fusion : `npm test` vert. Fusion : 655964b.
+- Idées créées : 007 (code mort logique et store), 008 (CSS mort), 009 (déclarer `d3-transition`), 010 (champs sauvegardés non relus, décision produit), 011 (règle « chapitre rédigé » puis retrait du repli), 012 (`json.mjs`), 013 (exports superflus, `knip` dans `npm test` ?).
+
 ## Bilan
+- **4 tickets sur 4 fusionnés**, tous `done` sans réserve au premier passage (aucune boucle de correction). Aucun ticket `agy` : rien au journal de `BUDGET.md`.
+- Fusions sur `main` : 7df0943 (001), 4241474 (002), 48fcadb (003), 655964b (004). Rien n'est poussé : le site en ligne n'a pas changé.
+- **Acquis** : `npm test` depuis la racine = lint (0 erreur, 21 avertissements d'apostrophes) → 73 tests unitaires → build → 5 parcours e2e (Chrome, téléphone 390 × 844, 0 erreur de console) ; environ 36 s. C'est désormais la vérification de référence (`CLAUDE.md`, agents, `ticket.md`, `GEMINI.md`, `docs/ARCHITECTURE.md` mis à jour).
+- Idées créées : 005 (lint, et e2e ?, dans le déploiement GitHub + en-tête de `playwright.config.js`), 006 (polices hébergées : les e2e dépendent du réseau), 007 à 013 (nettoyage issu de l'inventaire).
+- Remarque sans ticket : `PART_REDIGEE` vaut `7` (un nombre de questions) dans `defi.js` et `0.7` (une proportion) dans `epreuve.js` ; même nom, sens différents. Ce n'est pas un bogue ; à renommer à l'occasion.
+- Décisions prises en route : aucune nouvelle décision produit.

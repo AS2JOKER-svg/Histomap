@@ -1,7 +1,7 @@
 ---
 id: 001
 titre: Lint du code avec ESLint (npm run lint)
-statut: idee
+statut: ready
 executant: dev-moteur
 ux: non
 contenu: non

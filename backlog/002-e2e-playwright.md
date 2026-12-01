@@ -1,7 +1,7 @@
 ---
 id: 002
 titre: Test de bout en bout avec Playwright (parcours principaux sur l'app compilée)
-statut: idee
+statut: ready
 executant: dev-moteur
 ux: non
 contenu: non
@@ -23,6 +23,8 @@ Aucun test de bout en bout dans le dépôt ; les recettes des sprints 24 à 35 o
 - Sélecteurs par rôle et nom accessible (`getByRole('button', { name: … })`) ; n'ajoute **aucun** `data-testid` (ce serait modifier l'app : hors périmètre).
 - Script `"test:e2e": "playwright test"` dans `front/package.json`. `.gitignore` : `front/test-results/`, `front/playwright-report/`.
 - Hors périmètre : test hors ligne, thème sombre, axe-core, CI.
+
+**Décision du cadrage (sprint 000, 01/12/2026)** : Chrome installé sur le Mac par défaut (`channel: 'chrome'`), Chromium de Playwright seulement avec `PW_CHROMIUM=1` (future CI) — confirmé par l'utilisateur.
 
 ## Critères d'acceptation
 - [ ] `npm run build && npm --prefix front run test:e2e` → 5 tests passés.

@@ -3,7 +3,7 @@
 ## Antigravity (`agy`, plan Starter)
 - Modèles utilisables : `gemini-4-hydrogen-low`, `-medium`, `-high`, `-xhigh` ; quota commun.
 - Quota : **environ 20 grosses requêtes par semaine**, renouvelé chaque semaine (jour exact à confirmer au cadrage du sprint 000).
-- Relevé du 01/12/2026 : à renseigner au cadrage du sprint 000.
+- Relevé du 01/12/2026 (cadrage du sprint 000) : non communiqué ; aucun ticket `agy` dans ce sprint.
 - Usage prévu : traductions par lots (phases 5 et 7), questions ou données répétitives (phase 2 : positions des capitales, drapeaux…), conversions. Toujours relu par le testeur sur Opus quand c'est du contenu.
 - L'utilisateur a autorisé le lancement d'`agy` sans redemander (la validation du ticket au cadrage reste nécessaire).
 

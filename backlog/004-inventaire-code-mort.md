@@ -1,7 +1,7 @@
 ---
 id: 004
 titre: Inventaire du code mort (rapport seulement)
-statut: idee
+statut: ready
 executant: dev-moteur
 ux: non
 contenu: non
@@ -17,6 +17,8 @@ Trois versions (V1 à V3.1) se sont succédé : générateur de questions depuis
 - Pour chaque élément : chemin, preuve (commande `grep` et résultat), risque de suppression, recommandation (supprimer / garder / à décider).
 - Proposer en fin de rapport un découpage en tickets de nettoyage (le chef de projet les créera).
 - **Hors périmètre : toute suppression ou modification de code.**
+
+**Décision du cadrage (sprint 000, 01/12/2026)** : `knip` / `depcheck` lancés par `npx` sans les ajouter au projet — accepté par l'utilisateur.
 
 ## Critères d'acceptation
 - [ ] `docs/audit/code-mort.md` existe, avec une section par catégorie et une preuve par élément.

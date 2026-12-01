@@ -4,6 +4,8 @@
  * - sw/sw.js : modèle du service worker (script classique, sans modules) ; vite.config.js y remplace __PRECACHE__
  *   et y recopie src/lib/rappels.js (scripts/lib/service-worker.mjs) : ces noms sont donc déclarés ici comme globales.
  * - scripts/ et *.config.js : outils Node.
+ * - tests/ : tests de bout en bout Playwright (ticket 002), exécutés par Node (le code passé à page.evaluate,
+ *   lui, tourne dans la page : ses globales du navigateur, non déclarées ici, se lisent par `globalThis`).
  * Contenu généré (src/data/ hors chapitres de révision), build, cartes GPL, maquettes et rapports : ignorés.
  */
 import { readFileSync } from 'node:fs'
@@ -90,9 +92,9 @@ export default [
     },
   },
 
-  // Outils Node : scripts de contenu et fichiers de configuration
+  // Outils Node : scripts de contenu, fichiers de configuration (dont playwright.config.js) et tests Playwright
   {
-    files: ['scripts/**/*.{js,mjs}', '*.config.js'],
+    files: ['scripts/**/*.{js,mjs}', '*.config.js', 'tests/**/*.js'],
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',

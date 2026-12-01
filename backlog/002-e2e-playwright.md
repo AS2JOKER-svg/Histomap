@@ -1,7 +1,7 @@
 ---
 id: 002
 titre: Test de bout en bout avec Playwright (parcours principaux sur l'app compilée)
-statut: review
+statut: done
 executant: dev-moteur
 ux: non
 contenu: non
@@ -62,3 +62,12 @@ Aucun test de bout en bout dans le dépôt ; les recettes des sprints 24 à 35 o
 - Le ticket 003 devra enchaîner `npm run build` avant `test:e2e` (ici, la construction reste à la charge de l'appelant, comme le dit la spec).
 
 ## Notes du testeur
+
+### Verdict du 2026-12-01 : VALIDÉ
+- Tests : `npm run build` OK puis `npm --prefix front run test:e2e` → `5 passed (11.0s)` (4 workers ; ~11,7 s au total avec le démarrage du serveur, cible < 60 s) ; `npm --prefix front run lint` → 0 erreur, 21 avertissements (existants, dans `src/`) ; `npm --prefix front test` → 73 tests réussis.
+- Critères : 5 tests passés ✅ (sortie ci-dessus) / mutation « Carthago » dans le test 3 ✅ (échec « element(s) not found », restauré, `grep -c Carthago` → 0, repasse, `git status` propre) / durée notée (13,6 s) ✅ / diff limité aux fichiers listés + ticket, rien dans `front/src/` ✅ / lint 0 erreur, `tests/` couvert par le bloc « outils Node » de `eslint.config.js` ✅.
+- Diff : conforme (`.gitignore`, `front/eslint.config.js`, `front/package-lock.json`, `front/package.json`, `front/playwright.config.js`, `front/tests/e2e/parcours.spec.js`, ticket). Aucun `data-testid`, aucun `.env`, aucun test existant touché. Config conforme (baseURL, 390 x 844, `isMobile`, `hasTouch`, `fr-FR`, `channel: 'chrome'` / `PW_CHROMIUM=1`, un projet).
+- Relecture factuelle (contenu) : sans objet (ticket d'outillage).
+- Jugement des écarts à la spec : (1) redirection vers `#/bienvenue` : réelle (`AventurePage.jsx:174`), « Passer » d'abord, intention gardée. (2) Test 5 : les routes `reviser` et `aventure/mondes` sont de vraies `<Navigate to="/">` dans `App.jsx` (lignes 68 et 91) ; le test attend l'URL `#/` après `goto`, le titre « Aventure : la carte du parcours » et « Jouer ». Mutation faite : `#/reviserX` (route inexistante, page 404) fait échouer le test, donc il prouve bien la redirection ; fichier restauré. (3) « Jouer » en lien, barre vérifiée par son titre « carte N / M » (la barre est `aria-hidden`), « Lecture » vérifié par nom accessible + texte affiché : acceptables, plus fidèles à l'accessibilité que la lettre de la spec.
+- Fixture « 0 erreur » : stricte (tout `console.error` et tout `pageerror`, aucun filtre ; mutation du développeur confirmée par lecture du code). Fiabilité : aucun `waitForTimeout`, attentes explicites (`expect` auto-retry, `toPass` borné pour le verrou de 300 ms de `QuestionView`), contexte neuf par test donc `localStorage` vide, `forbidOnly`, `retries: 0`, `reuseExistingServer: false`.
+- Réserves : aucune bloquante. La dépendance aux polices Google (`index.html` lignes 27 à 30) rend la suite non utilisable sans réseau : ce n'est pas un défaut du ticket (critère = 5 tests passés, hors ligne explicitement hors périmètre), à traiter par une idée (polices hébergées dans l'app, déjà prévues phase 6). Autres remarques : le port 4173 doit être libre (voulu) ; `npm run build` doit précéder `test:e2e` (à enchaîner dans le ticket 003).

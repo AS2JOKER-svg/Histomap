@@ -13,6 +13,8 @@
     "questions-cartes": "npm --prefix front run questions-cartes --",
     "territoires": "npm --prefix front run territoires --",
     "build": "npm --prefix front run build",
-    "preview": "npm --prefix front run preview"
+    "preview": "npm --prefix front run preview",
+    "lint": "npm --prefix front run lint",
+    "test": "npm --prefix front test"
   }
 }

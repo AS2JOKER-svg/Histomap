@@ -1,7 +1,7 @@
 ---
 id: 003
 titre: npm test unique (lint + unitaires + e2e), aussi depuis la racine
-statut: ready
+statut: review
 executant: dev-moteur
 ux: non
 contenu: non
@@ -20,11 +20,24 @@ Toute la méthode KBS (revue, fusion automatique) s'appuie sur `npm test`. Aujou
 **Décision du cadrage (sprint 000, 01/12/2026)** : `test:e2e` recompile l'app à chaque fois (`npm run build && playwright test`) ; durée de 1 à 2 min acceptée par l'utilisateur. La CI du déploiement fait l'objet du ticket 005 (`idee`).
 
 ## Critères d'acceptation
-- [ ] Depuis la racine, `npm test` enchaîne lint, unitaires (73 tests) et e2e (5 tests) et se termine avec le code 0.
-- [ ] Une erreur de lint volontaire arrête `npm test` avant les tests unitaires (code de sortie ≠ 0) ; retirée, tout repasse.
-- [ ] `npm run data` lance toujours les 73 tests unitaires et se termine avec 0 erreur, 0 alerte.
-- [ ] Durée totale de `npm test` notée dans les Notes du développeur.
+- [x] Depuis la racine, `npm test` enchaîne lint, unitaires (73 tests) et e2e (5 tests) et se termine avec le code 0.
+- [x] Une erreur de lint volontaire arrête `npm test` avant les tests unitaires (code de sortie ≠ 0) ; retirée, tout repasse.
+- [x] `npm run data` lance toujours les 73 tests unitaires et se termine avec 0 erreur, 0 alerte.
+- [x] Durée totale de `npm test` notée dans les Notes du développeur.
 
 ## Notes du développeur
+**Fichiers touchés** : `front/package.json` (`test` = `npm run lint && npm run test:unit && npm run test:e2e` ; nouveau `test:unit` = `node scripts/test-aventure.mjs` ; `test:e2e` = `npm run build && playwright test`), `package.json` racine (`lint` = `npm --prefix front run lint`, `test` = `npm --prefix front test`). `validate` inchangé.
+
+**Commandes lancées (depuis la racine)** :
+- `npm test` → code 0, **36 s** (2e passage : 37 s) sur cette machine. Enchaîne : lint (0 erreur, 21 avertissements déjà présents depuis le ticket 001), `test:unit` (« 73 tests réussis »), puis `test:e2e` : build (prebuild → data → validate, contenu et chapitres valides, 73 tests de nouveau) puis Playwright « 5 passed (12.7s) ».
+- Erreur de lint volontaire (fichier temporaire `front/src/lib/zz-lint-volontaire.js` : variable inutilisée + identifiant non défini) → `npm test` code 1, « 23 problems (2 errors, 21 warnings) », `test:unit` jamais lancé. Fichier supprimé, `git status` propre hors fichiers du ticket, `npm test` repasse (code 0).
+- `npm run data` → code 0, contenu valide, chapitres valides, 73 tests réussis, aucune alerte.
+- `npm run lint` → code 0 (0 erreur, 21 avertissements).
+
+**Points d'attention** :
+- Doublon assumé : dans `npm test`, les 73 tests unitaires tournent deux fois (une fois dans `test:unit`, une fois via `prebuild` → `data` → `validate` du build de `test:e2e`). Coût : quelques secondes ; gardé tel quel pour ne pas toucher à `validate` (`npm run data` doit toujours lancer les tests) et parce que `test:unit` en tête échoue vite avant le build.
+- Le port 4173 doit être libre pendant `test:e2e` (`reuseExistingServer: false` dans `front/playwright.config.js`) : fermer un éventuel `npm run preview` avant `npm test`.
+- Le commentaire d'en-tête de `front/playwright.config.js` dit encore « Construire l'app avant : `npm run build` » : c'est désormais fait par `test:e2e` lui-même. Fichier hors périmètre, non modifié ; à retoucher plus tard si on le souhaite (`npx playwright test` seul, sans build, reste possible).
+- `CLAUDE.md` (« `npm test` existera après les tickets 001 à 003 », « 73 aujourd'hui » pour `npm --prefix front test`) : à mettre à jour par le chef de projet sur `main` (hors périmètre).
 
 ## Notes du testeur

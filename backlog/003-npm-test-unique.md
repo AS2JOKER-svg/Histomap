@@ -1,7 +1,7 @@
 ---
 id: 003
 titre: npm test unique (lint + unitaires + e2e), aussi depuis la racine
-statut: review
+statut: done
 executant: dev-moteur
 ux: non
 contenu: non
@@ -41,3 +41,15 @@ Toute la méthode KBS (revue, fusion automatique) s'appuie sur `npm test`. Aujou
 - `CLAUDE.md` (« `npm test` existera après les tickets 001 à 003 », « 73 aujourd'hui » pour `npm --prefix front test`) : à mettre à jour par le chef de projet sur `main` (hors périmètre).
 
 ## Notes du testeur
+
+### Verdict du 2026-12-01 : VALIDÉ
+- Tests : `npm test` (racine) -> code 0, 36,4 s ; enchaînement observé : lint (0 erreur, 21 avertissements) -> test:unit « 73 tests réussis » -> test:e2e (build : prebuild -> data -> validate, contenu et chapitres valides, 73 tests de nouveau -> vite build -> Playwright « 5 passed (12.0s) »). `npm run lint` -> code 0. `npm run data` -> code 0, contenu valide, chapitres valides, 73 tests réussis, aucune alerte.
+- Critères : `npm test` enchaîne lint, 73 unitaires, 5 e2e, code 0 ✅ (sortie relue) / erreur de lint volontaire (`const x = y` ajouté à `front/src/lib/random.js`) : `npm test` code 1, « 23 problems (2 errors, 21 warnings) », `test:unit` jamais lancé ✅ ; ligne retirée par `git checkout -- front/src/lib/random.js`, `git status` propre ✅ / `npm run data` lance les 73 tests, 0 erreur, 0 alerte ✅ / durée notée dans les Notes du développeur (36 s, concordante avec les 36,4 s mesurées) ✅
+- Diff : conforme (`front/package.json`, `package.json`, le ticket ; aucun `.env`, aucun test touché ; `validate` inchangé ; `test:e2e` = `npm run build && playwright test` comme décidé au cadrage).
+- Relecture factuelle (contenu) : sans objet (ticket d'outillage).
+- Réserves : aucune.
+- Remarques non bloquantes :
+  1. Doublon des 73 tests unitaires dans `npm test` (`test:unit` puis `validate` via le build) : acceptable. La spec impose que `validate` continue d'appeler `test-aventure.mjs` et que `test:e2e` recompile (`npm run build &&`), donc le doublon découle directement de la spec ; coût de quelques secondes ; `test:unit` en tête fait échouer vite avant le build.
+  2. En-tête de `front/playwright.config.js` : dit encore « Construire l'app avant : `npm run build` », désormais fait par `test:e2e` (hors périmètre, à retoucher plus tard).
+  3. Port 4173 libre exigé pendant `test:e2e` (`reuseExistingServer: false`).
+  4. `CLAUDE.md` à mettre à jour par le chef de projet sur `main` (`npm test` existe, « 73 aujourd'hui »).

@@ -34,3 +34,7 @@ front/src/data/parcours.json
 front/src/data/revision-meta.json
 front/src/data/revision/index.js
 front/reports/
+
+# Tests de bout en bout (Playwright, ticket 002)
+front/test-results/
+front/playwright-report/

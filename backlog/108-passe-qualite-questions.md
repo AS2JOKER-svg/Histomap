@@ -1,0 +1,31 @@
+---
+id: 108
+titre: Passe de qualité sur les questions rédigées (par époque, 108a à 108e)
+statut: idee
+executant: redacteur
+ux: non
+contenu: oui
+taille: L
+phase: 1
+fichiers: [front/src/data/revision/<chapitres de l'époque du sous-ticket>.js]
+---
+## Contexte
+Corriger ce que signale le rapport du ticket 107 (`front/reports/biais-questions.md`). À faire après : 107, et la règle « qualité des questions » écrite par l'historien dans `front/GUIDE_EDITION.md` (leurres plausibles, longueur équilibrée, vrai / faux équilibrés, pas d'indice dans l'énoncé, pas d'érudition gratuite). Découpage : 108a Préhistoire (10 salles), 108b Antiquité (50), 108c Moyen Âge (74), 108d Temps modernes (35), 108e Contemporain (45) ; un sous-ticket par sprint au plus. Candidat `agy` (`gemini-4-hydrogen-xhigh`, repli : redacteur) pour 108c, à décider au cadrage selon le quota.
+
+## Spec
+Pour chaque question signalée des chapitres de l'époque :
+- bonne réponse nettement la plus longue → raccourcir la bonne réponse ou allonger les leurres, à sens égal ;
+- réponse lisible dans l'énoncé → reformuler l'énoncé (même `id`, même fait) ;
+- leurre absurde → leurre plausible de la même époque et du même type, jamais vrai d'après une autre carte du chapitre ;
+- vrai / faux : amener la part de « faux » vers 40-50 % de l'époque en réécrivant des « vrai » en « faux » plausibles (avec `explanation` qui rétablit le fait) ;
+- question d'érudition gratuite (savant qui identifie un site, capitale d'un royaume secondaire…) → remplacée par une question sur une idée de la même carte (même `id` si le fait change peu, sinon nouvel `id` et ancienne question gardée seulement si elle reste juste).
+**Aucun `id` renommé ni supprimé** sans le dire dans les notes ; chaque question garde une `carte` où sa réponse se lit.
+
+## Critères d'acceptation
+- [ ] Avant / après de l'époque (rapport 107) : % plus longue (cible < 30 %), % « vrai » (cible ≤ 55 %), réponses dans l'énoncé (0), leurres suspects (0), dans les notes.
+- [ ] `npm run data` → 0 erreur, 0 alerte ; `npm run questions-cartes` : aucune salle sous le seuil ; aucun `id` de question perdu (script de comparaison avec `main` cité).
+- [ ] Relecture factuelle séparée du testeur (Opus) : 0 erreur.
+
+## Notes du développeur
+
+## Notes du testeur

@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "command(npm test)",
+      "command(npm run test:unit)",
+      "command(npm run test:e2e)",
+      "command(npm run lint)",
+      "command(npm run data)",
+      "command(npm run build)",
+      "command(npm --prefix front test)",
+      "command(npm --prefix front run lint)",
+      "command(npm --prefix front run data)",
+      "command(npm --prefix front run questions-cartes)"
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+# Feuille de route — vers la sortie de Musaeum (décidée le 01/12/2026)
+
+La sortie (Play Store uniquement, français + anglais au minimum) aura lieu **quand toutes les phases ci-dessous seront terminées et que l'utilisateur sera satisfait** : pas de date fixée. L'iPhone (App Store) viendra peut-être après.
+
+Chaque phase = plusieurs sprints (une conversation par sprint, `/sprint <NNN>`). Les tickets d'une phase sont spécifiés au cadrage des sprints, à partir des pistes ci-dessous ; seuls ceux des phases 0 et 1 existent déjà (`idee`).
+
+## Phase 0 — Fondations (sprint 000) — en cours
+Méthode KBS installée ; **`npm test` unique** = lint (ESLint) + tests unitaires + test de bout en bout (Playwright) ; inventaire du code mort. Tickets 001 à 004.
+
+## Phase 1 — Corrections rapides et qualité des questions
+D'après l'analyse du 20/11/2026 (joueur lambda) :
+- revoir la carte après une erreur (5 % seulement des questions ont une explication) — 101 ;
+- accueil : des cartes avant les 3 questions — 102 ;
+- grands chiffres lisibles (chiffres alignés) — 103 ;
+- une seule notation des dates (« av. J.-C. », « il y a » en Préhistoire) — 104 ;
+- nom des annexes sur la carte du parcours — 105 ;
+- anti-doublon dans l'Épreuve (même fait daté, deux questions d'ordre) — 106 ;
+- validateur des biais de questions (réponse la plus longue 49 %, vrai / faux « vrai » 70 %, réponse dans l'énoncé, leurres absurdes) — 107, puis passe de correction par époque — 108 ;
+- au moins une question « pourquoi » par salle — 109 ;
+- fiches contemporaines étendues de 2020 à 2025 — 110 ;
+- après une salle : « Voir sur la carte » et « Voir sur la frise » — 111.
+
+## Phase 2 — Moteur de questions et de cartes v2
+Tous les types pour la sortie (décision du 01/12/2026) : toucher sur la carte, territoire, placer sur la frise (score partiel), personnes dans l'ordre, « en même temps », drapeaux, estimation, paires, intrus, schéma, cause et conséquence, image. Nouvelles cartes de révision : carte animée, mini-frise, chiffre animé, schéma, drapeau, comparaison. Question du jour. Démarche : règles dans `docs/REGLES_DU_JEU.md` (game-designer) et `front/GUIDE_EDITION.md` (historien) → moteur pur et testé → composants → données (positions des capitales, drapeaux SVG…) → **pilote sur 5 salles** → extension aux 214 salles par lots.
+
+## Phase 3 — Atlas et Guerres
+Diagnostic chiffré (01/12/2026) : liste des Guerres = 64 écrans de défilement, ≈ 5 000 mots, 366 éléments touchables ; dossier Seconde Guerre mondiale = 10 écrans ; carte du monde = une année à la fois, noms qui se chevauchent. Cible : **collection** (≈ 1 400 pièces gagnées en jouant, le musée personnel) ; **carte vivante** (animation dans le temps, couches : capitales, batailles, routes, explorations, merveilles ; suivre une civilisation ; comparer deux dates ; mini-jeux) ; **frise** comme point de départ (« pendant ce temps ») ; **Guerres** : liste remplacée par une couche de la carte filtrée par époque, dossiers transformés en récits de 6 à 8 cartes + carte animée + mini-épreuve, texte long dans « En savoir plus ».
+
+## Phase 4 — Identité visuelle et images
+Décision du 01/12/2026 : pas d'image générée par IA ; images du **domaine public** (jamais CC BY-SA) et **illustrations SVG maison** (pictogrammes, monuments, schémas, drapeaux). **Décidé le 01/12/2026 : l'identité visuelle change** (« Musée vivant » trop proche de HistoryDex) : emblème, logo, couleur d'accent, style d'illustration SVG maison, puis application à tous les écrans. Maquettes à valider avant tout code ; l'ampleur (évolution ou refonte) se tranche sur les maquettes.
+
+## Phase 5 — Nom et traduction
+Nom **Musaeum** (préféré le 01/12/2026) : vérification de disponibilité (Play Store, marques INPI / EUIPO, nom de domaine) avant tout changement. Outillage de traduction (dictionnaires d'interface, contenu par langue avec repli sur le français, validateurs par langue, glossaire des noms propres, registre tutoyé par langue, sources par langue) ; **traduction par IA vérifiée** (relecteurs natifs plus tard, quand l'app se financera) ; anglais d'abord : interface + 51 salles du tronc, puis le reste.
+
+## Phase 6 — Premium, publicité, sortie
+Paiement unique (100 % du contenu, mises à jour en avance, contenu exclusif, sans pub) ; publicité récompensée d'environ 30 s qui débloque une petite partie (équilibre à fixer par le game-designer) ; décision d'architecture TWA ou enveloppe native (voir `docs/ARCHITECTURE.md`) ; fiche Play Store en français et en anglais ; test sur de vrais téléphones Android ; polices hébergées dans l'app.
+
+## Phase 7 — Autres langues et contenu renouvelé
+Espagnol, portugais, allemand (même méthode) ; expositions temporaires ; contenu exclusif du Premium.
+
+## Points ouverts (à trancher au cadrage des sprints concernés)
+- Identité visuelle : elle change (décidé) ; ampleur à trancher sur maquettes (phase 4).
+- Publicité récompensée dans une TWA ou enveloppe native (phase 6).
+- La bienvenue : supprimer les 3 questions ou les placer après 2 ou 3 cartes (ticket 102).
+- Fiches contemporaines : borne 2025 et traitement des conflits en cours (ticket 110).

@@ -1,7 +1,7 @@
 ---
 id: 001
 titre: Lint du code avec ESLint (npm run lint)
-statut: review
+statut: done
 executant: dev-moteur
 ux: non
 contenu: non
@@ -57,3 +57,13 @@ Aucun lint aujourd'hui (`front/package.json` : pas d'ESLint dans `devDependencie
 - `npm audit` : 17 vulnérabilités (7 modérées, 10 hautes), **identique à `main`** (vérifié sur le `package-lock.json` de `main`) ; aucune ne vient d'ESLint ou de ses plugins (vite, esbuild, mapshaper, react-router…). Sujet pour un ticket à part si souhaité.
 
 ## Notes du testeur
+
+### Verdict du 2026-12-01 : VALIDÉ
+- Tests : `npm --prefix front run lint` → code 0, « 21 problems (0 errors, 21 warnings) » (tous `react/no-unescaped-entities`) ; `npm --prefix front test` → « 73 tests réussis » ; `npm run build` → code 0, contenu et chapitres valides, 0 erreur, 0 alerte de contenu (seul l'avertissement Vite sur la taille de `search-*.js`, antérieur au ticket).
+- Critères : lint code 0 et avertissements notés ✅ (21, notés dans les notes du développeur) ; diff limité aux 3 fichiers listés + ticket ✅ (`git diff main...ticket/001 --name-only` : ticket, `eslint.config.js`, `package.json`, `package-lock.json`) ; erreur volontaire ✅ (`const x = y` dans `front/src/lib/random.js` → code 1, `no-undef` sur `y` et `no-unused-vars` sur `x` ; `git checkout -- front/src/lib/random.js`, `git status` et `git diff --stat` vides, lint repasse à 0) ; 73 tests et build ✅.
+- Diff : conforme (aucun fichier de l'application touché, aucun `.env`, aucun test modifié, aucune règle `skip`/`only`). Config relue : ignorés conformes à la spec (`dist/`, `src/data/` sauf `revision/*.js` et hors `index.js` généré, `public/map/`, `maquettes/`, `reports/`, `node_modules/`) ; `rules-of-hooks` en erreur, `exhaustive-deps` en avertissement ; globals navigateur / service worker / Node comme demandé. Script `"lint": "eslint ."` présent.
+- Relecture factuelle (contenu) : sans objet (ticket d'outillage).
+- Écarts jugés acceptables, sans renvoi :
+  1. `react/prop-types` en `off` plutôt que `warn` : le projet n'utilise pas PropTypes (ni paquet, ni TypeScript), 1 274 messages noieraient les avertissements utiles ; cela va dans le sens de l'intention (lint utile). La règle ne cache aucun bogue réel. Réserve mineure : si on adopte plus tard PropTypes ou TypeScript, la réactiver.
+  2. `no-unused-vars` avec `ignoreRestSiblings` et `no-irregular-whitespace` avec `skipRegExps` : les deux règles restent en `error` et attrapent toujours leur cas courant (confirmé par l'erreur volontaire). Idiome de déstructuration et espace insécable voulu dans une regex ; aucun vrai bogue masqué.
+- Corrections demandées : aucune.

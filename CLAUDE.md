@@ -26,13 +26,15 @@ npm run dev                          # compile le contenu puis lance le serveur 
 npm run data                         # compile le contenu + valide (À LANCER APRÈS TOUTE MODIF DE CONTENU : 0 erreur, 0 alerte)
 npm run build                        # compile, valide, construit front/dist/ (+ service worker)
 npm run preview                      # sert le build (tester le hors-ligne ici)
-npm --prefix front test              # tests unitaires de l'Aventure (73 aujourd'hui)
-npm test                             # lint + unitaires + e2e : existera après les tickets 001 à 003
+npm test                             # LA vérification : lint + 73 tests unitaires + build + 5 tests e2e (≈ 40 s, port 4173 libre, réseau requis pour les polices)
+npm run lint                         # ESLint seul (0 erreur exigée)
+npm --prefix front run test:unit     # tests unitaires de l'Aventure seuls (73 aujourd'hui)
+npm --prefix front run test:e2e      # build + Playwright (Chrome du Mac ; PW_CHROMIUM=1 pour le Chromium de Playwright)
 ```
 
 Outils de contenu (dans `front/`) : `npm run coverage`, `links` (réseau), `eclairs`, `relier`, `questions-cartes [-- <civ>]`, `simulation`, `territoires -- <mot>`, `zone -- <année> <o> <s> <e> <n>` (détail dans `front/GUIDE_EDITION.md`).
 
-Tant que `npm test` n'existe pas, utiliser les commandes du ticket (au minimum `npm run build` et `npm --prefix front test`). Ne jamais inventer un résultat de test : s'il n'a pas tourné, le dire.
+`npm test` (depuis la racine ou `front/`) est la vérification de référence de tout ticket (sprint 000). Ne jamais inventer un résultat de test : s'il n'a pas tourné, le dire.
 
 ## Où sont les choses (résumé ; détail : `docs/ARCHITECTURE.md`, `front/GUIDE_EDITION.md` § 2)
 
@@ -59,7 +61,7 @@ Tant que `npm test` n'existe pas, utiliser les commandes du ticket (au minimum `
 
 - Toute tâche passe par un ticket dans `backlog/`. **Pas de code ni de contenu sans ticket `ready`.**
 - **Ne jamais lire ni afficher un `.env` ou `.env.*`** (bloqué dans `.claude/settings.json`). Le projet n'a aujourd'hui aucune variable d'environnement.
-- Une branche `ticket/<id>` par ticket, un ticket à la fois dans le dossier de travail (jamais en parallèle) ; le ticket passe en `review` seulement quand `npm test` est vert (ou, avant qu'il existe, quand les commandes du ticket passent). Ticket de contenu : `npm run data` à 0 erreur et 0 alerte en plus.
+- Une branche `ticket/<id>` par ticket, un ticket à la fois dans le dossier de travail (jamais en parallèle) ; le ticket passe en `review` seulement quand `npm test` est vert. Ticket de contenu : `npm run data` à 0 erreur et 0 alerte en plus.
 - Le testeur relit **tous** les tickets, quelle que soit la taille ou l'exécutant (S et `agy` compris). Ticket de contenu (`redacteur`, `agy` sur du contenu, traduction) : le testeur est lancé **sur Opus** (`model: opus`) et fait la relecture factuelle séparée. Le testeur UX passe en plus sur tout ticket qui touche l'interface.
 - **Une seule boucle de correction** : si le testeur renvoie un ticket deux fois, le chef de projet s'arrête et explique à l'utilisateur.
 
@@ -67,7 +69,7 @@ Tant que `npm test` n'existe pas, utiliser les commandes du ticket (au minimum `
 
 - **Commit à la fin de chaque génération de code ou de contenu**, sur `ticket/<id>` uniquement, **jamais sur `main`**. Message : `ticket NNN : titre`, suivi de la ligne d'attribution du système. Avant de commiter : `git branch --show-current` doit afficher `ticket/<id>`. Jamais `git add -A` : seulement les fichiers du ticket.
 - Sur `main`, le chef de projet ne commite que le pilotage : `backlog/` (statuts, specs, comptes rendus de sprint, budget), `CLAUDE.md`, `GEMINI.md`, `.claude/`, `.agents/`, `docs/` hors `docs/REGLES_DU_JEU.md`.
-- **Fusion automatique** (accord donné par l'utilisateur à la validation du sprint) : seulement si le verdict du testeur est `done` **sans réserve** (tous les critères cochés, tests relancés, aucun doute exprimé) et que le testeur UX ne signale rien de bloquant ou majeur causé par le ticket. Procédure : `git merge --no-ff --no-commit ticket/<id>`, `npm test` (ou les commandes disponibles) sur le résultat, commit si vert, `git merge --abort` et arrêt si rouge. Au moindre doute : pas de fusion, on demande.
+- **Fusion automatique** (accord donné par l'utilisateur à la validation du sprint) : seulement si le verdict du testeur est `done` **sans réserve** (tous les critères cochés, tests relancés, aucun doute exprimé) et que le testeur UX ne signale rien de bloquant ou majeur causé par le ticket. Procédure : `git merge --no-ff --no-commit ticket/<id>`, `npm test` sur le résultat (après `npm --prefix front ci` si `front/package-lock.json` a changé), commit si vert, `git merge --abort` et arrêt si rouge. Au moindre doute : pas de fusion, on demande.
 - **Jamais de `git push`** sans confirmation explicite de l'utilisateur (un push sur `main` met le site en ligne) ; il vérifie lui-même les branches dans Git.
 
 ## Qualité d'abord, puis économie de tokens

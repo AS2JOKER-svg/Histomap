@@ -15,6 +15,7 @@ Demandé par l'utilisateur au cadrage du sprint 000 (01/12/2026) : aujourd'hui c
 ## Spec (à compléter au cadrage)
 - Ajouter `npm run lint` avant la compilation ; une erreur bloque le déploiement.
 - À trancher : lancer aussi les tests e2e en CI (`PW_CHROMIUM=1`, installation du Chromium de Playwright, +1 à 2 min par déploiement) ou non.
+- Corriger au passage l'en-tête de `front/playwright.config.js` (« Construire l'app avant : `npm run build` » : c'est désormais fait par `test:e2e`, remarque du testeur sur 003) ; ajouter ce fichier au champ `fichiers`.
 - Hors périmètre : protection de branche GitHub, tests sur les branches `ticket/*`.
 
 ## Critères d'acceptation

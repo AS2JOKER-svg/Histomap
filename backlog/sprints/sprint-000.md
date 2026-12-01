@@ -7,7 +7,7 @@ Ouvert le 01/12/2026. Chef de projet : conversation principale (Opus).
 |---|---|---|---|---|---|---|
 | 001 | Lint ESLint (`npm run lint`) | dev-moteur | M | non | non | done (fusionné 7df0943) |
 | 002 | Test de bout en bout Playwright (5 parcours) | dev-moteur | M | non | non | done (fusionné 4241474) |
-| 003 | `npm test` unique, aussi depuis la racine | dev-moteur | S | non | non | ready |
+| 003 | `npm test` unique, aussi depuis la racine | dev-moteur | S | non | non | done (fusionné 48fcadb) |
 | 004 | Inventaire du code mort (rapport) | dev-moteur | M | non | non | ready |
 
 Ordre imposé par les dépendances : 001 → 002 → 003 → 004.
@@ -34,5 +34,12 @@ Ordre imposé par les dépendances : 001 → 002 → 003 → 004.
 - Relancé par le chef de projet sur la fusion : lint 0 erreur, 73 tests unitaires, build OK, e2e 5/5 en 10,7 s.
 - Testeur : `done` sans réserve (mutations « Carthago » et `#/reviserX` vérifiées). Fusion : 4241474.
 - Idée créée : 006 (polices hébergées dans l'app : les e2e dépendent du réseau à cause de Google Fonts).
+
+### 003 — `npm test` unique (dev-moteur)
+- `front/package.json` : `test` = `lint` → `test:unit` → `test:e2e` (`npm run build && playwright test`) ; `validate` inchangé. Racine : `npm test` et `npm run lint`.
+- Relancé par le chef de projet sur la fusion : `npm test` depuis la racine → code 0 (lint 0 erreur, 73 tests, build, e2e 5/5). Durée ≈ 36 s.
+- Remarque acceptée : les 73 tests unitaires tournent deux fois (via `prebuild` → `data` → `validate`) ; quelques secondes.
+- Testeur : `done` sans réserve. Fusion : 48fcadb.
+- Pilotage mis à jour sur `main` : `CLAUDE.md`, `GEMINI.md`, agents `dev-moteur`, `dev-front`, `testeur`, commande `ticket`, `docs/ARCHITECTURE.md` (`npm test` = la vérification de référence). En-tête de `playwright.config.js` à corriger : ajouté au ticket 005.
 
 ## Bilan

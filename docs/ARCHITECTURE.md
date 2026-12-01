@@ -25,9 +25,9 @@ front/src/data/revision/<id>.js (chapitres, source)  ──build-revision-index.
 - Données lourdes chargées à la demande : un fichier par chapitre et par fiche ; cartes historiques (`public/map/world_<année>.json`, GPL-3.0).
 
 ### Outillage
-- `npm run data` : compile + valide (0 erreur, 0 alerte exigé). `npm --prefix front test` : 73 tests de l'Aventure (fichier unique `scripts/test-aventure.mjs`).
-- **Manque** : lint (aucun ESLint), tests de bout en bout (aucun Playwright dans le dépôt), `npm test` unique, `npm test` à la racine. → tickets 001 à 003.
-- Recette navigateur faite jusqu'ici avec des scripts Playwright jetables (`front/maquettes/aventure/VERIFICATION.md`).
+- `npm run data` : compile + valide (0 erreur, 0 alerte exigé), lance aussi les 73 tests de l'Aventure (`scripts/test-aventure.mjs`).
+- **`npm test`** (racine ou `front/`, sprint 000) : `lint` (ESLint 9, `front/eslint.config.js`) → `test:unit` (73 tests) → `test:e2e` (build puis Playwright, `front/playwright.config.js`, 5 parcours dans `front/tests/e2e/`, téléphone 390 × 844, 0 erreur de console exigée). Environ 40 s.
+- Limites connues : les e2e ont besoin du réseau (polices Google, ticket 006) ; le déploiement GitHub ne lance pas encore le lint (ticket 005).
 
 ### Textes
 Tous les textes de l'interface sont écrits en dur en français dans les 96 fichiers `.jsx` ; le contenu est en français dans `front/content/` et `front/src/data/revision/`. Aucun outil de traduction.

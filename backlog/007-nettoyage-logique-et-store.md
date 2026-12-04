@@ -1,7 +1,7 @@
 ---
 id: 007
 titre: Supprimer le code mort de la logique et du store
-statut: review
+statut: done
 executant: agy
 ux: non
 contenu: non
@@ -80,3 +80,11 @@ Hors périmètre : les champs sauvegardés jamais relus `last`, `lastFiche`, `st
 - **Chef de projet (04/12/2026)** : travail d'`agy` (`gemini-4-neon-high`) relu ligne à ligne ; critères relancés : greps 1, 2, 3, 6 → conformes ; grep 4 → 3 lignes (la 3e, `WorldMap.jsx:20`, est un commentaire déjà présent sur `main`, la spec ne l'avait pas comptée) ; numstat : suppressions seules sauf `quiz.js` (1/1) et `progress.js` (1 ajout : ligne `set({ aventure: av })`) ; `evenements` n'est plus lu nulle part dans le store (les célébrations le reçoivent en prop) ; `npm test` → code 0 (e2e 5/5). Cases cochées par le chef de projet.
 
 ## Notes du testeur
+### Verdict du 2026-12-04 : VALIDÉ
+- Tests : `npm test` (racine) → code 0 : lint 0 erreur (21 avertissements `react/no-unescaped-entities` préexistants), 73 tests unitaires OK, build OK, e2e 5/5.
+- Critères : grep 1 (ETAPES, ambianceActuelle, isHandwritten, streakOf, timeAgo, PREVIOUS_VISIT_AT, previousVisitAt) ✅ (0 résultat) ; `isCorrect` absent de `quiz.js`, `prepareQuestion` 1 ligne ✅ ; grep `reset()|lib/storage|evenements: []|aventure: av, evenements` sur le store ✅ (0 résultat) ; `reset()` carte ✅ (WorldMap.jsx:102 et MapPage.jsx:218 intacts) ; numstat ✅ (suppressions seules sauf quiz.js 1/1 et progress.js 1 ajout `set({ aventure: av })`) ; aucun VERSION/partialize/migrate dans le diff ✅ ; `npm test` vert ✅.
+- Critère 4 (3 lignes au lieu de 2) : confirmé sans conséquence, la 3e ligne `WorldMap.jsx:20` est un commentaire JSDoc (`ref → { zoomBy(f), reset(), focusCiv }`) déjà présent sur `main`, non modifié ; les 2 appels/définitions réels sont intacts.
+- Sauvegarde du joueur : `VERSION = 5`, `partialize`, `migrate`, `merge` inchangés (absents du diff). `partialize` ne contenait ni `previousVisitAt` ni `evenements` (ni sur `main`, ni ici) : aucune donnée sauvegardée n'est touchée. `migrate` appelle toujours `initial()`, qui garde les 9 champs sauvegardés. Aucun composant, script ni test ne lit `useProgress(...).evenements`, `previousVisitAt` ni `reset` du store (les `.evenements` restants sont les résultats de `lib/progression`, `result.evenements` des célébrations, `periodes[].evenements` du contenu).
+- Diff : conforme (5 fichiers de la liste + ticket ; aucun `.env`, aucun test touché).
+- Relecture factuelle (contenu) : sans objet.
+- Corrections demandées : aucune.

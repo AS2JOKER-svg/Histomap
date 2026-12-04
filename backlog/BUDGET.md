@@ -19,3 +19,4 @@
 | 04/12/2026 | 009 | agy `gemini-4-neon-high` | à relever (forfait Pro) | 1 ligne de `package.json` ; arrêt sur une commande non autorisée, sans notes ; fini par le chef de projet |
 | 04/12/2026 | 008 | agy `gemini-4-neon-high` | à relever | conforme du premier coup, `npm test` lancé, notes remplies |
 | 04/12/2026 | 007 | agy `gemini-4-neon-high` | à relever | conforme du premier coup (−48 lignes, 5 fichiers), notes remplies |
+| 04/12/2026 | 018 | agy `gemini-4-neon-high` | à relever | 1 ligne de `package.json`, conforme du premier coup |

@@ -76,3 +76,7 @@ Dépendances : 006 → 005 (la CI tourne avec les polices locales) ; 103 après 
 ## Après le bilan
 - Poussé sur `main` le 04/12/2026 à la demande de l'utilisateur (8a62ecf..2b42b6a). Run GitHub Actions 47365004882 : **« Vérification complète » en échec, déploiement sauté** (le site reste sur la version précédente : le garde-fou du 005 a joué). Cause reproduite dans un clone neuf : `test:unit` lit le contenu généré (`src/data/`, ignoré par git), jamais compilé avant lui dans `npm test` (en local il existait déjà ; l'ancienne CI lançait `npm run data` d'abord). Manqué par le 005 et son testeur, qui n'ont vérifié que sur un dossier déjà compilé. Correctif d'une ligne vérifié dans le clone (`"pretest:unit": "npm run content"`) → ticket 018, à valider.
 - Leçon : un ticket qui touche la CI se vérifie dans un clone neuf (`git clone` + `npm ci` + la commande de la CI).
+
+### 018 — `npm test` sur un clone neuf (agy `gemini-4-neon-high`)
+- Validé par l'utilisateur après la CI rouge (« lance le 018 et push »). `agy` : `"pretest:unit": "npm run content"` dans `front/package.json` (1 ligne, conforme du premier coup, `npm test` lancé, notes remplies).
+- Clone neuf vérifié par le chef de projet (e2e 3/5 sous charge ≈ 26, puis 5/5 relancés) et par le testeur (5/5 du premier coup) ; `npm test` vert sur la branche et sur la fusion. Testeur : `done` sans réserve. Fusion : eef995c.

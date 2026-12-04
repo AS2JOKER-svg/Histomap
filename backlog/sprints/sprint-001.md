@@ -51,3 +51,8 @@ Dépendances : 006 → 005 (la CI tourne avec les polices locales) ; 103 après 
 ### 007 — Code mort de la logique et du store (agy `gemini-4-neon-high`)
 - `agy` a supprimé `ETAPES`, `ambianceActuelle`, `isHandwritten`, le réexport `isCorrect`, et dans `progress.js` : `streakOf`, `timeAgo`, `reset`, `PREVIOUS_VISIT_AT` / `previousVisitAt` (+ import `load`), le champ `evenements` (−48 lignes, conforme). Sauvegarde `histomap_progress` inchangée (`VERSION` 5, `partialize`, `migrate`, `merge` intacts).
 - Critères relancés par le chef de projet (le critère 4 compte un commentaire préexistant en plus, sans conséquence) ; `npm test` vert sur la branche et sur la fusion. Testeur : `done` sans réserve. Fusion : 5052f39.
+
+### 103 — Grands chiffres lisibles (dev-front)
+- `front/src/index.css` : `.font-display { font-feature-settings: "lnum" 1; }` (et non `lining-nums`, effacé par `tabular-nums`) ; `lnum` vérifié présent dans les fichiers Fontsource. « 12 / 12 », « 1279 », « +50 », le 5 du rang : chiffres alignés ; aucun autre changement visuel (captures avant / après / différences).
+- `npm test` relancé sur la branche et sur la fusion : vert. Testeur : `done` sans réserve. Testeur UX : OK (`docs/audit/ux-2026-12-04-ticket-103.md`).
+- Fusion : 7623461. Idées créées : 015 (note de l'image de partage au canevas), 016 (espaces insécables avant « % » etc. ; « Environ 40 % » se coupe dans `hominides-est`). Hors ticket, déjà prévu en phase 3 : étiquettes de la carte 1279 qui se chevauchent.

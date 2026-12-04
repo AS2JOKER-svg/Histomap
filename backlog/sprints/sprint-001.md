@@ -43,3 +43,7 @@ Dépendances : 006 → 005 (la CI tourne avec les polices locales) ; 103 après 
 - `agy` a ajouté `"d3-transition": "^3.0.1"` dans `front/package.json` (conforme), puis s'est arrêté : une commande hors de `.agents/agy-settings.json` a été refusée en mode sans surveillance, sans notes. Le chef de projet a lancé `npm install` (lock : +1 ligne), les vérifications et rempli les notes.
 - `npm test` relancé sur la branche et sur la fusion (après `npm ci`) : vert (e2e 5/5). Testeur : `done` sans réserve. Fusion : 31483f7.
 - Leçon `agy` : lui dire explicitement de ne lancer **que** les commandes autorisées (`npm test`, `npm run lint|data|build`) ; les `grep` de vérification sont relancés par le chef de projet.
+
+### 008 — CSS mort (agy `gemini-4-neon-high`)
+- `agy` (avec la consigne « seulement les commandes autorisées ») a supprimé `.confetti` / `@keyframes confetti-fall` et `.hm-reflet` / `@keyframes hm-reflet` de `front/src/index.css` (+1 / −13, conforme à la spec), lancé `npm test` (vert) et rempli ses notes. Critères `grep` relancés par le chef de projet.
+- `npm test` relancé sur la branche et sur la fusion : vert (e2e 5/5). Testeur : `done` sans réserve. Fusion : 406e4ce.

@@ -1,7 +1,7 @@
 ---
 id: 009
 titre: Déclarer d3-transition dans les dépendances
-statut: review
+statut: done
 executant: agy
 ux: non
 contenu: non
@@ -36,3 +36,9 @@ Hors périmètre : mettre à jour une autre dépendance, toucher au code (`World
 - `npm test` (racine) → code 0 : lint 0 erreur (21 avertissements préexistants), 73 tests, build, e2e 5/5.
 
 ## Notes du testeur
+### Verdict du 2026-12-04 : VALIDÉ
+- Tests : `npm test` (racine) → code 0 : lint 0 erreur (21 avertissements préexistants), 73 tests unitaires réussis, validation 214 chapitres OK, build OK, e2e 5/5 passés.
+- Critères : `dependencies['d3-transition']` = `^3.0.1` ✅ ; `npm --prefix front ls d3-transition` → `d3-transition@3.0.1` au premier niveau + `deduped` sous `d3-zoom@3.0.0` ✅ ; `git diff main --numstat` → package.json `1 0`, package-lock.json `1 0` (+ le ticket) ✅ ; version du lock `node_modules/d3-transition` = `3.0.1` ✅ ; `npm test` vert ✅.
+- Diff : conforme (ligne ajoutée juste après `d3-selection`, ordre alphabétique, indentation correcte ; lock = seule ligne dans `packages[""].dependencies` ; `WorldMap.jsx` inchangé ; aucun `.env`, aucun test touché). `git status` propre après les tests.
+- Relecture factuelle (contenu) : sans objet (ticket non contenu).
+- Corrections demandées : aucune.

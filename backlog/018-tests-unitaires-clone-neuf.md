@@ -1,7 +1,7 @@
 ---
 id: 018
 titre: npm test sur un clone neuf — compiler le contenu avant les tests unitaires (CI rouge)
-statut: review
+statut: done
 executant: agy
 ux: non
 contenu: non
@@ -39,3 +39,11 @@ Correctif vérifié dans le clone neuf : ajouter `"pretest:unit": "npm run conte
 - **Chef de projet (04/12/2026)** : travail d'`agy` (`gemini-4-neon-high`) conforme (1 ligne). Clone neuf de `ticket/018` (`git clone` + `npm ci` + `PW_CHROMIUM=1 npm test`) : contenu compilé par `pretest:unit`, 76 tests réussis, build OK ; e2e 1er passage 3/5 (Atlas et Guerres > 10 s d'attente, charge machine ≈ 26, tests à 23-27 s au lieu de 4 s : idée 017), relancés aussitôt dans le même clone → 5/5 en 12 s. `npm test` local (racine) → code 0. Dernier critère (run GitHub Actions vert) : après le push.
 
 ## Notes du testeur
+
+### Verdict du 2026-12-04 : VALIDÉ
+- Tests : clone neuf (`git clone -b ticket/018` + `npm ci` + `PW_CHROMIUM=1 npm test`, charge ≈ 23) → code 0 du premier coup : lint 0 erreur (21 warnings préexistants), `pretest:unit` compile le contenu, 76 tests réussis, build OK, e2e 5/5 (9,6 s). Dossier temporaire supprimé. `npm test` depuis la racine → code 0 (76 tests, e2e 5/5 en 22,7 s).
+- Critères : `pretest:unit` = `npm run content` ✅ (node -p) ; `git diff main --numstat` : `front/package.json` 1/0 + le ticket ✅ ; clone neuf code 0 ✅ ; `npm test` racine vert ✅ ; run GitHub Actions vert : à constater après le push (non évaluable ici, pas une réserve).
+- Diff : conforme (une seule ligne ajoutée juste avant `test:unit`, même indentation ; aucun autre fichier hors le ticket ; aucun `.env`, aucun test touché).
+- Workflow `deploy.yml` : rien d'autre nécessaire sur un runner neuf. `front/src/data/map-years.json` et `front/public/map/` sont suivis par git (non ignorés) ; les fichiers ignorés (`src/data/` généré, `revision/index.js`, `dist/`) sont régénérés par `pretest:unit` puis `prebuild` ; Chromium installé par l'étape dédiée, `PW_CHROMIUM=1` fourni. Node 20 + `npm ci` sur `front/`, comme dans mon clone.
+- Relecture factuelle (contenu) : sans objet.
+- Corrections demandées : aucune.

@@ -1,7 +1,7 @@
 /* Service worker HistoMap — généré au build (voir vite.config.js, plugin « serviceWorker »).
  * - Coquille de l'application (HTML, JS, CSS, icônes) mise en cache à l'installation :
  *   le site s'ouvre et les révisions fonctionnent sans réseau.
- * - Fonds de carte et polices : mis en cache au premier affichage.
+ * - Fonds de carte : mis en cache au premier affichage. Polices : fichiers de l'app, dans la coquille.
  * - Nouvelle version : elle attend que l'utilisateur accepte la mise à jour (bandeau dans l'appli).
  * - Rappels (sprint 33) : réveillé par la synchronisation périodique de Chrome, il montre au plus une notification
  *   (rappel du jour ou série en danger) ; les règles viennent de src/lib/rappels.js, recopié ci-dessous au build.
@@ -42,10 +42,9 @@ self.addEventListener('fetch', (event) => {
     return
   }
 
-  // Polices Google et fonds de carte : cache d'abord, puis réseau (et mise en cache).
-  const isFont = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com'
+  // Fonds de carte : cache d'abord, puis réseau (et mise en cache).
   const isMap = url.origin === self.location.origin && url.pathname.includes('/map/')
-  if (isFont || isMap) {
+  if (isMap) {
     event.respondWith(
       caches.match(request).then((hit) =>
         hit ??

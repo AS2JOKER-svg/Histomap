@@ -13,7 +13,7 @@ async function polices() {
   try {
     await Promise.all([document.fonts.load('700 120px "Cormorant Garamond"'), document.fonts.load('600 40px "DM Sans"')])
   } catch {
-    /* polices indisponibles hors ligne : le canvas prend la police de secours */
+    /* polices pas encore prêtes : le canvas prend la police de secours */
   }
 }
 

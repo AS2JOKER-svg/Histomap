@@ -31,7 +31,7 @@ export default function AProposPage() {
             anciennes sont approximatives.
           </Entree>
           <Entree titre="Terres émergées">Natural Earth (domaine public), au format TopoJSON du projet world-atlas (licence ISC).</Entree>
-          <Entree titre="Polices">Cormorant Garamond et DM Sans, sous licence SIL Open Font License 1.1 (Google Fonts).</Entree>
+          <Entree titre="Polices">Cormorant Garamond et DM Sans, sous licence SIL Open Font License 1.1, incluses dans l’application (paquets Fontsource ; texte de la licence dans le fichier des licences).</Entree>
           <Entree titre="Bibliothèques">
             React, React Router, Framer Motion et Zustand (licence MIT) ; D3 et TopoJSON (licences ISC et BSD), et leurs dépendances. La liste complète, avec le texte de chaque
             licence, est dans le fichier des licences.

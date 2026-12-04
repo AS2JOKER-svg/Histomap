@@ -15,6 +15,11 @@ const test = base.extend({
         if (msg.type() === 'error') erreurs.push(`console : ${msg.text()}`)
       })
       page.on('pageerror', (err) => erreurs.push(`pageerror : ${err.message}`))
+      // Aucune requête ne doit quitter l'app (polices comprises) : tout est servi par le serveur local.
+      page.on('request', (req) => {
+        const url = new URL(req.url())
+        if ((url.protocol === 'http:' || url.protocol === 'https:') && url.hostname !== 'localhost') erreurs.push(`requête externe : ${req.url()}`)
+      })
       await use(erreurs)
       expect(erreurs, 'aucune erreur de console ni de page').toEqual([])
     },

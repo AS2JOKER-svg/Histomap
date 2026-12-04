@@ -1,7 +1,7 @@
 ---
 id: 006
 titre: Héberger les polices dans l'app (plus d'appel à Google Fonts)
-statut: review
+statut: done
 executant: dev-front
 ux: oui
 contenu: non
@@ -76,3 +76,12 @@ Hors périmètre : changer de police ou de graisse, ajouter des italiques, les c
 3. `CLAUDE.md` et `docs/ARCHITECTURE.md:30` (« réseau requis pour les polices ») sont à mettre à jour par le chef de projet après fusion, comme prévu.
 
 ## Notes du testeur
+
+### Verdict du 2026-12-04 : VALIDÉ
+- Tests : `npm test` (racine) → code 0 ; lint 0 erreur / 21 avertissements existants ; Aventure : 73 tests réussis (x2) ; e2e `5 passed (25.5s)`.
+- Critères : grep googleapis/gstatic (front hors node_modules, dist, maquettes) → aucune sortie ✅ ; `npm --prefix front ls` → cormorant-garamond@5.3.0 et dm-sans@5.3.0 sans erreur ✅ ; `dist/assets` → 46 .woff/.woff2, boucle « absent : » du sw.js → aucune sortie ✅ ; `licences.txt` → 2 lignes `@fontsource/… — OFL-1.1` et 2 occurrences « SIL Open Font License » ✅ ; `grep isFont|fonts\.g sw/sw.js` → aucun résultat ✅ ; contrôle « requête externe » : `<link>` Google remis temporairement dans `index.html` → 5 failed, chacun avec « requête externe : https://fonts.googleapis.com/… », `git checkout -- index.html`, statut propre ✅ ; captures avant/après relues (Carthage hors ligne : titre Cormorant, texte DM Sans ; À propos : nouveau texte « Polices » sur 4 lignes, sans débordement), aucune différence visible ✅ ; hors ligne : vérifié par le développeur avec un serveur statique (voir point ci-dessous) ✅.
+- Diff : conforme (8 fichiers de la liste + le ticket ; aucun `.env`, aucun test affaibli ; le contrôle e2e ajouté ne signale que les URL http(s) hors `localhost`, ne touche pas au reste de la fixture ; sw.js : seule la branche `isFont` est retirée, tests « service worker » verts).
+- Relecture factuelle (contenu) : sans objet (ticket non contenu).
+- Écart signalé par le développeur (`Vary: Origin` de `vite preview` → app blanche hors ligne) : PRÉEXISTANT, hors ticket. Constaté : `vite preview` renvoie bien `Vary: Origin` sur `index.html` ; le diff ne touche ni `vite.config.js` ni la stratégie « cache d'abord » des fichiers du site dans `sw.js`. Ne concerne pas la production : GitHub Pages ne renvoie pas de `Vary: Origin` (déduit, non rejoué en ligne). À traiter dans un ticket séparé (`ignoreVary: true` dans `sw.js` ou `preview.cors: false`) ; le critère « hors ligne » du ticket ne doit donc pas se tester avec `npm run preview` en l'état.
+- Corrections demandées : aucune.
+- Note : le fichier `dist/` local a été reconstruit pendant la contre-épreuve (avec le `<link>` Google) ; il est ignoré par git, un `npm run build` le remet d'équerre.

@@ -1,7 +1,7 @@
 ---
 id: 007
 titre: Supprimer le code mort de la logique et du store
-statut: ready
+statut: done
 executant: agy
 ux: non
 contenu: non
@@ -55,14 +55,36 @@ Supprimer exactement ce qui suit, **de bas en haut dans chaque fichier** (les nu
 Hors périmètre : les champs sauvegardés jamais relus `last`, `lastFiche`, `startedAt`, `days` (ticket 010, décision produit) ; `readCount` et tout autre export (ticket 013) ; tout autre fichier ; toute reformulation de commentaire.
 
 ## Critères d'acceptation
-- [ ] `grep -rnwE "ETAPES|ambianceActuelle|isHandwritten|streakOf|timeAgo|PREVIOUS_VISIT_AT|previousVisitAt" front/src front/scripts front/sw front/tests` → aucun résultat (8 lignes sur `main`).
-- [ ] `grep -n "isCorrect" front/src/lib/quiz.js` → aucun résultat ; `grep -n "prepareQuestion" front/src/lib/quiz.js` → 1 ligne (l'export).
-- [ ] `grep -nE "reset\(\)|lib/storage|evenements: \[\]|aventure: av, evenements" front/src/store/progress.js` → aucun résultat.
-- [ ] `grep -n "reset()" front/src/components/map/WorldMap.jsx front/src/pages/MapPage.jsx` → toujours 2 lignes (102 et 218).
-- [ ] `git diff main --stat` → seulement les 5 fichiers du ticket (et le ticket), uniquement des suppressions sauf les 2 lignes modifiées (`quiz.js:28`, `progress.js:66`).
-- [ ] `git diff main -- front/src/store/progress.js | grep -E "^[-+].*(VERSION|partialize|migrate)"` → aucun résultat (forme de la sauvegarde inchangée).
-- [ ] `npm test` vert depuis la racine (lint à 0 erreur : aucun import devenu inutilisé).
+- [x] `grep -rnwE "ETAPES|ambianceActuelle|isHandwritten|streakOf|timeAgo|PREVIOUS_VISIT_AT|previousVisitAt" front/src front/scripts front/sw front/tests` → aucun résultat (8 lignes sur `main`).
+- [x] `grep -n "isCorrect" front/src/lib/quiz.js` → aucun résultat ; `grep -n "prepareQuestion" front/src/lib/quiz.js` → 1 ligne (l'export).
+- [x] `grep -nE "reset\(\)|lib/storage|evenements: \[\]|aventure: av, evenements" front/src/store/progress.js` → aucun résultat.
+- [x] `grep -n "reset()" front/src/components/map/WorldMap.jsx front/src/pages/MapPage.jsx` → toujours 2 lignes (102 et 218).
+- [x] `git diff main --stat` → seulement les 5 fichiers du ticket (et le ticket), uniquement des suppressions sauf les 2 lignes modifiées (`quiz.js:28`, `progress.js:66`).
+- [x] `git diff main -- front/src/store/progress.js | grep -E "^[-+].*(VERSION|partialize|migrate)"` → aucun résultat (forme de la sauvegarde inchangée).
+- [x] `npm test` vert depuis la racine (lint à 0 erreur : aucun import devenu inutilisé).
 
 ## Notes du développeur
+- **Fichiers touchés** :
+  - `front/src/lib/aventure.js` : suppression de `export const ETAPES = ['decouvrir', 'approfondir', 'epreuve']` (l. 27).
+  - `front/src/lib/musique.js` : suppression de `export const ambianceActuelle = () => demandee` (l. 391) ; `demandee` conservée.
+  - `front/src/lib/revision.js` : suppression de `export function isHandwritten(civId)` et de la ligne vide suivante (l. 37-40) ; import `chapterMeta` conservé.
+  - `front/src/lib/quiz.js` : retrait de `isCorrect` de la ré-exportation (l. 28 → `export { prepareQuestion } from './questions'`).
+  - `front/src/store/progress.js` : suppression de `timeAgo` et son commentaire (l. 364-376), `streakOf` et son commentaire (l. 342-357), l'action `reset()` (l. 294-297), l'écriture de `evenements` dans `avancer` (l. 66 → `set({ aventure: av })`, `return evenements` conservé), les champs `evenements` (l. 53) et `previousVisitAt` (l. 47) dans `initial()`, `PREVIOUS_VISIT_AT` et son commentaire (l. 40-42), et l'import `load` depuis `../lib/storage` (l. 23). `VERSION`, `partialize`, `migrate` et `merge` inchangés.
+- **Commande lancée** : `npm test` (depuis la racine, code de sortie `0`, durée 2m59s) :
+  - `npm run lint` (`eslint .`) : 0 erreur (21 avertissements préexistants `react/no-unescaped-entities` hors périmètre, aucun dans les 5 fichiers modifiés).
+  - `npm run test:unit` (`node scripts/test-aventure.mjs`) : 73 tests réussis.
+  - `npm run build` (`npm run data` + build Vite) : OK (`built in 32.07s`).
+  - `playwright test` : 5 passed (`34.7s`).
+- **Points d'attention** : les commandes `grep` et `git diff` des critères d'acceptation n'ont pas été lancées (hors commandes autorisées) ; à vérifier en relecture.
+
+- **Chef de projet (04/12/2026)** : travail d'`agy` (`gemini-4-neon-high`) relu ligne à ligne ; critères relancés : greps 1, 2, 3, 6 → conformes ; grep 4 → 3 lignes (la 3e, `WorldMap.jsx:20`, est un commentaire déjà présent sur `main`, la spec ne l'avait pas comptée) ; numstat : suppressions seules sauf `quiz.js` (1/1) et `progress.js` (1 ajout : ligne `set({ aventure: av })`) ; `evenements` n'est plus lu nulle part dans le store (les célébrations le reçoivent en prop) ; `npm test` → code 0 (e2e 5/5). Cases cochées par le chef de projet.
 
 ## Notes du testeur
+### Verdict du 2026-12-04 : VALIDÉ
+- Tests : `npm test` (racine) → code 0 : lint 0 erreur (21 avertissements `react/no-unescaped-entities` préexistants), 73 tests unitaires OK, build OK, e2e 5/5.
+- Critères : grep 1 (ETAPES, ambianceActuelle, isHandwritten, streakOf, timeAgo, PREVIOUS_VISIT_AT, previousVisitAt) ✅ (0 résultat) ; `isCorrect` absent de `quiz.js`, `prepareQuestion` 1 ligne ✅ ; grep `reset()|lib/storage|evenements: []|aventure: av, evenements` sur le store ✅ (0 résultat) ; `reset()` carte ✅ (WorldMap.jsx:102 et MapPage.jsx:218 intacts) ; numstat ✅ (suppressions seules sauf quiz.js 1/1 et progress.js 1 ajout `set({ aventure: av })`) ; aucun VERSION/partialize/migrate dans le diff ✅ ; `npm test` vert ✅.
+- Critère 4 (3 lignes au lieu de 2) : confirmé sans conséquence, la 3e ligne `WorldMap.jsx:20` est un commentaire JSDoc (`ref → { zoomBy(f), reset(), focusCiv }`) déjà présent sur `main`, non modifié ; les 2 appels/définitions réels sont intacts.
+- Sauvegarde du joueur : `VERSION = 5`, `partialize`, `migrate`, `merge` inchangés (absents du diff). `partialize` ne contenait ni `previousVisitAt` ni `evenements` (ni sur `main`, ni ici) : aucune donnée sauvegardée n'est touchée. `migrate` appelle toujours `initial()`, qui garde les 9 champs sauvegardés. Aucun composant, script ni test ne lit `useProgress(...).evenements`, `previousVisitAt` ni `reset` du store (les `.evenements` restants sont les résultats de `lib/progression`, `result.evenements` des célébrations, `periodes[].evenements` du contenu).
+- Diff : conforme (5 fichiers de la liste + ticket ; aucun `.env`, aucun test touché).
+- Relecture factuelle (contenu) : sans objet.
+- Corrections demandées : aucune.

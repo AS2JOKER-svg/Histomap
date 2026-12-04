@@ -388,7 +388,6 @@ export function definirAmbiance(id) {
   demandee = id
   relancer()
 }
-export const ambianceActuelle = () => demandee
 
 /** Hook : la page affichée choisit l'ambiance (d'après une civilisation). */
 export function useAmbiance(civId) {

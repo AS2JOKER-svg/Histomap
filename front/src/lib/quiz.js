@@ -25,7 +25,7 @@ import { rng, shuffle } from './random'
 
 export { rng, shuffle, composerEpreuve }
 // affichage et correction d'une question : module léger, partagé avec le quiz express
-export { isCorrect, prepareQuestion } from './questions'
+export { prepareQuestion } from './questions'
 
 const lieu = (id) => {
   const r = findCivilization(id)

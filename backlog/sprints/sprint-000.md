@@ -50,7 +50,7 @@ Ordre imposé par les dépendances : 001 → 002 → 003 → 004.
 
 ## Bilan
 - **4 tickets sur 4 fusionnés**, tous `done` sans réserve au premier passage (aucune boucle de correction). Aucun ticket `agy` : rien au journal de `BUDGET.md`.
-- Fusions sur `main` : 7df0943 (001), 4241474 (002), 48fcadb (003), 655964b (004). Rien n'est poussé : le site en ligne n'a pas changé.
+- Fusions sur `main` : 7df0943 (001), 4241474 (002), 48fcadb (003), 655964b (004). Poussé sur `main` le 04/12/2026 à la demande de l'utilisateur (68a65c3..8a62ecf) ; déploiement GitHub Pages déclenché.
 - **Acquis** : `npm test` depuis la racine = lint (0 erreur, 21 avertissements d'apostrophes) → 73 tests unitaires → build → 5 parcours e2e (Chrome, téléphone 390 × 844, 0 erreur de console) ; environ 36 s. C'est désormais la vérification de référence (`CLAUDE.md`, agents, `ticket.md`, `GEMINI.md`, `docs/ARCHITECTURE.md` mis à jour).
 - Idées créées : 005 (lint, et e2e ?, dans le déploiement GitHub + en-tête de `playwright.config.js`), 006 (polices hébergées : les e2e dépendent du réseau), 007 à 013 (nettoyage issu de l'inventaire).
 - Remarque sans ticket : `PART_REDIGEE` vaut `7` (un nombre de questions) dans `defi.js` et `0.7` (une proportion) dans `epreuve.js` ; même nom, sens différents. Ce n'est pas un bogue ; à renommer à l'occasion.

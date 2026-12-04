@@ -213,6 +213,16 @@
   .no-scrollbar::-webkit-scrollbar { display: none; }
 }
 
+/* Police de titre (Cormorant Garamond, classe Tailwind `font-display`) : chiffres alignés partout
+   (« 12 / 12 », « 1279 »), et non les chiffres elzéviriens dessinés par défaut, qui se lisent « I2 », « I279 ».
+   `font-feature-settings` et non `font-variant-numeric: lining-nums` : l'utilitaire `tabular-nums` réécrit
+   `font-variant-numeric` sur son élément (variables --tw-numeric-* remises à zéro sur chaque élément) et
+   effacerait `lining-nums`, sur le titre comme sur un enfant (`h1.font-display > span.tabular-nums`).
+   `font-feature-settings` est hérité et se cumule avec `tabular-nums` (chiffres alignés ET de même chasse).
+   Sans effet sur DM Sans, dont les chiffres sont déjà alignés. Fonctionnalité `lnum` présente dans les
+   fichiers Fontsource (sous-ensembles latin et latin-ext, graisses 500 à 700). */
+.font-display { font-feature-settings: "lnum" 1; }
+
 /* Couleurs des types de fiche. Hors @layer : Tailwind ne les supprime pas, même quand la
    classe est construite dans le code (badge-${type}). */
 .badge-personne   { background: rgb(var(--c-accent-2) / .14); color: rgb(var(--c-accent-2-texte)); }

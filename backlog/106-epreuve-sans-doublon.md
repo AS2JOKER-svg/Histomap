@@ -74,6 +74,7 @@ Sur `main`, sans historique, `hand-cristal` + `carte-nazisme-annee-1938` sont en
 **Commandes** :
 - `node front/scripts/test-aventure.mjs` → `✅ Aventure : 76 tests réussis`.
 - `npm test` (racine) → exit 0 : lint `0 errors, 21 warnings` (avertissements `react/no-unescaped-entities` déjà présents dans des `.jsx` non touchés), 76 tests unitaires, contenu et chapitres valides, build OK, `5 passed` en e2e. (Un premier lancement a échoué sur « Port 4173 is already in use » : serveur de prévisualisation d'un lancement précédent encore en train de se fermer ; relancé, vert, deux fois.)
+- Reprise après la limite d'usage (04/12, 16 h), sur le commit 0d6d6d0 : `npm test` relancé deux fois. 1er lancement → exit 1 : e2e « premier lancement : bienvenue, fil rouge, 3 questions… » en `Test timeout of 30000ms exceeded` (4 autres verts, mais en 20 à 36 s au lieu de 2 à 5 s ; charge de la machine `load averages: 42.89` mesurée juste après). Cet écran (`BienvenuePage.jsx`) n'appelle pas `composerEpreuve` : lenteur de la machine, pas un bogue du ticket. 2e lancement → exit 0 : lint `0 errors, 21 warnings`, `76 tests réussis`, build OK, `5 passed (32.5s)`.
 
 **Points d'attention** :
 - Règle symétrique : au rattrapage, si une générée datée ratée est tirée avant la rédigée ratée sur le même fait, c'est la rédigée qui attend (une seule des deux revient). Hors rattrapage, les rédigées étant choisies avant les générées, c'est toujours la générée qui est écartée, comme dans la spec.

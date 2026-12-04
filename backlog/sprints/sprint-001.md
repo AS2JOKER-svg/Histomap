@@ -25,3 +25,10 @@ Dépendances : 006 → 005 (la CI tourne avec les polices locales) ; 103 après 
 - Validation de l'utilisateur : « lance tout » (7 tickets d'affilée), fusion automatique si `done` sans réserve.
 
 ## Comptes rendus des tickets
+
+### 006 — Polices hébergées (dev-front)
+- `@fontsource/cormorant-garamond` et `@fontsource/dm-sans` 5.3.0 (OFL) importés dans `main.jsx` (7 graisses) ; lien Google retiré d'`index.html`, branche `isFont` retirée de `sw.js`, textes d'`AProposPage.jsx` et `partage.js` mis à jour ; les e2e échouent désormais sur toute requête externe (contre-épreuve : lien Google remis → 5 échecs).
+- 46 fichiers de police dans le précache, licence OFL dans `licences.txt` ; captures avant / après identiques ; vietnamien affiché hors ligne.
+- `npm test` relancé par le chef de projet sur la branche puis sur la fusion (après `npm ci`) : lint 0 erreur, 73 tests, build, e2e 5/5.
+- Testeur : `done` sans réserve. Testeur UX : OK (rapport `docs/audit/ux-2026-12-04-ticket-006.md`).
+- Fusion : dc4560b. Idée créée : 014 (hors ligne avec `vite preview` : `Vary: Origin`, préexistant).

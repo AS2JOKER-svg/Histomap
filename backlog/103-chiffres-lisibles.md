@@ -1,7 +1,7 @@
 ---
 id: 103
 titre: Grands chiffres lisibles (chiffres alignés dans les titres Cormorant)
-statut: review
+statut: done
 executant: dev-front
 ux: oui
 contenu: non
@@ -51,3 +51,10 @@ Vérifié le 04/12/2026 (commit b64d7c6) :
 - Énoncés de questions : « Environ 40 % » contient une espace ordinaire avant « % » ; avec les chiffres alignés (plus larges), la ligne se coupe désormais entre « 40 » et « % » à 390 px (question « Qui est-ce ? » de Lucy, Hominidés d'Afrique de l'Est). Défaut de contenu préexistant (espace insécable manquante), à signaler au rédacteur ; non corrigé ici (hors fichiers du ticket).
 
 ## Notes du testeur
+### Verdict du 2026-12-04 : VALIDÉ
+- Tests : `npm test` (racine) -> exit 0 : lint 0 erreur (21 avertissements préexistants), 73 tests Aventure réussis, build OK, 5 tests e2e passés (16.7 s).
+- Critères : captures avant/après 390 x 844 des 6 écrans ✅ (relues : « 12 / 12 », « 1279 » titre et surimpression, « +50 », « 5 » du rang alignés ; Fin de Découvrir 0 px de différence, Profil 4 px de bruit) ; aucun autre changement visuel ✅ (zones différentes = uniquement des chiffres en Cormorant, diff/*.txt) ; `npm test` vert ✅.
+- Diff : conforme (front/src/index.css : une règle `.font-display { font-feature-settings: "lnum" 1; }` + commentaire ; plus le ticket). Aucun .env, aucun contenu, aucun test touché.
+- Conflits CSS : grep `font-feature-settings|fontFeatureSettings|ss01|smcp|font-variant` dans front/src et tailwind.config.js : aucun autre réglage (seul `fontVariantNumeric: 'lining-nums'` du sceau, elements.jsx:70, en SVG, sans `.font-display`, compatible). Aucune règle plus spécifique n'écrase la nouvelle, la nouvelle n'écrase aucun réglage existant ; cumul avec `tabular-nums` confirmé par les captures (1279 conservé).
+- Hors périmètre signalés par le développeur : réels et non causés par le ticket. (1) front/src/lib/partage.js dessine la note en Cormorant 700 150 px sur canevas (l. 68-75), hors `.font-display` : chiffres sans doute encore elzéviriens (non vérifié, image non générée) ; ticket à part. (2) front/src/data/revision/hominides-est.js:34 contient « Environ 40 % » avec espace ordinaire, préexistant ; le ticket le rend visible par le changement de chasse ; à corriger par le rédacteur (espace insécable).
+- Relecture factuelle : sans objet (ticket sans contenu).

@@ -1,7 +1,7 @@
 /**
  * Parcours principaux de HistoMap, de bout en bout sur l'app compilée (ticket 002). Lancer : `npm run test:e2e`
- * après `npm run build` (voir playwright.config.js). Chaque test part d'un contexte neuf (localStorage vide) et
- * vérifie qu'aucune erreur de console ni exception de page n'a eu lieu.
+ * (construit l'app puis lance les tests, voir playwright.config.js). Chaque test part d'un contexte neuf
+ * (localStorage vide) et vérifie qu'aucune erreur de console ni exception de page n'a eu lieu.
  * Sélecteurs par rôle et nom accessible, sans data-testid (l'app n'est pas modifiée pour les tests).
  */
 import { test as base, expect } from '@playwright/test'

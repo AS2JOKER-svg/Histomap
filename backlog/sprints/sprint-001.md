@@ -47,3 +47,7 @@ Dépendances : 006 → 005 (la CI tourne avec les polices locales) ; 103 après 
 ### 008 — CSS mort (agy `gemini-4-neon-high`)
 - `agy` (avec la consigne « seulement les commandes autorisées ») a supprimé `.confetti` / `@keyframes confetti-fall` et `.hm-reflet` / `@keyframes hm-reflet` de `front/src/index.css` (+1 / −13, conforme à la spec), lancé `npm test` (vert) et rempli ses notes. Critères `grep` relancés par le chef de projet.
 - `npm test` relancé sur la branche et sur la fusion : vert (e2e 5/5). Testeur : `done` sans réserve. Fusion : 406e4ce.
+
+### 007 — Code mort de la logique et du store (agy `gemini-4-neon-high`)
+- `agy` a supprimé `ETAPES`, `ambianceActuelle`, `isHandwritten`, le réexport `isCorrect`, et dans `progress.js` : `streakOf`, `timeAgo`, `reset`, `PREVIOUS_VISIT_AT` / `previousVisitAt` (+ import `load`), le champ `evenements` (−48 lignes, conforme). Sauvegarde `histomap_progress` inchangée (`VERSION` 5, `partialize`, `migrate`, `merge` intacts).
+- Critères relancés par le chef de projet (le critère 4 compte un commentaire préexistant en plus, sans conséquence) ; `npm test` vert sur la branche et sur la fusion. Testeur : `done` sans réserve. Fusion : 5052f39.

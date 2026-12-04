@@ -1,7 +1,7 @@
 ---
 id: 106
 titre: Épreuve sans doublon (un fait daté une seule fois, une seule question d'ordre)
-statut: review
+statut: done
 executant: dev-moteur
 ux: non
 contenu: non
@@ -83,3 +83,13 @@ Sur `main`, sans historique, `hand-cristal` + `carte-nazisme-annee-1938` sont en
 - Défis, quiz infini et « À revoir » non concernés (hors périmètre, cf. Contexte).
 
 ## Notes du testeur
+
+### Verdict du 2026-12-04 : VALIDÉ
+- Tests : `npm test` (racine, branche `ticket/106`) → 3 lancements : (1) et (2) exit 1 uniquement sur des timeouts e2e de 30 s (écrans Bienvenue, Salle, Atlas, qui n'appellent pas `composerEpreuve`), machine surchargée (load average 25 à 43, émulateur Android qemu + Chrome) ; (3) exit 0 : lint `0 errors, 21 warnings` (déjà présents), `76 tests réussis`, contenu et chapitres valides, build OK, `5 passed (39.0s)`. `npm run data` → 0 erreur, 0 alerte (214 chapitres, 3672 questions).
+- Critères : `npm test` vert avec les nouveaux tests (73 → 76) ✅ (exit 0 au 3e lancement). Test « allemagne 1938 » échoue sur `main` ✅ (contre-vérifié avec copie jetable de `main:front/src/lib/epreuve.js` : cristal+carte-nazisme 6/30 ensemble, pologne+guerre 6/30, mur+division 7/30 ; branche : 0/30 partout ; rattrapage des deux ratées : 2 questions revenaient sur `main`, 1 sur la branche, longueur 12) ✅. Avant / après 214 × 30 × niveaux [1] et [1, 2] ✅ (0 doublon daté, 0 double question d'ordre, longueur moyenne 8,953 identique, part rédigée 68,5 à 69,6 %).
+- Diff : conforme (fichiers `epreuve.js`, `test-aventure.mjs`, ticket ; aucune valeur de jeu touchée : `EPREUVE`, `PART_REDIGEE` = 0,7, rattrapage inchangés ; conforme à `docs/REGLES_DU_JEU.md` l. 14 ; aucun test supprimé ni affaibli ; fonction pure, mêmes appels à `shuffle` dans le même ordre).
+- Contre-vérifications : reproductibilité (même graine, mêmes ids) ✅ asserté dans le test et recontrôlé ; sur 12 840 épreuves, 9 476 identiques à `main`, 3 364 différentes toutes avec une paire incompatible dans l'ancienne composition, **0 différence sans conflit**, longueurs identiques à `main` dans les 12 840 cas.
+- Rattrapage : une rédigée ratée écartée parce que la générée ratée sur le même fait est tirée avant elle n'est **pas une entorse** : un seul des deux doublons peut revenir, une question ratée sur ce fait revient bien en priorité (et le fait est redemandé), et le test vérifie que l'épreuve garde 12 questions. Seule nuance pédagogique (la forme rédigée n'est pas toujours celle qui revient), sans effet sur la règle « les ratées restent prioritaires ».
+- `citeAnnee` : faux positifs par année courte examinés sur les 307 paires générée/rédigée jugées incompatibles dans les 214 salles : les 66 paires à année < 1000 (dont 27, 51, 53, 69, 73, 90…) sont toutes de vrais doublons ; « 30 000 » devient « 30000 » (espaces des milliers retirés) et ne cite pas « 30 » ; « 19380 » ne cite pas 1938. Un faux positif ne coûterait de toute façon qu'une question remplacée par la suivante. Impact négligeable.
+- Relecture factuelle (contenu) : sans objet (ticket de logique, aucun contenu).
+- Corrections demandées : aucune. Rappel hors périmètre : `CLAUDE.md` annonce encore 73 tests unitaires (il y en a 76), à mettre à jour par le chef de projet.

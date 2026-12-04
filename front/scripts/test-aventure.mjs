@@ -11,6 +11,7 @@ import {
   avancementMonde,
   chemin,
   createParcours,
+  epreuveDe,
   estOuvert,
   etapeAccessible,
   etapeSuivante,
@@ -28,7 +29,7 @@ import {
 } from '../src/lib/aventure.js'
 import { aventureVide, changerFil, commencerEtape, enregistrerActivite, etatSerie, finOnboarding, gagnerXp, migrerV2, migrerV3, migrerV4, terminerEpreuve, terminerEtape, xpReponses } from '../src/lib/progression.js'
 import { BAREME, RECOMPENSES, RANGS, emplacementsJokers, gainReponse, niveau, prochainRang, prochaineRecompense, rang, recompensesNiveau, seuilNiveau } from '../src/lib/xp.js'
-import { cartesVues, composerEpreuve, reservoirSalle } from '../src/lib/epreuve.js'
+import { cartesVues, citeAnnee, composerEpreuve, faitDate, incompatibles, reservoirSalle } from '../src/lib/epreuve.js'
 import { rng } from '../src/lib/random.js'
 import { lienDefi, lireDefi, nouvelleGraine, questionsDefi, verdict } from '../src/lib/defi.js'
 import { choisirEclairs, estVue } from '../src/lib/eclairs.js'
@@ -453,6 +454,83 @@ test('épreuve : sur les 214 salles, assez de questions sur les cartes de Décou
     assert.ok(pool.length >= (P.position.has(id) ? 12 : 8), `${id} : ${pool.length}`)
     assert.ok(!pool.some((q) => q.carte === null))
   }
+})
+
+test('épreuve sans doublon : fait daté d’une question générée (année de l’id, ou de la carte pour une bataille)', () => {
+  const q = (id, carte, extra = {}) => ({ id, carte, type: 'mcq', prompt: '?', options: ['a', 'b', 'c'], answer: 0, ...extra })
+  assert.deepEqual(faitDate(q('carte-nazisme-annee-1938', 'nazisme')), { carte: 'nazisme', annee: 1938 })
+  assert.deepEqual(faitDate(q('carte-vers-ecriture-evenement--8000', 'vers-ecriture')), { carte: 'vers-ecriture', annee: -8000 })
+  assert.deepEqual(faitDate(q('carte-qadesh-annee', 'qadesh', { options: ['b', formatYear(-1274), 'c'], answer: 1 })), { carte: 'qadesh', annee: -1274 })
+  assert.equal(faitDate(q('carte-division-ordre', 'division', { type: 'order', items: ['x', 'y', 'z'] })), null)
+  assert.equal(faitDate(q('carte-bismarck-qui', 'bismarck')), null)
+  assert.equal(faitDate(q('hand-cristal', 'nazisme')), null)
+  // énoncé ou bonne réponse, formatYear ou chiffres (« 9600 av. J.-C. » = « 9 600 av. J.-C. »), jamais une partie d'un nombre
+  assert.ok(citeAnnee(q('hand-x', 'c', { prompt: 'Pogrom de novembre 1938 ?' }), 1938))
+  assert.ok(citeAnnee(q('hand-x', 'c', { options: ['Vers 9600 av. J.-C.', 'b', 'c'] }), -9600))
+  assert.ok(!citeAnnee(q('hand-x', 'c', { options: ['b', '1938', 'c'] }), 1938)) // un leurre ne compte pas
+  assert.ok(!citeAnnee(q('hand-x', 'c', { prompt: 'En 19380 ?' }), 1938))
+  assert.ok(citeAnnee(q('hand-x', 'c', { type: 'order', items: ['En 1938', 'b', 'c'] }), 1938))
+  // incompatibles : deux questions d'ordre ; une rédigée liée à la même carte et à la même année
+  assert.ok(incompatibles(q('hand-ordre', 'a', { type: 'order' }), q('carte-b-ordre', 'b', { type: 'order' })))
+  const genere = q('carte-nazisme-annee-1938', 'nazisme')
+  assert.ok(incompatibles(q('hand-x', ['unification', 'nazisme'], { prompt: 'En 1938 ?' }), genere))
+  assert.ok(!incompatibles(q('hand-x', 'guerre', { prompt: 'En 1938 ?' }), genere)) // autre carte
+  assert.ok(!incompatibles(q('hand-x', 'nazisme', { prompt: 'En 1935 ?' }), genere)) // autre année
+})
+
+test('épreuve sans doublon : allemagne, « Nuit de cristal » (1938) et Seconde Guerre mondiale (1939) jamais avec leur question générée', () => {
+  const pool = reservoirSalle(HANDWRITTEN.allemagne, { niveaux: [1], personnes: ctxQ.personnes('allemagne') })
+  const paires = [
+    ['hand-cristal', 'carte-nazisme-annee-1938'],
+    ['hand-pologne', 'carte-guerre-annee'],
+    ['hand-mur', 'carte-division-evenement-1989'],
+  ]
+  for (const p of paires) assert.ok(p.every((id) => pool.some((q) => q.id === id)), p.join(' + '))
+  // ratées toutes les deux la fois précédente : une seule revient, l'épreuve garde ses 12 questions
+  for (const failed of paires) {
+    const ids = composerEpreuve(pool, { longueur: 12, rattrapage: 3, failed, asked: failed, attempt: 1 })
+    assert.equal(ids.length, 12)
+    assert.equal(ids.filter((id) => failed.includes(id)).length, 1, failed.join(' + '))
+  }
+  for (let attempt = 0; attempt < 30; attempt++) {
+    const ids = composerEpreuve(pool, { longueur: 12, rattrapage: 3, attempt })
+    for (const p of paires) assert.ok(!p.every((id) => ids.includes(id)), `tentative ${attempt} : ${p.join(' + ')}`)
+  }
+})
+
+test('épreuve sans doublon : 214 salles × 30 tentatives, une question d’ordre au plus, aucun fait daté deux fois, longueur et rattrapage respectés', () => {
+  let redigees = 0
+  let total = 0
+  for (const niveaux of [[1], [1, 2]]) {
+    for (const [id, ch] of Object.entries(HANDWRITTEN)) {
+      const pool = reservoirSalle(ch, { niveaux, personnes: ctxQ.personnes(id) })
+      const parId = new Map(pool.map((q) => [q.id, q]))
+      const { questions: longueur, rattrapage } = epreuveDe(P, id)
+      const rand = rng(`test-106-${id}`)
+      let asked = []
+      let failed = []
+      for (let attempt = 0; attempt < 30; attempt++) {
+        const args = { longueur, rattrapage, failed, asked, attempt }
+        const ids = composerEpreuve(pool, args)
+        const qs = ids.map((i) => parId.get(i))
+        const ou = `${id} [${niveaux}] tentative ${attempt}`
+        assert.deepEqual(composerEpreuve(pool, args), ids, ou) // reproductible
+        assert.deepEqual([ids.length, new Set(ids).size], [longueur, longueur], ou)
+        assert.ok(qs.filter((q) => q.type === 'order').length <= 1, `${ou} : deux questions d'ordre`)
+        const faits = qs.map(faitDate).filter(Boolean).map((f) => `${f.carte}|${f.annee}`)
+        assert.equal(new Set(faits).size, faits.length, `${ou} : (carte, année) en double`)
+        for (const a of qs) for (const b of qs) if (a !== b) assert.ok(!incompatibles(a, b), `${ou} : ${a.id} + ${b.id}`)
+        // les ratées reviennent d'abord (d'autres peuvent revenir aussi, en fin de groupe, s'il en manque)
+        assert.ok(ids.filter((i) => failed.includes(i)).length >= Math.min(rattrapage, failed.length), `${ou} : rattrapage`)
+        redigees += ids.filter((i) => i.startsWith('hand-')).length
+        total += ids.length
+        asked = [...new Set([...asked, ...ids])]
+        failed = ids.filter(() => rand() < 0.3)
+      }
+    }
+  }
+  const part = redigees / total
+  assert.ok(part > 0.65 && part < 0.75, `part de questions rédigées : ${part}`)
 })
 
 // ── Défis entre amis (lib/defi.js) ───────────────────────────────────────────

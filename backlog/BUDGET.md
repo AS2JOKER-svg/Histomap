@@ -10,9 +10,12 @@
 ## Claude Code
 - Abonnement **Claude Pro** : limites par fenêtre de 5 h et par semaine, renouvelées chaque semaine.
 - 01/12/2026 (mise en place) : 75 % de marge sur la semaine.
-- 04/12/2026 (cadrage du sprint 001) : 100 % de marge sur la semaine.
+- 04/12/2026 (cadrage du sprint 001) : 100 % de marge sur la semaine ; limite de la fenêtre de 5 h atteinte vers 15 h pendant le ticket 106 (reprise à 16 h).
 - Règle : qualité avant économie ; Opus pour le chef de projet, les développeurs, le rédacteur et la relecture du contenu ; Sonnet pour la revue du code et l'UX ; haiku jamais pour du code ni du contenu. Au-delà de 80 % de la semaine consommés, le chef de projet le signale et propose de reporter les tickets lourds.
 
 ## Journal de calibrage (une ligne par ticket `agy`)
 | date | ticket | exécutant | quota consommé | remarque |
 |---|---|---|---|---|
+| 04/12/2026 | 009 | agy `gemini-4-neon-high` | à relever (forfait Pro) | 1 ligne de `package.json` ; arrêt sur une commande non autorisée, sans notes ; fini par le chef de projet |
+| 04/12/2026 | 008 | agy `gemini-4-neon-high` | à relever | conforme du premier coup, `npm test` lancé, notes remplies |
+| 04/12/2026 | 007 | agy `gemini-4-neon-high` | à relever | conforme du premier coup (−48 lignes, 5 fichiers), notes remplies |

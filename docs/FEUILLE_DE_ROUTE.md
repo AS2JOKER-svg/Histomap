@@ -5,9 +5,11 @@ La sortie (Play Store uniquement, français + anglais au minimum) aura lieu **qu
 Chaque phase = plusieurs sprints (une conversation par sprint, `/sprint <NNN>`). Les tickets d'une phase sont spécifiés au cadrage des sprints, à partir des pistes ci-dessous ; seuls ceux des phases 0 et 1 existent déjà (`idee`).
 
 ## Phase 0 — Fondations (sprint 000) — faite le 01/12/2026
-Méthode KBS installée ; **`npm test` unique** = lint (ESLint) + tests unitaires + build + test de bout en bout (Playwright, 5 parcours) ; inventaire du code mort (`docs/audit/code-mort.md`). Tickets 001 à 004 fusionnés. Reste en `idee`, à glisser dans un prochain sprint : 005 (vérification avant mise en ligne), 006 (polices hébergées), 007 à 013 (nettoyage du code mort ; 010 demande une décision produit).
+Méthode KBS installée ; **`npm test` unique** = lint (ESLint) + tests unitaires + build + test de bout en bout (Playwright, 5 parcours) ; inventaire du code mort (`docs/audit/code-mort.md`). Tickets 001 à 004 fusionnés. Sprint 001 (04/12/2026) : 005 (`npm test` complet dans le déploiement GitHub), 006 (polices hébergées, plus aucune requête externe), 007 à 009 (nettoyage) fusionnés. Reste en `idee` : 010 (décision produit), 011 à 013, 014 (hors ligne avec `vite preview`), 017 (e2e robustes sous charge).
 
 ## Phase 1 — Corrections rapides et qualité des questions
+**En cours.** Faits au sprint 001 (04/12/2026) : 103 (chiffres alignés), 106 (Épreuve sans doublon). Propositions de l'historien pour 107 à valider (dans le ticket). Nouvelles idées : 015 (note de l'image de partage), 016 (espaces insécables).
+
 D'après l'analyse du 20/11/2026 (joueur lambda) :
 - revoir la carte après une erreur (5 % seulement des questions ont une explication) — 101 ;
 - accueil : des cartes avant les 3 questions — 102 ;

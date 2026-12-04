@@ -26,9 +26,9 @@ npm run dev                          # compile le contenu puis lance le serveur 
 npm run data                         # compile le contenu + valide (À LANCER APRÈS TOUTE MODIF DE CONTENU : 0 erreur, 0 alerte)
 npm run build                        # compile, valide, construit front/dist/ (+ service worker)
 npm run preview                      # sert le build (tester le hors-ligne ici)
-npm test                             # LA vérification : lint + 73 tests unitaires + build + 5 tests e2e (≈ 40 s, port 4173 libre, réseau requis pour les polices)
+npm test                             # LA vérification : lint + 76 tests unitaires + build + 5 tests e2e (≈ 40 s, port 4173 libre, réseau requis pour les polices)
 npm run lint                         # ESLint seul (0 erreur exigée)
-npm --prefix front run test:unit     # tests unitaires de l'Aventure seuls (73 aujourd'hui)
+npm --prefix front run test:unit     # tests unitaires de l'Aventure seuls (76 aujourd’hui)
 npm --prefix front run test:e2e      # build + Playwright (Chrome du Mac ; PW_CHROMIUM=1 pour le Chromium de Playwright)
 ```
 

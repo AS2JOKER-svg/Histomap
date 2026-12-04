@@ -25,8 +25,8 @@ front/src/data/revision/<id>.js (chapitres, source)  ──build-revision-index.
 - Données lourdes chargées à la demande : un fichier par chapitre et par fiche ; cartes historiques (`public/map/world_<année>.json`, GPL-3.0).
 
 ### Outillage
-- `npm run data` : compile + valide (0 erreur, 0 alerte exigé), lance aussi les 73 tests de l'Aventure (`scripts/test-aventure.mjs`).
-- **`npm test`** (racine ou `front/`, sprint 000) : `lint` (ESLint 9, `front/eslint.config.js`) → `test:unit` (73 tests) → `test:e2e` (build puis Playwright, `front/playwright.config.js`, 5 parcours dans `front/tests/e2e/`, téléphone 390 × 844, 0 erreur de console exigée). Environ 40 s.
+- `npm run data` : compile + valide (0 erreur, 0 alerte exigé), lance aussi les 76 tests de l'Aventure (`scripts/test-aventure.mjs`).
+- **`npm test`** (racine ou `front/`, sprint 000) : `lint` (ESLint 9, `front/eslint.config.js`) → `test:unit` (76 tests) → `test:e2e` (build puis Playwright, `front/playwright.config.js`, 5 parcours dans `front/tests/e2e/`, téléphone 390 × 844, 0 erreur de console exigée). Environ 40 s.
 - Limites connues : les e2e ont besoin du réseau (polices Google, ticket 006) ; le déploiement GitHub ne lance pas encore le lint (ticket 005).
 
 ### Textes

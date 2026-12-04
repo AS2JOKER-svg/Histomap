@@ -26,7 +26,7 @@ Qualité d'abord : un travail solide, vérifié et soigné, jamais bâclé.
 - Vérifie le rendu avec un script Playwright **jetable hors du dépôt** (dans ton dossier temporaire) sur l'app compilée (`npm run build`, puis `npx vite preview --port 4173` dans `front/`) : captures 390×844 et 360×640, clair et sombre ; arrête les serveurs que tu lances.
 
 ## À la fin
-1. Lance `npm test` depuis la racine (lint, 73 tests unitaires, build, 5 tests e2e), sortie réduite. Tout doit être vert. Vérifie chaque critère d'acceptation.
+1. Lance `npm test` depuis la racine (lint, 76 tests unitaires, build, 5 tests e2e), sortie réduite. Tout doit être vert. Vérifie chaque critère d'acceptation.
 2. Relis ton diff (`git diff main --stat`, puis le diff utile).
 3. Remplis « Notes du développeur » : fichiers touchés, commandes et résultat exact, choix UX/design et leur raison, points d'attention. Coche les critères. Passe `statut:` à `review`.
 4. `git branch --show-current` (doit afficher `ticket/<id>`), `git add` des fichiers du ticket uniquement, `git commit -m "ticket <id> : <titre du ticket>"` avec la ligne d'attribution du système.

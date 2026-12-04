@@ -56,3 +56,19 @@ Dépendances : 006 → 005 (la CI tourne avec les polices locales) ; 103 après 
 - `front/src/index.css` : `.font-display { font-feature-settings: "lnum" 1; }` (et non `lining-nums`, effacé par `tabular-nums`) ; `lnum` vérifié présent dans les fichiers Fontsource. « 12 / 12 », « 1279 », « +50 », le 5 du rang : chiffres alignés ; aucun autre changement visuel (captures avant / après / différences).
 - `npm test` relancé sur la branche et sur la fusion : vert. Testeur : `done` sans réserve. Testeur UX : OK (`docs/audit/ux-2026-12-04-ticket-103.md`).
 - Fusion : 7623461. Idées créées : 015 (note de l'image de partage au canevas), 016 (espaces insécables avant « % » etc. ; « Environ 40 % » se coupe dans `hominides-est`). Hors ticket, déjà prévu en phase 3 : étiquettes de la carte 1279 qui se chevauchent.
+
+### 106 — Épreuve sans doublon (dev-moteur)
+- `front/src/lib/epreuve.js` : fonctions pures `faitDate`, `citeAnnee`, `incompatibles` ; `composerEpreuve` passe une question incompatible avec celles déjà choisies et prend la suivante du même groupe. Questions `carte-<c>-annee` (batailles) couvertes, année = bonne réponse. Aucune valeur de jeu touchée ; tirages identiques à `main` quand il n'y a pas de conflit (9 476 / 12 840 épreuves identiques, les 3 364 autres contenaient toutes une paire incompatible).
+- Mesures 214 salles × 30 : doublons datés **18,9 % → 0 %** (11 % annoncé : détection plus large), deux questions d'ordre **9,7 % → 0 %**, longueur moyenne 8,953 inchangée, part rédigée 69,3 % → 69,6 %. Tests unitaires 73 → **76** (test « allemagne 1938 » rouge sur `main`, vert sur la branche).
+- Interrompu par la limite de 5 h de Claude Pro (≈ 15 h), repris à 16 h avec le même agent. Rouges intermédiaires sans lien avec le ticket : port 4173 occupé, puis e2e > 30 s sous forte charge machine (émulateur Android) → idée 017.
+- Testeur : `done` sans réserve (contre-vérifications : ancien code, reproductibilité, faux positifs de `citeAnnee` négligeables ; au rattrapage, deux ratées sur le même fait → une seule revient, conforme). `npm test` vert sur la fusion. Fusion : ee3b265.
+
+## Bilan
+- **7 tickets sur 7 fusionnés**, tous `done` sans réserve au premier passage, aucune boucle de correction : 006 (dc4560b), 005 (eab7fb4), 009, 008, 007, 103, 106 (ee3b265).
+- **Pour le joueur** : polices dans l'app (aucune requête vers Google, hors ligne complet) ; chiffres lisibles dans les titres (« 12 / 12 », « 1279 ») ; plus de question qui donne la réponse d'une autre dans l'Épreuve, au plus un « Remets dans l'ordre ».
+- **Pour le projet** : chaque push sur `main` lance désormais `npm test` complet (lint, 76 tests, build, e2e Chromium) avant la mise en ligne — **à contrôler au premier push** dans l'onglet Actions de GitHub (« Vérification complète » verte avant « Déploiement »). Code et CSS morts supprimés, `d3-transition` déclarée.
+- **`agy` (forfait Pro, Neon)** : 3 tickets (009, 008, 007). Premier essai : arrêt sur une commande non autorisée ; avec la liste explicite des commandes permises, 2 tickets conformes du premier coup. Consigne ajoutée à `.claude/commands/ticket.md`. Crédits consommés : à relever par l'utilisateur (`BUDGET.md`).
+- **Historien** : listes « leurres suspects » et « pourquoi » pour 107 proposées et reportées dans le ticket, à valider au sprint 002.
+- **Idées créées** : 014 (hors ligne avec `vite preview` : `Vary: Origin`), 015 (note de l'image de partage en chiffres elzéviriens ?), 016 (espaces insécables avant « % »…), 017 (e2e robustes sous charge / port 4173).
+- **Pilotage mis à jour** : règles `agy` (forfait Pro : Carbon / Neon / Hydrogen) dans `CLAUDE.md`, `BUDGET.md`, `sprint.md`, `chef-de-projet.md`, `ticket.md` ; 76 tests unitaires dans `CLAUDE.md`, `ARCHITECTURE.md` et les agents ; `FEUILLE_DE_ROUTE.md`.
+- Décisions prises en route : aucune nouvelle décision produit.

@@ -1,7 +1,7 @@
 ---
 id: 009
 titre: Déclarer d3-transition dans les dépendances
-statut: ready
+statut: review
 executant: agy
 ux: non
 contenu: non
@@ -23,12 +23,16 @@ Note pour l'exécutant : `agy` ne peut pas lancer `npm install` (absent de `.age
 Hors périmètre : mettre à jour une autre dépendance, toucher au code (`WorldMap.jsx` inchangé).
 
 ## Critères d'acceptation
-- [ ] `node -p "require('./front/package.json').dependencies['d3-transition']"` (depuis la racine) → `^3.0.1`.
-- [ ] `npm --prefix front ls d3-transition` → `d3-transition@3.0.1` au premier niveau (et `deduped` sous `d3-zoom`), sans erreur.
-- [ ] `git diff main --numstat` → `front/package.json` : `1	0` ; `front/package-lock.json` : `1	0` (ou l'écart exact expliqué dans les notes) ; aucun autre fichier hors du ticket.
-- [ ] `node -p "require('./front/package-lock.json').packages['node_modules/d3-transition'].version"` → `3.0.1`.
-- [ ] `npm test` vert depuis la racine.
+- [x] `node -p "require('./front/package.json').dependencies['d3-transition']"` (depuis la racine) → `^3.0.1`.
+- [x] `npm --prefix front ls d3-transition` → `d3-transition@3.0.1` au premier niveau (et `deduped` sous `d3-zoom`), sans erreur.
+- [x] `git diff main --numstat` → `front/package.json` : `1	0` ; `front/package-lock.json` : `1	0` (ou l'écart exact expliqué dans les notes) ; aucun autre fichier hors du ticket.
+- [x] `node -p "require('./front/package-lock.json').packages['node_modules/d3-transition'].version"` → `3.0.1`.
+- [x] `npm test` vert depuis la racine.
 
 ## Notes du développeur
+- **Qui a fait quoi** : `agy` (`gemini-4-neon-high`, 04/12/2026) a ajouté la ligne `"d3-transition": "^3.0.1",` dans `front/package.json` (exactement comme la spec), puis s'est arrêté sans écrire de notes : une commande hors de `.agents/agy-settings.json` a été refusée en mode sans surveillance (« a tool required the "command" permission… auto-denied »). Le chef de projet a ensuite lancé `npm --prefix front install`, les vérifications et `npm test`, et rempli ces notes.
+- `node -p "…dependencies['d3-transition']"` → `^3.0.1` ; `npm --prefix front ls d3-transition` → `d3-transition@3.0.1` au premier niveau, `deduped` sous `d3-zoom@3.0.0` ; version dans le lock → `3.0.1`.
+- `git diff main --numstat` → `front/package.json 1 0`, `front/package-lock.json 1 0`, et le ticket.
+- `npm test` (racine) → code 0 : lint 0 erreur (21 avertissements préexistants), 73 tests, build, e2e 5/5.
 
 ## Notes du testeur

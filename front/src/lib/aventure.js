@@ -24,7 +24,6 @@
  * État d'une salle : av.salles[civId] = { decouverte, approfondi, etoiles: 0-3, essais, enCours: étape | null }
  */
 
-export const ETAPES = ['decouvrir', 'approfondir', 'epreuve']
 /** Épreuve d'une salle du tronc et mini-épreuve d'une annexe ; `rattrapage` = questions ratées qui reviennent. */
 export const EPREUVE = {
   tronc: { questions: 12, rattrapage: 3 },

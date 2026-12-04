@@ -20,7 +20,6 @@
  */
 import { create } from 'zustand'
 import { persist, createJSONStorage } from 'zustand/middleware'
-import { load } from '../lib/storage'
 import PARCOURS from '../data/parcours.json'
 import { createParcours, estTronc, etapeAccessible } from '../lib/aventure'
 import * as prog from '../lib/progression'
@@ -37,20 +36,15 @@ const today = () => {
 /** Parcours de l'Aventure (index créé une fois). */
 export const PARCOURS_AVENTURE = createParcours(PARCOURS)
 
-// Date de la visite précédente (lue avant que cette session ne l'écrase) → « Bon retour »
-const PREVIOUS_VISIT_AT = load('histomap_progress', null)?.state?.last?.at ?? null
-
 const initial = () => ({
   fiches: {},
   last: null,
   lastFiche: null,
-  previousVisitAt: PREVIOUS_VISIT_AT,
   days: [],
   chapters: {},
   quizzes: {},
   express: {},
   aventure: prog.aventureVide(),
-  evenements: [], // derniers événements de l'Aventure (xp, découverte, étoiles, niveau, rang…), non sauvegardés
   startedAt: Date.now(),
 })
 
@@ -63,7 +57,7 @@ export const useProgress = create(
       /** Applique une fonction de lib/progression.js ; renvoie ses événements (pour les célébrations). */
       avancer(fn) {
         const { av, evenements } = fn(get().aventure)
-        set({ aventure: av, evenements })
+        set({ aventure: av })
         return evenements
       },
       commencerEtape(civId, etape) {
@@ -291,10 +285,6 @@ export const useProgress = create(
         const days = get().days
         if (days[days.length - 1] !== d) set({ days: [...days, d].slice(-MAX_DAYS) })
       },
-
-      reset() {
-        set({ ...initial(), previousVisitAt: null, startedAt: Date.now() })
-      },
     }),
     {
       name: 'histomap_progress',
@@ -339,38 +329,9 @@ export const useProgress = create(
 
 // ── Sélecteurs ───────────────────────────────────────────────────────────────
 
-/** Série de jours consécutifs d'activité, jusqu'à aujourd'hui (ou hier). */
-export function streakOf(days) {
-  if (!days.length) return 0
-  const set = new Set(days)
-  const d = new Date()
-  // la série n'est pas cassée si l'on n'est pas encore venu aujourd'hui
-  if (!set.has(today())) d.setDate(d.getDate() - 1)
-  let n = 0
-  for (;;) {
-    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
-    if (!set.has(key)) return n
-    n++
-    d.setDate(d.getDate() - 1)
-  }
-}
-
 /** Nombre de fiches lues dans une époque. */
 export function readCount(fiches, epoch) {
   let n = 0
   for (const c of epoch.continents) for (const civ of c.civilizations) if (fiches[civ.id]) n++
   return n
-}
-
-/** « il y a 3 jours », « aujourd'hui »… */
-export function timeAgo(ts) {
-  if (!ts) return ''
-  const s = (Date.now() - ts) / 1000
-  if (s < 60) return "à l'instant"
-  if (s < 3600) return `il y a ${Math.round(s / 60)} min`
-  if (s < 86400) return `il y a ${Math.round(s / 3600)} h`
-  const days = Math.round(s / 86400)
-  if (days === 1) return 'hier'
-  if (days < 30) return `il y a ${days} jours`
-  return `il y a ${Math.round(days / 30)} mois`
 }

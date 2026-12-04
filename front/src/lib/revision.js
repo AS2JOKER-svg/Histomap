@@ -34,10 +34,6 @@ export function chapterCards(ref) {
   return [cover, ...body, ...lineage, recap]
 }
 
-export function isHandwritten(civId) {
-  return !!chapterMeta(civId)
-}
-
 /**
  * Paquet d'une séance selon le nombre de passages déjà terminés :
  *   round 0  → niveau 1

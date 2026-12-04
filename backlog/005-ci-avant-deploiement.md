@@ -1,7 +1,7 @@
 ---
 id: 005
 titre: Vérifier le code avant chaque mise en ligne (npm test dans le déploiement GitHub)
-statut: review
+statut: done
 executant: dev-moteur
 ux: non
 contenu: non
@@ -91,3 +91,19 @@ Rien d'autre (déclencheur, permissions, `concurrency`, Node 20, envoi de `front
 - Un échec e2e en CI laisse ses traces (`trace: 'retain-on-failure'`) dans le runner sans les publier (hors périmètre).
 
 ## Notes du testeur
+
+### Verdict du 2026-12-04 : VALIDÉ
+- Tests : `npm test` (racine, Chrome du Mac) → code 0 : lint 0 erreur (21 avertissements préexistants), 73 tests réussis, build OK, `5 passed (19.5s)`. `PW_CHROMIUM=1 npm test` (front/, commande de la CI) → code 0 : lint 0 erreur, 73 tests, build OK, `5 passed (17.3s)`. `front/dist/index.html` présent ensuite.
+- Critères :
+  - action-validator 0.6.0 → code 0 ✅
+  - js-yaml : `actions/checkout@v4 | actions/setup-node@v4 | npm ci | npx playwright install --with-deps chromium | npm test | actions/upload-pages-artifact@v3 | actions/deploy-pages@v4` ✅ (identique à la spec)
+  - diff du workflow : seulement `branches: [main]` et les deux étapes remplacées ✅
+  - `PW_CHROMIUM=1 npm test` et `npm test` verts ✅ (voir ci-dessus)
+  - grep des phrases périmées (playwright.config.js, parcours.spec.js) → aucun résultat ✅
+  - rappel du passage réel à vérifier dans l'onglet Actions (notes du développeur) ✅
+- Couverture de l'ancien workflow (lecture) : `npm test` = lint + test:unit + test:e2e ; `test:e2e` = `npm run build && playwright test` ; `build` a `prebuild` = `npm run data` (= `content` + `validate` : validate-content, validate-revision, 73 tests) ; les logs montrent bien la compilation, la validation puis `vite build`. Donc `npm run data` et `npm run build` de avant sont toujours exécutés (data deux fois, sans effet). `front/dist` est produit avant l'étape d'envoi (`path: front/dist`, étapes en ordre et sans `continue-on-error`, donc une erreur bloque l'envoi et le déploiement).
+- Réseau : aucune référence à fonts.googleapis/gstatic dans index.html, src, public, sw, vite et playwright config ; polices via @fontsource (006). Seules dépendances réseau en CI : npm ci, installation de Chromium, actions GitHub.
+- Diff : conforme (4 fichiers : workflow, en-tête de playwright.config.js, commentaire de parcours.spec.js, ticket). Aucun .env, aucun test modifié ni désactivé.
+- Relecture factuelle (contenu) : sans objet (ticket non contenu).
+- Réserve non bloquante : le vrai passage sur Ubuntu/GitHub Actions (Chromium `--with-deps`) n'est vérifiable qu'au prochain push sur `main` ; contrôler « Vérification complète » verte avant « Déploiement ».
+- Corrections demandées : aucune.

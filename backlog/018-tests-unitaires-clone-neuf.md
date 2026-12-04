@@ -1,7 +1,7 @@
 ---
 id: 018
 titre: npm test sur un clone neuf — compiler le contenu avant les tests unitaires (CI rouge)
-statut: idee
+statut: ready
 executant: agy
 ux: non
 contenu: non

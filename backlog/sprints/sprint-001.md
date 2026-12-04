@@ -38,3 +38,8 @@ Dépendances : 006 → 005 (la CI tourne avec les polices locales) ; 103 après 
 - action-validator 0 ; `PW_CHROMIUM=1 npm test` vert en local ; `npm test` relancé par le chef de projet sur la branche et sur la fusion : vert (e2e 5/5).
 - Testeur : `done` ; seule remarque, déjà écrite dans la spec : le passage réel sur GitHub Actions se vérifie au prochain push (« Vérification complète » verte avant « Déploiement »).
 - Fusion : eab7fb4.
+
+### 009 — Déclarer `d3-transition` (agy `gemini-4-neon-high`)
+- `agy` a ajouté `"d3-transition": "^3.0.1"` dans `front/package.json` (conforme), puis s'est arrêté : une commande hors de `.agents/agy-settings.json` a été refusée en mode sans surveillance, sans notes. Le chef de projet a lancé `npm install` (lock : +1 ligne), les vérifications et rempli les notes.
+- `npm test` relancé sur la branche et sur la fusion (après `npm ci`) : vert (e2e 5/5). Testeur : `done` sans réserve. Fusion : 31483f7.
+- Leçon `agy` : lui dire explicitement de ne lancer **que** les commandes autorisées (`npm test`, `npm run lint|data|build`) ; les `grep` de vérification sont relancés par le chef de projet.

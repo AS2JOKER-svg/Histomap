@@ -6,6 +6,7 @@
     "content": "node scripts/build-content.mjs && node scripts/build-revision-index.mjs",
     "validate": "node scripts/validate-content.mjs && node scripts/validate-revision.mjs && node scripts/test-aventure.mjs",
     "test": "npm run lint && npm run test:unit && npm run test:e2e",
+    "pretest:unit": "npm run content",
     "test:unit": "node scripts/test-aventure.mjs",
     "data": "npm run content && npm run validate",
     "coverage": "npm run content && node scripts/coverage-report.mjs",

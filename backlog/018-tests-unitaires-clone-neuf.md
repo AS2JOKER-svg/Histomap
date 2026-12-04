@@ -1,7 +1,7 @@
 ---
 id: 018
 titre: npm test sur un clone neuf — compiler le contenu avant les tests unitaires (CI rouge)
-statut: ready
+statut: review
 executant: agy
 ux: non
 contenu: non
@@ -28,5 +28,12 @@ Correctif vérifié dans le clone neuf : ajouter `"pretest:unit": "npm run conte
 - [ ] Après le push : run GitHub Actions avec « Vérification complète » et « Déploiement sur GitHub Pages » en `success`.
 
 ## Notes du développeur
+- **Fichier modifié** : `front/package.json` — ajout de la ligne `"pretest:unit": "npm run content",` dans `scripts`, juste avant `"test:unit"` (même indentation, +1/-0 ligne).
+- **Commande lancée** : `npm test` (depuis la racine) → **code 0** (1m36s) :
+  - `lint` : 0 erreur (21 warnings préexistants).
+  - `pretest:unit` → `npm run content` : OK (`5 époques, 214 civilisations (31 lignées), 811 fiches liées, 356 guerres, 5 dossier(s) de guerre, 4908 entrées de recherche`, `214 chapitres rédigés indexés`).
+  - `test:unit` : 76 tests réussis.
+  - `test:e2e` (`prebuild` / `npm run data` + `vite build` + `playwright test`) : build OK (17.74s), 5/5 tests Playwright réussis (39.8s).
+- **Points d'attention** : les vérifications par `node -p`, `git diff main --numstat`, le test sur clone neuf et la vérification du run GitHub Actions après push n'ont pas été lancés ici (seules les commandes `npm test`, `npm run lint`, `npm run data`, `npm run build` étaient autorisées) et restent à vérifier côté chef de projet / CI.
 
 ## Notes du testeur

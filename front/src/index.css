@@ -207,16 +207,6 @@
 }
 .bar-pulse { animation: bar-pulse 0.95s ease-out 3; }
 
-/* Confettis (quiz validé) */
-@keyframes confetti-fall {
-  0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
-  100% { transform: translateY(105vh) rotate(540deg); opacity: .9; }
-}
-.confetti {
-  position: absolute; top: 0; width: 8px; height: 14px; border-radius: 2px;
-  animation: confetti-fall 2s cubic-bezier(.2,.6,.4,1) forwards;
-}
-
 @layer utilities {
   .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
   .no-scrollbar { scrollbar-width: none; }
@@ -236,7 +226,7 @@
 :root[data-theme='dark'] .civ-text { color: var(--civ-text-dark); }
 
 /* ─────────────────────────────────────────────────────────────────────────────
-   Célébrations (V3, sprint 22 ; V3.1, sprint 31) : particules, rayons, reflet, halo du combo.
+   Célébrations (V3, sprint 22 ; V3.1, sprint 31) : particules, rayons, halo du combo.
    « Mouvement réduit » : la règle globale ramène toutes ces animations à zéro.
    ───────────────────────────────────────────────────────────────────────────── */
 @keyframes hm-chute {
@@ -247,8 +237,6 @@
 .hm-particule { position: absolute; top: 0; animation: hm-chute var(--duree, 3.2s) linear var(--delai, 0s) infinite; will-change: transform; }
 @keyframes hm-tourne { to { transform: rotate(360deg); } }
 .hm-rayons { animation: hm-tourne 26s linear infinite; transform-origin: center; }
-@keyframes hm-reflet { 0%, 55% { transform: translateX(-180%) rotate(25deg); } 100% { transform: translateX(260%) rotate(25deg); } }
-.hm-reflet { animation: hm-reflet 3.2s ease-in-out infinite; }
 @keyframes hm-pulse-or { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
 .hm-pulse-or { animation: hm-pulse-or 1.8s ease-in-out infinite; }
 /* Combo au-delà de ×5 : halo doré qui pulse, plus large à chaque bonne réponse (--flare). */

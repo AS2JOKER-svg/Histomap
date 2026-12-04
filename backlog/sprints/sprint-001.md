@@ -72,3 +72,7 @@ Dépendances : 006 → 005 (la CI tourne avec les polices locales) ; 103 après 
 - **Idées créées** : 014 (hors ligne avec `vite preview` : `Vary: Origin`), 015 (note de l'image de partage en chiffres elzéviriens ?), 016 (espaces insécables avant « % »…), 017 (e2e robustes sous charge / port 4173).
 - **Pilotage mis à jour** : règles `agy` (forfait Pro : Carbon / Neon / Hydrogen) dans `CLAUDE.md`, `BUDGET.md`, `sprint.md`, `chef-de-projet.md`, `ticket.md` ; 76 tests unitaires dans `CLAUDE.md`, `ARCHITECTURE.md` et les agents ; `FEUILLE_DE_ROUTE.md`.
 - Décisions prises en route : aucune nouvelle décision produit.
+
+## Après le bilan
+- Poussé sur `main` le 04/12/2026 à la demande de l'utilisateur (8a62ecf..2b42b6a). Run GitHub Actions 47365004882 : **« Vérification complète » en échec, déploiement sauté** (le site reste sur la version précédente : le garde-fou du 005 a joué). Cause reproduite dans un clone neuf : `test:unit` lit le contenu généré (`src/data/`, ignoré par git), jamais compilé avant lui dans `npm test` (en local il existait déjà ; l'ancienne CI lançait `npm run data` d'abord). Manqué par le 005 et son testeur, qui n'ont vérifié que sur un dossier déjà compilé. Correctif d'une ligne vérifié dans le clone (`"pretest:unit": "npm run content"`) → ticket 018, à valider.
+- Leçon : un ticket qui touche la CI se vérifie dans un clone neuf (`git clone` + `npm ci` + la commande de la CI).

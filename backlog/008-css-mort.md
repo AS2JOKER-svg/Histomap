@@ -1,7 +1,7 @@
 ---
 id: 008
 titre: Supprimer le CSS mort (.confetti, .hm-reflet)
-statut: review
+statut: done
 executant: agy
 ux: non
 contenu: non
@@ -65,3 +65,11 @@ Hors périmètre : toute autre règle CSS (`.hm-particule`, `.hm-rayons`, `.hm-p
 - **Chef de projet (04/12/2026)** : travail d'`agy` (`gemini-4-neon-high`) ; critères relancés : grep confetti/reflet → 0 résultat ; grep des classes gardées → 8 ; `git diff main --numstat -- front/src/index.css` → `1 13` ; `front/dist/assets/*.css` sans confetti ni hm-reflet ; `npm test` → code 0 (e2e 5/5). Cases cochées par le chef de projet.
 
 ## Notes du testeur
+
+### Verdict du 2026-12-04 : VALIDÉ
+- Tests : `npm test` (racine) → exit 0 : lint 0 erreur (21 avertissements préexistants), 73 tests unitaires réussis, build OK, e2e 5 passed. `npm run data` couvert par le build (sans erreur).
+- Critères : grep confetti/hm-reflet/reflet dans `front/src/index.css` → aucun résultat ✅ ; grep des classes gardées → 8 ✅ ; `git diff main --numstat -- front/src/index.css` → `1 13` ✅ ; `grep -l "confetti\|hm-reflet" front/dist/assets/*.css` → aucun fichier ✅ ; `npm test` vert ✅.
+- Diff : conforme (seulement `front/src/index.css` et le ticket ; suppressions = bloc confetti, keyframes/classe hm-reflet, mot « reflet » du commentaire ; `.bar-pulse` suivi d'une ligne vide puis `@layer utilities {`).
+- Contre-vérification : `grep -rn "confetti|hm-reflet|reflet"` sur `front/src` (hors `data/`), `front/sw`, `front/index.html`, `front/scripts`, `front/tests`, `tailwind.config.js` → aucun usage (seule occurrence : « reflet de la lune » dans la fiche générée li-bai.json, sans rapport) ; aucune classe `hm-` construite dynamiquement ; les 4 classes `hm-` encore utilisées en JS (particule, rayons, pulse-or, flare) sont conservées.
+- Relecture factuelle (contenu) : sans objet.
+- Corrections demandées : aucune.

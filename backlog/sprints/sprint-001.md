@@ -32,3 +32,9 @@ Dépendances : 006 → 005 (la CI tourne avec les polices locales) ; 103 après 
 - `npm test` relancé par le chef de projet sur la branche puis sur la fusion (après `npm ci`) : lint 0 erreur, 73 tests, build, e2e 5/5.
 - Testeur : `done` sans réserve. Testeur UX : OK (rapport `docs/audit/ux-2026-12-04-ticket-006.md`).
 - Fusion : dc4560b. Idée créée : 014 (hors ligne avec `vite preview` : `Vary: Origin`, préexistant).
+
+### 005 — Vérification avant mise en ligne (dev-moteur)
+- `.github/workflows/deploy.yml` : `branches: [main]` ; étapes `npm run data` et `npm run build` remplacées par l'installation de Chromium puis `npm test` (`PW_CHROMIUM=1`) : lint, 73 tests, build (contenu + validation via `prebuild`), e2e ; un échec bloque le déploiement. En-têtes de `playwright.config.js` et `parcours.spec.js` corrigés.
+- action-validator 0 ; `PW_CHROMIUM=1 npm test` vert en local ; `npm test` relancé par le chef de projet sur la branche et sur la fusion : vert (e2e 5/5).
+- Testeur : `done` ; seule remarque, déjà écrite dans la spec : le passage réel sur GitHub Actions se vérifie au prochain push (« Vérification complète » verte avant « Déploiement »).
+- Fusion : eab7fb4.

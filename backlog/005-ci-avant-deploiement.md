@@ -1,7 +1,7 @@
 ---
 id: 005
 titre: Vérifier le code avant chaque mise en ligne (npm test dans le déploiement GitHub)
-statut: ready
+statut: review
 executant: dev-moteur
 ux: non
 contenu: non
@@ -36,13 +36,58 @@ Hors périmètre : protection de branche GitHub, tests sur les branches `ticket/
 **Limite de la vérification** : le vrai passage du workflow ne sera vu qu'au prochain push sur `main` (décidé par l'utilisateur). En local, on vérifie la syntaxe et le schéma, et on rejoue la même commande que la CI.
 
 ## Critères d'acceptation
-- [ ] `npx --yes @action-validator/cli@0.6.0 .github/workflows/deploy.yml; echo $?` → `0` (il renvoie 1 sur `main` aujourd'hui).
-- [ ] `node -e "const y=require('./front/node_modules/js-yaml');const d=y.load(require('fs').readFileSync('.github/workflows/deploy.yml','utf8'));console.log(d.jobs.deploy.steps.map(s=>s.run||s.uses).join(' | '))"` (depuis la racine) → `actions/checkout@v4 | actions/setup-node@v4 | npm ci | npx playwright install --with-deps chromium | npm test | actions/upload-pages-artifact@v3 | actions/deploy-pages@v4`.
-- [ ] `git diff main -- .github/workflows/deploy.yml` ne touche que la ligne `branches` et les deux étapes remplacées (diff collé dans les notes).
-- [ ] `PW_CHROMIUM=1 npm test` (la commande de la CI, depuis `front/`, après `npx playwright install chromium`) → vert, et `npm test` (Chrome du Mac) → vert.
-- [ ] `grep -n "Construire l'app avant\|future CI" front/playwright.config.js` et `grep -n "après \`npm run build\`" front/tests/e2e/parcours.spec.js` → aucun résultat.
-- [ ] Notes : rappel que le passage réel du workflow sera à vérifier dans l'onglet Actions de GitHub au prochain push (« Vérification complète » verte avant « Déploiement »).
+- [x] `npx --yes @action-validator/cli@0.6.0 .github/workflows/deploy.yml; echo $?` → `0` (il renvoie 1 sur `main` aujourd'hui).
+- [x] `node -e "const y=require('./front/node_modules/js-yaml');const d=y.load(require('fs').readFileSync('.github/workflows/deploy.yml','utf8'));console.log(d.jobs.deploy.steps.map(s=>s.run||s.uses).join(' | '))"` (depuis la racine) → `actions/checkout@v4 | actions/setup-node@v4 | npm ci | npx playwright install --with-deps chromium | npm test | actions/upload-pages-artifact@v3 | actions/deploy-pages@v4`.
+- [x] `git diff main -- .github/workflows/deploy.yml` ne touche que la ligne `branches` et les deux étapes remplacées (diff collé dans les notes).
+- [x] `PW_CHROMIUM=1 npm test` (la commande de la CI, depuis `front/`, après `npx playwright install chromium`) → vert, et `npm test` (Chrome du Mac) → vert.
+- [x] `grep -n "Construire l'app avant\|future CI" front/playwright.config.js` et `grep -n "après \`npm run build\`" front/tests/e2e/parcours.spec.js` → aucun résultat.
+- [x] Notes : rappel que le passage réel du workflow sera à vérifier dans l'onglet Actions de GitHub au prochain push (« Vérification complète » verte avant « Déploiement »).
 
 ## Notes du développeur
+**Fichiers touchés** : `.github/workflows/deploy.yml`, `front/playwright.config.js` (en-tête seulement), `front/tests/e2e/parcours.spec.js` (l. 2-4, commentaire seulement), ce ticket.
+
+**Commandes lancées (depuis la racine sauf mention) et résultats exacts**
+- `npx --yes @action-validator/cli@0.6.0 .github/workflows/deploy.yml; echo $?` → aucune sortie, `0`.
+- `node -e "…js-yaml…"` → `actions/checkout@v4 | actions/setup-node@v4 | npm ci | npx playwright install --with-deps chromium | npm test | actions/upload-pages-artifact@v3 | actions/deploy-pages@v4`.
+- `npx playwright install chromium` (dans `front/`, sans `--with-deps`, inutile sur macOS) → code 0 ; présents dans `~/Library/Caches/ms-playwright` : `chromium-1255`, `chromium_headless_shell-1255`.
+- `PW_CHROMIUM=1 npm test` (dans `front/`, même commande que la CI) → code 0 ; lint 0 erreur (21 avertissements, tous préexistants, aucun dans les fichiers du ticket) ; « Aventure : 73 tests réussis » ; build OK ; `5 passed (16.2s)` sur le projet `[chromium]`.
+- `npm test` (racine, Chrome du Mac) → code 0 ; lint 0 erreur (mêmes 21 avertissements) ; 73 tests réussis ; build OK ; `5 passed (18.6s)`.
+- `grep -n "Construire l'app avant\|future CI" front/playwright.config.js` et `grep -n "après \`npm run build\`" front/tests/e2e/parcours.spec.js` → aucun résultat.
+
+**Diff du workflow** (`git diff main -- .github/workflows/deploy.yml`) :
+```diff
+@@ -2,7 +2,7 @@ name: Deploy to GitHub Pages
+ on:
+   push:
+-    branches: 'main'
++    branches: [main]
+@@ -34,13 +34,15 @@ jobs:
+         run: npm ci
+         working-directory: front
+ 
+-      - name: Génération et validation des données
+-        run: npm run data
++      - name: Installation de Chromium (tests de bout en bout)
++        run: npx playwright install --with-deps chromium
+         working-directory: front
+ 
+-      - name: Compilation du site React (Build)
+-        run: npm run build
++      - name: Vérification complète (lint, tests unitaires, build, tests de bout en bout)
++        run: npm test
+         working-directory: front
++        env:
++          PW_CHROMIUM: '1'
+```
+Rien d'autre (déclencheur, permissions, `concurrency`, Node 20, envoi de `front/dist`, déploiement inchangés).
+
+**Écarts à la spec** : aucun sur le fond. Les deux phrases d'en-tête imposées par la spec ont été coupées sur deux lignes de commentaire (`*   …`) pour garder la largeur des lignes voisines (≈ 118 caractères) ; le texte est mot pour mot celui de la spec.
+
+**Points d'attention**
+- **Passage réel du workflow à vérifier dans l'onglet Actions de GitHub au prochain push sur `main`** : l'étape « Vérification complète (lint, tests unitaires, build, tests de bout en bout) » doit être verte avant « Déploiement sur GitHub Pages ». En local, seuls la syntaxe, le schéma et la même commande ont été vérifiés (Chromium de Playwright sur macOS, pas Ubuntu).
+- Polices hébergées depuis le ticket 006 : les e2e refusent toute requête externe, donc la CI ne dépend d'aucun service tiers ; rien à changer aux en-têtes pour cela.
+- `npm test` lance `npm run data` (et donc les 73 tests unitaires) une deuxième fois via `prebuild` : comportement existant, sans effet sur le résultat, quelques secondes de plus.
+- Les avertissements ESLint ne bloquent pas (`eslint .` sans `--max-warnings`) : seule une erreur bloque la mise en ligne, conforme à la spec.
+- Un échec e2e en CI laisse ses traces (`trace: 'retain-on-failure'`) dans le runner sans les publier (hors périmètre).
 
 ## Notes du testeur

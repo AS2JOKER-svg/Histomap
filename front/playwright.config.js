@@ -1,9 +1,10 @@
 /**
  * Tests de bout en bout (ticket 002) : `npm run test:e2e` (dans front/), sur l'app COMPILÉE.
- * - Construire l'app avant : `npm run build` (le serveur ci-dessous sert front/dist/ avec `vite preview`).
+ * - `npm run test:e2e` construit l'app (`npm run build`) puis lance les tests ; le serveur ci-dessous sert
+ *   front/dist/ avec `vite preview`.
  * - Navigateur, par défaut : Google Chrome installé sur la machine (`channel: 'chrome'`), rien à télécharger.
- * - `PW_CHROMIUM=1 npm run test:e2e` : le Chromium fourni par Playwright à la place (future CI ; à installer une
- *   fois avec `npx playwright install chromium`).
+ * - `PW_CHROMIUM=1 npm run test:e2e` : le Chromium fourni par Playwright à la place (utilisé par le déploiement
+ *   GitHub, `.github/workflows/deploy.yml` ; en local, à installer une fois avec `npx playwright install chromium`).
  * - Téléphone 390 × 844 (tactile, mobile), en français. Un seul projet ; chaque test part d'un contexte neuf,
  *   donc d'un localStorage vide (nouveau joueur).
  */

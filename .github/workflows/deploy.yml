@@ -2,7 +2,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: 'main'
+    branches: [main]
 
 permissions:
   contents: read
@@ -34,13 +34,15 @@ jobs:
         run: npm ci
         working-directory: front
 
-      - name: Génération et validation des données
-        run: npm run data
+      - name: Installation de Chromium (tests de bout en bout)
+        run: npx playwright install --with-deps chromium
         working-directory: front
 
-      - name: Compilation du site React (Build)
-        run: npm run build
+      - name: Vérification complète (lint, tests unitaires, build, tests de bout en bout)
+        run: npm test
         working-directory: front
+        env:
+          PW_CHROMIUM: '1'
 
       - name: Téléchargement de l'artéfact
         uses: actions/upload-pages-artifact@v3

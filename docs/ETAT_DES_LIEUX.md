@@ -71,7 +71,7 @@ HistoryDex (DormeurDuVal) : quiz de culture générale où l'on place une carte 
 13. Fiches contemporaines étendues jusqu'à 2025.
 14. Agents : `dev-moteur`, `dev-front`, `redacteur` ; testeur sur Opus pour le contenu.
 15. Deux experts : `historien` (bible `front/GUIDE_EDITION.md`) et `game-designer` (bible `docs/REGLES_DU_JEU.md`).
-16. `agy` : plan Starter, ~20 grosses requêtes par semaine, renouvelé chaque semaine ; lancement autorisé sans redemander.
+16. `agy` : plan Starter (~20 grosses requêtes par semaine) jusqu’au 04/12/2026, puis forfait Pro (crédits remis toutes les 5 h, modèles Carbon / Neon / Hydrogen, règles dans `CLAUDE.md`) ; lancement autorisé sans redemander.
 17. Claude Pro (limites par 5 h et par semaine), 75 % de marge la semaine du 01/12 ; qualité d'abord.
 18. Code existant en français conservé ; textes affichés passeront par des dictionnaires.
 19. Git : une branche par ticket, fusion sur `main`, jamais de push sans accord (remplace « une branche par sprint, fusion et push »).

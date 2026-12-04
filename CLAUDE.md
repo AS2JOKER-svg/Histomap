@@ -90,7 +90,7 @@ Outils de contenu (dans `front/`) : `npm run coverage`, `links` (réseau), `ecla
 | `dev-moteur` | Opus | Logique pure (`src/lib/`), état et migrations (`src/store/`), scripts de compilation, validateurs et générateurs (`scripts/`), service worker, outillage (lint, tests, build), pipeline de traduction |
 | `dev-front` | Opus | Expert front + UX/UI + design : composants, écrans, styles, cartes et frises interactives, accessibilité |
 | `redacteur` | Opus | Contenu historique : fiches (`content/`), chapitres et questions (`src/data/revision/`), dossiers de guerre, traductions relues. Ne touche jamais au code |
-| `agy` | `gemini-4-hydrogen-high` (repli : `-xhigh`) | Tickets M/L volumineux à spec exacte : traductions par lots, questions ou données répétitives, conversions. Jamais pour explorer ni décider |
+| `agy` | Gemini 4 `carbon` / `neon` / `hydrogen` (modèle et repli dans le ticket) | Tickets à spec exacte : code testé, nettoyages mécaniques, traductions par lots, questions ou données répétitives, conversions. Jamais pour explorer ni décider |
 | `testeur` | Sonnet (Opus pour un ticket de contenu) | Revue de tous les tickets : relance tout, vérifie chaque critère, verdict ; relecture factuelle séparée des tickets de contenu |
 | `testeur-ux` | Sonnet | Après le testeur, pour les tickets qui touchent l'interface (6 captures) ; audit complet à la demande (12 captures) |
 | `historien` | Opus | À la demande : `front/GUIDE_EDITION.md` (règles éditoriales, ton, sources, types de cartes et de questions côté contenu). Ne valide jamais seul |
@@ -101,10 +101,9 @@ Champ `executant` d'un ticket : `dev-moteur`, `dev-front`, `redacteur`, `agy` (a
 
 Modèle le plus puissant (ex. Fable) : uniquement pour une décision d'architecture majeure, **en prévenant l'utilisateur avant**.
 
-Règles `agy` :
-- Modèles (`agy models`) : `gemini-4-hydrogen-low`, `-medium`, `-high`, `-xhigh`, même quota. `-high` par défaut ; `-xhigh` pour ce qui demande du raisonnement (traduction de textes sensibles, questions) ; `-medium` pour du volume mécanique (conversions, données).
-- Quota « Starter » : **environ 20 grosses requêtes par semaine**, renouvelé chaque semaine (`backlog/BUDGET.md`).
-- Seulement si le ticket est de taille M ou L, volumineux et peu ambigu, avec une spec exacte et la liste des fichiers. Pas de ticket `agy` si le quota restant est sous 20 % (soit moins de 4 requêtes). Quota perdu au renouvellement : proposer un ticket `agy` s'il reste plus de 30 % avant le renouvellement.
+Règles `agy` (forfait Antigravity **Pro** depuis le 04/12/2026 : crédits remis à zéro **toutes les 5 h** ; à utiliser largement pour épargner le quota Claude) :
+- Modèles (`agy models`) : **Carbon** (`gemini-4-carbon-high`, le plus gros) pour ce qui demande du raisonnement : code avec tests, questions, traductions ; **Neon** (`gemini-4-neon-high`) pour le travail mécanique à spec exacte (nettoyages, petites modifications listées) ; **Hydrogen** (`gemini-4-hydrogen-medium`) pour les conversions et les données en volume. Repli possible : `claude-opus-5-5-high` / `claude-sonnet-5-5-high` via Antigravity (crédits Antigravity, pas Claude Pro), puis l'agent Claude du ticket.
+- Toute taille (S comprise) si le ticket est peu ambigu, avec une spec exacte et la liste des fichiers. Crédits de la fenêtre de 5 h épuisés : attendre la remise ou passer au repli du ticket.
 - L'utilisateur a autorisé le lancement d'`agy` sans redemander ; la validation du ticket `agy` au cadrage du sprint reste nécessaire.
 - Lancement avec `--settings .agents/agy-settings.json` : il autorise `agy` à lancer les commandes de test, lint, données et build (rien d'autre). Pas de `--dangerously-skip-permissions`. Pas de `timeout` (absent sur macOS) : utiliser `--print-timeout`.
 - **`agy` ne fait aucune opération git.** Le chef de projet crée la branche, relit le diff, relance les tests, commite et passe le ticket en `review`.

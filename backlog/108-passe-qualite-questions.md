@@ -10,7 +10,7 @@ phase: 1
 fichiers: [front/src/data/revision/<chapitres de l'époque du sous-ticket>.js]
 ---
 ## Contexte
-Corriger ce que signale le rapport du ticket 107 (`front/reports/biais-questions.md`). À faire après : 107, et la règle « qualité des questions » écrite par l'historien dans `front/GUIDE_EDITION.md` (leurres plausibles, longueur équilibrée, vrai / faux équilibrés, pas d'indice dans l'énoncé, pas d'érudition gratuite). Découpage : 108a Préhistoire (10 salles), 108b Antiquité (50), 108c Moyen Âge (74), 108d Temps modernes (35), 108e Contemporain (45) ; un sous-ticket par sprint au plus. Candidat `agy` (`gemini-4-hydrogen-xhigh`, repli : redacteur) pour 108c, à décider au cadrage selon le quota.
+Corriger ce que signale le rapport du ticket 107 (`front/reports/biais-questions.md`). À faire après : 107, et la règle « qualité des questions » écrite par l'historien dans `front/GUIDE_EDITION.md` (leurres plausibles, longueur équilibrée, vrai / faux équilibrés, pas d'indice dans l'énoncé, pas d'érudition gratuite). Découpage : 108a Préhistoire (10 salles), 108b Antiquité (50), 108c Moyen Âge (74), 108d Temps modernes (35), 108e Contemporain (45) ; un sous-ticket par sprint au plus. Candidat `agy` (`gemini-4-carbon-high`, repli : redacteur) pour 108c, à décider au cadrage selon le quota.
 
 ## Spec
 Pour chaque question signalée des chapitres de l'époque :

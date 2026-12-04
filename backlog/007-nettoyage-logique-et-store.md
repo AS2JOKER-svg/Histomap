@@ -1,8 +1,8 @@
 ---
 id: 007
 titre: Supprimer le code mort de la logique et du store
-statut: idee
-executant: dev-moteur
+statut: ready
+executant: agy
 ux: non
 contenu: non
 taille: S
@@ -10,13 +10,58 @@ phase: 0
 fichiers: [front/src/lib/aventure.js, front/src/lib/musique.js, front/src/lib/revision.js, front/src/lib/quiz.js, front/src/store/progress.js]
 ---
 ## Contexte
-Issu du ticket 004 (sprint 000, 01/12/2026). Ligne A du §10 de `docs/audit/code-mort.md` (§3.1 et §4). Symboles morts : `ETAPES` (aventure.js), `ambianceActuelle` (musique.js), `isHandwritten` (revision.js), réexport `isCorrect` de quiz.js (garder `prepareQuestion`), et dans progress.js : `streakOf`, `timeAgo`, action `reset`, `PREVIOUS_VISIT_AT` / `previousVisitAt` (+ import `load`), champ `evenements`. Aucune forme de `histomap_progress` touchée (`partialize` n'en contient aucun). Contre-vérifié par le testeur du 004 (aucun faux positif). Numéros de ligne valables au commit a0ead2b : re-`grep` avant de supprimer.
+Modèle : `gemini-4-neon-high` (repli : `dev-moteur`).
 
-## Spec (à compléter au cadrage)
+Issu du ticket 004 (sprint 000, 01/12/2026), ligne A du §10 de `docs/audit/code-mort.md` (§3.1 et §4). Aucune forme de `histomap_progress` n'est touchée : `previousVisitAt` et `evenements` ne sont pas dans `partialize` (`front/src/store/progress.js:304-314`), donc ni `VERSION` ni migration.
+
+Revérifié le 04/12/2026 (commit b64d7c6) par `grep -rnwE "<symbole>" front/src front/scripts front/sw front/tests` : chaque symbole ci-dessous n'apparaît qu'à sa définition (et, pour `PREVIOUS_VISIT_AT` / `previousVisitAt`, dans le store lui-même). `isCorrect` reste utilisé, mais importé depuis `lib/questions` (`front/src/components/quiz/QuestionView.jsx:3`), jamais depuis `lib/quiz`. Le `reset()` de `front/src/components/map/WorldMap.jsx:102` et `front/src/pages/MapPage.jsx:218` est une autre fonction (carte) : **ne pas y toucher**. Le mot `evenements` est partout ailleurs (`lib/progression.js`, `SallePage.jsx`, `Celebrations.jsx`…) : seul le **champ du store** est supprimé.
+
+Note pour l'exécutant : `agy` ne peut lancer que les commandes de `.agents/agy-settings.json` (`npm test`, `npm run lint`…) ; les `grep` de vérification ci-dessous sont relancés par le chef de projet.
+
+## Spec
+Supprimer exactement ce qui suit, **de bas en haut dans chaque fichier** (les numéros de ligne sont ceux du commit b64d7c6 ; vérifier que le texte de la ligne correspond avant de supprimer). Ne rien reformater, ne rien changer d'autre.
+
+1. `front/src/lib/aventure.js`
+   - l. 27, supprimer la ligne : `export const ETAPES = ['decouvrir', 'approfondir', 'epreuve']`
+2. `front/src/lib/musique.js`
+   - l. 391, supprimer la ligne : `export const ambianceActuelle = () => demandee` (la variable `demandee` reste : elle sert ailleurs dans le fichier).
+3. `front/src/lib/revision.js`
+   - l. 37-40, supprimer la fonction et la ligne vide qui la suit :
+     ```js
+     export function isHandwritten(civId) {
+       return !!chapterMeta(civId)
+     }
+
+     ```
+   - Garder l'import `chapterMeta` (l. 16) : il sert encore l. 69.
+4. `front/src/lib/quiz.js`
+   - l. 28 : `export { isCorrect, prepareQuestion } from './questions'` → `export { prepareQuestion } from './questions'`. Le commentaire de la l. 27 reste.
+5. `front/src/store/progress.js` (dans cet ordre, de bas en haut) :
+   - l. 364-376 : supprimer la ligne vide l. 364, le commentaire `/** « il y a 3 jours », « aujourd'hui »… */` (l. 365) et toute la fonction `export function timeAgo(ts) { … }` (l. 366-376). Le fichier se termine alors par la fonction `readCount` (son `}` final suivi d'un retour à la ligne).
+   - l. 342-357 : supprimer le commentaire `/** Série de jours consécutifs d'activité, jusqu'à aujourd'hui (ou hier). */` (l. 342), toute la fonction `export function streakOf(days) { … }` (l. 343-356) et la ligne vide qui la suit (l. 357). Le titre `// ── Sélecteurs ──…` (l. 340) et `readCount` restent. La fonction `today()` (l. 31-35) reste (utilisée par `touchDay` et les actions).
+   - l. 294-297 : supprimer la ligne vide l. 294 et l'action entière :
+     ```js
+           reset() {
+             set({ ...initial(), previousVisitAt: null, startedAt: Date.now() })
+           },
+     ```
+     (après suppression, le `},` qui ferme `touchDay` est directement suivi de `    }),`).
+   - l. 66 : `        set({ aventure: av, evenements })` → `        set({ aventure: av })` (la ligne 67 `return evenements` reste : `avancer` renvoie toujours ses événements).
+   - l. 53, supprimer la ligne : `  evenements: [], // derniers événements de l'Aventure (xp, découverte, étoiles, niveau, rang…), non sauvegardés`
+   - l. 47, supprimer la ligne : `  previousVisitAt: PREVIOUS_VISIT_AT,`
+   - l. 40-42, supprimer le commentaire `// Date de la visite précédente (lue avant que cette session ne l'écrase) → « Bon retour »`, la ligne `const PREVIOUS_VISIT_AT = load('histomap_progress', null)?.state?.last?.at ?? null` et la ligne vide qui suit.
+   - l. 23, supprimer la ligne : `import { load } from '../lib/storage'` (plus aucun usage de `load` dans le fichier).
+
+Hors périmètre : les champs sauvegardés jamais relus `last`, `lastFiche`, `startedAt`, `days` (ticket 010, décision produit) ; `readCount` et tout autre export (ticket 013) ; tout autre fichier ; toute reformulation de commentaire.
 
 ## Critères d'acceptation
-- [ ] `npm test` vert depuis la racine.
-- [ ] (à compléter au cadrage)
+- [ ] `grep -rnwE "ETAPES|ambianceActuelle|isHandwritten|streakOf|timeAgo|PREVIOUS_VISIT_AT|previousVisitAt" front/src front/scripts front/sw front/tests` → aucun résultat (8 lignes sur `main`).
+- [ ] `grep -n "isCorrect" front/src/lib/quiz.js` → aucun résultat ; `grep -n "prepareQuestion" front/src/lib/quiz.js` → 1 ligne (l'export).
+- [ ] `grep -nE "reset\(\)|lib/storage|evenements: \[\]|aventure: av, evenements" front/src/store/progress.js` → aucun résultat.
+- [ ] `grep -n "reset()" front/src/components/map/WorldMap.jsx front/src/pages/MapPage.jsx` → toujours 2 lignes (102 et 218).
+- [ ] `git diff main --stat` → seulement les 5 fichiers du ticket (et le ticket), uniquement des suppressions sauf les 2 lignes modifiées (`quiz.js:28`, `progress.js:66`).
+- [ ] `git diff main -- front/src/store/progress.js | grep -E "^[-+].*(VERSION|partialize|migrate)"` → aucun résultat (forme de la sauvegarde inchangée).
+- [ ] `npm test` vert depuis la racine (lint à 0 erreur : aucun import devenu inutilisé).
 
 ## Notes du développeur
 

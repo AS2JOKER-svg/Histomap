@@ -9,11 +9,11 @@ Tu es le **chef de projet du sprint** $ARGUMENTS de HistoMap (futur Musaeum). Ce
 Lis `CLAUDE.md`, `backlog/README.md`, `backlog/BUDGET.md`, `docs/FEUILLE_DE_ROUTE.md`, la liste des tickets (frontmatter seulement : `grep -n "^statut\|^executant\|^taille\|^titre" backlog/[0-9]*.md`) et le dernier compte rendu de `backlog/sprints/`. Vérifie : sur `main`, `git status` propre (hors `.DS_Store`), aucune fusion en cours, `git worktree list` sans worktree résiduel. Sinon, signale-le avant tout.
 
 ## 1. Cadrage (questions à l'utilisateur, en un seul message)
-- Budget : quota Antigravity restant (requêtes sur ~20 par semaine, date de renouvellement) et marge Claude Pro de la semaine. Mets à jour `backlog/BUDGET.md`.
+- Budget : marge Claude Pro de la semaine (Antigravity est au forfait Pro, crédits remis toutes les 5 h : pas de quota hebdomadaire à demander). Mets à jour `backlog/BUDGET.md`.
 - Proposition : **2 à 4 tickets** (ou plus si l'utilisateur le demande), dans l'ordre de « À faire après », de `docs/FEUILLE_DE_ROUTE.md` et des priorités de `CLAUDE.md`. Pour chacun : id, titre, **exécutant** (`dev-moteur`, `dev-front`, `redacteur`, `agy` + modèle, `inline`), taille, fichiers, critères principaux, **ce qui va changer concrètement pour le joueur ou le code**, pourquoi maintenant, testeur UX oui/non (oui si le ticket touche l'interface), testeur sur Opus oui/non (oui pour un ticket de contenu).
 - Questions de fond : tout point où la spec suppose un choix de l'utilisateur (comportement attendu, design, valeurs de jeu, choix éditorial, périmètre). Pose-les clairement ; mieux vaut une question de trop qu'un ticket refait.
 - Si des specs manquent ou sont floues, complète-les avant de proposer (toi-même, ou via l'agent `chef-de-projet` pour garder cette conversation légère) : contexte vérifié dans le code, hors-périmètre, critères vérifiables, fichiers exacts.
-- Un ticket `agy` est proposé s'il reste plus de 30 % du quota avant le renouvellement et qu'un ticket éligible existe (M/L, volumineux, spec exacte).
+- Propose `agy` (Carbon, Neon ou Hydrogen selon `CLAUDE.md`) pour tout ticket éligible (peu ambigu, spec exacte, fichiers listés, toute taille) : il épargne le quota Claude.
 
 **Attends la validation explicite.** Puis : tickets validés en `ready`, réponses de l'utilisateur reportées dans les specs, `backlog/sprints/sprint-<NNN>.md` créé (tickets, exécutants, décisions du cadrage), et commit sur `main` (`sprint <NNN> : cadrage`). Cette validation vaut accord pour : lancer les agents, lancer `agy` sur les tickets `agy` validés, et **fusionner tout ticket dont le verdict est `done` sans réserve**.
 

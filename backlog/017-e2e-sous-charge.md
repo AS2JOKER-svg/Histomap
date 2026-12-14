@@ -1,7 +1,7 @@
 ---
 id: 017
 titre: Tests e2e robustes — port libre choisi au lancement et délais pour machine chargée
-statut: review
+statut: done
 executant: dev-moteur
 complexite: standard
 ux: non
@@ -77,3 +77,15 @@ Dernier moteur : agy-neon | Heure : 14:45 | En cours : terminé
   - critère 4 : `E2E_PORT=4173 npm --prefix front run test:e2e` avec le même serveur → **code 1**, message « Error: http://localhost:4173/Histomap/ is already used, make sure that nothing is running on the port/url… ». Le critère citait « already in use » (formulation de Vite) : Playwright écrit « is already used » ; le sens attendu (échec clair qui nomme 4173) est respecté.
 
 ## Notes du testeur
+### Verdict du 2026-12-14 : VALIDÉ
+- Tests : `npm test` (racine, sans serveur à côté) → code 0, lint 0 erreur, 80 tests unitaires, build, e2e `5 passed (14.4s)`, ≈ 39 s au total (budgets respectés : e2e ≤ 8 parcours, `npm test` ≤ 90 s). `npm run data` non lancé : ticket sans contenu (`npm test` valide déjà le contenu).
+- Critères :
+  - Diff limité à `front/playwright.config.js` + ticket ✅ (`git diff main --stat` : 2 fichiers)
+  - 7 motifs `grep` ✅ (tous trouvés) ; `grep -v "^ *[/*]" … | grep -c 4173` → 0 ✅
+  - Port 4173 occupé (`vite preview --port 4173 --strictPort` lancé à côté, PID 43718/43733) ✅ : `npm test` → code 0, `5 passed (17.9s)` ; `curl` → 200 ; serveur arrêté par PID, port libéré (`lsof` vide)
+  - Port forcé occupé ✅ : `E2E_PORT=4173 npm --prefix front run test:e2e` → code 1, « Error: http://localhost:4173/Histomap/ is already used, make sure that nothing is running on the port/url… » ; l'intention (échec clair qui nomme 4173) est respectée, seule la formulation diffère de « already in use » (message de Playwright et non de Vite) ; `curl` → 200 ensuite (serveur étranger intact)
+  - `npm test` sans serveur à côté ✅ (voir ci-dessus)
+- Diff : conforme. `portLibre()` (port 0 sans hôte, rejet sur erreur), `PORT` via `E2E_PORT` réécrit dans `process.env` pour les workers, délais 60 s / 15 s / 120 s, `retries: 0`, `--strictPort`, `reuseExistingServer: false` conservés, en-tête mis à jour. Aucun test ajouté, supprimé ni affaibli ; aucun `.env`.
+- Relecture factuelle (contenu) : sans objet (ticket non contenu).
+- Remarques non bloquantes : (1) le critère 4 citait « already in use » alors que Playwright écrit « is already used » (à corriger dans la formulation de futurs critères) ; (2) `CLAUDE.md` dit encore « port 4173 libre », à mettre à jour par le chef de projet sur `main` (hors périmètre du ticket).
+- Corrections demandées : aucune.

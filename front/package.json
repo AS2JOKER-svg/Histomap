@@ -15,6 +15,7 @@
     "eclairs": "node scripts/rapport-eclairs.mjs",
     "relier": "node scripts/relier-questions.mjs",
     "questions-cartes": "node scripts/rapport-questions-cartes.mjs",
+    "biais": "npm run content && node scripts/rapport-biais.mjs",
     "simulation": "node scripts/simuler-joueur.mjs",
     "territoires": "node scripts/find-territories.mjs",
     "zone": "node scripts/territoires-zone.mjs",

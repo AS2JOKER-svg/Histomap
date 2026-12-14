@@ -37,6 +37,30 @@ export function reservoirSalle(chapitre, { niveaux = [1], personnes = [] } = {})
   return [...redigees, ...generees]
 }
 
+/**
+ * Tire au plus une question par carte montrée, dans l'ordre de `cartes` (ids de cartes) :
+ * pour chaque carte, parmi les questions de `reservoir` non encore choisies qui portent sur cette carte
+ * et uniquement sur des cartes de `cartes`, privilégie les questions rédigées (`hand-…`) avant les générées.
+ */
+export function questionsSurCartes(reservoir, cartes, alea) {
+  const vues = new Set(cartes)
+  const pris = new Set()
+  const choisies = []
+  for (const c of cartes) {
+    const liees = (reservoir ?? []).filter((q) => {
+      if (pris.has(q.id)) return false
+      const ids = cartesDe(q)
+      return !!ids && ids.includes(c) && ids.every((id) => vues.has(id))
+    })
+    if (!liees.length) continue
+    const redigees = liees.filter((q) => q.id.startsWith('hand-'))
+    const retenue = shuffle(redigees.length ? redigees : liees, alea)[0]
+    pris.add(retenue.id)
+    choisies.push(retenue)
+  }
+  return choisies
+}
+
 /** Part des questions rédigées à la main dans une épreuve (comme avant : 14 sur 20). */
 export const PART_REDIGEE = 0.7
 

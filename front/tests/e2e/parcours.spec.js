@@ -60,7 +60,7 @@ async function passerBienvenue(page) {
   await expect(page.getByRole('link', { name: /^Jouer : / })).toBeVisible()
 }
 
-test('premier lancement : bienvenue, fil rouge, 3 questions, puis la carte du parcours', async ({ page }) => {
+test('premier lancement : bienvenue, fil rouge, 2 cartes, 2 questions, puis la carte du parcours', async ({ page }) => {
   await page.goto('#/bienvenue')
   await page.getByRole('button', { name: 'Commencer', exact: true }).tap()
 
@@ -70,7 +70,12 @@ test('premier lancement : bienvenue, fil rouge, 3 questions, puis la carte du pa
   await expect(premierFil).toHaveAttribute('aria-pressed', 'true')
   await page.getByRole('button', { name: 'Continuer', exact: true }).tap()
 
-  for (const numero of [1, 2, 3]) await repondre(page, numero)
+  await expect(page.getByRole('heading', { name: 'Toumaï' })).toBeVisible()
+  await page.getByRole('button', { name: 'Suivant', exact: true }).tap()
+  await expect(page.getByRole('heading', { name: 'Lucy' })).toBeVisible()
+  await page.getByRole('button', { name: 'À toi de jouer', exact: true }).tap()
+
+  for (const numero of [1, 2]) await repondre(page, numero)
 
   await page.getByRole('button', { name: 'Entrer dans l’Aventure' }).tap()
   await expect(page).toHaveURL(/#\/$/)

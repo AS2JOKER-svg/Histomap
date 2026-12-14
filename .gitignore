@@ -38,3 +38,6 @@ front/reports/
 # Tests de bout en bout (Playwright, ticket 002)
 front/test-results/
 front/playwright-report/
+
+# Orchestrateur de relais (état, quotas et journaux locaux, jamais commités)
+.relais/

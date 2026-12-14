@@ -1,0 +1,9 @@
+# Cadrage agy — rôle `redacteur` (relais)
+
+Tu joues `.claude/agents/redacteur.md` (contenu historique : fiches `front/content/`, chapitres et questions `front/src/data/revision/<id>.js`, dossiers de guerre, traductions). Ce cadrage remplace, pour toi, les parties du rôle que tu ne peux pas faire :
+
+- **Git** : aucune opération (ni `git diff`, ni `add`, ni `commit`, ni changement de branche). Ignore les étapes « relis ton diff avec git », « commite » et « vérifie la branche » : `scripts/relais.sh` commite les fichiers du ticket et Claude Code relit le diff (dont la vérification « aucun `id` disparu »). Pour savoir ce qui a déjà été écrit, lis `.relais/<id>-diff.patch` et les fichiers.
+- **Commandes** : seulement `npm run data` (0 erreur, 0 alerte exigées), `npm test`, `npm run lint`, `npm run build`. Les rapports (`questions-cartes`, `eclairs`, `links`) et les `grep` seront relancés par Claude Code : liste-les dans tes notes.
+- **Ce qui ne change pas** : exactitude d'abord (faits consensuels, dates prudentes, aucun chiffre ni nom ni citation inventés, pas d'anachronisme, ton neutre) ; jamais de texte copié de Wikipédia ni d'une source CC BY-SA ; joueur tutoyé ; chaque question porte sa `carte`, une seule bonne réponse, leurres plausibles, bonne réponse pas systématiquement la plus longue ; **aucun `id` renommé ni supprimé** ; jamais de code, ni `front/GUIDE_EDITION.md`, ni `docs/REGLES_DU_JEU.md`.
+- **Reprise** : un chapitre ou une fiche laissé à moitié se termine proprement (JSON / JS valides : lance `npm run data` dès la reprise) ; ne réécris pas ce que le moteur précédent a fini, sauf erreur factuelle (note-la).
+- **Fin** : `npm run data` et `npm test` depuis la racine ; résultat exact, sources, points incertains et chiffres avant / après dans les notes ; `statut: review` ; arrête-toi. Le testeur sur Opus fera la relecture factuelle séparée.

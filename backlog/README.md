@@ -23,12 +23,13 @@ Un gros ticket se découpe en `101a`, `101b`… (un lot de contenu se découpe p
 id: 001
 titre: ...
 statut: idee | ready | en-cours | review | done
-executant: dev-moteur | dev-front | redacteur | agy | inline
+executant: dev-moteur | dev-front | redacteur | inline   # le rôle ; le moteur est choisi par scripts/relais.sh
+complexite: standard | haute   # cascade du relais : standard → agy Opus, Neon, Claude Sonnet ; haute → agy Opus, Carbon, Claude Opus
 ux: oui | non        # oui si le ticket touche l'interface (testeur UX)
 contenu: oui | non   # oui si le ticket change du contenu historique (testeur sur Opus + relecture factuelle)
 taille: S | M | L
 phase: 0
-fichiers: [liste des fichiers à toucher]
+fichiers: [liste exhaustive des fichiers à toucher]   # le relais ne commite que ceux-là (+ le ticket)
 ---
 ## Contexte
 (références précises ; ligne « À faire après : <ids> » s'il y a une dépendance)
@@ -36,12 +37,18 @@ fichiers: [liste des fichiers à toucher]
 (ce qu'il faut faire, et ce qui est hors périmètre)
 ## Critères d'acceptation
 - [ ] vérifiable par une commande ou une observation précise
+## Journal de relais
+Dernier moteur : - | Heure : - | En cours : étape 1
+- [ ] Étape 1 : <fichier ou fonction>
+- [ ] Étape 2 : <fichier ou fonction>
 ## Notes du développeur
 ## Notes du testeur
 ```
 
 **Taille** : S = quelques minutes, ≤ 3 fichiers ; M = une session de travail, plusieurs fichiers ; L = gros chantier, à découper si possible.
-**Exécutant** : voir la table de `CLAUDE.md`. Pour `inline`, le ticket donne le fichier, la zone et l'instruction à taper. Pour `agy`, le ticket donne le modèle et un modèle de repli.
+**Exécutant** : le rôle (table de `CLAUDE.md`). Le développement passe par `scripts/relais.sh <id>` (moteurs `agy` puis agent Claude Code), sauf `inline` : le ticket donne alors le fichier, la zone et l'instruction à taper. Les anciens tickets `done` gardent `executant: agy`.
+**Complexité** : `standard` (par défaut) ou `haute` (raisonnement, conception, UX délicate).
+**Journal de relais** : une case par étape courte (un fichier ou une fonction, vérifiable seule), cochée dès qu'elle est finie par le moteur qui la fait ; la dernière étape : Notes du développeur, `npm test`, statut `review`. Un moteur qui reprend commence à la première case non cochée.
 
 ## Cycle des statuts
 
@@ -54,8 +61,8 @@ idee ──► ready ──► en-cours ──► review ──► done
 | Statut | Signification | Qui passe au suivant |
 |---|---|---|
 | `idee` | Repéré, pas encore spécifié ni validé | Le chef de projet spécifie ; **l'utilisateur valide** → `ready` |
-| `ready` | Spec complète, critères vérifiables, validé au cadrage du sprint | Le chef de projet crée la branche et lance l'exécutant → `en-cours` |
-| `en-cours` | Travail sur la branche `ticket/<id>` | L'exécutant, quand les tests sont verts → `review` |
+| `ready` | Spec complète, critères vérifiables, Journal de relais découpé, validé au cadrage du sprint | Le chef de projet crée la branche et lance `scripts/relais.sh` → `en-cours` |
+| `en-cours` | Travail sur la branche `ticket/<id>` (commits `wip(<id>): …` du relais) | Le moteur qui finit, quand les tests sont verts → `review` (le chef de projet relit et commite `ticket <id> : <titre>`) |
 | `review` | À tester | Le testeur : `done` ou retour en `ready` avec corrections précises (il relit tous les tickets, S et `agy` compris ; sur Opus pour le contenu) |
 | `done` | Validé | Fusion automatique par le chef de projet si `done` sans réserve (accord donné à la validation du sprint) ; sinon on demande |
 

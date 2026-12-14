@@ -62,13 +62,13 @@ Outils de contenu (dans `front/`) : `npm run coverage`, `links` (réseau), `ecla
 - Toute tâche passe par un ticket dans `backlog/`. **Pas de code ni de contenu sans ticket `ready`.**
 - **Ne jamais lire ni afficher un `.env` ou `.env.*`** (bloqué dans `.claude/settings.json`). Le projet n'a aujourd'hui aucune variable d'environnement.
 - Une branche `ticket/<id>` par ticket, un ticket à la fois dans le dossier de travail (jamais en parallèle) ; le ticket passe en `review` seulement quand `npm test` est vert. Ticket de contenu : `npm run data` à 0 erreur et 0 alerte en plus.
-- Le testeur relit **tous** les tickets, quelle que soit la taille ou l'exécutant (S et `agy` compris). Ticket de contenu (`redacteur`, `agy` sur du contenu, traduction) : le testeur est lancé **sur Opus** (`model: opus`) et fait la relecture factuelle séparée. Le testeur UX passe en plus sur tout ticket qui touche l'interface.
+- Le testeur relit **tous** les tickets, quelle que soit la taille ou l'exécutant (S compris, quel que soit le moteur du relais). Ticket de contenu (rôle `redacteur` quel que soit le moteur du relais, traduction) : le testeur est lancé **sur Opus** (`model: opus`) et fait la relecture factuelle séparée. Le testeur UX passe en plus sur tout ticket qui touche l'interface.
 - **Une seule boucle de correction** : si le testeur renvoie un ticket deux fois, le chef de projet s'arrête et explique à l'utilisateur.
 
 ## Git, commits et fusion
 
 - **Commit à la fin de chaque génération de code ou de contenu**, sur `ticket/<id>` uniquement, **jamais sur `main`**. Message : `ticket NNN : titre`, suivi de la ligne d'attribution du système. Avant de commiter : `git branch --show-current` doit afficher `ticket/<id>`. Jamais `git add -A` : seulement les fichiers du ticket.
-- Sur `main`, le chef de projet ne commite que le pilotage : `backlog/` (statuts, specs, comptes rendus de sprint, budget), `CLAUDE.md`, `GEMINI.md`, `.claude/`, `.agents/`, `docs/` hors `docs/REGLES_DU_JEU.md`.
+- Sur `main`, le chef de projet ne commite que le pilotage : `backlog/` (statuts, specs, comptes rendus de sprint, budget), `CLAUDE.md`, `GEMINI.md`, `.claude/`, `.agents/`, `scripts/` à la racine (outils du relais, pas `front/scripts/`), `.gitignore`, `docs/` hors `docs/REGLES_DU_JEU.md`.
 - **Fusion automatique** (accord donné par l'utilisateur à la validation du sprint) : seulement si le verdict du testeur est `done` **sans réserve** (tous les critères cochés, tests relancés, aucun doute exprimé) et que le testeur UX ne signale rien de bloquant ou majeur causé par le ticket. Procédure : `git merge --no-ff --no-commit ticket/<id>`, `npm test` sur le résultat (après `npm --prefix front ci` si `front/package-lock.json` a changé), commit si vert, `git merge --abort` et arrêt si rouge. Au moindre doute : pas de fusion, on demande.
 - **Jamais de `git push`** sans confirmation explicite de l'utilisateur (un push sur `main` met le site en ligne) ; il vérifie lui-même les branches dans Git.
 
@@ -87,28 +87,45 @@ Outils de contenu (dans `front/`) : `npm run coverage`, `links` (réseau), `ecla
 |---|---|---|
 | Chef de projet du sprint | Opus (conversation principale) | Cadrage et questions, specs, orchestration des agents, vérifications, fusion, comptes rendus. Ne code pas, n'écrit pas de contenu |
 | `chef-de-projet` (agent) | Opus | Assistant du chef de projet : rédige et vérifie les specs dans le code, garde la conversation légère |
-| `dev-moteur` | Opus | Logique pure (`src/lib/`), état et migrations (`src/store/`), scripts de compilation, validateurs et générateurs (`scripts/`), service worker, outillage (lint, tests, build), pipeline de traduction |
-| `dev-front` | Opus | Expert front + UX/UI + design : composants, écrans, styles, cartes et frises interactives, accessibilité |
-| `redacteur` | Opus | Contenu historique : fiches (`content/`), chapitres et questions (`src/data/revision/`), dossiers de guerre, traductions relues. Ne touche jamais au code |
-| `agy` | Gemini 4 `carbon` / `neon` / `hydrogen` (modèle et repli dans le ticket) | Tickets à spec exacte : code testé, nettoyages mécaniques, traductions par lots, questions ou données répétitives, conversions. Jamais pour explorer ni décider |
-| `testeur` | Sonnet (Opus pour un ticket de contenu) | Revue de tous les tickets : relance tout, vérifie chaque critère, verdict ; relecture factuelle séparée des tickets de contenu |
-| `testeur-ux` | Sonnet | Après le testeur, pour les tickets qui touchent l'interface (6 captures) ; audit complet à la demande (12 captures) |
+| `dev-moteur` | Rôle joué par le relais (voir ci-dessous) | Logique pure (`src/lib/`), état et migrations (`src/store/`), scripts de compilation, validateurs et générateurs (`front/scripts/`), service worker, outillage (lint, tests, build), pipeline de traduction |
+| `dev-front` | Rôle joué par le relais | Expert front + UX/UI + design : composants, écrans, styles, cartes et frises interactives, accessibilité |
+| `redacteur` | Rôle joué par le relais | Contenu historique : fiches (`content/`), chapitres et questions (`src/data/revision/`), dossiers de guerre, traductions relues. Ne touche jamais au code |
+| `testeur` | Sonnet (Opus pour un ticket de contenu), sur Claude Code | Revue de tous les tickets : relance tout, vérifie chaque critère, verdict ; relecture factuelle séparée des tickets de contenu |
+| `testeur-ux` | Sonnet, sur Claude Code | Après le testeur, pour les tickets qui touchent l'interface (6 captures) ; audit complet à la demande (12 captures) |
 | `historien` | Opus | À la demande : `front/GUIDE_EDITION.md` (règles éditoriales, ton, sources, types de cartes et de questions côté contenu). Ne valide jamais seul |
 | `game-designer` | Opus | À la demande : `docs/REGLES_DU_JEU.md` (barème, étoiles, rythme, nouveaux modes, équilibre gratuit / Premium / pub). Ne valide jamais seul |
 | `inline` | L'utilisateur | Retouches gratuites à la main : fichier, zone, instruction à taper |
 
-Champ `executant` d'un ticket : `dev-moteur`, `dev-front`, `redacteur`, `agy` (avec le modèle dans le ticket) ou `inline`.
+Champ `executant` d'un ticket = le **rôle** : `dev-moteur`, `dev-front`, `redacteur` (développés par le relais) ou `inline`. Champ `complexite` : `standard` (par défaut) ou `haute` ; il choisit la cascade. L'ancienne valeur `executant: agy` reste dans les tickets `done`, elle n'est plus utilisée.
 
 Modèle le plus puissant (ex. Fable) : uniquement pour une décision d'architecture majeure, **en prévenant l'utilisateur avant**.
 
-Règles `agy` (forfait Antigravity **Pro** depuis le 04/12/2026 : crédits remis à zéro **toutes les 5 h** ; à utiliser largement pour épargner le quota Claude) :
-- Modèles (`agy models`) : **Carbon** (`gemini-4-carbon-high`, le plus gros) pour ce qui demande du raisonnement : code avec tests, questions, traductions ; **Neon** (`gemini-4-neon-high`) pour le travail mécanique à spec exacte (nettoyages, petites modifications listées) ; **Hydrogen** (`gemini-4-hydrogen-medium`) pour les conversions et les données en volume. Repli possible : `claude-opus-5-5-high` / `claude-sonnet-5-5-high` via Antigravity (crédits Antigravity, pas Claude Pro), puis l'agent Claude du ticket.
-- Toute taille (S comprise) si le ticket est peu ambigu, avec une spec exacte et la liste des fichiers. Crédits de la fenêtre de 5 h épuisés : attendre la remise ou passer au repli du ticket.
-- L'utilisateur a autorisé le lancement d'`agy` sans redemander ; la validation du ticket `agy` au cadrage du sprint reste nécessaire.
-- Lancement avec `--settings .agents/agy-settings.json` : il autorise `agy` à lancer les commandes de test, lint, données et build (rien d'autre). Pas de `--dangerously-skip-permissions`. Pas de `timeout` (absent sur macOS) : utiliser `--print-timeout`.
-- **`agy` ne fait aucune opération git.** Le chef de projet crée la branche, relit le diff, relance les tests, commite et passe le ticket en `review`.
-- Contenu produit par `agy` (traduction, questions) : toujours relu par le testeur sur Opus, comme un ticket de contenu.
-- Si `agy` échoue : modèle de repli du ticket, ou ligne à coller dans Antigravity pour l'utilisateur.
+### Développement par relais (`scripts/relais.sh`, depuis le sprint 002)
+
+Le développement d'un ticket passe par `scripts/relais.sh <id>`, qui essaie les moteurs dans l'ordre et passe au suivant quand l'un s'arrête (quota, erreur) :
+
+| `complexite` | Palier 1 | Palier 2 | Palier 3 (réserve) |
+|---|---|---|---|
+| `standard` | `agy-claude` (`claude-opus-5-5-high`) | `agy-neon` (`gemini-4-neon-high`) | agent Claude Code du rôle, sur **Sonnet** |
+| `haute` | `agy-claude` (`claude-opus-5-5-high`) | `agy-carbon` (`gemini-4-carbon-high`) | agent Claude Code du rôle, sur **Opus** |
+
+- Les specs, le cadrage, la relecture du diff, les commits finaux, `testeur` et `testeur-ux` restent sur **Claude Code**.
+- Palier 3 : `relais.sh` ne lance jamais Claude Code lui-même. Il lit `.relais/quota-claude.json` (écrit par la ligne de statut, `scripts/statusline-quota.sh`) : plus de 85 % de la fenêtre de 5 h utilisés → `STOP_QUOTA_CLAUDE_85` (code 11, on s'arrête : **réserve de 15 %** pour piloter et tester) ; relevé absent ou vieux de plus de 30 min → `CONFIRM_QUOTA_CLAUDE` (code 12, on demande à l'utilisateur) ; sinon `FALLBACK_CLAUDE:<sonnet|opus>` (code 10, le chef de projet lance l'agent du rôle avec ce modèle). `FIN:<moteur>` (code 0) : un moteur `agy` a rendu la main.
+- `scripts/relais.sh --status` (moteurs en pause, quota Claude, `agy usage`), `--pause <moteur> [YYYY-MM-DDTHH:MM]`, `--resume <moteur>`, `<id> --dry-run` (simulation), `<id> --force` (ignore pauses et quotas, seulement sur demande de l'utilisateur).
+
+Règles `agy` (forfait Antigravity **Pro** : deux réserves, « Claude and GPT models » et « Gemini Models », chacune avec une limite par **5 h** et une limite **hebdomadaire**, lisibles par `agy usage`) :
+- Lancement uniquement par `relais.sh` : `--mode accept-edits --settings .agents/agy-settings.json --print-timeout 60m` (il autorise `npm test`, `npm run lint|data|build`, rien d'autre). Pas de `--dangerously-skip-permissions`. Pas de `timeout` (absent sur macOS).
+- Avant chaque moteur, `relais.sh` lit `agy usage` et saute un moteur dont la réserve a moins de 20 % (5 h ou semaine). Neon et Carbon partagent la réserve Gemini : un arrêt pour quota de l'un met les deux en pause.
+- L'utilisateur a autorisé le lancement d'`agy` sans redemander ; la validation du ticket au cadrage du sprint reste nécessaire. Hydrogen (`gemini-4-hydrogen-medium`) n'est pas dans la cascade : seulement pour une conversion en volume, sur décision au cadrage.
+- **`agy` ne fait aucune opération git.** Il joue le rôle de `.claude/agents/<executant>.md` avec le cadrage `.agents/prompts/<executant>.md` et la section « Relais » de `GEMINI.md`.
+- Contenu produit par un moteur `agy` (traduction, questions) : toujours relu par le testeur sur Opus, comme tout ticket de contenu.
+
+### Règles de relais
+- **La vérité, c'est le dépôt** : le ticket (et son « Journal de relais » : une case par étape courte, cochée dès qu'elle est finie), le `git diff` depuis le dernier commit `wip`, et `.relais/etat.json`. Jamais la mémoire d'une conversation, ni celle d'un moteur précédent.
+- Quand un moteur s'arrête, `relais.sh` commite les fichiers du ticket (`wip(<id>): relais apres <moteur>`), met le moteur en pause, écrit dans `.relais/journal.log` et passe au suivant. Quand un moteur finit : `wip(<id>): fin <moteur>`. Ces commits `wip` restent sur `ticket/<id>` (pas de réécriture d'historique) ; le chef de projet relit le diff complet, relance les tests et ajoute le commit `ticket <id> : <titre>`.
+- Fichiers modifiés hors du champ `fichiers` du ticket : jamais commités par `relais.sh` (signalés `HORS_PERIMETRE`), examinés par le chef de projet.
+- **Un moteur mis en pause n'est réactivé que sur décision de l'utilisateur** : le chef de projet lui demande dans le compte rendu à quelle heure réactiver (`--pause <moteur> <date>` ou `--resume <moteur>`). Une pause avec date se lève seule à cette date.
+- `.relais/` (état, relevés de quota, sorties d'`agy`) est local et ignoré par git.
 
 ## Agents et commandes
 

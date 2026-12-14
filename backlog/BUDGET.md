@@ -1,9 +1,11 @@
 # Budget des outils
 
 ## Antigravity (`agy`, forfait Pro depuis le 04/12/2026)
-- Crédits remis à zéro **toutes les 5 h** (plus de quota hebdomadaire). L'utilisateur veut qu'on s'en serve largement, en mélangeant crédits Claude et crédits Antigravity.
-- Modèles (règles dans `CLAUDE.md`) : **Carbon** (`gemini-4-carbon-high`, le plus gros : code avec tests, questions, traductions) ; **Neon** (`gemini-4-neon-high` : travail mécanique à spec exacte) ; **Hydrogen** (`gemini-4-hydrogen-medium` : conversions, données en volume). Repli : `claude-opus-5-5-high` / `claude-sonnet-5-5-high` via Antigravity, puis l'agent Claude du ticket.
-- Crédits de la fenêtre épuisés : attendre la remise (5 h) ou passer au repli.
+- **Deux réserves** (`agy usage`) : « Claude and GPT models » et « Gemini Models », chacune avec une limite par **5 h** et une limite **hebdomadaire** (vérifié le 14/12/2026 par `agy usage` ; l'ancienne mention « plus de quota hebdomadaire » était fausse). L'utilisateur veut qu'on s'en serve largement, en mélangeant crédits Claude et crédits Antigravity.
+- Depuis le sprint 002, `agy` est lancé par `scripts/relais.sh` (cascade `agy-claude` → `agy-neon` ou `agy-carbon` → Claude Code), qui lit `agy usage` avant chaque moteur et saute une réserve sous 20 %.
+- 14/12/2026 (cadrage du sprint 002) : réserve Claude/GPT **à 0 % sur la semaine** (remise le 19/12/2026 vers 10 h) : `agy-claude` sauté jusque-là ; Gemini : 74 % sur la semaine, 100 % sur 5 h.
+- Modèles (cascade et règles dans `CLAUDE.md`) : **Carbon** (`gemini-4-carbon-high`, le plus gros : code avec tests, questions, traductions) ; **Neon** (`gemini-4-neon-high` : travail mécanique à spec exacte) ; **Hydrogen** (`gemini-4-hydrogen-medium` : conversions, données en volume). Repli : `claude-opus-5-5-high` / `claude-sonnet-5-5-high` via Antigravity, puis l'agent Claude du ticket.
+- Réserve épuisée : le relais passe au moteur suivant et met le moteur en pause ; l'utilisateur dit quand le réactiver.
 - Historique : plan Starter (≈ 20 grosses requêtes par semaine) jusqu'au 04/12/2026, jamais utilisé.
 - L'utilisateur a autorisé le lancement d'`agy` sans redemander (la validation du ticket au cadrage reste nécessaire).
 
@@ -11,6 +13,7 @@
 - Abonnement **Claude Pro** : limites par fenêtre de 5 h et par semaine, renouvelées chaque semaine.
 - 01/12/2026 (mise en place) : 75 % de marge sur la semaine.
 - 04/12/2026 (cadrage du sprint 001) : 100 % de marge sur la semaine ; limite de la fenêtre de 5 h atteinte vers 15 h pendant le ticket 106 (reprise à 16 h).
+- 14/12/2026 (cadrage du sprint 002) : 100 % de marge sur la fenêtre de 5 h, 92 % sur la semaine. Depuis ce sprint, la ligne de statut (`scripts/statusline-quota.sh`) relève le quota dans `.relais/quota-claude.json` ; le relais ne bascule pas sur Claude Code au-delà de 85 % de la fenêtre de 5 h (réserve de 15 %).
 - Règle : qualité avant économie ; Opus pour le chef de projet, les développeurs, le rédacteur et la relecture du contenu ; Sonnet pour la revue du code et l'UX ; haiku jamais pour du code ni du contenu. Au-delà de 80 % de la semaine consommés, le chef de projet le signale et propose de reporter les tickets lourds.
 
 ## Journal de calibrage (une ligne par ticket `agy`)

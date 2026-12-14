@@ -1,0 +1,22 @@
+{
+  "model": "opus",
+  "statusLine": {
+    "type": "command",
+    "command": "scripts/statusline-quota.sh"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(scripts/relais.sh *)",
+      "Bash(agy usage)",
+      "Bash(~/.local/bin/agy usage)"
+    ],
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Edit(**/.env)",
+      "Edit(**/.env.*)",
+      "Write(**/.env)",
+      "Write(**/.env.*)"
+    ]
+  }
+}

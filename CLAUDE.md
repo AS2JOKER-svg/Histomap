@@ -26,14 +26,14 @@ npm run dev                          # compile le contenu puis lance le serveur 
 npm run data                         # compile le contenu + valide (À LANCER APRÈS TOUTE MODIF DE CONTENU : 0 erreur, 0 alerte)
 npm run build                        # compile, valide, construit front/dist/ (+ service worker)
 npm run preview                      # sert le build (tester le hors-ligne ici)
-npm test                             # LA vérification : lint + contenu + validateurs + 80 tests unitaires + build + 5 tests e2e, chaque étape une seule fois (≈ 40 s, port libre choisi au lancement depuis le ticket 017, réseau requis pour les polices)
+npm test                             # LA vérification : lint + contenu + validateurs + 84 tests unitaires + build + 5 tests e2e, chaque étape une seule fois (≈ 40 s, port libre choisi au lancement depuis le ticket 017)
 npm run lint                         # ESLint seul (0 erreur exigée)
-npm --prefix front run test:unit     # tests unitaires de l'Aventure seuls (80 aujourd’hui)
+npm --prefix front run test:unit     # tests unitaires de l'Aventure seuls (84 aujourd’hui)
 npm run test:cible [-- --dry-run]    # pendant le travail : vérifications choisies d'après les fichiers modifiés par rapport à main (dans le doute : npm test) ; jamais à la place du npm test de la revue, de la fusion ni de la CI
 npm --prefix front run test:e2e      # build + Playwright (Chrome du Mac ; PW_CHROMIUM=1 pour le Chromium de Playwright)
 ```
 
-Outils de contenu (dans `front/`) : `npm run coverage`, `links` (réseau), `eclairs`, `relier`, `questions-cartes [-- <civ>]`, `simulation`, `territoires -- <mot>`, `zone -- <année> <o> <s> <e> <n>` (détail dans `front/GUIDE_EDITION.md`).
+Outils de contenu (dans `front/`) : `npm run coverage`, `links` (réseau), `eclairs`, `relier`, `questions-cartes [-- <civ>]`, `biais [-- <civ>]` (biais des questions rédigées → `front/reports/biais-questions.md`, ticket 107), `simulation`, `territoires -- <mot>`, `zone -- <année> <o> <s> <e> <n>` (détail dans `front/GUIDE_EDITION.md`).
 
 `npm test` (depuis la racine ou `front/`) est la vérification de référence de tout ticket (sprint 000). Ne jamais inventer un résultat de test : s'il n'a pas tourné, le dire.
 

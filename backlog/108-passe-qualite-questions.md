@@ -10,6 +10,7 @@ phase: 1
 fichiers: [front/src/data/revision/<chapitres de l'époque du sous-ticket>.js]
 ---
 ## Contexte
+Outil disponible depuis le sprint 002 : `npm run biais` (ticket 107) — totaux et questions signalées salle par salle (`front/reports/biais-questions.md`, ou `npm run biais -- <civ>`). Remarques du testeur du 107 : `nettementPlusLongue` signale aussi des écarts normaux (nom propre long) ; `reponseDansEnonce` a des faux positifs de nom propre (`kongo:capitale`, `maurya:fondateur`) ; le test garde-fou « 27 `reponseDansEnonce` » de `test-aventure.mjs` sera à mettre à jour par cette passe.
 Corriger ce que signale le rapport du ticket 107 (`front/reports/biais-questions.md`). À faire après : 107, et la règle « qualité des questions » écrite par l'historien dans `front/GUIDE_EDITION.md` (leurres plausibles, longueur équilibrée, vrai / faux équilibrés, pas d'indice dans l'énoncé, pas d'érudition gratuite). Découpage : 108a Préhistoire (10 salles), 108b Antiquité (50), 108c Moyen Âge (74), 108d Temps modernes (35), 108e Contemporain (45) ; un sous-ticket par sprint au plus. Candidat `agy` (`gemini-4-carbon-high`, repli : redacteur) pour 108c, à décider au cadrage selon le quota.
 
 ## Spec

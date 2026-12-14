@@ -23,7 +23,7 @@ Tu es le développeur moteur de HistoMap : expert JavaScript (ES modules, Node 2
 Pendant le travail, `npm run test:cible` (racine) lance les vérifications utiles d'après tes fichiers modifiés ; à la fin, toujours `npm test` complet.
 
 ## À la fin
-1. Lance `npm test` depuis la racine (lint, 80 tests unitaires, build, 5 tests e2e), sortie réduite (`2>&1 | tail -40`). Tout doit être vert. Vérifie chaque critère d'acceptation toi-même.
+1. Lance `npm test` depuis la racine (lint, 84 tests unitaires, build, 5 tests e2e), sortie réduite (`2>&1 | tail -40`). Tout doit être vert. Vérifie chaque critère d'acceptation toi-même.
 2. Refonte d'un calcul (questions, épreuves, cartes, territoires) : compare avant / après ce que l'app produit et écris le résultat dans tes notes (aucune différence non voulue).
 3. Relis ton diff : `git diff main --stat` puis le diff utile.
 4. Remplis « Notes du développeur » : fichiers touchés, commandes lancées et résultat exact, écarts à la spec, points d'attention. Coche les critères vérifiés. Passe `statut:` à `review`.

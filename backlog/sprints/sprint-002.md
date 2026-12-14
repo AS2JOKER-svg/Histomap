@@ -16,7 +16,7 @@ Demandée par l'utilisateur (fichier « PROMPT-MIGRATION-RELAIS.md », sans réi
 | 1 | 019 | Relancer le déploiement sans commit (`workflow_dispatch`) | dev-moteur | standard | S | non | non | done (e510a6d) |
 | 2 | 020 | Tests ciblés : `npm test` sans doublon, `npm run test:cible` | dev-moteur | haute | M | non | non | done (10d93d6) |
 | 3 | 017 | Tests e2e robustes (port libre, délais sous charge) | dev-moteur | standard | S | non | non | done (edf4f97) |
-| 4 | 107 | Rapport des biais des questions (`npm run biais`) | dev-moteur | haute | M | non | non | ready |
+| 4 | 107 | Rapport des biais des questions (`npm run biais`) | dev-moteur | haute | M | non | non | done (115af0c) |
 | 5 | 102 | Bienvenue : 2 cartes de la 1re salle, puis 2 questions sur ces cartes | dev-front | haute | M | oui | non | ready |
 
 107 et 102 touchent tous deux `front/scripts/test-aventure.mjs` (endroits différents) : fusion l'un après l'autre.
@@ -54,3 +54,9 @@ Demandée par l'utilisateur (fichier « PROMPT-MIGRATION-RELAIS.md », sans réi
 - Vérifié par le chef de projet puis par le testeur : avec un `vite preview` étranger sur 4173, `npm test` **vert** (80 tests, e2e 5/5) et le serveur étranger intact (`curl` → 200) ; `E2E_PORT=4173` sur port occupé → échec clair en code 1 (Playwright écrit « is already used », le critère disait « already in use » : intention respectée).
 - Testeur : `done` sans réserve. Fusion identique à la branche testée (règle 3) : `npm test` non relancé. Fusion : edf4f97.
 - Pilotage : « port 4173 libre » retiré de `CLAUDE.md` et de l'agent `testeur`. À retenir pour les critères futurs : formulation de Playwright « is already used ».
+
+### 107 — Rapport des biais des questions (relais : agy-carbon)
+- `agy-claude` sauté ; **`agy-carbon` conforme du premier coup** (journal 8/8) : `front/scripts/lib/biais.mjs` (module pur, listes de l'historien validées au cadrage), `front/scripts/rapport-biais.mjs`, scripts `biais` ; tests 80 → **84**.
+- Vérifié par le chef de projet : totaux **identiques à la spec** (1 436 / 513 / 372 sur 535 / 27 / 47 = 11 + 14 + 3 + 19 / 55) ; 198 salles avec au moins une question signalée ; mode salle sans écriture ; salle inconnue → code 1 ; `npm test` vert ; tests unitaires ≈ 6 à 11 s (budget 15 s).
+- Testeur : `done` sans réserve ; ≈ 35 lignes du rapport relues, signaux justes ; faux positifs = ceux annoncés par la spec + noms propres (`kongo:capitale`, `maurya:fondateur`). Fusion identique à la branche testée (règle 3). Fusion : 115af0c.
+- Suites : remarques reportées dans le ticket 108 ; idée **023** créée (alertes du validateur après la passe 108) ; `npm run biais` cité dans `CLAUDE.md` ; compteurs passés à 84 tests ; mention périmée « réseau requis pour les polices » retirée de `CLAUDE.md` (polices hébergées depuis le 006).

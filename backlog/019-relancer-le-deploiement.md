@@ -1,7 +1,7 @@
 ---
 id: 019
 titre: Pouvoir relancer le déploiement sans pousser de commit (`workflow_dispatch`)
-statut: review
+statut: done
 executant: dev-moteur
 complexite: standard
 ux: non
@@ -61,3 +61,10 @@ Dernier moteur : agy-neon | Heure : 14:18 | En cours : étape 3 (terminée)
 - **Écarts / points d'attention** : aucun écart à la spec. La vérification réelle du bouton « Run workflow » dans GitHub Actions se fera hors ticket, lors du prochain push sur `main` confirmé par l'utilisateur.
 
 ## Notes du testeur
+
+### Verdict du 2026-12-14 : VALIDÉ
+- Tests : `npm test` (racine, relancé deux fois) → code 0 : eslint 0 erreur (21 avertissements préexistants), 76 tests unitaires réussis, build OK, e2e 5 passed. `npx --yes @action-validator/cli@0.6.0 .github/workflows/deploy.yml; echo $?` → aucune sortie, `0`.
+- Critères : `git diff main --stat` limité à `deploy.yml` (+1) et au ticket ✅ ; diff de `deploy.yml` = une seule ligne `+  workflow_dispatch:` (2 espaces, même niveau que `push:`, après `branches: [main]`), aucune ligne retirée ✅ ; validateur code 0 ✅ ; `npm test` vert ✅.
+- Diff : conforme (aucun `.env`, aucun test touché, aucun autre fichier). `git status` propre après les tests.
+- Relecture factuelle (contenu) : sans objet (ticket non contenu).
+- Réserve non bloquante : le bouton « Run workflow » ne peut être vérifié que sur GitHub après le prochain push confirmé de `main` (prévu par la spec, hors ticket).

@@ -32,10 +32,10 @@ Tout se passe dans `front/playwright.config.js` :
 - Hors périmètre : `retries` ; le nombre de workers ; les délais écrits dans `front/tests/e2e/parcours.spec.js` (l. 50-51, `toPass({ timeout: 10_000 })`) et tout le fichier de tests ; `front/package.json` ; `.github/workflows/deploy.yml` ; la doc de `CLAUDE.md` (« port 4173 libre », mise à jour par le chef de projet sur `main`).
 
 ## Critères d'acceptation
-- [ ] `git diff main --stat` → seulement `front/playwright.config.js` et ce ticket.
-- [ ] `grep -nE "retries: 0|timeout: 60_000|expect: \{ timeout: 15_000 \}|timeout: 120_000|--strictPort|reuseExistingServer: false|E2E_PORT" front/playwright.config.js` → chacun de ces 7 motifs trouvé au moins une fois ; plus aucun 4173 dans le code hors commentaires : `grep -v "^ *[/*]" front/playwright.config.js | grep -c 4173` → `0`.
-- [ ] Port 4173 occupé : après `npm --prefix front run build`, lancer `cd front && npx vite preview --port 4173 --strictPort &` (garder son PID), puis `npm test` depuis la racine → **vert** (5 tests e2e passés) ; pendant ce temps `curl -s -o /dev/null -w "%{http_code}" http://localhost:4173/Histomap/` → `200` (le serveur étranger n'a pas été touché) ; puis arrêter ce serveur (`kill <PID>`). Sortie résumée dans les notes.
-- [ ] Port forcé et occupé : avec le même serveur sur 4173, `E2E_PORT=4173 npm --prefix front run test:e2e` → échec dont la sortie contient `4173` et `already in use` (puis arrêter le serveur).
+- [x] `git diff main --stat` → seulement `front/playwright.config.js` et ce ticket.
+- [x] `grep -nE "retries: 0|timeout: 60_000|expect: \{ timeout: 15_000 \}|timeout: 120_000|--strictPort|reuseExistingServer: false|E2E_PORT" front/playwright.config.js` → chacun de ces 7 motifs trouvé au moins une fois ; plus aucun 4173 dans le code hors commentaires : `grep -v "^ *[/*]" front/playwright.config.js | grep -c 4173` → `0`.
+- [x] Port 4173 occupé : après `npm --prefix front run build`, lancer `cd front && npx vite preview --port 4173 --strictPort &` (garder son PID), puis `npm test` depuis la racine → **vert** (5 tests e2e passés) ; pendant ce temps `curl -s -o /dev/null -w "%{http_code}" http://localhost:4173/Histomap/` → `200` (le serveur étranger n'a pas été touché) ; puis arrêter ce serveur (`kill <PID>`). Sortie résumée dans les notes.
+- [x] Port forcé et occupé : avec le même serveur sur 4173, `E2E_PORT=4173 npm --prefix front run test:e2e` → échec dont la sortie contient `4173` et `already in use` (puis arrêter le serveur).
 - [x] `npm test` (depuis la racine, sans serveur lancé à côté) → vert.
 
 ## Journal de relais
@@ -69,5 +69,11 @@ Dernier moteur : agy-neon | Heure : 14:45 | En cours : terminé
   - Critère 3 : lancer `npx vite preview --port 4173 --strictPort` en parallèle, lancer `npm test` (vert) et `curl` sur `http://localhost:4173/Histomap/` (`200`), puis arrêter ce serveur.
   - Critère 4 : avec le serveur sur 4173 actif, lancer `E2E_PORT=4173 npm --prefix front run test:e2e` et vérifier l'échec contenant `4173` et `already in use`.
 - **Écarts / points d'attention** : aucun écart à la spec.
+
+- **Vérifications relancées par Claude Code (chef de projet, 14/12/2026)** :
+  - diff relu : `portLibre()` (`node:net`, port 0), `PORT = Number(process.env.E2E_PORT) || await portLibre()` puis `process.env.E2E_PORT` pour les workers ; délais 60 s / 15 s / 120 s ; `retries: 0`, `--strictPort`, `reuseExistingServer: false` gardés ; `git diff main --stat` → `front/playwright.config.js` et le ticket seulement.
+  - critère 2 : les 7 motifs trouvés ; `4173` hors commentaires → `0`.
+  - critère 3 : `vite preview --port 4173 --strictPort` lancé à côté (PID 42434, prêt), puis `npm test` (racine) → **code 0** (80 tests, e2e `5 passed (11.6s)`) ; `curl` sur `http://localhost:4173/Histomap/` → `200` (serveur étranger intact) ; serveur arrêté, port 4173 libéré.
+  - critère 4 : `E2E_PORT=4173 npm --prefix front run test:e2e` avec le même serveur → **code 1**, message « Error: http://localhost:4173/Histomap/ is already used, make sure that nothing is running on the port/url… ». Le critère citait « already in use » (formulation de Vite) : Playwright écrit « is already used » ; le sens attendu (échec clair qui nomme 4173) est respecté.
 
 ## Notes du testeur

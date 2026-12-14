@@ -1,7 +1,7 @@
 ---
 id: 020
 titre: Tests ciblés — `npm test` sans doublon et `npm run test:cible` selon les fichiers modifiés
-statut: review
+statut: done
 executant: dev-moteur
 complexite: haute
 ux: non
@@ -105,3 +105,11 @@ Dernier moteur : agy-carbon | Heure : 14:38 | En cours : terminé (6/6)
   - Remarque : niveau `unit` + `contenu` → `test:unit` puis `data` : le contenu y est compilé deux fois (`pretest:unit`, puis `data`) ; sans gravité (cas rare, quelques secondes).
 
 ## Notes du testeur
+
+### Verdict du 2026-12-14 : VALIDÉ
+- Tests : `npm test` (racine, branche ticket/020) → code 0 en ≈ 41 s : lint 0 erreur (21 avertissements préexistants), contenu compilé une fois, `✅ Contenu valide` ×1, `✅ Chapitres rédigés valides` ×1, `✅ Aventure : 80 tests réussis` ×1, build 8,19 s, e2e `5 passed`. Clone neuf refait par le testeur (`git clone -b ticket/020`, `npm --prefix front ci` → 0, `npm test` → 0, 1 seule ligne « ✅ Aventure », e2e 5 passed).
+- Critères : `npm test` vert, un seul « ✅ Aventure » et un seul « ✅ Contenu valide » ✅ (grep -c → 1 et 1) ; clone neuf ✅ ; tests unitaires 76 → 80 verts ✅ ; `test:cible -- --dry-run` sur la branche → niveau `complet`, 3 raisons, « aucune commande lancée », code 0 ✅ ; « rien à vérifier » code 0 (`--base HEAD`, aucune modif ; `test:cible` n'existe pas encore sur `main`, à refaire sur `main` après fusion) et `backlog/README.md` modifié → niveau `aucun`, code 0 (fichier restauré) ✅ ; cas réel sans `--dry-run` : `front/src/lib/xp.js` modifié → lint puis `test:unit` lancés, 80 tests verts, code 0 ; même fichier avec erreur de syntaxe → code 1 (arrêt au premier échec) ✅ ; option inconnue → code 1 ✅ ; `grep -c "child_process\|node:fs"` sur `lib/test-cible.mjs` → 0 ✅ ; lint 0 erreur ✅.
+- Diff : conforme (6 fichiers, tous dans la liste `fichiers` + le ticket ; aucun `.env`, aucun test supprimé/affaibli/skip : seule la ligne finale de `test-aventure.mjs` change, pour mentionner « tests ciblés ») ; `test:unit` et `pretest:unit` conservés ; règles de `lib/test-cible.mjs` conformes au tableau de la spec ; `front/GUIDE_EDITION.md` (md hors racine) → `complet` par prudence, cohérent avec « dans le doute, le plus complet ».
+- Tests ajoutés (règles « Tests : sûrs sans tout relancer ») : 4 tests, tous les cas du § 3 plus l'ordre de force, l'union sans doublon, le filtrage git et les options CLI ; chacun protège une règle écrite de la spec, aucun doublon avec un test existant, parcours par liste de fichiers plutôt qu'un test par cas. Budgets : `npm test` ≈ 41 s (≤ 90 s), tests unitaires de l'ordre de la seconde (≤ 15 s), e2e 5 parcours (≤ 8) : respectés.
+- Relecture factuelle (contenu) : sans objet (ticket non contenu).
+- Remarques non bloquantes : (1) niveau `unit+contenu` → `test:unit` (via `pretest:unit`) puis `data` : le contenu est compilé deux fois, quelques secondes, déjà noté par le chef de projet ; (2) `test:cible` ne vérifie pas que `--base` existe avant de lancer git : l'erreur git est affichée proprement (code 1), sans gravité.

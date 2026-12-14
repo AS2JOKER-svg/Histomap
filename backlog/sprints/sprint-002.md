@@ -1,0 +1,33 @@
+# Sprint 002 — Orchestrateur de relais, fiabilité des tests, premiers outils de qualité (phases 0 et 1)
+
+Ouvert le 14/12/2026. Chef de projet : conversation principale (Opus).
+
+## Méthode : migration vers le relais multi-moteurs (avant les tickets)
+Demandée par l'utilisateur (fichier « PROMPT-MIGRATION-RELAIS.md », sans réinitialisation), plan validé point par point. Commit unique sur `main` : **2ab2cd2** `process : migration vers orchestrateur relais v2`.
+- Créés : `scripts/relais.sh` (cascade `agy-claude` `claude-opus-5-5-high` → `agy-neon` `gemini-4-neon-high` | `agy-carbon` `gemini-4-carbon-high` → agent Claude Code Sonnet | Opus ; pauses par moteur dans `.relais/etat.json` ; commits `wip(<id>)` limités aux fichiers du ticket ; codes 0 / 10 / 11 / 12), `scripts/statusline-quota.sh` (relève `rate_limits.five_hour` dans `.relais/quota-claude.json`), `.agents/prompts/{dev-moteur,dev-front,redacteur}.md`, `.claude/settings.json` (absent jusque-là alors que `CLAUDE.md` le citait : modèle `opus`, blocage des `.env`, ligne de statut, autorisations du relais).
+- Modifiés : `CLAUDE.md` (rôles, développement par relais, règles `agy`, règles de relais, pilotage étendu à `scripts/` racine et `.gitignore`), `GEMINI.md` (bloc « Relais » validé), `.claude/commands/ticket.md` et `sprint.md`, agents `chef-de-projet` et `testeur`, `backlog/README.md` (`complexite`, « Journal de relais »), `backlog/BUDGET.md`, `.gitignore` (`.relais/`).
+- Ajouts validés en plus du fichier : `relais.sh` lit `agy usage` avant chaque moteur et saute une réserve sous 20 % ; Neon et Carbon partagent la réserve Gemini (un arrêt pour quota met les deux en pause) ; diff passé à `agy` par `.relais/<id>-diff.patch`.
+- Vérifié : `--status`, `--dry-run`, erreurs d'usage ; chemins réels sur un clone jetable avec un faux `agy` (arrêt pour quota → commit `wip` + pause + moteur suivant ; fin → commit `wip` ; fichier hors ticket signalé et non commité ; palier Claude → codes 12 / 11 / 10). Aucun fichier de `front/`, `docs/`, `.github/` ni compte rendu existant touché.
+- Découvertes de l'audit : `agy usage` montre une **limite hebdomadaire** par réserve (`BUDGET.md` corrigé) ; réserve Claude/GPT d'Antigravity **à 0 % jusqu'au 19/12/2026** (`agy-claude` sauté d'ici là) ; la ligne de statut ne s'active qu'après rechargement de Claude Code, et l'extension Cursor ne la lance peut-être pas (dans ce cas, `CONFIRM_QUOTA_CLAUDE` à chaque passage au palier 3).
+
+## Tickets
+| ordre | id | titre | rôle | complexite | taille | UX | testeur Opus | statut |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 019 | Relancer le déploiement sans commit (`workflow_dispatch`) | dev-moteur | standard | S | non | non | ready |
+| 2 | 017 | Tests e2e robustes (port libre, délais sous charge) | dev-moteur | standard | S | non | non | ready |
+| 3 | 107 | Rapport des biais des questions (`npm run biais`) | dev-moteur | haute | M | non | non | ready |
+| 4 | 102 | Bienvenue : 2 cartes de la 1re salle, puis 2 questions sur ces cartes | dev-front | haute | M | oui | non | ready |
+
+107 et 102 touchent tous deux `front/scripts/test-aventure.mjs` (endroits différents) : fusion l'un après l'autre.
+
+## Décisions du cadrage
+- **Budget** : Claude Pro à 100 % de marge sur la fenêtre de 5 h, 92 % sur la semaine. Antigravity : Gemini 74 % (semaine) / 100 % (5 h) ; Claude/GPT 0 % (semaine, remise le 19/12).
+- Palier 3 d'un ticket `standard` sur **Sonnet** (dernier recours seulement), `haute` sur Opus.
+- `.claude/settings.json` : blocage des `.env` et `"model": "opus"` ajoutés.
+- Scripts du relais écrits par le chef de projet comme du pilotage (commit unique sur `main`).
+- 107 : listes de l'historien **validées** (leurres « vide », « restrictif », « fantaisie », « anachronique » ; motifs « pourquoi » ; `signauxBiais(q, { fin })`). Seuils du 108 à trancher plus tard.
+- 102 : **option A** (cartes `toumai` et `lucy` de `hominides-est`, puis 2 questions sur ces cartes ; +50 XP, rang, « Passer », fil rouge inchangés). Une petite fonction pure `questionsSurCartes` dans `front/src/lib/epreuve.js`, testée.
+- 017 : **pas de `retries`** (masquerait de vrais problèmes) ; port libre choisi au lancement, délais 60 s / 15 s / 120 s.
+- Tests : l'utilisateur veut tester juste ce qu'il faut sans perdre en sûreté. Propositions faites (doublon `content` + tests unitaires lancés deux fois dans `npm test` ; `npm run test:cible` selon les fichiers modifiés ; fusion non relancée quand l'arbre fusionné est identique à l'arbre testé ; découpage `node --test` ; hygiène et budgets de la suite) : ticket 020 proposé, **en attente de la réponse de l'utilisateur**.
+
+## Comptes rendus des tickets

@@ -1,29 +1,70 @@
 ---
 id: 102
-titre: Bienvenue — ne plus poser de questions avant d'avoir montré une carte
-statut: idee
+titre: Bienvenue — deux cartes de la 1re salle avant deux questions sur ces cartes
+statut: ready
 executant: dev-front
+complexite: haute
 ux: oui
 contenu: non
 taille: M
 phase: 1
-fichiers: [front/src/pages/BienvenuePage.jsx]
+fichiers: [front/src/pages/BienvenuePage.jsx, front/src/lib/epreuve.js, front/scripts/test-aventure.mjs, front/tests/e2e/parcours.spec.js, front/src/App.jsx]
 ---
 ## Contexte
-Au premier lancement, `front/src/pages/BienvenuePage.jsx:121-173` pose 3 questions sur la 1re salle (« Dans quel pays se trouvent les gorges d'Olduvai ? ») avant toute carte : le premier ressenti est un échec (« Pas tout à fait… »), et c'est la seule exception à la règle « question seulement sur une carte vue » (`CLAUDE.md`, principe 3). Voir `docs/ETAT_DES_LIEUX.md` §5.5.
+Au premier lancement, la bienvenue pose 3 questions sur la 1re salle (« Dans quel pays se trouvent les gorges d'Olduvai ? ») avant toute carte : le premier ressenti est un échec (« Pas tout à fait… »), et c'est la seule exception à la règle « question seulement sur une carte vue » (`CLAUDE.md`, principe 3 ; `docs/ETAT_DES_LIEUX.md` §5.5). **Option A validée par l'utilisateur au cadrage du sprint 002 (14/12/2026)** : 2 cartes de la 1re salle en lecture, puis 2 questions sur ces cartes.
+
+Vérifié le 14/12/2026 (commit e299141) :
+- `front/src/pages/BienvenuePage.jsx` (200 lignes) : l. 22 `PREMIERE_SALLE = P.mondes[0].tronc[0]` = `hominides-est` ; l. 31 étapes `0 bienvenue · 1 fil rouge · 2 questions · 3 récompense` ; l. 48-51 `passer()` → `terminer({ filRouge: fil, recompense: false })` ; l. 52-58 `finir(nbJustes)` → `terminer({ filRouge: fil, recompense: !dejaFait })` (la récompense n'est donnée qu'une fois : `dejaFait` l. 28 + jalon `onboarding` de `finOnboarding`, `front/src/lib/progression.js:303-311`, +50 XP = `BAREME.onboarding`, `front/src/lib/xp.js:41`) ; l. 63-66 indicateur « Étape n sur 4 » et « Passer » si `etape < 3` ; l. 110 `<Questions onFin={finir} />` ; l. 120-150 `Questions` (charge `useChapter` + `useCiv` de la 1re salle, `full = { ...ref, civ: fiche.civ, hand: chapitre.chapter }`, message d'erreur « Les questions n’ont pas pu être chargées… ») ; l. 152-178 `Serie` (3 questions tirées de `questionPool(refCiv, { niveaux: [1] })`, rédigées d'abord, `rng('bienvenue')`, **sans filtre sur les cartes montrées**) ; l. 180-200 `Recompense` (« `${justes}/3` » l. 187, « sur 3 » l. 192 : valeurs écrites en dur).
+- Chapitre `front/src/data/revision/hominides-est.js` : cartes de niveau 1 `toumai` (l. 17, `type: 'person'`, « Toumaï ») et `lucy` (l. 27, `type: 'person'`, « Lucy »). Questions rédigées sur ces cartes (champ `carte`) : `toumai-pays` (l. 166) ; `lucy-pays`, `lucy-annee`, `lucy-age`, `lucy-espece` (l. 162-165). `reservoirSalle(chapitre, { niveaux: [1] })` les rend sous les ids `hand-toumai-pays`, `hand-lucy-…`, plus les générées `carte-toumai-qui` et `carte-lucy-qui`. **Le contenu nécessaire existe : rien à rédiger.**
+- `front/src/lib/epreuve.js` (145 lignes, module pur) : `reservoirSalle` l. 31-38 ; `cartesDe(q)` vient de `front/src/lib/questionsCartes.js:39` (tableau d'ids, ou `null`) ; `rng`, `shuffle` (non mutant) de `front/src/lib/random.js`. `front/src/lib/quiz.js` : `questionPool(ref, { niveaux })` = `reservoirSalle` + leurres de personnes, liens retirés.
+- Affichage d'une carte : `front/src/components/revision/RevisionCard.jsx` (318 lignes), `export default function RevisionCard({ card, civ, epoch, round, deck })` (l. 10) ; `PersonCard` l. 224-240 (utilise `civ.color`). Le paquet `CardDeck` (glisser, « À revoir » / « Compris », écrit la progression des cartes) **n'est pas** à réutiliser ici.
+- Test e2e qui couvre la bienvenue : `front/tests/e2e/parcours.spec.js:63-78`, test 1 « premier lancement : bienvenue, fil rouge, 3 questions… » (`Commencer` → 1er fil → `Continuer` → `for (const numero of [1, 2, 3]) await repondre(page, numero)` l. 73 → `Entrer dans l’Aventure`). `repondre()` (l. 34-53) cherche le groupe « Question N » (`QuestionView.jsx:70`) et le bouton `Question suivante|Voir mon résultat`. `passerBienvenue()` (l. 56-61) utilise « Passer » à l'étape 0 : inchangé.
+- `front/src/App.jsx:38` (commentaire des routes) : « /bienvenue  Premier lancement : fil rouge, 3 questions, première récompense ».
+- Tests unitaires : `front/scripts/test-aventure.mjs` (1 194 lignes, lecture par plages) ; section « Épreuve : questions sur les cartes vues (lib/epreuve.js) » l. 434-535 (import l. 32 depuis `../src/lib/epreuve.js`, `HANDWRITTEN` importé l. 40, `rng` l. 33, `cartesDe` l. 36).
 
 ## Spec
-**Choix à trancher au cadrage** (proposition du chef de projet : A) :
-- **A.** Étape « questions » remplacée par **2 cartes** de la 1re salle (Toumaï, Lucy) en lecture, puis **2 questions** dont la carte vient d'être lue (champ `carte`) ; +50 XP inchangés.
-- **B.** Étape « questions » supprimée : bienvenue → fil rouge → récompense, et le joueur arrive directement sur « Jouer ».
-Dans les deux cas : la récompense (+50 XP, rang « Curieux ») et « Passer » restent ; le fil rouge reste choisi ici (ou « Choisir plus tard »).
-- Hors périmètre : le texte de la présentation, le choix du fil.
+1. **`front/src/lib/epreuve.js`** : nouvelle fonction pure exportée, commentée (après `reservoirSalle`) :
+   `export function questionsSurCartes(reservoir, cartes, alea)` → au plus une question par carte, dans l'ordre de `cartes` (ids des cartes montrées) :
+   - pour chaque id `c` de `cartes` : candidates = questions de `reservoir` dont `cartesDe(q)` contient `c` **et** dont toutes les cartes sont dans `cartes`, pas encore choisies ;
+   - parmi elles, les rédigées (`q.id.startsWith('hand-')`) si au moins une existe, sinon les générées ; on prend la première de `shuffle(candidates, alea)` ; aucune candidate → rien pour cette carte ;
+   - rend le tableau des questions choisies (vide si aucune).
+2. **`front/scripts/test-aventure.mjs`** : ajouter `questionsSurCartes` à l'import de la l. 32 ; tests à la fin de la section « Épreuve » (juste avant `// ── Défis entre amis`, l. 536), sur `reservoirSalle(HANDWRITTEN['hominides-est'], { niveaux: [1] })` :
+   - `questionsSurCartes(pool, ['toumai', 'lucy'], rng('bienvenue'))` → 2 questions ; la 1re a l'id `hand-toumai-pays` ; la 2e un id qui commence par `hand-lucy-` ; chaque question a toutes ses cartes (`cartesDe`) dans `['toumai', 'lucy']` ;
+   - même appel avec un nouveau `rng('bienvenue')` → mêmes ids (reproductible) ;
+   - sans `hand-toumai-pays` dans le réservoir → la 1re question est `carte-toumai-qui` (repli sur une générée) ;
+   - `['carte-inexistante']` → `[]`.
+3. **`front/src/pages/BienvenuePage.jsx`** :
+   - En-tête de commentaire (l. 16-20) : bienvenue → fil rouge → 2 cartes de la première salle → 2 questions sur ces cartes → première récompense.
+   - `const CARTES_BIENVENUE = ['toumai', 'lucy']` (commentaire : ids de cartes de la 1re salle, `hominides-est` ; les ids de cartes ne sont jamais renommés).
+   - Étapes : `0 bienvenue · 1 fil rouge · 2 cartes · 3 questions · 4 récompense`. Indicateur à 5 segments, `aria-label` « Étape n sur 5 » ; « Passer » affiché pour `etape < 4`, même effet qu'aujourd'hui (`passer()` inchangé : fil enregistré, aucune récompense). Le bouton « Continuer » / « Choisir plus tard » du fil rouge mène à l'étape 2.
+   - Chargement de la 1re salle **une seule fois**, dans `BienvenuePage` (dès l'ouverture, donc préchargé pendant les étapes 0 et 1) : `findCivilization`, `useChapter`, `useCiv` et `full` comme dans l'actuel `Questions` (l. 125-130), partagés par les étapes 2 et 3. Les cartes montrées = `CARTES_BIENVENUE` trouvées dans `full.hand.cards`, dans cet ordre.
+   - **Étape 2, « cartes »** : surtitre `Première salle · {ref.civ.label}` (comme l. 133), titre « Tes premières cartes », puis la carte courante affichée par `<RevisionCard card={…} civ={full.civ} epoch={full.epoch} />` dans un cadre `bg-surface border border-line` (coins arrondis, ombre légère, comme une carte du paquet ; pas de glisser, pas d'écriture dans la progression), puis un bouton `btn-accent h-[52px] w-full mt-auto` avec `ref={bouton}` : « Suivant » sur la 1re carte, « À toi de jouer » sur la dernière (→ étape 3). Pendant le chargement : squelette comme l. 143-146 (`aria-busy`, `aria-label="Chargement de la première salle"`). Erreur de chargement, ou aucune carte trouvée : « La première salle n’a pas pu être chargée (connexion ?). Tu la retrouveras dans l’Aventure. » et un bouton « Continuer » qui termine avec 0 question (récompense comme aujourd'hui).
+   - **Étape 3, « questions »** : surtitre identique, titre « Ce que tu viens de lire » ; questions = `questionsSurCartes(questionPool(full, { niveaux: [1] }), <ids des cartes montrées>, rng('bienvenue')).map((q) => prepareQuestion(q, 0))` (remplace la sélection de `Serie`, l. 153-157) ; affichage par `QuestionView` comme aujourd'hui ; si 0 question, on termine directement. À la fin : `finir(justes, total)` (`total` = nombre de questions posées).
+   - **Récompense (étape 4)** : plus aucun « 3 » écrit en dur. Premier passage : « +50 » (inchangé), « Rang : Curieux », phrase « `${justes} bonne(s) réponse(s) sur ${total}`. Ta série de jours commence… » (la partie « … sur … » est omise si `total` vaut 0). Passage suivant (`dejaFait`) : gros chiffre `${justes}/${total}` et « bonnes réponses » (les deux omis si `total` vaut 0), « Tu connais déjà la maison », aucune XP.
+   - Textes : tutoiement ; aucun nouvel `id` de carte ou de question ; classes de thème seulement (la récompense garde ses couleurs actuelles).
+4. **`front/src/App.jsx`** l. 38 : commentaire → « Premier lancement : fil rouge, 2 cartes et 2 questions de la 1re salle, première récompense ». Rien d'autre dans ce fichier.
+5. **`front/tests/e2e/parcours.spec.js`**, test 1 (l. 63-78) : titre « premier lancement : bienvenue, fil rouge, 2 cartes, 2 questions, puis la carte du parcours » ; après `Continuer` : attendre le titre de carte « Toumaï » (`getByRole('heading', { name: 'Toumaï' })`), toucher « Suivant », attendre « Lucy », toucher « À toi de jouer », puis `for (const numero of [1, 2])` ; fin inchangée. Rien d'autre dans ce fichier.
+- Hors périmètre : le texte de présentation (étape 0) et le choix du fil (étape 1) ; la valeur +50 XP et le rang (`docs/REGLES_DU_JEU.md`) ; marquer les cartes lues dans la progression de la salle ; tout autre écran ; `front/GUIDE_EDITION.md` (l. 364 cite encore « 3 questions » : à corriger par l'historien avec l'utilisateur, signalé par le chef de projet).
 
 ## Critères d'acceptation
-- [ ] Aucune question n'est posée sur une carte que le joueur n'a pas vue pendant la bienvenue (vérifié en lisant le code : questions filtrées par les cartes montrées).
-- [ ] Parcours complet à 390 × 844 et 360 × 640 sans défilement horizontal ; « Passer » fonctionne à chaque étape.
-- [ ] La récompense de +50 XP n'est donnée qu'une fois (relancer `#/bienvenue` depuis Réglages ne la redonne pas).
-- [ ] `npm test` → vert (le test e2e 1 du ticket 002 est adapté si le parcours change : modification à lister dans les notes et `front/tests/e2e/parcours.spec.js` à ajouter aux fichiers au cadrage).
+- [ ] `grep -n "CARTES_BIENVENUE = \['toumai', 'lucy'\]" front/src/pages/BienvenuePage.jsx` → 1 ligne ; `grep -n "questionsSurCartes" front/src/pages/BienvenuePage.jsx front/src/lib/epreuve.js` → définie dans `epreuve.js`, utilisée dans `BienvenuePage.jsx` ; `grep -nE "/3\b|sur 3|Trois questions" front/src/pages/BienvenuePage.jsx` → aucune ligne.
+- [ ] Les tests du point 2 sont dans `front/scripts/test-aventure.mjs` ; le nombre affiché par `npm --prefix front run test:unit` augmente (avant / après dans les notes).
+- [ ] Parcours observé (`npm run preview`, `localStorage` vide, `#/bienvenue`) : Commencer → fil → carte « Toumaï » → « Suivant » → carte « Lucy » → « À toi de jouer » → 2 questions, chacune sur Toumaï ou Lucy → « +50 », « Rang : Curieux », « … sur 2 » → « Entrer dans l’Aventure » mène à `#/`.
+- [ ] À 390 × 844 et 360 × 640 : aucune étape n'a de défilement horizontal (`document.documentElement.scrollWidth <= window.innerWidth`) ; « Passer » est visible aux étapes 1 à 4 de l'indicateur et mène à `#/`.
+- [ ] Récompense unique : après un premier parcours complet, noter l'XP (`JSON.parse(localStorage.histomap_progress).state.aventure.xp`, store zustand persisté) ; refaire `#/bienvenue` (Profil › Réglages › « Revoir la présentation ») jusqu'au bout → écran « Bon retour », « n/2 », même XP qu'avant.
+- [ ] `git diff main --stat` → seulement les 5 fichiers du ticket (et le ticket).
+- [ ] `npm test` → vert (le test e2e 1 adapté passe ; les 4 autres inchangés passent).
+
+## Journal de relais
+Dernier moteur : - | Heure : - | En cours : étape 1
+- [ ] Étape 1 : `front/src/lib/epreuve.js` — fonction `questionsSurCartes(reservoir, cartes, alea)` commentée
+- [ ] Étape 2 : `front/scripts/test-aventure.mjs` — import l. 32 et tests du point 2 avant l. 536 ; `npm --prefix front run test:unit` vert (nombre avant / après)
+- [ ] Étape 3 : `front/src/pages/BienvenuePage.jsx` — en-tête, `CARTES_BIENVENUE`, étapes 0 à 4, indicateur à 5 segments, « Passer » jusqu'à l'étape 3, chargement unique de la 1re salle dans `BienvenuePage`
+- [ ] Étape 4 : `front/src/pages/BienvenuePage.jsx` — étape « cartes » (`RevisionCard`, « Suivant » / « À toi de jouer », chargement, erreur)
+- [ ] Étape 5 : `front/src/pages/BienvenuePage.jsx` — étape « questions » (`questionsSurCartes`) et `Recompense` avec `total` (plus de « 3 » en dur)
+- [ ] Étape 6 : `front/src/App.jsx` — commentaire l. 38
+- [ ] Étape 7 : `front/tests/e2e/parcours.spec.js` — test 1 (Toumaï, Suivant, Lucy, À toi de jouer, 2 questions)
+- [ ] Étape 8 : Notes du développeur, `npm test`, statut `review`
 
 ## Notes du développeur
 

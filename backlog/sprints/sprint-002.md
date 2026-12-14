@@ -13,10 +13,11 @@ Demandée par l'utilisateur (fichier « PROMPT-MIGRATION-RELAIS.md », sans réi
 ## Tickets
 | ordre | id | titre | rôle | complexite | taille | UX | testeur Opus | statut |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 019 | Relancer le déploiement sans commit (`workflow_dispatch`) | dev-moteur | standard | S | non | non | ready |
-| 2 | 017 | Tests e2e robustes (port libre, délais sous charge) | dev-moteur | standard | S | non | non | ready |
-| 3 | 107 | Rapport des biais des questions (`npm run biais`) | dev-moteur | haute | M | non | non | ready |
-| 4 | 102 | Bienvenue : 2 cartes de la 1re salle, puis 2 questions sur ces cartes | dev-front | haute | M | oui | non | ready |
+| 1 | 019 | Relancer le déploiement sans commit (`workflow_dispatch`) | dev-moteur | standard | S | non | non | done (e510a6d) |
+| 2 | 020 | Tests ciblés : `npm test` sans doublon, `npm run test:cible` | dev-moteur | haute | M | non | non | ready |
+| 3 | 017 | Tests e2e robustes (port libre, délais sous charge) | dev-moteur | standard | S | non | non | ready |
+| 4 | 107 | Rapport des biais des questions (`npm run biais`) | dev-moteur | haute | M | non | non | ready |
+| 5 | 102 | Bienvenue : 2 cartes de la 1re salle, puis 2 questions sur ces cartes | dev-front | haute | M | oui | non | ready |
 
 107 et 102 touchent tous deux `front/scripts/test-aventure.mjs` (endroits différents) : fusion l'un après l'autre.
 
@@ -28,7 +29,7 @@ Demandée par l'utilisateur (fichier « PROMPT-MIGRATION-RELAIS.md », sans réi
 - 107 : listes de l'historien **validées** (leurres « vide », « restrictif », « fantaisie », « anachronique » ; motifs « pourquoi » ; `signauxBiais(q, { fin })`). Seuils du 108 à trancher plus tard.
 - 102 : **option A** (cartes `toumai` et `lucy` de `hominides-est`, puis 2 questions sur ces cartes ; +50 XP, rang, « Passer », fil rouge inchangés). Une petite fonction pure `questionsSurCartes` dans `front/src/lib/epreuve.js`, testée.
 - 017 : **pas de `retries`** (masquerait de vrais problèmes) ; port libre choisi au lancement, délais 60 s / 15 s / 120 s.
-- Tests : l'utilisateur veut tester juste ce qu'il faut sans perdre en sûreté. Propositions faites (doublon `content` + tests unitaires lancés deux fois dans `npm test` ; `npm run test:cible` selon les fichiers modifiés ; fusion non relancée quand l'arbre fusionné est identique à l'arbre testé ; découpage `node --test` ; hygiène et budgets de la suite) : ticket 020 proposé, **en attente de la réponse de l'utilisateur**.
+- Tests : l'utilisateur veut tester juste ce qu'il faut sans perdre en sûreté. Propositions faites (doublon `content` + tests unitaires lancés deux fois dans `npm test` ; `npm run test:cible` selon les fichiers modifiés ; fusion non relancée quand l'arbre fusionné est identique à l'arbre testé ; découpage `node --test` ; hygiène et budgets de la suite) : ticket **020 validé, placé juste après le 019** (rôle dev-moteur, `haute`, M : `npm test` sans doublon + `npm run test:cible`) ; 021 (`node --test` par domaine) créé en `idee`. **Règles 3 et 5 validées** et écrites dans `CLAUDE.md` (« Tests : sûrs sans tout relancer »), `.claude/commands/ticket.md` (fusion sans relance si le code fusionné est identique à la branche testée) et `.claude/agents/testeur.md`.
 
 ## Comptes rendus des tickets
 

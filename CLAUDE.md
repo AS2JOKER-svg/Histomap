@@ -78,6 +78,15 @@ Outils de contenu (dans `front/`) : `npm run coverage`, `links` (réseau), `ecla
 - Le chef de projet orchestre et délègue : le code est écrit par `dev-moteur` / `dev-front`, le contenu par `redacteur` (contexte vierge à chaque ticket), ce qui garde la conversation de sprint légère. Comptes rendus courts.
 - Ne jamais lire en entier un fichier de plus de 300 lignes sans nécessité : `grep`, puis lecture par plages. Fichiers énormes connus (liste complète dans `docs/ETAT_DES_LIEUX.md` §8) : `front/scripts/test-aventure.mjs` (1 100 lignes), `front/src/pages/SallePage.jsx` (750), `front/src/pages/CivilizationPage.jsx` (630), `front/GUIDE_EDITION.md` (410), `front/src/lib/progression.js` (420) ; les fichiers de `front/content/` et `front/src/data/revision/` se lisent par `grep` ou par script.
 - Lancer les tests avec une sortie réduite (échecs et résumé), mais **toujours les lancer** : ne jamais sauter une vérification pour économiser.
+
+### Tests : sûrs sans tout relancer (règles validées le 14/12/2026)
+- **Fusion sans relance quand rien n'a changé** : après `git merge --no-ff --no-commit ticket/<id>`, si `git diff --cached --quiet ticket/<id> -- . ':(exclude)backlog' ':(exclude)docs'` réussit (le code fusionné est identique, hors `backlog/` et `docs/`, à celui que le testeur vient de tester en entier : `main` n'a pas bougé entre-temps), on ne relance pas `npm test` sur la fusion ; on l'écrit dans le compte rendu (« fusion identique à la branche testée »). Sinon, `npm test` sur la fusion comme toujours. La CI relance de toute façon `npm test` complet à chaque push.
+- **Garder la suite petite et utile** :
+  - un nouveau test protège une règle écrite (`docs/REGLES_DU_JEU.md`, `front/GUIDE_EDITION.md`, `CLAUDE.md`) ou un bug réellement vu (le test échoue sans le correctif) ; pas de test qui redit un autre test ;
+  - préférer un test par règle qui parcourt les données (les 214 salles, toutes les questions) à un test par cas ;
+  - jamais de test supprimé, désactivé ou affaibli pour faire passer un ticket ; un test redondant se retire par un ticket dédié, avec la preuve qu'un autre test couvre le même cas ;
+  - **budgets** (machine de l'utilisateur au repos) : tests unitaires ≤ 15 s, e2e ≤ 8 parcours, `npm test` complet ≤ 90 s. Budget dépassé → le testeur le signale et le chef de projet crée un ticket d'allègement (découpage, parallélisme, fusion de tests) ;
+  - le testeur vérifie ces points sur chaque ticket qui ajoute des tests.
 - Abonnement Claude Pro (limites par 5 h et par semaine) : au-delà de 80 % de la semaine consommés, le chef de projet le signale et propose de reporter les tickets lourds.
 - `haiku` n'écrit jamais de code ni de contenu (au plus : lancer des commandes, ranger).
 

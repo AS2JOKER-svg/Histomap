@@ -35,7 +35,7 @@ const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
  *   /                         Aventure : la carte du parcours (?salle=<id>, ?annexes=<id>, ?monde=<époque>) — onglet par défaut
  *   /aventure/mondes          ancienne page des cinq mondes (V3) → /
  *   /aventure/a-revoir/:civId Séance « À revoir » d'une salle (cartes à revoir + questions ratées)
- *   /bienvenue                Premier lancement : fil rouge, 3 questions, première récompense
+ *   /bienvenue                Premier lancement : fil rouge, 2 cartes et 2 questions de la 1re salle, première récompense
  *   /defis                    Défis (onglet Profil) : par lien, à deux sur le même téléphone, quiz infini
  *   /defi/:civId              Défi par lien (?g=graine&s=score&n=prénom : défi reçu)
  *   /defis/a-deux             Défi à deux sur le même téléphone

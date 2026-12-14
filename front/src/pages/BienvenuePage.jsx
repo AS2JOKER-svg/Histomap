@@ -1,38 +1,56 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { findCivilization, getStats, useCiv } from '../lib/data'
 import { useChapter } from '../lib/chapters'
-import { prepareQuestion, questionPool, rng, shuffle } from '../lib/quiz'
+import { questionsSurCartes } from '../lib/epreuve'
+import { prepareQuestion, questionPool, rng } from '../lib/quiz'
 import { haptic } from '../lib/haptics'
 import useDocumentTitle from '../lib/useDocumentTitle'
 import { BAREME } from '../lib/xp'
 import { solidBg } from '../lib/color'
 import { useAmbiance } from '../lib/musique'
 import { PARCOURS_AVENTURE as P, useProgress } from '../store/progress'
+import RevisionCard from '../components/revision/RevisionCard'
 import QuestionView from '../components/quiz/QuestionView'
 import { EFFET, Particules } from '../components/celebration/elements'
 
 /**
- * Premier lancement (maquette 4, V3, sprint 23) : bienvenue → fil rouge → 3 questions éclair
- * sur la première salle → première récompense (+50 XP, la série commence). « Passer » à tout moment.
- * Revu plus tard (Profil › Réglages › « Revoir la présentation ») : même parcours, sans nouvelle récompense.
+ * Premier lancement (maquette 4, V3, sprint 23 ; ticket 102) : bienvenue → fil rouge → 2 cartes
+ * de la première salle → 2 questions sur ces cartes → première récompense (+50 XP, la série commence).
+ * « Passer » à tout moment. Revu plus tard (Profil › Réglages › « Revoir la présentation ») : même parcours, sans nouvelle récompense.
  */
 const POPULAIRES = ['france', 'rome', 'egypte', 'chine', 'japon', 'perse', 'mexique', 'angleterre']
 const PREMIERE_SALLE = P.mondes[0].tronc[0]
+// Ids de cartes de la 1re salle (hominides-est) ; les ids de cartes ne sont jamais renommés.
+const CARTES_BIENVENUE = ['toumai', 'lucy']
 
 export default function BienvenuePage() {
   useDocumentTitle('Bienvenue')
   useAmbiance(PREMIERE_SALLE)
   const navigate = useNavigate()
+  const reduire = useReducedMotion()
   const dejaFait = useRef(useProgress.getState().aventure.onboarding).current
   const filActuel = useProgress((s) => s.aventure.filRouge)
   const terminer = useProgress((s) => s.terminerOnboarding)
-  const [etape, setEtape] = useState(0) // 0 bienvenue · 1 fil rouge · 2 questions · 3 récompense
+  const [etape, setEtape] = useState(0) // 0 bienvenue · 1 fil rouge · 2 cartes · 3 questions · 4 récompense
   const [fil, setFil] = useState(filActuel)
   const [justes, setJustes] = useState(0)
+  const [total, setTotal] = useState(0)
   const [gain, setGain] = useState(0)
   const bouton = useRef(null)
+
+  // Le chapitre de la 1re salle est préchargé dès l'ouverture (pas de ChapterGate : il s'affiche dans une couche sous cet écran).
+  const ref = useMemo(() => findCivilization(PREMIERE_SALLE), [])
+  const chapitre = useChapter(PREMIERE_SALLE)
+  const fiche = useCiv(PREMIERE_SALLE)
+  const pret = chapitre.status === 'ready' && fiche.status === 'ready'
+  const erreur = chapitre.status === 'error' || fiche.status === 'error'
+  const full = useMemo(() => (pret ? { ...ref, civ: fiche.civ, hand: chapitre.chapter } : null), [pret, ref, fiche.civ, chapitre.chapter])
+  const cartes = useMemo(() => {
+    const disponibles = full?.hand?.cards ?? []
+    return CARTES_BIENVENUE.map((id) => disponibles.find((c) => c.id === id)).filter(Boolean)
+  }, [full])
 
   useEffect(() => {
     const prev = document.body.style.overflow
@@ -42,33 +60,44 @@ export default function BienvenuePage() {
     }
   }, [])
   useEffect(() => {
-    bouton.current?.focus({ preventScroll: true })
-  }, [etape])
+    if (etape !== 3) bouton.current?.focus({ preventScroll: true })
+  }, [etape, pret, erreur])
 
   const passer = () => {
     terminer({ filRouge: fil, recompense: false })
     navigate('/', { replace: true })
   }
-  const finir = (nbJustes) => {
-    setJustes(nbJustes)
-    const ev = terminer({ filRouge: fil, recompense: !dejaFait })
-    setGain(ev.filter((e) => e.type === 'xp').reduce((n, e) => n + e.montant, 0))
-    haptic('recompense')
-    setEtape(3)
-  }
+  const finir = useCallback(
+    (nbJustes, nbTotal = 0) => {
+      setJustes(nbJustes)
+      setTotal(nbTotal)
+      const ev = terminer({ filRouge: fil, recompense: !dejaFait })
+      setGain(ev.filter((e) => e.type === 'xp').reduce((n, e) => n + e.montant, 0))
+      haptic('recompense')
+      setEtape(4)
+    },
+    [terminer, fil, dejaFait],
+  )
 
   return (
     <div className="fixed inset-0 z-[60] bg-bg flex flex-col overflow-y-auto" role="dialog" aria-modal="true" aria-label="Bienvenue dans HistoMap">
       <div className="w-full max-w-md mx-auto px-5 pt-[max(1rem,env(safe-area-inset-top))] flex items-center justify-between">
-        <div className="flex gap-1.5" role="img" aria-label={`Étape ${etape + 1} sur 4`}>
-          {[0, 1, 2, 3].map((k) => <span key={k} className={`w-7 h-1 ${k <= etape ? 'bg-accent' : 'bg-line'}`} />)}
+        <div className="flex gap-1.5" role="img" aria-label={`Étape ${etape + 1} sur 5`}>
+          {[0, 1, 2, 3, 4].map((k) => <span key={k} className={`w-6 h-1 ${k <= etape ? 'bg-accent' : 'bg-line'}`} />)}
         </div>
-        {etape < 3 && <button onClick={passer} className="min-h-[44px] px-2 text-sm font-semibold text-muted hover:text-ink">Passer</button>}
+        {etape < 4 && <button onClick={passer} className="min-h-[44px] px-2 text-sm font-semibold text-muted hover:text-ink">Passer</button>}
       </div>
 
       <div className="flex-1 w-full max-w-md mx-auto px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] flex flex-col">
         <AnimatePresence mode="wait">
-          <motion.div key={etape} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.25 }} className="flex-1 flex flex-col">
+          <motion.div
+            key={etape}
+            initial={reduire ? false : { opacity: 0, x: 24 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={reduire ? undefined : { opacity: 0, x: -24 }}
+            transition={{ duration: reduire ? 0 : 0.25 }}
+            className="flex-1 flex flex-col"
+          >
             {etape === 0 && (
               <>
                 <p className="mt-10 eyebrow text-accent">Bienvenue au musée</p>
@@ -107,9 +136,31 @@ export default function BienvenuePage() {
               </>
             )}
 
-            {etape === 2 && <Questions onFin={finir} />}
+            {etape === 2 && (
+              <Cartes
+                refCiv={ref}
+                full={full}
+                erreur={erreur}
+                cartes={cartes}
+                bouton={bouton}
+                onSuivant={() => setEtape(3)}
+                onFin={finir}
+              />
+            )}
 
-            {etape === 3 && <Recompense gain={gain} justes={justes} dejaFait={dejaFait} bouton={bouton} onEntrer={() => navigate('/', { replace: true })} />}
+            {etape === 3 && <Questions refCiv={ref} full={full} erreur={erreur} cartes={cartes} onFin={finir} />}
+
+            {etape === 4 && (
+              <Recompense
+                gain={gain}
+                justes={justes}
+                total={total}
+                dejaFait={dejaFait}
+                reduire={reduire}
+                bouton={bouton}
+                onEntrer={() => navigate('/', { replace: true })}
+              />
+            )}
           </motion.div>
         </AnimatePresence>
       </div>
@@ -117,46 +168,90 @@ export default function BienvenuePage() {
   )
 }
 
-/**
- * 3 questions éclair sur la première salle de l'Aventure. Le chapitre est chargé ici même
- * (pas de ChapterGate : il s'affiche dans une couche à part, qui serait cachée sous cet écran).
- */
-function Questions({ onFin }) {
-  const ref = findCivilization(PREMIERE_SALLE)
-  const chapitre = useChapter(PREMIERE_SALLE)
-  const fiche = useCiv(PREMIERE_SALLE)
-  const pret = chapitre.status === 'ready' && fiche.status === 'ready'
-  const erreur = chapitre.status === 'error' || fiche.status === 'error'
-  const full = useMemo(() => (pret ? { ...ref, civ: fiche.civ, hand: chapitre.chapter } : null), [pret, ref, fiche.civ, chapitre.chapter])
+function SqueletteSalle() {
+  return (
+    <div className="mt-6 space-y-3 animate-pulse" aria-busy="true" aria-label="Chargement de la première salle">
+      <div className="h-6 w-3/4 bg-surface2" />
+      {[0, 1, 2, 3].map((k) => <div key={k} className="h-14 bg-surface2" />)}
+    </div>
+  )
+}
+
+function ErreurSalle({ bouton, onContinuer }) {
+  return (
+    <div className="mt-6">
+      <p className="text-[15px] text-ink">La première salle n’a pas pu être chargée (connexion ?). Tu la retrouveras dans l’Aventure.</p>
+      <button ref={bouton} onClick={onContinuer} className="btn-accent h-12 w-full mt-4 font-bold">Continuer</button>
+    </div>
+  )
+}
+
+/** Lecture des premières cartes de la 1re salle, sans glisser ni écriture dans la progression. */
+function Cartes({ refCiv, full, erreur, cartes, bouton, onSuivant, onFin }) {
+  const [index, setIndex] = useState(0)
+  const carte = cartes[index]
+  const derniere = index >= cartes.length - 1
   return (
     <>
-      <p className="mt-6 eyebrow">Première salle · {ref.civ.label}</p>
-      <h1 className="font-display text-3xl font-bold text-ink leading-tight mt-1">Trois questions pour te mettre en jambes</h1>
-      {full ? (
-        <Serie refCiv={full} onFin={onFin} />
-      ) : erreur ? (
-        <div className="mt-6">
-          <p className="text-[15px] text-ink">Les questions n’ont pas pu être chargées (connexion ?). Tu les retrouveras dans la première salle.</p>
-          <button onClick={() => onFin(0)} className="btn-accent h-12 w-full mt-4 font-bold">Continuer</button>
-        </div>
+      <p className="mt-6 eyebrow">Première salle · {refCiv.civ.label}</p>
+      <h1 className="font-display text-3xl font-bold text-ink leading-tight mt-1">Tes premières cartes</h1>
+      {!full && !erreur ? (
+        <SqueletteSalle />
+      ) : erreur || !carte ? (
+        <ErreurSalle bouton={bouton} onContinuer={() => onFin(0, 0)} />
       ) : (
-        <div className="mt-6 space-y-3 animate-pulse" aria-busy="true" aria-label="Chargement des questions">
-          <div className="h-6 w-3/4 bg-surface2" />
-          {[0, 1, 2, 3].map((k) => <div key={k} className="h-14 bg-surface2" />)}
-        </div>
+        <>
+          <div className="mt-4 mb-4 bg-surface border border-line rounded-2xl shadow-sm overflow-hidden">
+            <RevisionCard key={carte.id} card={carte} civ={full.civ} epoch={full.epoch} />
+          </div>
+          <button
+            ref={bouton}
+            onClick={() => {
+              haptic('select')
+              if (derniere) onSuivant()
+              else setIndex((n) => n + 1)
+            }}
+            className="btn-accent h-[52px] w-full text-base font-bold mt-auto"
+          >
+            {derniere ? 'À toi de jouer' : 'Suivant'}
+          </button>
+        </>
       )}
     </>
   )
 }
 
-function Serie({ refCiv, onFin }) {
+/** Questions tirées uniquement des cartes qui viennent d'être lues à l'étape précédente. */
+function Questions({ refCiv, full, erreur, cartes, onFin }) {
+  return (
+    <>
+      <p className="mt-6 eyebrow">Première salle · {refCiv.civ.label}</p>
+      <h1 className="font-display text-3xl font-bold text-ink leading-tight mt-1">Ce que tu viens de lire</h1>
+      {full ? (
+        <Serie refCiv={full} cartes={cartes} onFin={onFin} />
+      ) : erreur ? (
+        <ErreurSalle onContinuer={() => onFin(0, 0)} />
+      ) : (
+        <SqueletteSalle />
+      )}
+    </>
+  )
+}
+
+function Serie({ refCiv, cartes, onFin }) {
   const questions = useMemo(() => {
-    const pool = questionPool(refCiv, { niveaux: [1] })
-    const redigees = pool.filter((q) => q.id.startsWith('hand-'))
-    return shuffle(redigees.length >= 3 ? redigees : pool, rng('bienvenue')).slice(0, 3).map((q) => prepareQuestion(q, 0))
-  }, [refCiv])
+    const ids = cartes.map((c) => c.id)
+    return questionsSurCartes(questionPool(refCiv, { niveaux: [1] }), ids, rng('bienvenue')).map((q) => prepareQuestion(q, 0))
+  }, [refCiv, cartes])
   const [i, setI] = useState(0)
   const [justes, setJustes] = useState(0)
+  const fini = useRef(false)
+  useEffect(() => {
+    if (questions.length === 0 && !fini.current) {
+      fini.current = true
+      onFin(0, 0)
+    }
+  }, [questions.length, onFin])
   const q = questions[i]
   if (!q) return null
   return (
@@ -169,7 +264,7 @@ function Serie({ refCiv, onFin }) {
           total={questions.length}
           civ={refCiv.civ}
           onAnswer={(_, ok) => ok && setJustes((n) => n + 1)}
-          onNext={() => (i < questions.length - 1 ? setI(i + 1) : onFin(justes))}
+          onNext={() => (i < questions.length - 1 ? setI(i + 1) : onFin(justes, questions.length))}
           isLast={i === questions.length - 1}
         />
       </AnimatePresence>
@@ -177,19 +272,31 @@ function Serie({ refCiv, onFin }) {
   )
 }
 
-function Recompense({ gain, justes, dejaFait, bouton, onEntrer }) {
+function Recompense({ gain, justes, total, dejaFait, reduire, bouton, onEntrer }) {
+  const afficherChiffre = !dejaFait || total > 0
+  const score = total > 0 ? `${justes} bonne${justes > 1 ? 's' : ''} réponse${justes > 1 ? 's' : ''} sur ${total}. ` : ''
   return (
     <div className="fixed inset-0 z-10 flex flex-col items-center px-5 text-center overflow-hidden" style={{ background: '#1f1812', color: '#f6efe2' }}>
       {!dejaFait && <Particules effet={EFFET} />}
       <div className="relative w-full max-w-sm flex-1 flex flex-col items-center pt-[14vh]">
         <p className="text-xs font-bold uppercase tracking-[.22em]" style={{ color: '#e0c27a' }}>{dejaFait ? 'Bon retour' : 'Première récompense'}</p>
-        <motion.p initial={{ scale: 0.3, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', damping: 9, delay: 0.1 }} className="mt-6 font-display text-8xl font-bold leading-none" style={{ color: '#e0c27a' }}>
-          {dejaFait ? `${justes}/3` : `+${gain || BAREME.onboarding}`}
-        </motion.p>
-        <p className="mt-2 text-sm" style={{ color: '#c9b48c' }}>{dejaFait ? 'bonnes réponses' : 'XP'}</p>
+        {afficherChiffre && (
+          <>
+            <motion.p
+              initial={reduire ? false : { scale: 0.3, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ type: 'spring', damping: 9, delay: 0.1 }}
+              className="mt-6 font-display text-8xl font-bold leading-none tabular-nums"
+              style={{ color: '#e0c27a' }}
+            >
+              {dejaFait ? `${justes}/${total}` : `+${gain || BAREME.onboarding}`}
+            </motion.p>
+            <p className="mt-2 text-sm" style={{ color: '#c9b48c' }}>{dejaFait ? 'bonnes réponses' : 'XP'}</p>
+          </>
+        )}
         <h2 className="mt-6 font-display text-4xl font-bold leading-tight">{dejaFait ? 'Tu connais déjà la maison' : 'Rang : Curieux'}</h2>
         <p className="mt-2 text-[15px]" style={{ color: '#d8c7a6' }}>
-          {dejaFait ? 'Ton fil rouge est enregistré.' : `${justes} bonne${justes > 1 ? 's' : ''} réponse${justes > 1 ? 's' : ''} sur 3. Ta série de jours commence aujourd’hui : reviens demain pour l’entretenir.`}
+          {dejaFait ? 'Ton fil rouge est enregistré.' : `${score}Ta série de jours commence aujourd’hui : reviens demain pour l’entretenir.`}
         </p>
         <button ref={bouton} onClick={onEntrer} className="mt-auto mb-[max(1.75rem,env(safe-area-inset-bottom))] w-full min-h-[54px] font-bold text-base" style={{ background: '#e0c27a', color: '#2a2118' }}>
           Entrer dans l’Aventure

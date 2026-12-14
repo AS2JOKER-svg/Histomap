@@ -29,7 +29,7 @@ import {
 } from '../src/lib/aventure.js'
 import { aventureVide, changerFil, commencerEtape, enregistrerActivite, etatSerie, finOnboarding, gagnerXp, migrerV2, migrerV3, migrerV4, terminerEpreuve, terminerEtape, xpReponses } from '../src/lib/progression.js'
 import { BAREME, RECOMPENSES, RANGS, emplacementsJokers, gainReponse, niveau, prochainRang, prochaineRecompense, rang, recompensesNiveau, seuilNiveau } from '../src/lib/xp.js'
-import { cartesVues, citeAnnee, composerEpreuve, faitDate, incompatibles, reservoirSalle } from '../src/lib/epreuve.js'
+import { cartesVues, citeAnnee, composerEpreuve, faitDate, incompatibles, questionsSurCartes, reservoirSalle } from '../src/lib/epreuve.js'
 import { rng } from '../src/lib/random.js'
 import { lienDefi, lireDefi, nouvelleGraine, questionsDefi, verdict } from '../src/lib/defi.js'
 import { choisirEclairs, estVue } from '../src/lib/eclairs.js'
@@ -533,6 +533,23 @@ test('épreuve sans doublon : 214 salles × 30 tentatives, une question d’ordr
   }
   const part = redigees / total
   assert.ok(part > 0.65 && part < 0.75, `part de questions rédigées : ${part}`)
+})
+
+test('bienvenue : questionsSurCartes tire au plus une question par carte montrée, rédigées d’abord', () => {
+  const pool = reservoirSalle(HANDWRITTEN['hominides-est'], { niveaux: [1] })
+  const cartes = ['toumai', 'lucy']
+  const qs = questionsSurCartes(pool, cartes, rng('bienvenue'))
+  assert.equal(qs.length, 2)
+  assert.equal(qs[0].id, 'hand-toumai-pays')
+  assert.ok(qs[1].id.startsWith('hand-lucy-'), qs[1].id)
+  for (const q of qs) assert.ok((cartesDe(q) ?? []).every((id) => cartes.includes(id)), q.id)
+  assert.deepEqual(
+    questionsSurCartes(pool, cartes, rng('bienvenue')).map((q) => q.id),
+    qs.map((q) => q.id),
+  )
+  const sansRedigeeToumai = pool.filter((q) => q.id !== 'hand-toumai-pays')
+  assert.equal(questionsSurCartes(sansRedigeeToumai, cartes, rng('bienvenue'))[0]?.id, 'carte-toumai-qui')
+  assert.deepEqual(questionsSurCartes(pool, ['carte-inexistante'], rng('bienvenue')), [])
 })
 
 // ── Défis entre amis (lib/defi.js) ───────────────────────────────────────────

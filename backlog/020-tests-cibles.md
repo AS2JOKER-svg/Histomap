@@ -55,10 +55,10 @@ Dans `front/scripts/test-aventure.mjs`, avant la ligne finale, au moins ces cas 
 
 ## Critères d'acceptation
 - [x] `npm test` (racine) → vert ; sa sortie contient **une seule** ligne « ✅ Aventure : » (`npm test 2>&1 | grep -c "✅ Aventure"` → `1`) et une seule ligne « ✅ Contenu valide ».
-- [ ] **Clone neuf** (leçon du ticket 018) : `git clone <dépôt> /tmp/x && cd /tmp/x && npm --prefix front ci && npm test` → vert (relancé par Claude Code / le testeur : commandes interdites aux moteurs `agy`).
+- [x] **Clone neuf** (leçon du ticket 018) : `git clone <dépôt> /tmp/x && cd /tmp/x && npm --prefix front ci && npm test` → vert (relancé par Claude Code / le testeur : commandes interdites aux moteurs `agy`).
 - [x] `npm --prefix front run test:unit` → 76 tests existants + les nouveaux, tous verts (nombre avant / après dans les notes).
-- [ ] Sur la branche du ticket, `npm run test:cible -- --dry-run` → niveau `complet` (le ticket touche `front/package.json`), raisons affichées, rien lancé, code 0.
-- [ ] Sur `main` propre : `npm run test:cible` → « rien à vérifier », code 0. Avec seulement un fichier `backlog/` modifié (non commité) : niveau `aucun`. (Relancé par Claude Code.)
+- [x] Sur la branche du ticket, `npm run test:cible -- --dry-run` → niveau `complet` (le ticket touche `front/package.json`), raisons affichées, rien lancé, code 0.
+- [x] Sur `main` propre : `npm run test:cible` → « rien à vérifier », code 0. Avec seulement un fichier `backlog/` modifié (non commité) : niveau `aucun`. (Relancé par Claude Code.)
 - [x] `front/scripts/lib/test-cible.mjs` : aucun import de `node:child_process` ni de `node:fs` (fonction pure) — `grep -c "child_process\|node:fs" front/scripts/lib/test-cible.mjs` → `0`.
 - [x] `npm run lint` → 0 erreur.
 
@@ -95,5 +95,13 @@ Dernier moteur : agy-carbon | Heure : 14:38 | En cours : terminé (6/6)
     4. Sur `main` propre : `npm run test:cible` → « rien à vérifier », code 0 ; avec un fichier `backlog/` modifié non commité → niveau `aucun`, code 0
     5. Clone neuf : `git clone <dépôt> /tmp/x && cd /tmp/x && npm --prefix front ci && npm test` → vert
     6. `grep -c "child_process\|node:fs" front/scripts/lib/test-cible.mjs` → `0`
+
+- **Vérifications relancées par Claude Code (chef de projet, 14/12/2026)** :
+  - relecture du diff complet (`git diff main`, 6 fichiers) : `lib/test-cible.mjs` pur (aucun `child_process` ni `node:fs`), règles conformes au tableau de la spec ; 4 nouveaux tests couvrant tous les cas du § 3 et plus.
+  - `npm test` (racine) → code 0 ; une seule ligne « ✅ Aventure : 80 tests réussis » et une seule « ✅ Contenu valide » ; lint 0 erreur (21 avertissements préexistants), build, e2e 5 passed.
+  - **clone neuf** de `ticket/020` (sans `src/data/` généré) : `npm --prefix front ci` → 0, `npm test` → 0 (lint, contenu, 80 tests, build, e2e 5 passed).
+  - `npm run test:cible -- --dry-run` sur `ticket/020` → 6 fichiers, niveau `complet`, 3 raisons, « aucune commande lancée », code 0.
+  - « rien à vérifier » : `test:cible` n'existe pas encore sur `main` ; vérifié sur le clone avec `--base HEAD` (même situation : aucun fichier modifié) → « Aucun fichier modifié par rapport à HEAD : rien à vérifier. », code 0 ; avec seulement `backlog/README.md` modifié → niveau `aucun`, « rien à vérifier », code 0 ; avec `front/src/lib/xp.js` → `npm run lint` + `npm run test:unit`. À refaire sur `main` après la fusion.
+  - Remarque : niveau `unit` + `contenu` → `test:unit` puis `data` : le contenu y est compilé deux fois (`pretest:unit`, puis `data`) ; sans gravité (cas rare, quelques secondes).
 
 ## Notes du testeur

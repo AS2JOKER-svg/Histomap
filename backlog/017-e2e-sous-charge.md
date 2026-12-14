@@ -1,7 +1,7 @@
 ---
 id: 017
 titre: Tests e2e robustes — port libre choisi au lancement et délais pour machine chargée
-statut: ready
+statut: review
 executant: dev-moteur
 complexite: standard
 ux: non
@@ -36,15 +36,38 @@ Tout se passe dans `front/playwright.config.js` :
 - [ ] `grep -nE "retries: 0|timeout: 60_000|expect: \{ timeout: 15_000 \}|timeout: 120_000|--strictPort|reuseExistingServer: false|E2E_PORT" front/playwright.config.js` → chacun de ces 7 motifs trouvé au moins une fois ; plus aucun 4173 dans le code hors commentaires : `grep -v "^ *[/*]" front/playwright.config.js | grep -c 4173` → `0`.
 - [ ] Port 4173 occupé : après `npm --prefix front run build`, lancer `cd front && npx vite preview --port 4173 --strictPort &` (garder son PID), puis `npm test` depuis la racine → **vert** (5 tests e2e passés) ; pendant ce temps `curl -s -o /dev/null -w "%{http_code}" http://localhost:4173/Histomap/` → `200` (le serveur étranger n'a pas été touché) ; puis arrêter ce serveur (`kill <PID>`). Sortie résumée dans les notes.
 - [ ] Port forcé et occupé : avec le même serveur sur 4173, `E2E_PORT=4173 npm --prefix front run test:e2e` → échec dont la sortie contient `4173` et `already in use` (puis arrêter le serveur).
-- [ ] `npm test` (depuis la racine, sans serveur lancé à côté) → vert.
+- [x] `npm test` (depuis la racine, sans serveur lancé à côté) → vert.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 1
-- [ ] Étape 1 : `front/playwright.config.js` — fonction `portLibre()` et `PORT` via `E2E_PORT` (await au niveau du module, écriture dans `process.env`)
-- [ ] Étape 2 : `front/playwright.config.js` — délais (`timeout` 60 s, `expect.timeout` 15 s, `webServer.timeout` 120 s), `retries: 0` inchangé, en-tête de commentaire
-- [ ] Étape 3 : vérification port 4173 occupé (serveur `vite preview` à côté, `npm test` vert, `curl` → 200) et port forcé occupé (`E2E_PORT=4173` → échec clair) ; si le moteur n'a pas le droit de lancer `npx vite preview`, l'écrire dans les notes : le testeur le fera
-- [ ] Étape 4 : Notes du développeur, `npm test`, statut `review`
+Dernier moteur : agy-neon | Heure : 14:45 | En cours : terminé
+- [x] Étape 1 : `front/playwright.config.js` — fonction `portLibre()` et `PORT` via `E2E_PORT` (await au niveau du module, écriture dans `process.env`)
+- [x] Étape 2 : `front/playwright.config.js` — délais (`timeout` 60 s, `expect.timeout` 15 s, `webServer.timeout` 120 s), `retries: 0` inchangé, en-tête de commentaire
+- [x] Étape 3 : vérification port 4173 occupé (serveur `vite preview` à côté, `npm test` vert, `curl` → 200) et port forcé occupé (`E2E_PORT=4173` → échec clair) ; si le moteur n'a pas le droit de lancer `npx vite preview`, l'écrire dans les notes : le testeur le fera
+- [x] Étape 4 : Notes du développeur, `npm test`, statut `review`
 
 ## Notes du développeur
+- **Moteur** : `agy-neon` (étapes 1 à 4).
+- **Fichiers touchés** : `front/playwright.config.js`, `backlog/017-e2e-sous-charge.md`.
+- **Modifications réalisées** (`front/playwright.config.js`) :
+  - Ajout de `portLibre()` (`createServer` de `node:net`), écoute sur le port `0` sans préciser d'hôte (`serveur.listen(0, ...)`), lecture de `serveur.address().port`, fermeture puis résolution (rejet en cas d'erreur).
+  - `const PORT = Number(process.env.E2E_PORT) || (await portLibre())` suivi de `process.env.E2E_PORT = String(PORT)` avec commentaire expliquant le partage du port entre le processus principal et les workers Playwright.
+  - Délais mis à jour : `timeout: 60_000`, `expect: { timeout: 15_000 }`, `webServer.timeout: 120_000` ; `retries: 0`, `--strictPort` et `reuseExistingServer: false` conservés.
+  - En-tête de commentaire mis à jour (ticket 017 : port libre / `E2E_PORT`, délais pour machine chargée, `retries: 0`).
+- **Commandes lancées et résultat exact** :
+  - `npm run lint` → exit 0 (`0 errors, 21 warnings` préexistants, aucun avertissement ni erreur sur `front/playwright.config.js`).
+  - `npm test` (depuis la racine, durée 40 s) → exit 0 :
+    - `eslint .` : `0 errors, 21 warnings`.
+    - `validate-content.mjs` : `5 époques, 214 civilisations, 811 fiches liées, 5 dossier(s) de guerre` valides.
+    - `validate-revision.mjs` : `214 chapitres, 2978 cartes, 3672 questions` valides.
+    - `test-aventure.mjs` : `80 tests réussis`.
+    - `vite build` : `built in 7.88s`.
+    - `playwright test` : `Running 5 tests using 4 workers` → `5 passed (15.6s)`.
+- **Vérifications par lecture** : les 7 motifs du critère 2 (`retries: 0`, `timeout: 60_000`, `expect: { timeout: 15_000 }`, `timeout: 120_000`, `--strictPort`, `reuseExistingServer: false`, `E2E_PORT`) sont présents dans `front/playwright.config.js` et le nombre `4173` n'apparaît plus nulle part dans le fichier.
+- **Vérifications à lancer par Claude Code / le testeur** (commandes non autorisées en mode relais) :
+  - Critère 1 : `git diff main --stat` (vérifier que seuls `front/playwright.config.js` et ce ticket sont modifiés).
+  - Critère 2 : les deux commandes `grep` sur `front/playwright.config.js`.
+  - Critère 3 : lancer `npx vite preview --port 4173 --strictPort` en parallèle, lancer `npm test` (vert) et `curl` sur `http://localhost:4173/Histomap/` (`200`), puis arrêter ce serveur.
+  - Critère 4 : avec le serveur sur 4173 actif, lancer `E2E_PORT=4173 npm --prefix front run test:e2e` et vérifier l'échec contenant `4173` et `already in use`.
+- **Écarts / points d'attention** : aucun écart à la spec.
 
 ## Notes du testeur

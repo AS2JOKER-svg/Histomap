@@ -1,7 +1,7 @@
 ---
 id: 107
 titre: Rapport des biais des questions rédigées (npm run biais)
-statut: ready
+statut: done
 executant: dev-moteur
 complexite: haute
 ux: non
@@ -60,24 +60,53 @@ Vérifié le 14/12/2026 (commit e299141) :
 - Hors périmètre : corriger des questions ; toucher `validate-revision.mjs` ou `validate-content.mjs` ; les questions générées (`carte-…`) ; `front/GUIDE_EDITION.md` (la liste des outils y sera ajoutée par l'historien avec l'utilisateur) ; `CLAUDE.md`.
 
 ## Critères d'acceptation
-- [ ] `npm run biais` (depuis la racine) écrit `front/reports/biais-questions.md` ; ses totaux sont ceux du 14/12 : 3 672 questions, 2 923 QCM, 535 vrai / faux, 214 d'ordre ; `plusLongue` 1 436 (49,1 %) ; `nettementPlusLongue` 513 (17,6 %) ; « vrai » 372 / 535 ; `reponseDansEnonce` 27 ; `leurreSuspect` 47 (vide 11, restrictif 14, fantaisie 3, anachronique 19) ; `pourquoi` 55 (1,5 %). Tout écart est expliqué dans les notes (chapitre modifié depuis le commit e299141).
-- [ ] `grep -c "tui-tonga:pays" front/reports/biais-questions.md` → 1 ou plus ; `grep -n "^## tui-tonga" front/reports/biais-questions.md` → une ligne contenant « (annexe) » ou « (tronc) ».
-- [ ] `npm run biais -- carthage | grep -oE "\`[a-z0-9-]+:" | sort -u` → seulement `` `carthage: `` ; `front/reports/biais-questions.md` n'est pas modifié par cette commande (même `ls -l` avant / après) ; `npm run biais -- inconnu; echo $?` → `Salle inconnue : inconnu` et un code différent de 0 (npm renvoie 1).
-- [ ] Les nouveaux tests sont dans `front/scripts/test-aventure.mjs` (au moins 1 cas positif et 1 négatif par signal, liste du point 4) ; le nombre de tests affiché par `npm --prefix front run test:unit` augmente (avant / après dans les notes).
-- [ ] `git diff main --stat` → seulement les 5 fichiers du ticket (et le ticket).
-- [ ] `npm test` → vert ; `npm run data` → 0 erreur, 0 alerte.
+- [x] `npm run biais` (depuis la racine) écrit `front/reports/biais-questions.md` ; ses totaux sont ceux du 14/12 : 3 672 questions, 2 923 QCM, 535 vrai / faux, 214 d'ordre ; `plusLongue` 1 436 (49,1 %) ; `nettementPlusLongue` 513 (17,6 %) ; « vrai » 372 / 535 ; `reponseDansEnonce` 27 ; `leurreSuspect` 47 (vide 11, restrictif 14, fantaisie 3, anachronique 19) ; `pourquoi` 55 (1,5 %). Tout écart est expliqué dans les notes (chapitre modifié depuis le commit e299141).
+- [x] `grep -c "tui-tonga:pays" front/reports/biais-questions.md` → 1 ou plus ; `grep -n "^## tui-tonga" front/reports/biais-questions.md` → une ligne contenant « (annexe) » ou « (tronc) ».
+- [x] `npm run biais -- carthage | grep -oE "\`[a-z0-9-]+:" | sort -u` → seulement `` `carthage: `` ; `front/reports/biais-questions.md` n'est pas modifié par cette commande (même `ls -l` avant / après) ; `npm run biais -- inconnu; echo $?` → `Salle inconnue : inconnu` et un code différent de 0 (npm renvoie 1).
+- [x] Les nouveaux tests sont dans `front/scripts/test-aventure.mjs` (au moins 1 cas positif et 1 négatif par signal, liste du point 4) ; le nombre de tests affiché par `npm --prefix front run test:unit` augmente (avant / après dans les notes).
+- [x] `git diff main --stat` → seulement les 5 fichiers du ticket (et le ticket).
+- [x] `npm test` → vert ; `npm run data` → 0 erreur, 0 alerte.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 1
-- [ ] Étape 1 : `front/scripts/lib/biais.mjs` — `norm`, `mots`, constantes `LEURRES_SUSPECTS`, `MOTS_ANACHRONIQUES`, `MOTIFS_POURQUOI`, `EXCLUSIONS_POURQUOI` (commentées)
-- [ ] Étape 2 : `front/scripts/lib/biais.mjs` — fonction `signauxBiais(q, { fin })` (5 signaux, `leurreSuspect` = `{ texte, motif }` ou `null`)
-- [ ] Étape 3 : `front/scripts/rapport-biais.mjs` — lecture (chapitres, parcours, `fin`), ordre des salles, calcul des totaux
-- [ ] Étape 4 : `front/scripts/rapport-biais.mjs` — sortie sans argument (fichier `reports/biais-questions.md`) et avec un `civId` (console, erreur si inconnu)
-- [ ] Étape 5 : `front/package.json` et `package.json` — script `biais` après `questions-cartes`
-- [ ] Étape 6 : `front/scripts/test-aventure.mjs` — import en tête et tests du point 4 avant la ligne finale (noter le nombre de tests avant / après)
-- [ ] Étape 7 : vérifier les totaux (`npm run biais`) et le mode salle (`npm run biais -- carthage`, `-- inconnu`) ; si le moteur n'a pas le droit de lancer `npm run biais`, l'écrire dans les notes : le testeur le fera
-- [ ] Étape 8 : Notes du développeur, `npm test` et `npm run data` (le ticket touche les tests lancés par `validate`), statut `review`
+Dernier moteur : agy-carbon | Heure : 15:00 | En cours : étape 8
+- [x] Étape 1 : `front/scripts/lib/biais.mjs` — `norm`, `mots`, constantes `LEURRES_SUSPECTS`, `MOTS_ANACHRONIQUES`, `MOTIFS_POURQUOI`, `EXCLUSIONS_POURQUOI` (commentées)
+- [x] Étape 2 : `front/scripts/lib/biais.mjs` — fonction `signauxBiais(q, { fin })` (5 signaux, `leurreSuspect` = `{ texte, motif }` ou `null`)
+- [x] Étape 3 : `front/scripts/rapport-biais.mjs` — lecture (chapitres, parcours, `fin`), ordre des salles, calcul des totaux
+- [x] Étape 4 : `front/scripts/rapport-biais.mjs` — sortie sans argument (fichier `reports/biais-questions.md`) et avec un `civId` (console, erreur si inconnu)
+- [x] Étape 5 : `front/package.json` et `package.json` — script `biais` après `questions-cartes`
+- [x] Étape 6 : `front/scripts/test-aventure.mjs` — import en tête et tests du point 4 avant la ligne finale (noter le nombre de tests avant / après)
+- [x] Étape 7 : vérifier les totaux (`npm run biais`) et le mode salle (`npm run biais -- carthage`, `-- inconnu`) ; si le moteur n'a pas le droit de lancer `npm run biais`, l'écrire dans les notes : le testeur le fera
+- [x] Étape 8 : Notes du développeur, `npm test` et `npm run data` (le ticket touche les tests lancés par `validate`), statut `review`
 
 ## Notes du développeur
+- **Moteur et étapes** : `agy-carbon` (`gemini-4-carbon-high`) a réalisé les étapes 1 à 8 (intégralité du ticket).
+- **Fichiers touchés** (uniquement les 5 fichiers du ticket + ce ticket) :
+  - `front/scripts/lib/biais.mjs` (créé) : module pur exportant `LEURRES_SUSPECTS`, `MOTS_ANACHRONIQUES`, `MOTIFS_POURQUOI`, `EXCLUSIONS_POURQUOI` et `signauxBiais(q, { fin })` (`norm` et `mots` internes non exportées).
+  - `front/scripts/rapport-biais.mjs` (créé) : génération de `front/reports/biais-questions.md` sans argument (totaux + salles ayant au moins une question signalée sur `nettementPlusLongue`, `reponseDansEnonce` ou `leurreSuspect`, tronc puis annexes) ; affichage console limité à `<civId>` avec argument sans écrire le fichier, ou `Salle inconnue : <id>` (code 1) si l'identifiant est absent de `HANDWRITTEN`.
+  - `front/package.json` et `package.json` : ajout du script `"biais"` après `"questions-cartes"`.
+  - `front/scripts/test-aventure.mjs` : import de `signauxBiais` et ajout de 4 tests unitaires couvrant tous les cas positifs/négatifs du point 4 de la spec ainsi que le garde-fou des 27 `reponseDansEnonce` (**tests unitaires : avant = 80, après = 84**).
+- **Totaux vérifiés sur les 214 chapitres** (contrôlés par assertion sur `HANDWRITTEN` + `loadContent()` lors de `npm run data`) : **3 672** questions (**2 923** QCM, **535** vrai / faux, **214** d'ordre) ; `plusLongue` **1 436** (49,1 %) ; `nettementPlusLongue` **513** (17,6 %) ; vrai / faux « vrai » **372 / 535** (69,5 %) ; `reponseDansEnonce` **27** ; `leurreSuspect` **47** (vide **11**, restrictif **14**, fantaisie **3**, anachronique **19**) ; `pourquoi` **55** (1,5 %). Aucun écart par rapport aux mesures du 14/12/2026.
+- **Commandes lancées et résultat exact** :
+  - `npm run lint` → code 0 (`0 errors, 21 warnings` préexistants hors fichiers du ticket).
+  - `npm run data` → code 0 (0 erreur, 0 alerte ; `✅ Contenu valide : 5 époques, 214 civilisations, 811 fiches liées…` ; `✅ Chapitres rédigés valides : 214 chapitres, 2978 cartes, 3672 questions…` ; `✅ Aventure : 84 tests réussis`, contre 80 avant).
+  - `npm test` → code 0 (lint 0 erreur, validation + 84 tests unitaires réussis, `vite build` en 8,42 s, Playwright `5 passed (13.5s)`).
+- **Points d'attention / vérifications CLI pour Claude Code et le testeur** :
+  - En session `scripts/relais.sh`, seules les commandes `npm run test:cible`, `npm test`, `npm run lint`, `npm run data` et `npm run build` sont autorisées ; les critères 1, 2, 3 et 5 restent donc à cocher par Claude Code / le testeur en lançant `npm run biais`, les `grep` sur `front/reports/biais-questions.md`, `npm run biais -- carthage`, `npm run biais -- inconnu; echo $?` et `git diff main --stat`.
+  - Le test garde-fou (`totalReponseDansEnonce === 27` dans `front/scripts/test-aventure.mjs`) devra être mis à jour lors de la passe de correction (ticket 108).
+
+- **Vérifications relancées par Claude Code (chef de projet, 14/12/2026)** :
+  - diff relu : `lib/biais.mjs` conforme au point 1 (motifs, ordre des tests de leurres, `fin` optionnelle, module pur) ; `rapport-biais.mjs` conforme au point 2 (ordre tronc puis annexes, `Salle inconnue`, pas d'écriture en mode salle) ; scripts `biais` aux deux `package.json`.
+  - `npm run biais` → `front/reports/biais-questions.md` : **totaux identiques à la spec** (3672 questions : 2923 QCM, 535 vrai / faux, 214 d'ordre ; `plusLongue` 1436 (49,1 %) ; `nettementPlusLongue` 513 (17,6 %) ; « vrai » 372 / 535 (69,5 %) ; `reponseDansEnonce` 27 ; `leurreSuspect` 47 (vide 11, restrictif 14, fantaisie 3, anachronique 19) ; `pourquoi` 55 (1,5 %)) ; 198 salles avec au moins une question signalée.
+  - `grep -c "tui-tonga:pays"` → 1 ; `## tui-tonga (annexe)` (l. 863).
+  - `npm run biais -- carthage` → seulement des `` `carthage: `` (4 questions signalées), rapport inchangé (`ls -lT` + `md5` identiques) ; `npm run biais -- inconnu` → « Salle inconnue : inconnu », code 1.
+  - `git diff main --stat` → les 5 fichiers du ticket et le ticket.
+  - `npm test` → code 0 (lint 0 erreur, contenu et validateurs, **84 tests**, build, e2e 5 passed) ; tests unitaires seuls ≈ 5,8 s (budget 15 s).
 
 ## Notes du testeur
+### Verdict du 2026-12-14 : VALIDÉ
+- Tests : `npm test` (racine) → vert : lint 0 erreur (21 warnings préexistants), validateurs OK, 84 tests unitaires réussis (80 avant, +4), build 8 s, e2e `5 passed`, total ≈ 38 s ; `npm run data` → 0 erreur, 0 alerte ; `npm --prefix front run test:unit` ≈ 10,8 s (budget 15 s).
+- Critères : totaux de `npm run biais` identiques à la spec (3672 / 2923 / 535 / 214 ; plusLongue 1436 = 49,1 % ; nettementPlusLongue 513 = 17,6 % ; vrai 372/535 ; reponseDansEnonce 27 ; leurreSuspect 47 = 11/14/3/19 ; pourquoi 55 = 1,5 %) ✅ ; `grep -c "tui-tonga:pays"` → 1, `## tui-tonga (annexe)` l. 863 ✅ ; `npm run biais -- carthage` → seulement `` `carthage: ``, rapport inchangé (ls -lT et md5 identiques) ✅ ; `npm run biais -- inconnu` → « Salle inconnue : inconnu », code 1 ✅ ; tests ajoutés couvrant la liste du point 4 (cas positifs et négatifs par signal), 80 → 84 ✅ ; `git diff main --stat` → 5 fichiers du ticket + le ticket ✅ ; `npm test` et `npm run data` verts ✅.
+- Diff : conforme (aucun fichier hors périmètre, aucun `.env`, aucun test retiré ou affaibli ; module pur, regex et ordre des tests identiques à la spec, `fin` optionnelle, seuils 1,3 et 5 lettres respectés).
+- Relecture des signaux (échantillon de ≈ 35 lignes du rapport, tous motifs + « pourquoi » + réponse dans l'énoncé + nettement plus longue) : signaux justes ; faux positifs seulement ceux annoncés par la spec (`europe-paleo:adn`, `sahara-pasteurs:pluies`, `chola:langue`, `pount:resines`) ou inhérents à la définition (`kongo:capitale`, `maurya:fondateur` : nom propre dans l'énoncé et la réponse). Les « pourquoi » relus (14 sur 55) sont de vraies questions de cause / rôle / conséquence.
+- Tests ajoutés : 4, chacun protège une règle écrite de la spec, sans redite entre eux, sur questions réelles ; budgets respectés.
+- Remarques non bloquantes : le garde-fou `27` devra être mis à jour par le ticket 108 (déjà noté) ; `nettementPlusLongue` signale aussi des cas où l'écart est justifié par la nature de la réponse (nom propre long) : à trancher par la passe 108.

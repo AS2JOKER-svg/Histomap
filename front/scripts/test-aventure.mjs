@@ -44,6 +44,7 @@ import { aRevoirParSalle, chiffresProfil, filsCollection, mondesCollection, text
 import { NUIT, ajouterJours, choisirRappel, derniereChance, etatRappels, fautInscrire, jourLocal, noterEnvoi, texteRappel } from '../src/lib/rappels.js'
 import { codeRappels, codeServiceWorker } from './lib/service-worker.mjs'
 import { analyserArguments, choisirVerifications, filtrerFichiersModifies } from './lib/test-cible.mjs'
+import { signauxBiais } from './lib/biais.mjs'
 import vm from 'node:vm'
 
 let n = 0
@@ -1284,6 +1285,98 @@ test('tests ciblés : filtrage git (sans doublon, .DS_Store ignoré) et options 
   assert.throws(() => analyserArguments(['--inconnu']), /Option inconnue/)
   assert.throws(() => analyserArguments(['--base']), /manquante/)
   assert.throws(() => analyserArguments(['--base', '--dry-run']), /manquante/)
+})
+
+// ── Biais des questions rédigées (scripts/lib/biais.mjs) ──
+const questionRedigee = (civ, id) => {
+  const q = HANDWRITTEN[civ]?.quiz.find((x) => x.id === id)
+  assert.ok(q, `Question introuvable : ${civ}:${id}`)
+  return q
+}
+
+test('biais : longueur de la bonne réponse (plusLongue, nettementPlusLongue) et mot dans l’énoncé (reponseDansEnonce)', () => {
+  const tonga = signauxBiais(questionRedigee('tui-tonga', 'pays'))
+  assert.equal(tonga.reponseDansEnonce, true)
+  assert.equal(tonga.plusLongue, false)
+
+  const carthage = signauxBiais(questionRedigee('carthage', 'fondateurs'))
+  assert.equal(carthage.plusLongue, true)
+  assert.equal(carthage.nettementPlusLongue, false)
+  assert.equal(carthage.reponseDansEnonce, false)
+
+  const qNettement = {
+    type: 'mcq',
+    prompt: 'Qui fonde la cité selon les sources antiques ?',
+    options: ['Des marchands phéniciens venus de Tyr', 'Des Grecs', 'Des Mèdes', 'Des Perses'],
+    answer: 0,
+  }
+  assert.equal(signauxBiais(qNettement).plusLongue, true)
+  assert.equal(signauxBiais(qNettement).nettementPlusLongue, true)
+})
+
+test('biais : leurres suspects (vide, restrictif, fantaisie, anachronique selon fin)', () => {
+  assert.deepEqual(signauxBiais(questionRedigee('avars', 'tributs')).leurreSuspect, {
+    texte: 'Rien',
+    motif: 'vide',
+  })
+  assert.deepEqual(signauxBiais(questionRedigee('rapa-nui', 'moai')).leurreSuspect, {
+    texte: 'Des extraterrestres',
+    motif: 'fantaisie',
+  })
+  assert.equal(signauxBiais(questionRedigee('carthage', 'pays')).leurreSuspect, null)
+
+  const qRestrictif = {
+    type: 'mcq',
+    prompt: 'Quel royaume domine la péninsule ?',
+    options: ['Silla et ses alliés', 'Koguryo seul', 'Paekche et Gaya', 'Les trois royaumes'],
+    answer: 0,
+  }
+  assert.deepEqual(signauxBiais(qRestrictif).leurreSuspect, {
+    texte: 'Koguryo seul',
+    motif: 'restrictif',
+  })
+  const qUneSeule = {
+    ...qRestrictif,
+    options: ['Silla et ses alliés', 'Une seule', 'Paekche et Gaya', 'Les trois royaumes'],
+  }
+  assert.equal(signauxBiais(qUneSeule).leurreSuspect, null)
+
+  const finNabateens = content.civs.get('nabateens').data.end
+  assert.equal(finNabateens, 106)
+  const richesse = questionRedigee('nabateens', 'richesse')
+  assert.deepEqual(signauxBiais(richesse, { fin: finNabateens }).leurreSuspect, {
+    texte: 'Du pétrole',
+    motif: 'anachronique',
+  })
+  assert.equal(signauxBiais(richesse, { fin: 2000 }).leurreSuspect, null)
+  assert.equal(signauxBiais(richesse).leurreSuspect, null)
+})
+
+test('biais : questions « pourquoi » (motifs et exclusions) et questions vrai / faux', () => {
+  assert.equal(signauxBiais(questionRedigee('azteque', 'soleil')).pourquoi, true)
+  assert.equal(signauxBiais(questionRedigee('pagan', 'mongols')).pourquoi, true)
+  assert.equal(signauxBiais(questionRedigee('carthage', 'pays')).pourquoi, false)
+  assert.equal(signauxBiais(questionRedigee('rapa-nui', 'roggeveen')).pourquoi, false)
+  assert.equal(signauxBiais(questionRedigee('pakistan-bangladesh', 'malala')).pourquoi, false)
+
+  const qVraiFaux = HANDWRITTEN.carthage.quiz.find((q) => q.type === 'tf')
+  assert.ok(qVraiFaux)
+  const sVf = signauxBiais(qVraiFaux, { fin: content.civs.get('carthage').data.end })
+  assert.equal(sVf.plusLongue, false)
+  assert.equal(sVf.nettementPlusLongue, false)
+  assert.equal(sVf.reponseDansEnonce, false)
+  assert.equal(sVf.leurreSuspect, null)
+})
+
+test('biais : totaux sur tous les chapitres (garde-fou reponseDansEnonce)', () => {
+  // Garde-fou : ce test devra être mis à jour par la passe de correction (ticket 108).
+  let totalReponseDansEnonce = 0
+  for (const ch of Object.values(HANDWRITTEN)) {
+    for (const q of ch.quiz) {
+      if (signauxBiais(q).reponseDansEnonce) totalReponseDansEnonce++
+    }
+  }
+  assert.equal(totalReponseDansEnonce, 27)
 })
 
 console.log(`✅ Aventure : ${n} tests réussis (chemin, ouverture, à rattraper, étoiles, XP, rangs, progression, migrations, épreuve sur les cartes vues, défis, questions éclair, questions des cartes, carte du parcours, écrans d’une salle, profil et collections, rappels et service worker, validateur, tests ciblés).`)

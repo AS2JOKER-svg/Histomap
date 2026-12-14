@@ -1,7 +1,7 @@
 ---
 id: 020
 titre: Tests ciblés — `npm test` sans doublon et `npm run test:cible` selon les fichiers modifiés
-statut: ready
+statut: review
 executant: dev-moteur
 complexite: haute
 ux: non
@@ -54,23 +54,46 @@ Dans `front/scripts/test-aventure.mjs`, avant la ligne finale, au moins ces cas 
 - `.github/workflows/deploy.yml` (la CI garde `npm test` complet).
 
 ## Critères d'acceptation
-- [ ] `npm test` (racine) → vert ; sa sortie contient **une seule** ligne « ✅ Aventure : » (`npm test 2>&1 | grep -c "✅ Aventure"` → `1`) et une seule ligne « ✅ Contenu valide ».
+- [x] `npm test` (racine) → vert ; sa sortie contient **une seule** ligne « ✅ Aventure : » (`npm test 2>&1 | grep -c "✅ Aventure"` → `1`) et une seule ligne « ✅ Contenu valide ».
 - [ ] **Clone neuf** (leçon du ticket 018) : `git clone <dépôt> /tmp/x && cd /tmp/x && npm --prefix front ci && npm test` → vert (relancé par Claude Code / le testeur : commandes interdites aux moteurs `agy`).
-- [ ] `npm --prefix front run test:unit` → 76 tests existants + les nouveaux, tous verts (nombre avant / après dans les notes).
+- [x] `npm --prefix front run test:unit` → 76 tests existants + les nouveaux, tous verts (nombre avant / après dans les notes).
 - [ ] Sur la branche du ticket, `npm run test:cible -- --dry-run` → niveau `complet` (le ticket touche `front/package.json`), raisons affichées, rien lancé, code 0.
 - [ ] Sur `main` propre : `npm run test:cible` → « rien à vérifier », code 0. Avec seulement un fichier `backlog/` modifié (non commité) : niveau `aucun`. (Relancé par Claude Code.)
-- [ ] `front/scripts/lib/test-cible.mjs` : aucun import de `node:child_process` ni de `node:fs` (fonction pure) — `grep -c "child_process\|node:fs" front/scripts/lib/test-cible.mjs` → `0`.
-- [ ] `npm run lint` → 0 erreur.
+- [x] `front/scripts/lib/test-cible.mjs` : aucun import de `node:child_process` ni de `node:fs` (fonction pure) — `grep -c "child_process\|node:fs" front/scripts/lib/test-cible.mjs` → `0`.
+- [x] `npm run lint` → 0 erreur.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 1
-- [ ] Étape 1 : `front/package.json` — `"test"` sans doublon (`npm run lint && npm run test:e2e`)
-- [ ] Étape 2 : `front/scripts/lib/test-cible.mjs` — fonction pure `choisirVerifications(fichiers)` et ses règles (commentées)
-- [ ] Étape 3 : `front/scripts/test-aventure.mjs` — import en tête et tests du § 3 avant la ligne finale ; `npm --prefix front run test:unit` vert (nombre avant / après)
-- [ ] Étape 4 : `front/scripts/test-cible.mjs` — collecte des fichiers modifiés (git), affichage, `--dry-run`, `--base`, exécution des commandes et code de sortie
-- [ ] Étape 5 : `front/package.json` et `package.json` — scripts `test:cible`
-- [ ] Étape 6 : Notes du développeur (enchaînement de `npm test` expliqué, commandes à relancer par Claude Code : clone neuf, `test:cible` sur `main`), `npm test`, statut `review`
+Dernier moteur : agy-carbon | Heure : 14:38 | En cours : terminé (6/6)
+- [x] Étape 1 : `front/package.json` — `"test"` sans doublon (`npm run lint && npm run test:e2e`)
+- [x] Étape 2 : `front/scripts/lib/test-cible.mjs` — fonction pure `choisirVerifications(fichiers)` et ses règles (commentées)
+- [x] Étape 3 : `front/scripts/test-aventure.mjs` — import en tête et tests du § 3 avant la ligne finale ; `npm --prefix front run test:unit` vert (nombre avant / après)
+- [x] Étape 4 : `front/scripts/test-cible.mjs` — collecte des fichiers modifiés (git), affichage, `--dry-run`, `--base`, exécution des commandes et code de sortie
+- [x] Étape 5 : `front/package.json` et `package.json` — scripts `test:cible`
+- [x] Étape 6 : Notes du développeur (enchaînement de `npm test` expliqué, commandes à relancer par Claude Code : clone neuf, `test:cible` sur `main`), `npm test`, statut `review`
 
 ## Notes du développeur
+- **Relais** : étapes 1 à 6 réalisées intégralement par `agy-carbon` (`gemini-4-carbon-high`).
+- **Fichiers touchés** :
+  - `front/package.json` : `"test": "npm run lint && npm run test:e2e"` (suppression du doublon `npm run test:unit`) et ajout de `"test:cible": "node scripts/test-cible.mjs"`. `test:unit` et `pretest:unit` sont conservés intacts pour l'exécution isolée et `test:cible`.
+  - `package.json` : ajout du relais `"test:cible": "npm --prefix front run test:cible --"`.
+  - `front/scripts/lib/test-cible.mjs` (nouveau, 100 % pur, aucun import) : `choisirVerifications(fichiers)`, `classerFichier(chemin)`, `filtrerFichiersModifies(sortiesGit)` et `analyserArguments(argv)`.
+  - `front/scripts/test-cible.mjs` (nouveau) : détection de la racine git (`git rev-parse --show-toplevel`), collecte sans doublon des fichiers modifiés par rapport à `main` (ou `--base <ref>`) via les 4 commandes git (`diff main...HEAD`, `diff`, `diff --cached`, `ls-files --others --exclude-standard`, avec `-c core.quotepath=false` et `.DS_Store` ignoré), affichage des fichiers / niveau / raisons / commandes, mode `--dry-run`, sortie « rien à vérifier » (code 0) si vide ou niveau `aucun`, et exécution séquentielle depuis `front/` avec arrêt au premier échec en propageant son code de sortie.
+  - `front/scripts/test-aventure.mjs` : ajout de 4 blocs `test(...)` couvrant tous les cas du § 3, l'ordre de force (`complet > e2e > { unit, contenu } > aucun`), l'union sans doublon `unit + contenu`, la pureté du module `lib/test-cible.mjs`, le filtrage `.DS_Store`/doublons et l'analyse des options CLI.
+- **Enchaînement de `npm test` (sans doublon)** :
+  `npm test` (racine) → `npm --prefix front test` → `npm run lint` (`eslint .`) puis `npm run test:e2e` → `npm run build` → `prebuild` (`npm run data` = `npm run content` une seule fois + `npm run validate` [`validate-content.mjs`, `validate-revision.mjs`, `test-aventure.mjs`] une seule fois) → `vite build` → `playwright test`. Chaque étape tourne exactement une fois dans l'ordre `lint → contenu → validateurs → tests unitaires → build → e2e`, et tout échec unitaire ou de validation bloque avant `vite build` (y compris sur un clone neuf où `src/data/` est généré par `prebuild` → `data` → `content`).
+- **Tests unitaires avant / après** : **76 avant → 80 après** (+4 tests, tous verts).
+- **Commandes lancées par `agy-carbon` et résultats exacts** :
+  - `npm run data` → code 0 (`✅ Contenu valide`, `✅ Chapitres rédigés valides`, tests unitaires verts).
+  - `npm run lint` → code 0 (`0 errors, 21 warnings`, aucun avertissement sur les fichiers du ticket).
+  - `npm test` → code 0 en 38s (`lint` 0 erreur → `content` 1 seule fois → `validate` 1 seule fois : `✅ Contenu valide` + `✅ Chapitres rédigés valides` + `✅ Aventure : 80 tests réussis` → `vite build` en 8.68s → Playwright `5 passed (11.8s)`).
+- **Points d'attention et vérifications à relancer par Claude Code / le testeur** (commandes hors liste blanche `.agents/agy-settings.json` pour `agy`) :
+  - Le script racine `"test:cible": "npm --prefix front run test:cible --"` comporte le `--` final (comme `relier`, `questions-cartes` et `territoires` dans `package.json`) afin que `npm run test:cible -- --dry-run` et `--base <ref>` transmettent leurs options à `node scripts/test-cible.mjs` sans que le `npm` interne n'intercepte `--dry-run` comme option propre à npm.
+  - À relancer par Claude Code :
+    1. `npm test 2>&1 | grep -c "✅ Aventure"` → `1` et `npm test 2>&1 | grep -c "✅ Contenu valide"` → `1`
+    2. `npm --prefix front run test:unit` → `✅ Aventure : 80 tests réussis`
+    3. `npm run test:cible -- --dry-run` (sur `ticket/020`) → niveau `complet`, raisons affichées, aucune commande lancée, code 0
+    4. Sur `main` propre : `npm run test:cible` → « rien à vérifier », code 0 ; avec un fichier `backlog/` modifié non commité → niveau `aucun`, code 0
+    5. Clone neuf : `git clone <dépôt> /tmp/x && cd /tmp/x && npm --prefix front ci && npm test` → vert
+    6. `grep -c "child_process\|node:fs" front/scripts/lib/test-cible.mjs` → `0`
 
 ## Notes du testeur

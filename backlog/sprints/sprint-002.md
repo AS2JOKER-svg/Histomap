@@ -31,3 +31,10 @@ Demandée par l'utilisateur (fichier « PROMPT-MIGRATION-RELAIS.md », sans réi
 - Tests : l'utilisateur veut tester juste ce qu'il faut sans perdre en sûreté. Propositions faites (doublon `content` + tests unitaires lancés deux fois dans `npm test` ; `npm run test:cible` selon les fichiers modifiés ; fusion non relancée quand l'arbre fusionné est identique à l'arbre testé ; découpage `node --test` ; hygiène et budgets de la suite) : ticket 020 proposé, **en attente de la réponse de l'utilisateur**.
 
 ## Comptes rendus des tickets
+
+### 019 — Relancer le déploiement sans commit (relais : agy-neon)
+- Premier passage réel du relais : `agy-claude` sauté (réserve Claude/GPT d'Antigravity à 0 % sur la semaine), **`agy-neon` conforme du premier coup** (1 ligne `workflow_dispatch:` dans `.github/workflows/deploy.yml`, journal coché, `npm test` lancé, notes remplies, statut `review`) ; commit `wip(019): fin agy-neon` fait par `relais.sh`.
+- Relancé par le chef de projet : diff (1 ligne), `@action-validator/cli@0.6.0` → 0, `npm test` vert (lint 0 erreur, 76 tests, build, e2e 5/5) ; puis commit `ticket 019`.
+- Testeur : `done` sans réserve. `npm test` vert sur la fusion. Fusion : e510a6d.
+- À vérifier au prochain push : bouton « Run workflow » dans l'onglet Actions de GitHub.
+- Constat : dans `npm test`, les 76 tests unitaires tournent deux fois (`test:unit`, puis `prebuild` → `validate` des e2e) → ticket 020 proposé.

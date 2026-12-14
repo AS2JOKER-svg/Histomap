@@ -465,7 +465,8 @@ Tu es lancé par scripts/relais.sh (moteur $1, modèle $2) pour développer le t
 3. Reprends à la PREMIÈRE case non cochée du Journal de relais. Si un fichier a été laissé incomplet par le moteur précédent, termine-le ou réécris-le proprement. Coche chaque case dès qu'elle est finie et mets à jour la ligne « Dernier moteur : $1 | Heure : HH:MM | En cours : étape N ».
 4. Ne modifie que les fichiers du champ « fichiers » du ticket, plus le ticket lui-même (cases, Notes du développeur, statut). Si un autre fichier est indispensable, écris-le dans les Notes du développeur et arrête-toi.
 5. Tu ne peux lancer QUE ces commandes : npm run test:cible (pendant le travail, tests choisis d'après les fichiers modifiés), npm test (obligatoire à la fin), npm run lint, npm run data, npm run build. Toute autre commande (grep, node, git, npm install…) est refusée et arrête ta session : vérifie avec tes outils de lecture.
-6. À la fin du ticket : remplis « Notes du développeur » (quel moteur a fait quelles étapes, fichiers touchés, commandes lancées et résultat exact, points d'attention), lance npm test (et npm run data si le ticket touche du contenu), passe « statut: » à review, puis arrête-toi.
+6. Ne coche JAMAIS un critère d'acceptation que tu n'as pas pu vérifier toi-même (navigateur, serveur, capture, commande non autorisée) : laisse la case vide et écris dans les notes ce qu'il reste à vérifier.
+7. À la fin du ticket : remplis « Notes du développeur » (quel moteur a fait quelles étapes, fichiers touchés, commandes lancées et résultat exact, points d'attention), lance npm test (et npm run data si le ticket touche du contenu), passe « statut: » à review, puis arrête-toi.
 EOF
 }
 

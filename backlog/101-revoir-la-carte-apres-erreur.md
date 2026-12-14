@@ -11,6 +11,7 @@ fichiers: [front/src/components/quiz/QuestionView.jsx, front/src/pages/SallePage
 ---
 ## Contexte
 Après une mauvaise réponse, le joueur voit la bonne réponse surlignée et « Se lit sur la carte : <titre> » en texte simple (`front/src/components/quiz/QuestionView.jsx:137-141`) ; seules 178 questions sur 3 672 ont une `explanation`. Le titre vient de `useSources` (`front/src/pages/SallePage.jsx:105-113`), qui ne garde que les titres des cartes. L'occasion d'apprendre, juste après l'erreur, est perdue. Voir `docs/ETAT_DES_LIEUX.md` §5.1. À faire après : 003.
+Sprint 002 (rapport UX du 102, point 4) : même manque dans la bienvenue depuis le 102 — une erreur sur Toumaï ou Lucy affiche « Pas tout à fait… » sans retour sur la carte qui vient d'être lue ; la bienvenue (`BienvenuePage.jsx`, étape « questions ») est à inclure dans ce ticket.
 
 ## Spec
 - Après une réponse **fausse**, sous la correction : un bouton « Revoir la carte » (ou « Revoir les cartes » si la question en a plusieurs) qui ouvre la carte de révision liée (champ `carte`) dans une feuille du bas, rendue avec le composant de carte existant (`RevisionCard`), en lecture seule, avec un bouton « Fermer » ; la question reste à l'écran derrière, le bouton « Question suivante » n'est pas déclenché.

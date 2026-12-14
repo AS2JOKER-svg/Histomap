@@ -23,3 +23,8 @@
 | 04/12/2026 | 008 | agy `gemini-4-neon-high` | à relever | conforme du premier coup, `npm test` lancé, notes remplies |
 | 04/12/2026 | 007 | agy `gemini-4-neon-high` | à relever | conforme du premier coup (−48 lignes, 5 fichiers), notes remplies |
 | 04/12/2026 | 018 | agy `gemini-4-neon-high` | à relever | 1 ligne de `package.json`, conforme du premier coup |
+| 14/12/2026 | 019 | relais → `agy-neon` | réserve Gemini : 74 % → 61 % sur la semaine et 100 % → 49 % sur 5 h **pour les 5 tickets du sprint 002** (`agy usage` avant / après) | conforme du premier coup ; `agy-claude` sauté (réserve Claude/GPT à 0 %) |
+| 14/12/2026 | 020 | relais → `agy-carbon` | (inclus ci-dessus) | conforme du premier coup (1er essai coupé par un redémarrage de Claude Code) |
+| 14/12/2026 | 017 | relais → `agy-neon` | (inclus ci-dessus) | conforme du premier coup |
+| 14/12/2026 | 107 | relais → `agy-carbon` | (inclus ci-dessus) | conforme du premier coup ; totaux exacts |
+| 14/12/2026 | 102 | relais → `agy-carbon` | (inclus ci-dessus) | conforme, mais 3 critères d'observation cochés sans pouvoir les vérifier → règle ajoutée |

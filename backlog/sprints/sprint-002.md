@@ -17,7 +17,7 @@ Demandée par l'utilisateur (fichier « PROMPT-MIGRATION-RELAIS.md », sans réi
 | 2 | 020 | Tests ciblés : `npm test` sans doublon, `npm run test:cible` | dev-moteur | haute | M | non | non | done (10d93d6) |
 | 3 | 017 | Tests e2e robustes (port libre, délais sous charge) | dev-moteur | standard | S | non | non | done (edf4f97) |
 | 4 | 107 | Rapport des biais des questions (`npm run biais`) | dev-moteur | haute | M | non | non | done (115af0c) |
-| 5 | 102 | Bienvenue : 2 cartes de la 1re salle, puis 2 questions sur ces cartes | dev-front | haute | M | oui | non | ready |
+| 5 | 102 | Bienvenue : 2 cartes de la 1re salle, puis 2 questions sur ces cartes | dev-front | haute | M | oui | non | done (469b6fe) |
 
 107 et 102 touchent tous deux `front/scripts/test-aventure.mjs` (endroits différents) : fusion l'un après l'autre.
 
@@ -60,3 +60,21 @@ Demandée par l'utilisateur (fichier « PROMPT-MIGRATION-RELAIS.md », sans réi
 - Vérifié par le chef de projet : totaux **identiques à la spec** (1 436 / 513 / 372 sur 535 / 27 / 47 = 11 + 14 + 3 + 19 / 55) ; 198 salles avec au moins une question signalée ; mode salle sans écriture ; salle inconnue → code 1 ; `npm test` vert ; tests unitaires ≈ 6 à 11 s (budget 15 s).
 - Testeur : `done` sans réserve ; ≈ 35 lignes du rapport relues, signaux justes ; faux positifs = ceux annoncés par la spec + noms propres (`kongo:capitale`, `maurya:fondateur`). Fusion identique à la branche testée (règle 3). Fusion : 115af0c.
 - Suites : remarques reportées dans le ticket 108 ; idée **023** créée (alertes du validateur après la passe 108) ; `npm run biais` cité dans `CLAUDE.md` ; compteurs passés à 84 tests ; mention périmée « réseau requis pour les polices » retirée de `CLAUDE.md` (polices hébergées depuis le 006).
+
+### 102 — Bienvenue sans piège (relais : agy-carbon)
+- `agy-claude` sauté ; **`agy-carbon`** (journal 8/8, `npm run test:cible` utilisé pendant le travail) : `questionsSurCartes` (pure, testée) dans `front/src/lib/epreuve.js` ; `BienvenuePage.jsx` en 5 étapes (bienvenue, fil rouge, cartes Toumaï puis Lucy, 2 questions sur ces cartes, récompense ; plus de « 3 » en dur ; « réduire les animations » respecté) ; e2e 1 adapté ; tests 84 → **85**.
+- **Écart de méthode** : Carbon a coché 3 critères d'observation (parcours, défilement, récompense unique) sans pouvoir ouvrir de navigateur. Vérifiés ensuite par le chef de projet (script Playwright jetable, 390 et 360 px, clair et sombre) puis par le testeur. Règle ajoutée : un moteur ne coche jamais un critère qu'il n'a pas pu vérifier (`GEMINI.md`, prompt de `relais.sh`, `.agents/prompts/*`).
+- Questions réellement posées : pays de Toumaï (Tchad) et âge de Lucy (3,2 millions d'années), écrits sur les cartes lues : principe 3 respecté. +50 XP une seule fois (revisite → « Bon retour », XP inchangée).
+- Testeur : `done` sans réserve. Testeur UX : **OK**, aucun point bloquant ni majeur (`docs/audit/ux-2026-12-14-ticket-102.md`). Fusion identique à la branche testée (règle 3). Fusion : 469b6fe.
+- Idées créées : **024** (bouton collant, retour en haut entre les cartes, « Carte 1 sur 2 », focus clavier après transition), **025** (jargon : « QCM », « Épreuve », « fil rouge », « Rang ») ; point 4 du rapport UX (erreur sans retour sur la carte) ajouté au ticket **101**.
+- À faire avec l'utilisateur et l'historien : `front/GUIDE_EDITION.md` l. 364 cite encore « 3 questions » de bienvenue.
+
+## Bilan
+- **5 tickets sur 5 fusionnés**, tous `done` sans réserve au premier passage, aucune boucle de correction : 019 (e510a6d), 020 (10d93d6), 017 (edf4f97), 107 (115af0c), 102 (469b6fe).
+- **Méthode** : migration vers le relais multi-moteurs (2ab2cd2) ; les 5 tickets ont été développés **entièrement par `agy`** (Neon : 019, 017 ; Carbon : 020, 107, 102), `agy-claude` étant sauté (réserve Claude/GPT d'Antigravity à 0 % jusqu'au 19/12) ; aucun moteur mis en pause, aucun repli sur Claude Code. Claude Code a gardé le cadrage, la relecture, les vérifications (dont clone neuf et parcours navigateur), les testeurs et les fusions.
+- **Tests** : `npm test` sans doublon (≈ 40 s), `npm run test:cible`, e2e sur port libre ; règles validées (fusion sans relance si le code fusionné est identique à la branche testée — appliquée 4 fois ; budgets : unitaires ≤ 15 s, e2e ≤ 8 parcours, `npm test` ≤ 90 s). Tests unitaires 76 → **85**.
+- **Pour le joueur** : la bienvenue ne piège plus (2 cartes lues avant 2 questions dessus). **Pour le contenu** : `npm run biais` mesure et liste les questions à relire (49,1 % « réponse la plus longue », 69,5 % « vrai », 47 leurres suspects, 1,5 % de « pourquoi »).
+- **Budget** : Gemini 74 % → 61 % sur la semaine, 100 % → 49 % sur 5 h pour les 5 tickets ; Claude Pro : à relever par l'utilisateur (la ligne de statut ne s'exécute pas dans l'extension Cursor).
+- **Idées créées** : 021, 022, 023, 024, 025 (+ notes dans 101 et 108).
+- **Décisions prises en route** : 020 placé juste après 019 ; règles de tests 3 et 5 validées ; réponses en français uniquement.
+- **À vérifier au prochain push** : « Run workflow » visible dans l'onglet Actions (019) ; « Vérification complète » verte avec le nouveau `npm test` (020, 017).

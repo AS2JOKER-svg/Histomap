@@ -15,7 +15,7 @@ Demandée par l'utilisateur (fichier « PROMPT-MIGRATION-RELAIS.md », sans réi
 |---|---|---|---|---|---|---|---|---|
 | 1 | 019 | Relancer le déploiement sans commit (`workflow_dispatch`) | dev-moteur | standard | S | non | non | done (e510a6d) |
 | 2 | 020 | Tests ciblés : `npm test` sans doublon, `npm run test:cible` | dev-moteur | haute | M | non | non | done (10d93d6) |
-| 3 | 017 | Tests e2e robustes (port libre, délais sous charge) | dev-moteur | standard | S | non | non | ready |
+| 3 | 017 | Tests e2e robustes (port libre, délais sous charge) | dev-moteur | standard | S | non | non | done (edf4f97) |
 | 4 | 107 | Rapport des biais des questions (`npm run biais`) | dev-moteur | haute | M | non | non | ready |
 | 5 | 102 | Bienvenue : 2 cartes de la 1re salle, puis 2 questions sur ces cartes | dev-front | haute | M | oui | non | ready |
 
@@ -48,3 +48,9 @@ Demandée par l'utilisateur (fichier « PROMPT-MIGRATION-RELAIS.md », sans réi
 - Pilotage mis à jour sur `main` : `npm run test:cible` autorisé aux moteurs `agy` (`.agents/agy-settings.json`), cité dans `GEMINI.md`, `.agents/prompts/*`, le prompt de `relais.sh`, les agents `dev-moteur` / `dev-front` ; 80 tests dans `CLAUDE.md`, les agents et `docs/ARCHITECTURE.md`.
 - Idée créée : 022 (`unit+contenu` → `lint` + `data` seulement ; `--base` vérifiée).
 - Remarque : la ligne de statut n'écrit toujours pas `.relais/quota-claude.json` après le redémarrage (extension Cursor) : le palier Claude demandera confirmation.
+
+### 017 — Tests e2e robustes (relais : agy-neon)
+- `agy-claude` sauté (réserve Claude/GPT à 0 %) ; **`agy-neon` conforme du premier coup** : `front/playwright.config.js` choisit un port libre au lancement (`portLibre()`, partagé aux workers par `E2E_PORT`, qui permet aussi de le forcer) ; délais 60 s / 15 s / 120 s ; `retries: 0`, `--strictPort`, `reuseExistingServer: false` gardés.
+- Vérifié par le chef de projet puis par le testeur : avec un `vite preview` étranger sur 4173, `npm test` **vert** (80 tests, e2e 5/5) et le serveur étranger intact (`curl` → 200) ; `E2E_PORT=4173` sur port occupé → échec clair en code 1 (Playwright écrit « is already used », le critère disait « already in use » : intention respectée).
+- Testeur : `done` sans réserve. Fusion identique à la branche testée (règle 3) : `npm test` non relancé. Fusion : edf4f97.
+- Pilotage : « port 4173 libre » retiré de `CLAUDE.md` et de l'agent `testeur`. À retenir pour les critères futurs : formulation de Playwright « is already used ».

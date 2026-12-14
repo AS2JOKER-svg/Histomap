@@ -26,7 +26,7 @@ npm run dev                          # compile le contenu puis lance le serveur 
 npm run data                         # compile le contenu + valide (À LANCER APRÈS TOUTE MODIF DE CONTENU : 0 erreur, 0 alerte)
 npm run build                        # compile, valide, construit front/dist/ (+ service worker)
 npm run preview                      # sert le build (tester le hors-ligne ici)
-npm test                             # LA vérification : lint + contenu + validateurs + 80 tests unitaires + build + 5 tests e2e, chaque étape une seule fois (≈ 40 s, port 4173 libre, réseau requis pour les polices)
+npm test                             # LA vérification : lint + contenu + validateurs + 80 tests unitaires + build + 5 tests e2e, chaque étape une seule fois (≈ 40 s, port libre choisi au lancement depuis le ticket 017, réseau requis pour les polices)
 npm run lint                         # ESLint seul (0 erreur exigée)
 npm --prefix front run test:unit     # tests unitaires de l'Aventure seuls (80 aujourd’hui)
 npm run test:cible [-- --dry-run]    # pendant le travail : vérifications choisies d'après les fichiers modifiés par rapport à main (dans le doute : npm test) ; jamais à la place du npm test de la revue, de la fusion ni de la CI

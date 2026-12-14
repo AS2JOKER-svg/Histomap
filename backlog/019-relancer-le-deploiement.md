@@ -31,9 +31,9 @@ Vérifié le 14/12/2026 (commit e299141) dans `.github/workflows/deploy.yml` :
 - Hors périmètre : toute autre modification du workflow (étapes, permissions, `concurrency`, versions d'actions) ; la documentation « Run workflow plutôt que Re-run » (écrite dans `CLAUDE.md` par le chef de projet, sur `main`) ; tout push.
 
 ## Critères d'acceptation
-- [ ] `git diff main --stat` → seulement `.github/workflows/deploy.yml` (1 insertion) et ce ticket.
-- [ ] `git diff main -- .github/workflows/deploy.yml` → une seule ligne ajoutée, `+  workflow_dispatch:`, aucune ligne retirée.
-- [ ] `npx --yes @action-validator/cli@0.6.0 .github/workflows/deploy.yml; echo $?` → aucune sortie d'erreur, `0`.
+- [x] `git diff main --stat` → seulement `.github/workflows/deploy.yml` (1 insertion) et ce ticket.
+- [x] `git diff main -- .github/workflows/deploy.yml` → une seule ligne ajoutée, `+  workflow_dispatch:`, aucune ligne retirée.
+- [x] `npx --yes @action-validator/cli@0.6.0 .github/workflows/deploy.yml; echo $?` → aucune sortie d'erreur, `0`.
 - [x] `npm test` (depuis la racine) → vert (lint, tests unitaires, build, 5 tests e2e).
 
 ## Journal de relais
@@ -57,6 +57,7 @@ Dernier moteur : agy-neon | Heure : 14:18 | En cours : étape 3 (terminée)
   - `git diff main --stat` → vérifier que seuls `.github/workflows/deploy.yml` (1 insertion) et `backlog/019-relancer-le-deploiement.md` apparaissent.
   - `git diff main -- .github/workflows/deploy.yml` → vérifier qu'une seule ligne `+  workflow_dispatch:` est ajoutée et aucune ligne retirée.
   - `npx --yes @action-validator/cli@0.6.0 .github/workflows/deploy.yml; echo $?` → attendu : aucune sortie d'erreur et code `0`.
+- **Vérifications relancées par Claude Code (chef de projet)** : `git diff main --stat` → `deploy.yml` (+1) et le ticket ; diff de `deploy.yml` = une ligne `+  workflow_dispatch:`, aucune retirée ; `npx --yes @action-validator/cli@0.6.0 .github/workflows/deploy.yml` → aucune sortie, code 0 ; `npm test` → lint 0 erreur (21 avertissements préexistants), 76 tests, build, e2e 5 passed.
 - **Écarts / points d'attention** : aucun écart à la spec. La vérification réelle du bouton « Run workflow » dans GitHub Actions se fera hors ticket, lors du prochain push sur `main` confirmé par l'utilisateur.
 
 ## Notes du testeur

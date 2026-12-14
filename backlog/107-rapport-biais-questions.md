@@ -1,7 +1,7 @@
 ---
 id: 107
 titre: Rapport des biais des questions rédigées (npm run biais)
-statut: review
+statut: done
 executant: dev-moteur
 complexite: haute
 ux: non
@@ -103,3 +103,10 @@ Dernier moteur : agy-carbon | Heure : 15:00 | En cours : étape 8
   - `npm test` → code 0 (lint 0 erreur, contenu et validateurs, **84 tests**, build, e2e 5 passed) ; tests unitaires seuls ≈ 5,8 s (budget 15 s).
 
 ## Notes du testeur
+### Verdict du 2026-12-14 : VALIDÉ
+- Tests : `npm test` (racine) → vert : lint 0 erreur (21 warnings préexistants), validateurs OK, 84 tests unitaires réussis (80 avant, +4), build 8 s, e2e `5 passed`, total ≈ 38 s ; `npm run data` → 0 erreur, 0 alerte ; `npm --prefix front run test:unit` ≈ 10,8 s (budget 15 s).
+- Critères : totaux de `npm run biais` identiques à la spec (3672 / 2923 / 535 / 214 ; plusLongue 1436 = 49,1 % ; nettementPlusLongue 513 = 17,6 % ; vrai 372/535 ; reponseDansEnonce 27 ; leurreSuspect 47 = 11/14/3/19 ; pourquoi 55 = 1,5 %) ✅ ; `grep -c "tui-tonga:pays"` → 1, `## tui-tonga (annexe)` l. 863 ✅ ; `npm run biais -- carthage` → seulement `` `carthage: ``, rapport inchangé (ls -lT et md5 identiques) ✅ ; `npm run biais -- inconnu` → « Salle inconnue : inconnu », code 1 ✅ ; tests ajoutés couvrant la liste du point 4 (cas positifs et négatifs par signal), 80 → 84 ✅ ; `git diff main --stat` → 5 fichiers du ticket + le ticket ✅ ; `npm test` et `npm run data` verts ✅.
+- Diff : conforme (aucun fichier hors périmètre, aucun `.env`, aucun test retiré ou affaibli ; module pur, regex et ordre des tests identiques à la spec, `fin` optionnelle, seuils 1,3 et 5 lettres respectés).
+- Relecture des signaux (échantillon de ≈ 35 lignes du rapport, tous motifs + « pourquoi » + réponse dans l'énoncé + nettement plus longue) : signaux justes ; faux positifs seulement ceux annoncés par la spec (`europe-paleo:adn`, `sahara-pasteurs:pluies`, `chola:langue`, `pount:resines`) ou inhérents à la définition (`kongo:capitale`, `maurya:fondateur` : nom propre dans l'énoncé et la réponse). Les « pourquoi » relus (14 sur 55) sont de vraies questions de cause / rôle / conséquence.
+- Tests ajoutés : 4, chacun protège une règle écrite de la spec, sans redite entre eux, sur questions réelles ; budgets respectés.
+- Remarques non bloquantes : le garde-fou `27` devra être mis à jour par le ticket 108 (déjà noté) ; `nettementPlusLongue` signale aussi des cas où l'écart est justifié par la nature de la réponse (nom propre long) : à trancher par la passe 108.

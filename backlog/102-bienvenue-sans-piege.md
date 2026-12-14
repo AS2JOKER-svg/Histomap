@@ -1,7 +1,7 @@
 ---
 id: 102
 titre: Bienvenue — deux cartes de la 1re salle avant deux questions sur ces cartes
-statut: review
+statut: done
 executant: dev-front
 complexite: haute
 ux: oui
@@ -104,3 +104,23 @@ Dernier moteur : agy-carbon | Heure : 15:13 | En cours : terminé (8/8)
   - Remarque pour le testeur UX : à 360 × 640, la carte Toumaï (texte long) pousse le bouton « Suivant » sous le pli (haut du bouton à y = 667 pour un écran de 640) : il faut faire défiler la carte pour l'atteindre. Lucy tient dans l'écran.
 
 ## Notes du testeur
+### Verdict du 2026-12-14 : VALIDÉ
+- Tests : `npm test` (racine) → eslint 0 erreur (21 warnings préexistants) ; 85 tests unitaires réussis (84 avant, +1) ; build OK ; e2e 5 passed (15,3 s), `npm test` ≈ 41 s ; relancé une 2e fois pour le décompte : mêmes résultats.
+- Critères :
+  - greps (`CARTES_BIENVENUE`, `questionsSurCartes` définie dans epreuve.js et utilisée dans BienvenuePage.jsx, aucun « /3 », « sur 3 », « Trois questions ») ✅
+  - test unitaire ajouté (bienvenue : questionsSurCartes), 84 → 85 ✅
+  - parcours sur l'app compilée (`vite preview`, Chrome, localStorage vide, 390×844 et 360×640, clair et sombre dont « réduire les animations ») : Commencer → fil → carte Toumaï → Suivant → carte Lucy → À toi de jouer → 2 questions (« Dans quel pays a été découvert Toumaï ? », « Quel âge a environ Lucy ? », réponses écrites sur les cartes) → « +50 », « Rang : Curieux », « … sur 2 » → `#/` ✅
+  - `scrollWidth <= innerWidth` à chaque étape (0, 1, 2a, 2b, q1, q2, récompense) dans les 4 configurations : 28 mesures OK, 0 KO ✅ ; indicateur « Étape n sur 5 » ✅ ; « Passer » visible (44 px de haut) aux étapes 1 à 4, absent à la récompense ; « Passer » depuis la carte Toumaï → `#/`, XP 0, onboarding true ✅
+  - récompense unique : XP 50 après le 1er parcours ; revisite complète → « Bon retour », « 0/2 bonnes réponses », « Tu connais déjà la maison », XP 50 → 50 (4 configurations) ✅
+  - `git diff main --stat` : 5 fichiers du ticket + le ticket ✅
+  - `npm test` vert, e2e 1 adapté passé (10,0 s) et 4 autres inchangés ✅
+  - aucune erreur de console ni de page dans les 4 configurations.
+- Diff : conforme (5 fichiers listés + ticket ; aucun `.env`, aucun `id` renommé, aucun test supprimé ou affaibli). `questionsSurCartes` pure, hasard injecté ; classes de thème seulement (récompense : couleurs fixes d'avant) ; tutoiement ; `useReducedMotion` respecté ; chargement unique de la 1re salle ; question uniquement sur une carte montrée (principe 3). Tests : 1 test unitaire qui protège la règle « question seulement sur carte montrée » (+ e2e adapté, 5 e2e ≤ 8, unitaires et `npm test` dans les budgets).
+- Relecture factuelle (contenu) : sans objet (contenu existant non modifié ; textes des cartes Toumaï/Lucy relus à l'écran, cohérents avec les questions).
+- Remarques non bloquantes :
+  1. Focus clavier : après la transition vers l'étape 2 (cartes), les questions et la récompense, `document.activeElement` est `body` et non le bouton d'action (le `bouton.current` est lu pendant l'animation de sortie d'`AnimatePresence mode="wait"`, avant le montage du nouvel écran). Même schéma qu'avant le ticket (effet sur `[etape]`) ; seul « À toi de jouer » garde le focus car c'est le même bouton qu'« Suivant ». Les notes du dev annoncent un focus déplacé à chaque transition : ce n'est pas le cas. À traiter plus tard (ticket d'accessibilité) ou par le testeur UX.
+  2. À 360×640, le bouton « Suivant » de la carte Toumaï est sous le pli (y = 667 pour 640 de haut) : atteignable en faisant défiler la carte, aucun débordement horizontal.
+  3. Mon script jetable a connu 2 échecs isolés de synchronisation sur la revisite (premier jet : verrou anti double-toucher de 300 ms de `QuestionView`) ; non reproduits ensuite (12 revisites + 4 configurations complètes sans échec). Pas de bug attribuable au ticket.
+  4. `front/GUIDE_EDITION.md` l. 364 cite encore « 3 questions » (hors périmètre, déjà signalé).
+- Corrections demandées : aucune.
+

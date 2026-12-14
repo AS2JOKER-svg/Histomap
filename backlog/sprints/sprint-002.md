@@ -14,7 +14,7 @@ Demandée par l'utilisateur (fichier « PROMPT-MIGRATION-RELAIS.md », sans réi
 | ordre | id | titre | rôle | complexite | taille | UX | testeur Opus | statut |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 019 | Relancer le déploiement sans commit (`workflow_dispatch`) | dev-moteur | standard | S | non | non | done (e510a6d) |
-| 2 | 020 | Tests ciblés : `npm test` sans doublon, `npm run test:cible` | dev-moteur | haute | M | non | non | ready |
+| 2 | 020 | Tests ciblés : `npm test` sans doublon, `npm run test:cible` | dev-moteur | haute | M | non | non | done (10d93d6) |
 | 3 | 017 | Tests e2e robustes (port libre, délais sous charge) | dev-moteur | standard | S | non | non | ready |
 | 4 | 107 | Rapport des biais des questions (`npm run biais`) | dev-moteur | haute | M | non | non | ready |
 | 5 | 102 | Bienvenue : 2 cartes de la 1re salle, puis 2 questions sur ces cartes | dev-front | haute | M | oui | non | ready |
@@ -39,3 +39,12 @@ Demandée par l'utilisateur (fichier « PROMPT-MIGRATION-RELAIS.md », sans réi
 - Testeur : `done` sans réserve. `npm test` vert sur la fusion. Fusion : e510a6d.
 - À vérifier au prochain push : bouton « Run workflow » dans l'onglet Actions de GitHub.
 - Constat : dans `npm test`, les 76 tests unitaires tournent deux fois (`test:unit`, puis `prebuild` → `validate` des e2e) → ticket 020 proposé.
+
+### 020 — Tests ciblés (relais : agy-carbon)
+- `agy-claude` sauté (réserve Claude/GPT à 0 %). Premier essai de Carbon coupé au bout de 2 min par le redémarrage de Claude Code (aucun travail perdu, aucune pause) ; relancé : **`agy-carbon` conforme du premier coup** (journal 6/6, notes, `npm test` lancé).
+- Fait : `npm test` = `lint` puis `test:e2e` (build → `prebuild` → `data` : contenu, validateurs et tests unitaires **une seule fois**) ; `npm run test:cible` (`front/scripts/test-cible.mjs`, règles pures `front/scripts/lib/test-cible.mjs`) ; tests unitaires 76 → **80**.
+- Vérifié par le chef de projet : diff relu ; `npm test` vert (une seule ligne « ✅ Aventure », e2e ≈ 11 s) ; **clone neuf** vert ; `test:cible` : `complet` sur la branche, « rien à vérifier », `aucun` (backlog seul), `lint` + `test:unit` (logique).
+- Testeur : `done` sans réserve (clone neuf refait, cas réels sans `--dry-run`, arrêt en code 1 sur erreur). **Première application de la règle 3** : fusion identique à la branche testée (hors `backlog/`, `docs/`) → `npm test` non relancé ; `test:cible` revérifié sur `main` (« rien à vérifier », puis `aucun`). Fusion : 10d93d6.
+- Pilotage mis à jour sur `main` : `npm run test:cible` autorisé aux moteurs `agy` (`.agents/agy-settings.json`), cité dans `GEMINI.md`, `.agents/prompts/*`, le prompt de `relais.sh`, les agents `dev-moteur` / `dev-front` ; 80 tests dans `CLAUDE.md`, les agents et `docs/ARCHITECTURE.md`.
+- Idée créée : 022 (`unit+contenu` → `lint` + `data` seulement ; `--base` vérifiée).
+- Remarque : la ligne de statut n'écrit toujours pas `.relais/quota-claude.json` après le redémarrage (extension Cursor) : le palier Claude demandera confirmation.

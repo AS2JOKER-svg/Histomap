@@ -26,9 +26,10 @@ npm run dev                          # compile le contenu puis lance le serveur 
 npm run data                         # compile le contenu + valide (À LANCER APRÈS TOUTE MODIF DE CONTENU : 0 erreur, 0 alerte)
 npm run build                        # compile, valide, construit front/dist/ (+ service worker)
 npm run preview                      # sert le build (tester le hors-ligne ici)
-npm test                             # LA vérification : lint + 76 tests unitaires + build + 5 tests e2e (≈ 40 s, port 4173 libre, réseau requis pour les polices)
+npm test                             # LA vérification : lint + contenu + validateurs + 80 tests unitaires + build + 5 tests e2e, chaque étape une seule fois (≈ 40 s, port 4173 libre, réseau requis pour les polices)
 npm run lint                         # ESLint seul (0 erreur exigée)
-npm --prefix front run test:unit     # tests unitaires de l'Aventure seuls (76 aujourd’hui)
+npm --prefix front run test:unit     # tests unitaires de l'Aventure seuls (80 aujourd’hui)
+npm run test:cible [-- --dry-run]    # pendant le travail : vérifications choisies d'après les fichiers modifiés par rapport à main (dans le doute : npm test) ; jamais à la place du npm test de la revue, de la fusion ni de la CI
 npm --prefix front run test:e2e      # build + Playwright (Chrome du Mac ; PW_CHROMIUM=1 pour le Chromium de Playwright)
 ```
 
@@ -76,7 +77,7 @@ Outils de contenu (dans `front/`) : `npm run coverage`, `links` (réseau), `ecla
 
 **Priorité absolue : un travail solide, pas un travail rapide.** Le propriétaire préfère prendre plus de temps et dépenser plus de tokens plutôt que d'obtenir un résultat bâclé. En cas de doute entre économiser et bien faire, bien faire l'emporte : lire ce qu'il faut, vérifier dans le code, relancer les tests, relire son diff.
 - Le chef de projet orchestre et délègue : le code est écrit par `dev-moteur` / `dev-front`, le contenu par `redacteur` (contexte vierge à chaque ticket), ce qui garde la conversation de sprint légère. Comptes rendus courts.
-- Ne jamais lire en entier un fichier de plus de 300 lignes sans nécessité : `grep`, puis lecture par plages. Fichiers énormes connus (liste complète dans `docs/ETAT_DES_LIEUX.md` §8) : `front/scripts/test-aventure.mjs` (1 100 lignes), `front/src/pages/SallePage.jsx` (750), `front/src/pages/CivilizationPage.jsx` (630), `front/GUIDE_EDITION.md` (410), `front/src/lib/progression.js` (420) ; les fichiers de `front/content/` et `front/src/data/revision/` se lisent par `grep` ou par script.
+- Ne jamais lire en entier un fichier de plus de 300 lignes sans nécessité : `grep`, puis lecture par plages. Fichiers énormes connus (liste complète dans `docs/ETAT_DES_LIEUX.md` §8) : `front/scripts/test-aventure.mjs` (1 290 lignes), `front/src/pages/SallePage.jsx` (750), `front/src/pages/CivilizationPage.jsx` (630), `front/GUIDE_EDITION.md` (410), `front/src/lib/progression.js` (420) ; les fichiers de `front/content/` et `front/src/data/revision/` se lisent par `grep` ou par script.
 - Lancer les tests avec une sortie réduite (échecs et résumé), mais **toujours les lancer** : ne jamais sauter une vérification pour économiser.
 
 ### Tests : sûrs sans tout relancer (règles validées le 14/12/2026)

@@ -10,7 +10,9 @@
       "command(npm --prefix front test)",
       "command(npm --prefix front run lint)",
       "command(npm --prefix front run data)",
-      "command(npm --prefix front run questions-cartes)"
+      "command(npm --prefix front run questions-cartes)",
+      "command(npm run test:cible)",
+      "command(npm --prefix front run test:cible)"
     ]
   }
 }

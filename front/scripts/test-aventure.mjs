@@ -43,6 +43,7 @@ import { ceQuiSouvre, choixFils, dureeSeance, panneauSalle } from '../src/lib/ec
 import { aRevoirParSalle, chiffresProfil, filsCollection, mondesCollection, texteARevoir, texteSerie, titreUltime } from '../src/lib/profil.js'
 import { NUIT, ajouterJours, choisirRappel, derniereChance, etatRappels, fautInscrire, jourLocal, noterEnvoi, texteRappel } from '../src/lib/rappels.js'
 import { codeRappels, codeServiceWorker } from './lib/service-worker.mjs'
+import { analyserArguments, choisirVerifications, filtrerFichiersModifies } from './lib/test-cible.mjs'
 import vm from 'node:vm'
 
 let n = 0
@@ -1191,4 +1192,98 @@ test('service worker : rappels.js recopié dans sw.js (script classique valide, 
   assert.throws(() => codeRappels('export default 1'), /recopiables/)
 })
 
-console.log(`✅ Aventure : ${n} tests réussis (chemin, ouverture, à rattraper, étoiles, XP, rangs, progression, migrations, épreuve sur les cartes vues, défis, questions éclair, questions des cartes, carte du parcours, écrans d’une salle, profil et collections, rappels et service worker, validateur).`)
+// ── Sélection des tests ciblés selon les fichiers modifiés ────────────────────
+test('tests ciblés : liste vide ou documentation / outillage racine → niveau aucun', () => {
+  assert.deepEqual(choisirVerifications([]), { niveau: 'aucun', commandes: [], raisons: [] })
+  const doc = choisirVerifications(['backlog/020-x.md', 'docs/VISION.md', 'CLAUDE.md', 'scripts/relais.sh'])
+  assert.equal(doc.niveau, 'aucun')
+  assert.deepEqual(doc.commandes, [])
+  assert.equal(doc.raisons.length, 1)
+  const cadres = choisirVerifications(['.claude/agents/dev-moteur.md', '.agents/prompts/dev-moteur.md', '.gitignore', 'GEMINI.md'])
+  assert.equal(cadres.niveau, 'aucun')
+  assert.deepEqual(cadres.commandes, [])
+  // Un markdown hors racine n'est pas dans la règle `*.md à la racine` : prudence → complet
+  assert.equal(choisirVerifications(['front/GUIDE_EDITION.md']).niveau, 'complet')
+})
+
+test('tests ciblés : règles par couche (contenu, unitaire, interface/e2e, complet ou inconnu)', () => {
+  const contenu = choisirVerifications(['front/content/civs/rome.json'])
+  assert.deepEqual(contenu.commandes, ['npm run data'])
+  assert.equal(contenu.raisons.length, 1)
+  assert.deepEqual(choisirVerifications(['front/src/data/revision/rome.js']).commandes, ['npm run data'])
+
+  const unit = choisirVerifications(['front/src/lib/epreuve.js'])
+  assert.deepEqual(unit.commandes, ['npm run lint', 'npm run test:unit'])
+  assert.deepEqual(choisirVerifications(['front/src/store/useGameStore.js', 'front/scripts/test-cible.mjs']).commandes, ['npm run lint', 'npm run test:unit'])
+
+  const e2e = choisirVerifications(['front/src/pages/BienvenuePage.jsx'])
+  assert.deepEqual(e2e.commandes, ['npm run lint', 'npm run test:e2e'])
+  for (const f of [
+    'front/src/components/Carte.jsx',
+    'front/src/hooks/useCarte.js',
+    'front/src/index.css',
+    'front/src/App.jsx',
+    'front/src/main.jsx',
+    'front/index.html',
+    'front/tests/e2e/aventure.spec.js',
+  ]) {
+    assert.deepEqual(choisirVerifications([f]).commandes, ['npm run lint', 'npm run test:e2e'], f)
+  }
+
+  for (const f of [
+    'front/package.json',
+    'package.json',
+    'front/vite.config.js',
+    'front/playwright.config.js',
+    'front/eslint.config.js',
+    'front/tailwind.config.js',
+    'front/sw/sw.js',
+    'front/public/manifest.json',
+    '.github/workflows/deploy.yml',
+    'un/fichier/inconnu.txt',
+  ]) {
+    const r = choisirVerifications([f])
+    assert.equal(r.niveau, 'complet', f)
+    assert.deepEqual(r.commandes, ['npm test'], f)
+  }
+})
+
+test('tests ciblés : union sans doublon (unit + contenu), règle la plus forte l’emporte et module pur', () => {
+  const union = choisirVerifications(['front/src/lib/xp.js', 'front/content/civs/rome.json'])
+  assert.deepEqual(union.commandes, ['npm run lint', 'npm run test:unit', 'npm run data'])
+  assert.equal(new Set(union.commandes).size, union.commandes.length)
+  assert.equal(union.raisons.length, 2)
+
+  const unionInverse = choisirVerifications(['front/content/civs/rome.json', 'front/src/lib/xp.js', 'front/src/store/useGameStore.js', 'backlog/020-x.md'])
+  assert.deepEqual(unionInverse.commandes, ['npm run lint', 'npm run test:unit', 'npm run data'])
+  assert.equal(unionInverse.raisons.length, 3)
+
+  const e2eGagne = choisirVerifications(['front/src/lib/xp.js', 'front/content/civs/rome.json', 'front/src/pages/BienvenuePage.jsx'])
+  assert.equal(e2eGagne.niveau, 'e2e')
+  assert.deepEqual(e2eGagne.commandes, ['npm run lint', 'npm run test:e2e'])
+
+  const completGagne = choisirVerifications(['front/src/lib/xp.js', 'front/package.json'])
+  assert.equal(completGagne.niveau, 'complet')
+  assert.deepEqual(completGagne.commandes, ['npm test'])
+
+  const source = readFileSync(new URL('./lib/test-cible.mjs', import.meta.url), 'utf8')
+  assert.ok(!/child_process|node:fs/.test(source))
+})
+
+test('tests ciblés : filtrage git (sans doublon, .DS_Store ignoré) et options CLI (--dry-run, --base)', () => {
+  assert.deepEqual(
+    filtrerFichiersModifies([
+      'front/package.json\n.DS_Store\nfront/.DS_Store\n',
+      'front/package.json\r\nbacklog/020-tests-cibles.md\n  \n',
+    ]),
+    ['backlog/020-tests-cibles.md', 'front/package.json'],
+  )
+  assert.deepEqual(analyserArguments([]), { dryRun: false, base: 'main' })
+  assert.deepEqual(analyserArguments(['--', '--dry-run', '--base', 'origin/main']), { dryRun: true, base: 'origin/main' })
+  assert.deepEqual(analyserArguments(['--base=HEAD~1']), { dryRun: false, base: 'HEAD~1' })
+  assert.throws(() => analyserArguments(['--inconnu']), /Option inconnue/)
+  assert.throws(() => analyserArguments(['--base']), /manquante/)
+  assert.throws(() => analyserArguments(['--base', '--dry-run']), /manquante/)
+})
+
+console.log(`✅ Aventure : ${n} tests réussis (chemin, ouverture, à rattraper, étoiles, XP, rangs, progression, migrations, épreuve sur les cartes vues, défis, questions éclair, questions des cartes, carte du parcours, écrans d’une salle, profil et collections, rappels et service worker, validateur, tests ciblés).`)

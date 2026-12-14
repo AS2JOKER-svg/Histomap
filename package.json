@@ -15,6 +15,7 @@
     "build": "npm --prefix front run build",
     "preview": "npm --prefix front run preview",
     "lint": "npm --prefix front run lint",
-    "test": "npm --prefix front test"
+    "test": "npm --prefix front test",
+    "test:cible": "npm --prefix front run test:cible --"
   }
 }

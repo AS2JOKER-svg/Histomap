@@ -56,5 +56,7 @@ Ouvert le 17/12/2026. Chef de projet : conversation principale (Opus).
 - Diff relu par le chef de projet. Testeur : **validé sans réserve**. Document seul : `npm test` non lancé. Fusion : e874dcc.
 
 ## Point d'étape (17/12/2026)
-- Fusionnés : 601, 603, 026. Restent : **602** (l'utilisateur doit dire s'il attend le retour d'Antigravity, le 19/12 vers 10 h 25, ou s'il le lance avec Claude Code) et l'audit UX, après le 602.
+- Fusionnés : 601, 603, 026. Restent : **602** et l'audit UX, après le 602.
+- **602 : reprise le 19/12/2026 après 10 h 25**, au retour de la réserve Claude d'Antigravity (choix de l'utilisateur). Dans cette conversation : « lance le 602 » ; vérifier d'abord `scripts/relais.sh --status`.
+- **Capacitor choisi** pour l'app Android, à faire une fois tous les sprints terminés. Les autres questions de sortie (pub, Premium, adresse, âge, testeurs) sont reportées après la grosse mise à jour : ne pas les reposer d'ici là.
 - Rien n'est poussé depuis `cdd248d`.

@@ -35,13 +35,13 @@ Décision du 01/12/2026 : pas d'image générée par IA ; images du **domaine pu
 Nom **Musaeum** (préféré le 01/12/2026) : vérification de disponibilité (Play Store, marques INPI / EUIPO, nom de domaine) avant tout changement. Outillage de traduction (dictionnaires d'interface, contenu par langue avec repli sur le français, validateurs par langue, glossaire des noms propres, registre tutoyé par langue, sources par langue) ; **traduction par IA vérifiée** (relecteurs natifs plus tard, quand l'app se financera) ; anglais d'abord : interface + 51 salles du tronc, puis le reste.
 
 ## Phase 6 — Premium, publicité, sortie
-Paiement unique (100 % du contenu, mises à jour en avance, contenu exclusif, sans pub) ; publicité récompensée d'environ 30 s qui débloque une petite partie (équilibre à fixer par le game-designer) ; décision d'architecture TWA ou enveloppe native (voir `docs/ARCHITECTURE.md`) ; fiche Play Store en français et en anglais ; test sur de vrais téléphones Android ; polices hébergées dans l'app.
+Paiement unique (100 % du contenu, mises à jour en avance, contenu exclusif, sans pub) ; publicité récompensée d'environ 30 s qui débloque une petite partie (équilibre à fixer par le game-designer) ; app Android avec **Capacitor** (décidé par l'utilisateur le 17/12/2026, voir `docs/audit/play-store.md`) ; fiche Play Store en français et en anglais ; test sur de vrais téléphones Android ; polices hébergées dans l'app.
 
 ## Phase 7 — Autres langues et contenu renouvelé
 Espagnol, portugais, allemand (même méthode) ; expositions temporaires ; contenu exclusif du Premium.
 
 ## Points ouverts (à trancher au cadrage des sprints concernés)
 - Identité visuelle : elle change (décidé) ; ampleur à trancher sur maquettes (phase 4).
-- Publicité récompensée dans une TWA ou enveloppe native (phase 6).
+- Sortie (phase 6), à revoir après la grosse mise à jour, selon l'utilisateur (17/12/2026) : publicité, Premium sur Android seulement ou aussi sur le web, adresse du site, identifiant de l'app, tranches d'âge déclarées à Google, 12 testeurs (`docs/audit/play-store.md`).
 - La bienvenue : supprimer les 3 questions ou les placer après 2 ou 3 cartes (ticket 102).
 - Fiches contemporaines : borne 2025 et traitement des conflits en cours (ticket 110).

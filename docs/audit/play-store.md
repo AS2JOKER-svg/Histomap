@@ -82,7 +82,7 @@ L'achat passe par Google Play [11], pas par un compte chez nous. Notre raisonnem
 Recommandation : la voie 1 à la sortie. À décider avec le game-designer, avant d'annoncer le prix.
 
 ## Décisions à prendre par l'utilisateur
-1. Capacitor (recommandé) ou TWA.
+1. ~~Capacitor ou TWA~~ : **Capacitor**, décidé par l'utilisateur le 17/12/2026, une fois les sprints terminés.
 2. Adresse : sous-domaine de `knightborn-studio.fr` (recommandé) ou autre.
 3. Identifiant de l'app, après vérification du nom.
 4. Tranches d'âge déclarées à Google (avant le test fermé) et conséquence sur la publicité.

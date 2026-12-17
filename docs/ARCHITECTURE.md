@@ -5,7 +5,7 @@
 ## État actuel
 
 ### Vue d'ensemble
-Application **100 % statique** (aucun serveur, aucune API, aucun compte), installable (PWA) et hors ligne, publiée sur GitHub Pages à chaque push sur `main` (`.github/workflows/deploy.yml` : `npm ci`, `npm run data`, build). Sur le Play Store : TWA sur knightborn-studio.fr (à finaliser en phase 6).
+Application **100 % statique** (aucun serveur, aucune API, aucun compte), installable (PWA) et hors ligne, publiée sur GitHub Pages à chaque push sur `main` (`.github/workflows/deploy.yml` : `npm ci`, `npm run data`, build). Sur le Play Store : app Android construite avec Capacitor à partir du même code (décidé par l'utilisateur le 17/12/2026, remplace la TWA ; à faire en phase 6).
 
 ```
 front/content/ (JSON, source)  ──build-content.mjs──►  front/src/data/ (généré, ignoré par git)
@@ -38,4 +38,4 @@ Tous les textes de l'interface sont écrits en dur en français dans les 96 fich
 - **Phase 2** : moteur de questions extensible (un type de question = un module pur : génération, correction, score partiel ; un composant d'affichage) ; nouvelles données (positions des capitales, drapeaux SVG, couches de carte).
 - **Phase 3** : collection (état local, migration de `histomap_progress`) ; carte vivante (couches, animation, suivi d'une civilisation).
 - **Phase 5** : textes d'interface dans des dictionnaires par langue ; contenu par langue avec repli sur le français ; validateurs par langue ; glossaire des noms propres ; langue choisie dans Réglages.
-- **Phase 6** : paiement unique via Play Billing (Digital Goods API dans la TWA) et publicité récompensée. **Point d'architecture à trancher** : la publicité récompensée vidéo est difficile dans une TWA (page web) ; une enveloppe native (Capacitor) peut devenir nécessaire même sur Android. Décision à prendre avant la phase 6, en prévenant l'utilisateur (modèle le plus puissant autorisé pour cette décision).
+- **Phase 6** : application Android avec **Capacitor** (décidé par l'utilisateur le 17/12/2026 ; remplace la décision 25 du 16/11/2026, « on reste PWA/TWA »), le site restant la version PC et navigateur : un seul code, deux emballages. Paiement unique et publicité récompensée par des extensions Capacitor. Comparaison, conséquences pour le code (adresse publique des liens partagés, `base`, service worker, stockage) et étapes : `docs/audit/play-store.md`.

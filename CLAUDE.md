@@ -4,7 +4,7 @@ HistoMap (KnightBorn Studio) : l'histoire du monde en français (bientôt en 5 l
 
 - Front : React 18, Vite 4, Tailwind 3 (couleurs = variables CSS, thèmes clair et « Musée de nuit »), framer-motion, zustand (état + persistance `localStorage`), react-router-dom 6 en **HashRouter** (`#/…`), d3-geo + topojson pour les cartes. Tout le code est dans `front/` ; serveur de dev sur http://localhost:5173/Histomap/.
 - Back : **aucun**. Application 100 % statique, installable (PWA), hors ligne. Pas de serveur, pas de compte (décision du 01/12/2026, revue plus tard).
-- Services externes visés : Google Play (TWA sur knightborn-studio.fr), Play Billing (paiement unique) et publicité récompensée (phase 6, non branchées). Rien d'autre.
+- Services externes visés : Google Play (app Android avec **Capacitor**, décidé par l'utilisateur le 17/12/2026, à faire une fois les sprints terminés ; étude : `docs/audit/play-store.md`), Play Billing (paiement unique) et publicité récompensée (phase 6, non branchées). Rien d'autre.
 - Hébergement : GitHub Pages (`.github/workflows/deploy.yml` : **chaque push sur `main` met le site en ligne**, testeurs compris).
 
 Docs de référence (lire seulement ce dont le ticket a besoin) : `docs/VISION.md`, `docs/ARCHITECTURE.md`, `docs/FEUILLE_DE_ROUTE.md`, `front/GUIDE_EDITION.md` (**bible éditoriale**, tenue par l'agent `historien`, modifiée uniquement avec l'utilisateur), `docs/REGLES_DU_JEU.md` (**bible des règles du jeu**, tenue par l'agent `game-designer`, modifiée uniquement avec l'utilisateur), `docs/ETAT_DES_LIEUX.md` (audit initial par sections ; §8 = décisions et contraintes), `docs/HISTORIQUE.md` (sprints 0 à 35, par `grep`), `backlog/README.md`, `backlog/BUDGET.md`. Audits ciblés dans `docs/audit/`.

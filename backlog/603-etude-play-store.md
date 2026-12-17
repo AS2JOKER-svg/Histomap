@@ -1,7 +1,7 @@
 ---
 id: 603
 titre: Étude Play Store — TWA ou Capacitor, adresse du site, étapes jusqu'à la sortie
-statut: review
+statut: done
 executant: dev-moteur
 complexite: haute
 ux: non
@@ -69,3 +69,15 @@ Dernier moteur : chef de projet (Claude Code) | En cours : terminé (2/2)
   5. Section 3 : un sous-domaine change aussi le chemin (`/Histomap/` vers `/`) ; préciser le sort des anciens liens `github.io/Histomap/#/…` (principe 4 de `CLAUDE.md`).
   6. Capacitor est maintenant en version 9 (API 37, page `setting-target-sdk` courante) ; le document cite la version 8 (API 36). Sans conséquence (37 est au moins 36), mais à mettre à jour. Ajouter aussi aux sources les pages `capacitorjs.com/docs/android` et `.../deploying-to-google-play` pour la phrase sur Android Studio.
 - Corrections demandées : aucune bloquante.
+
+### Second verdict du 2026-12-17 (relecture limitée au commit d71f8da) : VALIDÉ
+- Tests : aucun `npm test` (document seul) ; `git show HEAD --stat` : seulement `docs/audit/play-store.md` et le ticket, aucun fichier de `front/`.
+- Réserves de la première revue :
+  1. assetlinks et Capacitor ✅ : source [15] (page Capacitor sur les App Links) ouverte, elle décrit bien `.well-known/assetlinks.json` pour Android ; [7] garde son rôle pour les TWA.
+  2. Tranche d'âge avant le test fermé ✅ : section 4, étape 3 de la section 5 et décision 4 sont cohérentes entre elles et avec [10].
+  3. Premium ✅ : le raisonnement est présenté comme « notre raisonnement, à confirmer » ; [11] (facturation Google Play) et [3] (outils de paiement dans une TWA) disent bien ce qui leur est attribué.
+  4. Source [1] : forum déjà signalé comme tel et marqué « sans source officielle » ; je ne la tiens plus pour une réserve.
+  5. Anciens liens ✅ : le paragraphe de la section 3 est juste et prudent (redirection de GitHub Pages « à confirmer » par un essai, risque de ne plus pouvoir créer son lien de reprise sur l'ancienne adresse, prévenir les testeurs avant).
+  6. Capacitor 9 / API 37 ✅ (fait vérifié sur la page courante : 9.x = 37) ; sources [13] et [14] ouvertes, elles disent ce que la phrase sur Android Studio leur attribue (« se publie comme n'importe quelle app Android » remplace « se signe », plus fidèle).
+- Remarque non bloquante : dans le tableau, « la version 9 vise l'API 37 [4] » renvoie vers la page `/docs/v8/…`, qui ne liste que la 8.x (36). Le fait est exact sur la page non versionnée `https://capacitorjs.com/docs/android/setting-target-sdk` : remplacer le lien de [4] par celui-là à la prochaine retouche.
+- Corrections demandées : aucune.

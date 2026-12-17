@@ -14,6 +14,7 @@
 - 01/12/2026 (mise en place) : 75 % de marge sur la semaine.
 - 04/12/2026 (cadrage du sprint 001) : 100 % de marge sur la semaine ; limite de la fenêtre de 5 h atteinte vers 15 h pendant le ticket 106 (reprise à 16 h).
 - 14/12/2026 (cadrage du sprint 002) : 100 % de marge sur la fenêtre de 5 h, 92 % sur la semaine. Depuis ce sprint, la ligne de statut (`scripts/statusline-quota.sh`) relève le quota dans `.relais/quota-claude.json` ; le relais ne bascule pas sur Claude Code au-delà de 85 % de la fenêtre de 5 h (réserve de 15 %).
+- 17/12/2026 (cadrage du sprint 003) : 100 % de marge sur la fenêtre de 5 h, **27 % sur la semaine** ; Antigravity à 0 % sur la semaine pour les deux réserves (retour le 19/12 pour Claude/GPT, le 20/12 pour Gemini) : développement par Claude Code.
 - Règle : qualité avant économie ; Opus pour le chef de projet, les développeurs, le rédacteur et la relecture du contenu ; Sonnet pour la revue du code et l'UX ; haiku jamais pour du code ni du contenu. Au-delà de 80 % de la semaine consommés, le chef de projet le signale et propose de reporter les tickets lourds.
 
 ## Journal de calibrage (une ligne par ticket `agy`)

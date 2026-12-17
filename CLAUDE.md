@@ -1,6 +1,6 @@
 # HistoMap (futur Musaeum) — Instructions pour Claude Code
 
-HistoMap (KnightBorn Studio) : l'histoire du monde en français (bientôt en 5 langues), salle après salle, sous forme de jeu mobile qui fait vraiment apprendre. Public : 13 ans et plus. Nom de sortie envisagé : **Musaeum** (à confirmer, phase 5).
+HistoMap (KnightBorn Studio) : l'histoire du monde en français (bientôt en 5 langues), salle après salle, sous forme de jeu mobile qui fait vraiment apprendre. Public : 13 ans et plus. Nom de sortie : **Musaeum** (choisi par l'utilisateur le 17/12/2026 ; disponibilité à vérifier, changement dans l'app en phase 5).
 
 - Front : React 18, Vite 4, Tailwind 3 (couleurs = variables CSS, thèmes clair et « Musée de nuit »), framer-motion, zustand (état + persistance `localStorage`), react-router-dom 6 en **HashRouter** (`#/…`), d3-geo + topojson pour les cartes. Tout le code est dans `front/` ; serveur de dev sur http://localhost:5173/Histomap/.
 - Back : **aucun**. Application 100 % statique, installable (PWA), hors ligne. Pas de serveur, pas de compte (décision du 01/12/2026, revue plus tard).

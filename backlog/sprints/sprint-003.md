@@ -8,7 +8,7 @@ Ouvert le 17/12/2026. Chef de projet : conversation principale (Opus).
 ## Tickets
 | ordre | id | titre | rôle | complexite | taille | UX | testeur Opus | statut |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 601 | Moteur du lien de reprise | dev-moteur | haute | M | non | non | ready |
+| 1 | 601 | Moteur du lien de reprise | dev-moteur | haute | M | non | non | done (e370e33) |
 | 2 | 602 | Écran « Continuer sur un autre appareil » | dev-front | haute | M | oui | non | ready |
 | 3 | 603 | Étude Play Store (document) | dev-moteur (écrit par le chef de projet, voir le ticket) | haute | S | non | non | ready |
 | 4 | 026 | Guide d'édition, ligne 364 | redacteur | standard | S | non | non | ready |
@@ -32,3 +32,13 @@ Ouvert le 17/12/2026. Chef de projet : conversation principale (Opus).
 604 (QR code), 605 (mise en page PC).
 
 ## Comptes rendus des tickets
+
+### 601 — Moteur du lien de reprise (relais : palier 3, Claude Code Opus)
+- Relais : `agy-claude` et `agy-carbon` sautés (réserves à 0 %) → `CONFIRM_QUOTA_CLAUDE`, quota de 5 h confirmé par l'utilisateur → agent `dev-moteur` sur Opus.
+- Fait : `front/src/lib/reprise.js` (créer, lire, fusionner, aperçu) et `front/src/lib/ordreReprise.js` (listes en ajout seul), actions `appliquerReprise` / `annulerReprise` du store ; `VERSION` reste 5, aucune dépendance. Tests unitaires 85 → **95**.
+- Tailles du code : 411 caractères (8 salles), 590 (tout fini), 2 000 au plus ; au-delà, les plus anciennes salles « à revoir » restent sur l'appareil et leur nombre est donné.
+- Relancé par le chef de projet : diff relu, `npm test` vert. Testeur : **validé sans réserve** (600 paires de progressions, plus de 91 000 lectures de codes abîmés sans exception, store essayé pour de vrai) ; les 3 écarts à la spec sont acceptés.
+- Le testeur avait écrit ses notes sur la version `main` du ticket, statut resté `ready` : notes reportées sur la branche et statut passé à `done` par le chef de projet, d'après son verdict.
+- Fusion identique à la branche testée (règle 3) : `npm test` non relancé. Fusion : e370e33.
+- À retenir pour le 602 : dire au joueur combien de salles « à revoir » ne passent pas ; un vieux lien rouvert ramène des erreurs déjà corrigées ; ce qui est joué entre la reprise et son annulation serait perdu.
+- À voir avec l'utilisateur : ajouter dans `front/GUIDE_EDITION.md` qu'une nouvelle salle ou un nouveau titre s'ajoute à la fin de `ORDRE_REPRISE` / `TITRES_REPRISE` (un test échoue en cas d'oubli).

@@ -26,6 +26,7 @@ import {
   revisionDue,
   salleEnCours,
   seuilsEtoiles,
+  titresObtenus,
 } from '../src/lib/aventure.js'
 import { aventureVide, changerFil, commencerEtape, enregistrerActivite, etatSerie, finOnboarding, gagnerXp, migrerV2, migrerV3, migrerV4, terminerEpreuve, terminerEtape, xpReponses } from '../src/lib/progression.js'
 import { BAREME, RECOMPENSES, RANGS, emplacementsJokers, gainReponse, niveau, prochainRang, prochaineRecompense, rang, recompensesNiveau, seuilNiveau } from '../src/lib/xp.js'
@@ -45,6 +46,9 @@ import { NUIT, ajouterJours, choisirRappel, derniereChance, etatRappels, fautIns
 import { codeRappels, codeServiceWorker } from './lib/service-worker.mjs'
 import { analyserArguments, choisirVerifications, filtrerFichiersModifies } from './lib/test-cible.mjs'
 import { signauxBiais } from './lib/biais.mjs'
+import { ORDRE_REPRISE, TITRES_REPRISE } from '../src/lib/ordreReprise.js'
+import { apporteQuelqueChose, creerReprise, fusionner, lienReprise, lireReprise, resumeReprise } from '../src/lib/reprise.js'
+import { createHash } from 'node:crypto'
 import vm from 'node:vm'
 
 let n = 0
@@ -1210,6 +1214,319 @@ test('service worker : rappels.js recopié dans sw.js (script classique valide, 
   assert.throws(() => codeRappels('export default 1'), /recopiables/)
 })
 
+// ── Lien de reprise (lib/reprise.js) ─────────────────────────────────────────
+const MAINTENANT = Date.parse(`${J(30)}T10:00:00Z`)
+const etatVide = () => ({ aventure: aventureVide(), fiches: {}, chapters: {}, quizzes: {} })
+const lue = (id) => ({ [id]: { firstAt: MAINTENANT - 5e8, lastAt: MAINTENANT - 4e8, views: 3 } })
+/** Vrais ids de cartes et de questions d'une salle : `nb` erreurs, un tiers de cartes et deux tiers de questions. */
+const erreursDe = (id, nb) => {
+  const nbCartes = Math.round(nb / 3)
+  const questions = reservoirSalle(HANDWRITTEN[id], { niveaux: [1, 2] }).map((q) => q.id)
+  return { cartes: HANDWRITTEN[id].cards.slice(0, nbCartes).map((c) => c.id), questions: [...questions.slice(0, 5), ...questions.slice(5 - nb + nbCartes)].slice(0, nb - nbCartes) }
+}
+const avecErreurs = (etat, salles, nb) => {
+  const chapters = {}
+  const quizzes = {}
+  salles.forEach((id, i) => {
+    const { cartes, questions } = erreursDe(id, nb)
+    const at = MAINTENANT - i * 3600000
+    chapters[id] = { rounds: 1, finishedAt: at, toReview: cartes, current: null }
+    quizzes[id] = { attempts: 2, best: 14, lastScore: 14, lastAt: at, failed: questions, asked: questions, history: [{ at, score: 14 }], current: null }
+  })
+  return { ...etat, chapters, quizzes }
+}
+/** Un joueur de 8 salles, joué avec les vraies règles (une salle par jour, deux erreurs par épreuve). */
+const joueur8 = () => {
+  let av = finOnboarding(aventureVide(), P, { filRouge: 'egypte' }, J(22)).av
+  const salles = chemin(P, 'egypte').slice(0, 8)
+  salles.forEach((id, i) => {
+    av = terminerEtape(av, P, id, 'decouvrir', { eclairs: 2 }, J(23 + i)).av
+    if (i < 3) av = terminerEtape(av, P, id, 'approfondir', { eclairs: 2 }, J(23 + i)).av
+    av = terminerEpreuve(av, P, id, { correct: i === 7 ? 5 : 10, total: 12, justes: justes(i === 7 ? 5 : 10, 12) }, J(23 + i)).av
+  })
+  return avecErreurs({ ...etatVide(), aventure: { ...av, titreAffiche: null }, fiches: { ...lue('rome'), ...lue(salles[0]) } }, salles, 3)
+}
+/** Tout fini en ★★★, tous les titres, toutes les fiches lues. */
+const joueurFini = () => {
+  const av = avec(P.ordre.map((id) => [id, { decouverte: true, approfondi: P.position.has(id), etoiles: 3, essais: 4 }]), {
+    xp: 104350, serie: { jours: 412, record: 412, dernier: J(30), jokers: 4 }, joursJoues: 431, niveauCredite: 50,
+    filRouge: 'mesopotamie', jalons: ['onboarding'], bonusJour: J(30), aRevoirJour: J(29), onboarding: true, titreAffiche: 'ultime',
+  })
+  return { ...etatVide(), aventure: { ...av, titres: titresObtenus(P, av).map((t) => t.id) }, fiches: Object.assign({}, ...P.ordre.map(lue)) }
+}
+const lire = (texte, jour = J(30)) => lireReprise(texte, { jour })
+const repriseDe = (etat, options) => {
+  const r = lire(creerReprise(etat, options).code)
+  assert.equal(r.ok, true)
+  return r.reprise
+}
+const fusion = (etat, reprise) => fusionner(etat, reprise, P, { maintenant: MAINTENANT })
+const trie = (l) => [...l].sort()
+/** Ce qui doit voyager, sous une forme comparable. */
+const essentiel = ({ aventure: av, fiches, chapters, quizzes }) => ({
+  salles: Object.fromEntries(Object.entries(av.salles).map(([id, s]) => [id, [s.decouverte, s.approfondi, s.etoiles, s.essais > 0]])),
+  ...Object.fromEntries(['xp', 'serie', 'joursJoues', 'niveauCredite', 'titreAffiche', 'filRouge', 'bonusJour', 'aRevoirJour', 'onboarding'].map((k) => [k, av[k]])),
+  listes: [trie(av.titres), trie(av.ouvertes), trie(av.jalons), trie(Object.keys(fiches))],
+  cartes: Object.fromEntries(Object.entries(chapters).filter(([, c]) => c.toReview.length).map(([id, c]) => [id, trie(c.toReview)])),
+  questions: Object.fromEntries(Object.entries(quizzes).filter(([, q]) => q.failed.length).map(([id, q]) => [id, trie(q.failed)])),
+})
+
+test('reprise : ORDRE_REPRISE en ajout seul (un lien contient des positions), toutes les salles et tous les titres', () => {
+  const empreinte = (l) => createHash('sha256').update(l.join('\n')).digest('hex').slice(0, 16)
+  const regle = 'liste en ajout seul (src/lib/ordreReprise.js) : remets l’ordre d’origine et ajoute les nouveautés À LA FIN, sinon les liens déjà envoyés donnent une salle pour une autre'
+  assert.equal(empreinte(ORDRE_REPRISE.slice(0, 214)), '9cceb4ab1b3bc1fe', `ORDRE_REPRISE a bougé — ${regle}`)
+  assert.equal(empreinte(TITRES_REPRISE.slice(0, 37)), 'fa1ea41e71578441', `TITRES_REPRISE a bougé — ${regle}`)
+  assert.equal(new Set(ORDRE_REPRISE).size, ORDRE_REPRISE.length, 'ORDRE_REPRISE : salle en double')
+  assert.equal(new Set(TITRES_REPRISE).size, TITRES_REPRISE.length, 'TITRES_REPRISE : titre en double')
+  const manquantes = P.ordre.filter((id) => !ORDRE_REPRISE.includes(id))
+  assert.deepEqual(manquantes, [], `salles absentes du lien de reprise, à ajouter à la fin de ORDRE_REPRISE : ${manquantes.join(', ')}`)
+  for (const t of joueurFini().aventure.titres) assert.ok(TITRES_REPRISE.includes(t), `titre à ajouter à la fin de TITRES_REPRISE : ${t}`)
+})
+
+test('reprise : aller-retour vers un appareil vide (joueur vide, 8 salles, tout fini)', () => {
+  const huit = joueur8()
+  assert.equal(Object.keys(huit.aventure.salles).length, 8)
+  assert.ok(huit.aventure.xp > 1000 && huit.aventure.serie.jours === 9 && huit.aventure.serie.jokers > 0)
+  for (const etat of [etatVide(), huit, avecErreurs(joueurFini(), P.ordre.slice(0, 5), 4)]) {
+    const { code, aRevoirOmises } = creerReprise(etat)
+    assert.match(code, /^[\w-]+$/)
+    assert.equal(aRevoirOmises, 0)
+    const reprise = repriseDe(etat)
+    const f = fusion(etatVide(), reprise)
+    assert.deepEqual(essentiel(f), essentiel(etat))
+    assert.deepEqual(resumeReprise(reprise), resumeReprise(etat.aventure)) // aperçu avant de fusionner
+    // l'ancienneté des erreurs aussi (au jour près)
+    const avant = new Map(listeARevoir(etat.chapters, etat.quizzes, MAINTENANT).map((r) => [r.civId, r.jours]))
+    for (const r of listeARevoir(f.chapters, f.quizzes, MAINTENANT)) assert.ok(r.jours - avant.get(r.civId) <= 1 && r.jours >= avant.get(r.civId))
+  }
+  const vide = fusion(etatVide(), repriseDe(etatVide()))
+  assert.deepEqual(vide, etatVide())
+  assert.equal(apporteQuelqueChose(etatVide(), vide), false)
+  // sur l'appareil qui a créé le lien, rien à gagner ; sur un autre, si
+  assert.equal(apporteQuelqueChose(huit, fusion(huit, repriseDe(huit))), false)
+  assert.equal(apporteQuelqueChose(etatVide(), fusion(etatVide(), repriseDe(huit))), true)
+  const uneErreur = avecErreurs(etatVide(), ['rome'], 1)
+  assert.equal(apporteQuelqueChose(etatVide(), fusion(etatVide(), repriseDe(uneErreur))), true)
+})
+
+test('reprise : taille du lien ; s’il est trop long, les plus anciennes salles « à revoir » n’y sont pas, et rien d’autre ne manque', () => {
+  const fini = joueurFini()
+  assert.ok(creerReprise(fini).code.length <= 800, `tout fini : ${creerReprise(fini).code.length} caractères`)
+  const charge = avecErreurs(fini, P.ordre, 12)
+  for (const id of P.ordre) assert.equal(charge.chapters[id].toReview.length + charge.quizzes[id].failed.length, 12, id)
+  const { code, aRevoirOmises } = creerReprise(charge)
+  assert.ok(code.length <= 2000 && aRevoirOmises > 0 && aRevoirOmises < 214)
+  const f = fusion(etatVide(), lire(code).reprise)
+  const sansListes = ({ cartes: _c, questions: _q, ...reste }) => reste
+  assert.deepEqual(sansListes(essentiel(f)), sansListes(essentiel(charge)))
+  assert.deepEqual(trie(Object.keys(f.chapters)), trie(P.ordre.slice(0, 214 - aRevoirOmises))) // les plus récentes, entières
+  for (const [id, c] of Object.entries(f.chapters)) assert.deepEqual(c.toReview, charge.chapters[id].toReview)
+  // la limite est bien remplie : une salle de plus ne tiendrait pas
+  const unDePlus = P.ordre.slice(0, 215 - aRevoirOmises)
+  assert.equal(creerReprise(avecErreurs(fini, unDePlus, 12)).aRevoirOmises, 1)
+})
+
+test('reprise : un code abîmé est refusé sans exception ; code coupé de retours à la ligne, lien ou message → lu', () => {
+  const { code } = creerReprise(joueur8())
+  const ALPHA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'
+  for (let i = 0; i < code.length; i++) {
+    // le voisin (un seul bit change, y compris dans les bits de fin), un autre caractère, un caractère interdit
+    const k = ALPHA.indexOf(code[i])
+    for (const c of [ALPHA[k ^ 1], ALPHA[(k + 17) % 64], '.', ' ']) assert.equal(lire(code.slice(0, i) + c + code.slice(i + 1)).ok, false, `caractère ${i} → ${c}`)
+    assert.equal(lire(code.slice(0, i)).ok, false, `coupé à ${i}`)
+  }
+  for (const rien of ['', '  \n', null, undefined, 12, {}, lienReprise('', 'https://x.fr/')]) assert.deepEqual(lire(rien), { ok: false, raison: 'vide' })
+  for (const texte of ['bonjour', 'Voici mon score : 12/20 !', 'é', '#/defi/rome?g=abcd&s=3', 'A'.repeat(50000), `${code}${code}`]) assert.deepEqual(lire(texte), { ok: false, raison: 'abime' })
+  assert.equal(lireReprise(code).ok && lireReprise(code, null).ok, true) // sans date d'appareil
+
+  const attendu = lire(code)
+  assert.equal(attendu.ok, true)
+  const lien = lienReprise(code, 'https://knightborn-studio.fr/Histomap/')
+  assert.equal(lien, `https://knightborn-studio.fr/Histomap/#/reprendre?c=${code}`)
+  const parLignes = (t) => t.match(/.{1,70}/g).join('\r\n')
+  for (const texte of [lien, ` ${code}\n`, parLignes(code), parLignes(lien), [...code].join(' '), `Ma progression : ${lien} à ouvrir sur le PC`, `Ma progression : ${lien} merci beaucoup`, `${parLignes(lien)}\nBonne soirée`, `<${lien}>.`, `${lien}&source=mail`])
+    assert.deepEqual(lire(texte), attendu, texte.slice(0, 40))
+})
+
+test('reprise : contenu fabriqué (contrôle juste) → version plus récente signalée, valeurs douteuses refusées ou ignorées', () => {
+  const crc = (o) => {
+    let c = ~0
+    for (const x of o) {
+      c ^= x
+      for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (c & 1 ? 0xedb88320 : 0)
+    }
+    return ~c >>> 0
+  }
+  /** Un lien écrit à la main : version, nombre de salles et JSON au choix. */
+  const forger = (json, { version = 1, salles = 214 } = {}) => {
+    const corps = Buffer.concat([Buffer.from([version, salles >> 8, salles & 255]), Buffer.alloc(Math.ceil((salles * 7) / 8)), Buffer.from(typeof json === 'string' ? json : JSON.stringify(json))])
+    const fin = Buffer.alloc(4)
+    fin.writeUInt32BE(crc(corps))
+    return Buffer.concat([corps, fin]).toString('base64url')
+  }
+  const reprise = (json) => lire(forger(json)).reprise
+  assert.equal(lire(forger({ x: 70 })).ok, true)
+  assert.equal(lire(forger({ x: 70 }, { salles: 100 })).ok, true) // lien d'avant l'ajout de salles
+  assert.deepEqual(lire(forger({}, { version: 2 })), { ok: false, raison: 'version' })
+  assert.deepEqual(lire(forger({}, { salles: ORDRE_REPRISE.length + 1 })), { ok: false, raison: 'version' })
+  for (const json of ['', '{', 'null', '[]', '3', '['.repeat(9000), { x: -5 }, { x: 1.5 }, { x: '70' }, { x: 1e12 }, { x: null }, { n: 51 }, { n: 0 }, { j: -1 }, { s: 3 }, { s: [1, 1, 0, 99] }]) assert.deepEqual(lire(forger(json)), { ok: false, raison: 'abime' }, JSON.stringify(json).slice(0, 40))
+  // dates : existantes, au plus le lendemain
+  assert.equal(reprise({ b: J(31) }).bonusJour, J(31))
+  for (const b of [J(32), '2026-02-30', '2026-13-01', '17/12/2026', 5, {}]) assert.equal(reprise({ b }).bonusJour, null)
+  assert.deepEqual(reprise({ s: [9, 20, J(40), 2] }).serie, { jours: 0, record: 20, dernier: null, jokers: 2 })
+  // fil, titres et ids inconnus ou piégés : ignorés
+  const r = lire(forger('{"f":"atlantide","a":"fil:atlantide","t":[0,999,"fil:atlantide","constructor",{}],"l":["__proto__"],"__proto__":{"x":9},"constructor":1,"r":[[0,20700,"lucy constructor <b> __proto__ lucy","*a +b"],[0,20700,"toumai",""],[999,1,"a",""],["__proto__",1,"a",""],[1,999999,"","*c"],3,[2,1,5,{}]]}'))
+  assert.equal(r.ok, true)
+  assert.deepEqual(r.reprise.aRevoir, [
+    { civId: ORDRE_REPRISE[0], cartes: ['lucy'], questions: ['hand-a', 'carte-b'], date: 20700 * 86400000 },
+    { civId: ORDRE_REPRISE[1], cartes: [], questions: ['hand-c'], date: 0 },
+  ])
+  assert.deepEqual([r.reprise.jalons, r.reprise.xp], [[], 0])
+  const f = fusion(etatVide(), r.reprise)
+  assert.deepEqual([f.aventure.filRouge, f.aventure.titres, f.aventure.titreAffiche], [null, ['monde:prehistoire'], null])
+  assert.ok(!/__proto__|constructor|atlantide/.test(JSON.stringify(f)))
+})
+
+/** Progression tirée au hasard (salles, fil, salles gardées ouvertes, série, fiches, erreurs). */
+const etatAuHasard = (rand) => {
+  const nb = (max) => Math.floor(rand() * (max + 1))
+  const un = (l) => l[nb(l.length - 1)]
+  const part = rand() ** 2
+  const salles = P.ordre.filter(() => rand() < part).map((id) => {
+    const decouverte = rand() < 0.85
+    return [id, { decouverte, approfondi: decouverte && rand() < 0.4, etoiles: decouverte ? nb(3) : 0, essais: nb(4), enCours: un([null, null, 'decouvrir', 'approfondir', 'epreuve']) }]
+  })
+  const xp = Math.floor(rand() ** 3 * 100000)
+  const jours = nb(20)
+  let av = avec(salles, {
+    xp, niveauCredite: niveau(xp).niveau, filRouge: un([null, ...P.filsRouges.map((f) => f.id)]), joursJoues: jours + nb(30), onboarding: rand() < 0.9,
+    serie: jours ? { jours, record: jours + nb(10), dernier: J(nb(30)), jokers: nb(emplacementsJokers(niveau(xp).niveau)) } : { jours: 0, record: 0, dernier: null, jokers: 0 },
+    bonusJour: un([null, J(nb(30))]), aRevoirJour: un([null, J(nb(30))]), jalons: un([[], ['onboarding']]),
+  })
+  if (rand() < 0.5) av = changerFil(av, P, un(P.filsRouges).id).av // des salles gardées ouvertes
+  const titres = trie(new Set([...titresObtenus(P, av).map((t) => t.id), ...TITRES_REPRISE.filter(() => rand() < 0.05)]))
+  av = { ...av, titres, titreAffiche: un([null, ...titres]) }
+  const etat = avecErreurs({ ...etatVide(), aventure: av, fiches: Object.assign({}, ...P.ordre.filter(() => rand() < 0.1).map(lue)) }, [], 0)
+  for (const id of P.ordre) {
+    const ids = (prefixe) => ['a', 'b', 'c', 'd'].filter(() => rand() < 0.4).map((x) => prefixe + x)
+    if (rand() < 0.08) etat.chapters[id] = { rounds: 1, finishedAt: MAINTENANT - nb(10) * 86400000, toReview: ids(''), current: un([null, { round: 1, queue: ['a'], pos: 0, review: [], requeued: [] }]) }
+    if (rand() < 0.08) etat.quizzes[id] = { attempts: 1, best: 12, lastScore: 12, lastAt: MAINTENANT - nb(10) * 86400000, failed: ids(un(['hand-', 'carte-'])), asked: [], history: [], current: un([null, { attempt: 1, ids: ['hand-a'], answers: [] }]) }
+  }
+  return etat
+}
+const geler = (o) => {
+  if (o && typeof o === 'object' && !Object.isFrozen(o)) Object.values(Object.freeze(o)).forEach(geler)
+  return o
+}
+
+test('reprise : rien de perdu ni de refermé sur 200 paires de progressions ; refaire la fusion ne change rien', () => {
+  const rand = rng('reprise')
+  for (let k = 0; k < 200; k++) {
+    const [ici, la] = [geler(etatAuHasard(rand)), geler(etatAuHasard(rand))] // gelés : modifier une entrée lèverait une exception
+    const reprise = geler(repriseDe(la, { max: 20000 }))
+    const f = fusion(ici, reprise)
+    const m = `paire ${k}`
+    const contient = (tout, partie, quoi) => {
+      const s = new Set(tout)
+      const perdus = partie.filter((x) => !s.has(x))
+      assert.deepEqual(perdus, [], `${m} : ${quoi}`)
+    }
+    const ouvertes = ouvertesDe(f.aventure)
+    for (const cote of [ici, la]) {
+      for (const [id, s] of Object.entries(cote.aventure.salles)) {
+        const g = { ...SALLE_VIDE, ...f.aventure.salles[id] }
+        assert.ok(g.decouverte >= s.decouverte && g.approfondi >= s.approfondi && g.etoiles >= s.etoiles && (g.essais > 0) >= (s.essais > 0), `${m} : ${id}`)
+      }
+      for (const c of ['xp', 'joursJoues', 'niveauCredite', 'onboarding']) assert.ok(f.aventure[c] >= cote.aventure[c], `${m} : ${c}`)
+      assert.ok(f.aventure.serie.record >= cote.aventure.serie.record && f.aventure.serie.record >= f.aventure.serie.jours, `${m} : record`)
+      contient(Object.keys(f.fiches), Object.keys(cote.fiches), 'fiches')
+      contient(f.aventure.titres, cote.aventure.titres, 'titres')
+      contient(f.aventure.jalons, cote.aventure.jalons, 'jalons')
+      contient(ouvertes, ouvertesDe(cote.aventure), 'salles ouvertes')
+      for (const [id, c] of Object.entries(cote.chapters)) if (c.toReview.length) contient(f.chapters[id].toReview, c.toReview, `cartes à revoir (${id})`)
+      for (const [id, q] of Object.entries(cote.quizzes)) if (q.failed.length) contient(f.quizzes[id].failed, q.failed, `questions à revoir (${id})`)
+    }
+    // ce qui est en cours sur l'appareil est gardé, ses fiches lues aussi
+    for (const id of Object.keys(ici.fiches)) assert.equal(f.fiches[id], ici.fiches[id])
+    for (const [id, c] of Object.entries(ici.chapters)) assert.deepEqual(f.chapters[id].current, c.current)
+    for (const [id, q] of Object.entries(ici.quizzes)) assert.deepEqual({ ...f.quizzes[id], failed: 0, lastAt: 0 }, { ...q, failed: 0, lastAt: 0 })
+    assert.deepEqual(fusion(f, reprise), f, `${m} : deuxième fusion`)
+    assert.equal(apporteQuelqueChose(f, fusion(f, reprise)), false)
+  }
+})
+
+test('reprise : étape en cours oubliée si l’autre appareil l’a faite, gardée si on la rejouait ; fil rouge du plus avancé', () => {
+  const [id] = tronc(0)
+  const enCours = (ici, la) => fusion({ ...etatVide(), aventure: avec([[id, ici]]) }, repriseDe({ ...etatVide(), aventure: avec([[id, la]]) })).aventure.salles[id].enCours
+  assert.equal(enCours({ enCours: 'decouvrir' }, D), null)
+  assert.equal(enCours({ enCours: 'decouvrir' }, {}), 'decouvrir')
+  assert.equal(enCours({ ...D, enCours: 'decouvrir' }, { ...D, etoiles: 1 }), 'decouvrir')
+  assert.equal(enCours({ ...D, enCours: 'approfondir' }, { ...D, approfondi: true }), null)
+  assert.equal(enCours({ ...D, enCours: 'epreuve' }, { ...D, etoiles: 3 }), null)
+  assert.equal(enCours({ ...D, enCours: 'epreuve' }, { ...D, approfondi: true }), 'epreuve')
+  const fil = (ici, la) => fusion({ ...etatVide(), aventure: avec([], ici) }, repriseDe({ ...etatVide(), aventure: avec([], la) })).aventure.filRouge
+  assert.equal(fil({ xp: 100, filRouge: 'france' }, { xp: 200, filRouge: 'chine' }), 'chine')
+  assert.equal(fil({ xp: 200, filRouge: 'france' }, { xp: 200, filRouge: 'chine' }), 'france')
+  assert.equal(fil({ xp: 100, filRouge: 'france' }, { xp: 200 }), 'france')
+  assert.equal(fil({ xp: 200 }, { xp: 100, filRouge: 'chine' }), 'chine')
+})
+
+test('reprise : deux séries qui se touchent n’en font qu’une, sinon la plus récente ; record et jokers', () => {
+  const serie = (ici, la, xp = 0) => {
+    const cote = ([jours, record, dernier, jokers]) => ({ ...etatVide(), aventure: avec([], { xp, serie: { jours, record, dernier, jokers } }) })
+    const s = fusion(cote(ici), repriseDe(cote(la))).aventure.serie
+    return [s.jours, s.record, s.dernier, s.jokers]
+  }
+  // 12 jours jusqu'à hier sur le téléphone, 1 jour aujourd'hui sur le PC : 13, dans les deux sens
+  assert.deepEqual(serie([1, 1, J(30), 0], [12, 12, J(29), 2]), [13, 13, J(30), 0])
+  assert.deepEqual(serie([12, 12, J(29), 2], [1, 1, J(30), 0]), [13, 13, J(30), 0])
+  // séparées (un jour sans jouer nulle part) : la plus récente, record gardé
+  assert.deepEqual(serie([1, 1, J(30), 1], [12, 15, J(28), 2]), [1, 15, J(30), 1])
+  // qui se chevauchent : 10 jours jusqu'à J(27) et 5 jours jusqu'à J(30) → 13 ; la plus longue contient l'autre → inchangée
+  assert.deepEqual(serie([10, 10, J(27), 0], [5, 5, J(30), 0]), [13, 13, J(30), 0])
+  assert.deepEqual(serie([20, 20, J(30), 0], [3, 3, J(28), 0]), [20, 20, J(30), 0])
+  // même dernier jour : la plus longue et le plus de jokers ; jokers plafonnés par les places du niveau
+  assert.deepEqual(serie([4, 9, J(30), 2], [7, 7, J(30), 1]), [7, 9, J(30), 2])
+  assert.deepEqual(serie([4, 4, J(29), 0], [1, 1, J(30), 4]), [5, 5, J(30), 2])
+  assert.deepEqual(serie([4, 4, J(29), 0], [1, 1, J(30), 4], seuilNiveau(35)), [5, 5, J(30), 4])
+  // un seul côté a commencé une série
+  assert.deepEqual(serie([0, 0, null, 0], [4, 6, J(29), 1]), [4, 6, J(29), 1])
+  assert.deepEqual(serie([4, 6, J(29), 1], [0, 0, null, 0]), [4, 6, J(29), 1])
+})
+
+test('reprise : aucune récompense en double (niveaux, jokers, titres, bonus du jour)', () => {
+  const cote = (champs, salles = []) => ({ ...etatVide(), aventure: avec(salles, champs) })
+  const xp = seuilNiveau(11) + 20
+  for (const [ici, la] of [[cote({}), cote({ xp, niveauCredite: 11 })], [cote({ xp, niveauCredite: 11 }), cote({ xp: 30 })], [cote({ xp: 80, niveauCredite: 2 }), cote({ xp, niveauCredite: 9 })]]) {
+    const f = fusion(ici, repriseDe(la)).aventure
+    const r = gagnerXp(f, 5, 'fiche')
+    assert.deepEqual([types(r.evenements), r.av.serie.jokers, r.av.niveauCredite], [['xp'], f.serie.jokers, 11])
+  }
+  // titre obtenu en réunissant les deux appareils : donné sans XP, et jamais redonné ensuite
+  const [a, b] = [tronc(0).slice(0, 2), tronc(0).slice(2)].map((l) => cote({ xp: 500, niveauCredite: niveau(500).niveau, bonusJour: J(30) }, l.map((id) => [id, { ...D, etoiles: 1, essais: 1 }])))
+  const f = fusion(a, repriseDe(b)).aventure
+  assert.deepEqual([f.titres, f.xp], [['monde:prehistoire'], 500])
+  const ev = terminerEtape(f, P, tronc(1)[0], 'decouvrir', {}, J(30)).evenements
+  assert.ok(!types(ev).includes('titre') && !ev.some((e) => e.raison === 'bonus-jour'))
+})
+
+test('reprise : après une fusion dans un appareil vide, « À revoir » et une nouvelle épreuve marchent', () => {
+  const f = fusion(etatVide(), repriseDe(joueur8()))
+  for (const id of tronc(0).slice(0, 3)) {
+    const [c, q] = [f.chapters[id], f.quizzes[id]]
+    assert.deepEqual([c.rounds, c.current, Number.isFinite(c.finishedAt)], [2, null, true])
+    // tous les champs que lisent startQuiz et finishQuiz (store/progress.js)
+    assert.deepEqual([q.attempts, q.best, q.asked, q.history, q.current, Number.isFinite(q.lastAt)], [1, null, [], [], null, true])
+    const pool = reservoirSalle(HANDWRITTEN[id], { niveaux: [1, 2] })
+    const ids = composerEpreuve(pool, { longueur: 12, rattrapage: 3, failed: q.failed, asked: q.asked, attempt: q.attempts })
+    assert.equal(ids.length, 12)
+    assert.equal(ids.filter((x) => q.failed.includes(x)).length, 2) // les deux questions ratées reviennent
+    const note = noteQuiz({ ids, answers: ids.map((x) => ({ id: x, correct: true, response: 0 })) })
+    assert.deepEqual([Math.max(q.best ?? 0, note.score), note.failed], [20, []])
+    assert.equal(terminerEpreuve(f.aventure, P, id, note, J(30)).av.salles[id].etoiles, 3)
+  }
+})
+
 // ── Sélection des tests ciblés selon les fichiers modifiés ────────────────────
 test('tests ciblés : liste vide ou documentation / outillage racine → niveau aucun', () => {
   assert.deepEqual(choisirVerifications([]), { niveau: 'aucun', commandes: [], raisons: [] })
@@ -1396,4 +1713,4 @@ test('biais : totaux sur tous les chapitres (garde-fou reponseDansEnonce)', () =
   assert.equal(totalReponseDansEnonce, 27)
 })
 
-console.log(`✅ Aventure : ${n} tests réussis (chemin, ouverture, à rattraper, étoiles, XP, rangs, progression, migrations, épreuve sur les cartes vues, défis, questions éclair, questions des cartes, carte du parcours, écrans d’une salle, profil et collections, rappels et service worker, validateur, tests ciblés).`)
+console.log(`✅ Aventure : ${n} tests réussis (chemin, ouverture, à rattraper, étoiles, XP, rangs, progression, migrations, épreuve sur les cartes vues, défis, questions éclair, questions des cartes, carte du parcours, écrans d’une salle, profil et collections, rappels et service worker, lien de reprise, validateur, tests ciblés).`)

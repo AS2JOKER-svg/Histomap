@@ -29,3 +29,6 @@
 | 14/12/2026 | 017 | relais → `agy-neon` | (inclus ci-dessus) | conforme du premier coup |
 | 14/12/2026 | 107 | relais → `agy-carbon` | (inclus ci-dessus) | conforme du premier coup ; totaux exacts |
 | 14/12/2026 | 102 | relais → `agy-carbon` | (inclus ci-dessus) | conforme, mais 3 critères d'observation cochés sans pouvoir les vérifier → règle ajoutée |
+| 17/12/2026 | 601 | relais → Claude Code, `dev-moteur` sur Opus | environ 160 000 tokens (développement) + 86 000 (revue, Sonnet) | les deux réserves `agy` à 0 % ; validé sans réserve au premier passage |
+| 17/12/2026 | 603 | chef de projet (recherche web) | environ 60 000 puis 74 000 tokens (deux revues, Sonnet) | document seul ; 6 réserves mineures corrigées en une fois |
+| 17/12/2026 | 026 | relais → Claude Code, `redacteur` sur Sonnet | environ 27 000 tokens | 2 lignes du guide ; conforme du premier coup |

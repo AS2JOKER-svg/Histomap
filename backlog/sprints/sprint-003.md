@@ -11,7 +11,7 @@ Ouvert le 17/12/2026. Chef de projet : conversation principale (Opus).
 | 1 | 601 | Moteur du lien de reprise | dev-moteur | haute | M | non | non | done (e370e33) |
 | 2 | 602 | Écran « Continuer sur un autre appareil » | dev-front | haute | M | oui | non | ready |
 | 3 | 603 | Étude Play Store (document) | dev-moteur (écrit par le chef de projet, voir le ticket) | haute | S | non | non | done (facb0bc) |
-| 4 | 026 | Guide d'édition, ligne 364 | redacteur | standard | S | non | non | ready |
+| 4 | 026 | Guide d'édition, ligne 364 et règle du lien de reprise | redacteur | standard | S | non | non | done (e874dcc) |
 | 5 | - | Audit UX téléphone + PC (testeur-ux, mode audit) | - | - | - | - | - | à faire |
 
 ## Décisions du cadrage (17/12/2026)
@@ -50,3 +50,11 @@ Ouvert le 17/12/2026. Chef de projet : conversation principale (Opus).
 - Testeur : 1re revue validée avec 6 réserves mineures → une correction → 2e revue **sans réserve**. Le lien [4] signalé en remarque est corrigé sur `main`.
 - Fusion sans code : `npm test` non relancé. Fusion : facb0bc.
 - Décisions à prendre par l'utilisateur, plus tard : Capacitor ou TWA, adresse du site, identifiant de l'app, tranches d'âge déclarées (avant le test fermé), Premium sur Android seulement ou aussi sur le web.
+
+### 026 — Guide d'édition (relais : palier 3, Claude Code Sonnet)
+- `agy-neon` sauté (réserve Gemini à 0 %) → agent `redacteur` sur Sonnet. Deux modifications, textes acceptés par l'utilisateur : la bienvenue (« 2 cartes, 2 questions ») et la règle « une nouvelle salle ou un nouveau titre s'ajoute à la fin » des listes du lien de reprise.
+- Diff relu par le chef de projet. Testeur : **validé sans réserve**. Document seul : `npm test` non lancé. Fusion : e874dcc.
+
+## Point d'étape (17/12/2026)
+- Fusionnés : 601, 603, 026. Restent : **602** (l'utilisateur doit dire s'il attend le retour d'Antigravity, le 19/12 vers 10 h 25, ou s'il le lance avec Claude Code) et l'audit UX, après le 602.
+- Rien n'est poussé depuis `cdd248d`.

@@ -1,6 +1,6 @@
 # Étude Play Store — deux visions, web et application Android (ticket 603)
 
-> Écrit le 17/12/2026 (sprint 003). Toutes les pages citées ont été consultées ce jour-là. « À confirmer » = pas vérifié dans une source officielle ou sur un appareil. Ce document recommande ; l'utilisateur décide.
+> Écrit le 17/12/2026 (sprint 003). Pages 2, 5, 6 et 8 à 12 ouvertes ce jour-là ; pages 1, 3, 4 et 7 lues seulement dans les résultats de recherche. « À confirmer » = pas vérifié dans une source officielle ou sur un appareil. Ce document recommande ; l'utilisateur décide.
 
 ## En bref
 - **Recommandation : Capacitor** pour l'application Android, et le site actuel pour le PC et le navigateur. Un seul code, deux emballages.

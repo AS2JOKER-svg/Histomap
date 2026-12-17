@@ -38,7 +38,7 @@ Dernier moteur : chef de projet (Claude Code) | En cours : terminé (2/2)
 - [x] Étape 2 : `docs/audit/play-store.md`
 
 ## Notes du développeur
-- Recherche et rédaction par le chef de projet (exception prévue au Contexte). Pages officielles de Google, Chrome et Capacitor ouvertes le 17/12/2026 pour les sources 2 et 5 à 12 (le contenu utile a été extrait par script) ; sources 1, 3 et 4 connues par les résultats de recherche seulement.
+- Recherche et rédaction par le chef de projet (exception prévue au Contexte). Pages officielles de Google, Chrome et Capacitor ouvertes le 17/12/2026 pour les sources 2, 5, 6 et 8 à 12 (le contenu utile a été extrait par script) ; sources 1, 3, 4 et 7 connues par les résultats de recherche seulement.
 - Seule affirmation importante sans source officielle : AdMob absent d'une TWA (forums). Elle est signalée comme telle dans le document.
 - Informations données par l'utilisateur après le cadrage : il utilise déjà Capacitor pour une autre app ; son compte personnel a environ un an et a déjà publié une application. Le choix de Capacitor n'est pas encore confirmé : le document le recommande seulement.
 

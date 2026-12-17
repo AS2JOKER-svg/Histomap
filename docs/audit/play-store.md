@@ -5,7 +5,7 @@
 ## En bref
 - **Recommandation : Capacitor** pour l'application Android, et le site actuel pour le PC et le navigateur. Un seul code, deux emballages.
 - La raison principale est la **publicité récompensée**, qui fait partie du modèle économique. Si elle était abandonnée, la TWA redeviendrait le choix le plus simple.
-- **L'utilisateur utilise déjà Capacitor** pour une autre application (17/12/2026) : les outils et la méthode sont connus, ce qui réduit le principal inconvénient de ce choix.
+- **L'utilisateur travaille avec Android Studio** sur une autre application (17/12/2026), pas avec Capacitor. Capacitor produit un projet Android qui s'ouvre, se compile et se signe dans Android Studio : cette partie est donc connue, seul Capacitor lui-même est nouveau.
 - Le délai à anticiper : **12 testeurs pendant 14 jours d'affilée**. Le compte (personnel, créé il y a environ un an) est concerné par la règle ; il a déjà publié une app, et nous n'avons pas trouvé de texte officiel disant si la deuxième en est dispensée. À vérifier dans la Play Console.
 - Définitif dès le premier envoi : l'**identifiant de l'app**. Le nom Musaeum doit donc être vérifié avant.
 
@@ -21,9 +21,11 @@
 | Vibrations | Celles de Chrome, muettes en mode silencieux | Natives (comportement en silencieux à confirmer) |
 | Mises à jour | Immédiates avec le site | Un envoi sur Google Play à chaque version |
 | Taille | Très petite | Plus grosse : tout le contenu et les cartes sont dans l'app (à mesurer) |
-| Entretien | Faible | Plus lourd : Android Studio, extensions, une version majeure à suivre régulièrement ; déjà pratiqué par l'utilisateur sur une autre app |
+| Entretien | Faible | Plus lourd : Android Studio, extensions, une version majeure à suivre régulièrement. Android Studio est déjà connu de l'utilisateur, Capacitor non |
 | Niveau d'API exigé (36) | Dépend de l'outil de création de l'app (à confirmer) | Capacitor 8 vise l'API 36 [4] |
 | Risque de refus | Google refuse les apps dont le but principal est d'afficher un site **sans l'accord de son propriétaire** [5]. Ce n'est pas notre cas, mais une app doit offrir une vraie expérience | Même règle ; jeu complet hors ligne et fonctions natives : dossier plus solide |
+
+**Et une app écrite entièrement dans Android Studio (Kotlin) ?** Possible, mais il faudrait réécrire les écrans, les règles du jeu et les cartes, puis faire chaque évolution deux fois, pour le web et pour Android. Écarté : contraire à l'idée d'un seul code pour les deux visions.
 
 Ce choix remplacerait la décision 25 du 16/11/2026 (« on reste PWA/TWA »), prise avant la publicité récompensée.
 

@@ -303,6 +303,7 @@ affiche les questions générées d'une salle pour les relire.
 - Une branche dépend d'une civilisation de son monde ou d'un monde **précédent** ; une branche qui fait partie d'une lignée
   dépend de la **civilisation précédente de sa lignée** (ex. Empire d'Éthiopie ← Aksoum).
 - **Ajouter une civilisation** = aussi l'ajouter ici (dans un tronc ou dans `branches`), sinon `npm run data` échoue.
+- **Lien de reprise** : une nouvelle salle ou un nouveau titre s'ajoute à la fin de `ORDRE_REPRISE` ou `TITRES_REPRISE` (`src/lib/ordreReprise.js`), jamais au milieu.
 - Thèmes possibles : `silex`, `papyrus`, `enluminure`, `lapis`, `neon` (un par monde).
 - **Noms courts** (`courts`, V3.1) : obligatoires pour chaque salle qui peut être sur le chemin d'un joueur (salle du tronc,
   ou membre d'une lignée = salle de fil rouge) dont le nom dépasse 16 caractères ; 16 caractères au plus ; les noms affichés
@@ -361,7 +362,7 @@ Modèles : `content/wars/seconde-guerre-mondiale.json` (Guerres A), puis `guerre
 | L'en-tête, la barre d'onglets mobile | `src/layouts/AppShell.jsx` |
 | L'Aventure (onglet par défaut : parcours, étape du jour) | `src/pages/AventurePage.jsx` ; règles : `src/lib/aventure.js`, `src/lib/xp.js`, `src/lib/progression.js`, `src/lib/epreuve.js` |
 | Le Profil | `src/pages/ProfilPage.jsx` (séance « À revoir » : `src/pages/ARevoirPage.jsx`) |
-| Le premier lancement (bienvenue, fil rouge, 3 questions) | `src/pages/BienvenuePage.jsx` |
+| Le premier lancement (bienvenue, fil rouge, 2 cartes, 2 questions) | `src/pages/BienvenuePage.jsx` |
 | Les Défis (par lien, à deux, quiz infini) | `src/pages/DefisPage.jsx`, `DefiPage.jsx`, `DeuxJoueursPage.jsx`, `EntrainementPage.jsx` + `src/components/defi/` ; règles (graine, lien, choix des 10 questions) : `src/lib/defi.js` |
 | Les sons d'interface | `src/lib/sons.js` (déclenchés par `haptic()` : table `SON` de `src/lib/haptics.js`) |
 | La musique d'ambiance | `src/lib/musique.js` (`AMBIANCES`, choix par région : `ambianceDe`, dans une page : `useAmbiance(civId)`) + `src/store/audio.js` |

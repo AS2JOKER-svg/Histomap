@@ -10,7 +10,7 @@ Ouvert le 17/12/2026. Chef de projet : conversation principale (Opus).
 |---|---|---|---|---|---|---|---|---|
 | 1 | 601 | Moteur du lien de reprise | dev-moteur | haute | M | non | non | done (e370e33) |
 | 2 | 602 | Écran « Continuer sur un autre appareil » | dev-front | haute | M | oui | non | ready |
-| 3 | 603 | Étude Play Store (document) | dev-moteur (écrit par le chef de projet, voir le ticket) | haute | S | non | non | ready |
+| 3 | 603 | Étude Play Store (document) | dev-moteur (écrit par le chef de projet, voir le ticket) | haute | S | non | non | done (facb0bc) |
 | 4 | 026 | Guide d'édition, ligne 364 | redacteur | standard | S | non | non | ready |
 | 5 | - | Audit UX téléphone + PC (testeur-ux, mode audit) | - | - | - | - | - | à faire |
 
@@ -42,3 +42,11 @@ Ouvert le 17/12/2026. Chef de projet : conversation principale (Opus).
 - Fusion identique à la branche testée (règle 3) : `npm test` non relancé. Fusion : e370e33.
 - À retenir pour le 602 : dire au joueur combien de salles « à revoir » ne passent pas ; un vieux lien rouvert ramène des erreurs déjà corrigées ; ce qui est joué entre la reprise et son annulation serait perdu.
 - À voir avec l'utilisateur : ajouter dans `front/GUIDE_EDITION.md` qu'une nouvelle salle ou un nouveau titre s'ajoute à la fin de `ORDRE_REPRISE` / `TITRES_REPRISE` (un test échoue en cas d'oubli).
+
+### 603 — Étude Play Store (`docs/audit/play-store.md`)
+- Recherche et rédaction par le chef de projet (les agents développeurs n'ont pas accès au web). Aucun fichier de `front/` touché.
+- **Recommandation : Capacitor** pour Android, le site actuel pour le PC ; **pas encore confirmée par l'utilisateur**. Raison principale : la publicité récompensée. Tout réécrire dans Android Studio (Kotlin) est écarté : deux codes à entretenir.
+- Informations de l'utilisateur : il travaille avec **Android Studio** sur une autre app (pas Capacitor, corrigé en cours de route) ; son compte Play personnel a environ un an et a déjà publié une app. Dispense des 12 testeurs pour une 2e app : aucun texte officiel trouvé, à vérifier dans la Play Console.
+- Testeur : 1re revue validée avec 6 réserves mineures → une correction → 2e revue **sans réserve**. Le lien [4] signalé en remarque est corrigé sur `main`.
+- Fusion sans code : `npm test` non relancé. Fusion : facb0bc.
+- Décisions à prendre par l'utilisateur, plus tard : Capacitor ou TWA, adresse du site, identifiant de l'app, tranches d'âge déclarées (avant le test fermé), Premium sur Android seulement ou aussi sur le web.

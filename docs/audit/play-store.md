@@ -92,7 +92,7 @@ Recommandation : la voie 1 à la sortie. À décider avec le game-designer, avan
 1. [Forum AdMob : pubs dans une PWA](https://groups.google.com/g/google-admob-ads-sdk/c/PeonG5OcoKY) et [copie de Stack Overflow : AdMob dans une TWA](https://kiwix.lema.org/stackoverflow.com_en_all_2023-11/questions/60899706/is-there-a-way-to-add-admob-to-a-trusted-web-activity) (forums, pas de source officielle trouvée)
 2. [capacitor-community/admob](https://github.com/capacitor-community/admob)
 3. [Play Billing dans une TWA](https://developer.chrome.com/docs/android/trusted-web-activity/receive-payments-play-billing?hl=en)
-4. [Capacitor : niveau d'API visé](https://capacitorjs.com/docs/v8/android/setting-target-sdk)
+4. [Capacitor : niveau d'API visé](https://capacitorjs.com/docs/android/setting-target-sdk)
 5. [Règles Google Play : webviews et spam d'affiliation](https://support.google.com/googleplay/android-developer/answer/9899034?hl=en)
 6. [Configuration de Capacitor (`server.hostname`)](https://capacitorjs.com/docs/config)
 7. [TWA à plusieurs origines : Digital Asset Links](https://developer.chrome.com/docs/android/trusted-web-activity/multi-origin)

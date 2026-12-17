@@ -42,4 +42,30 @@ Dernier moteur : chef de projet (Claude Code) | En cours : terminé (2/2)
 - Seule affirmation importante sans source officielle : AdMob absent d'une TWA (forums). Elle est signalée comme telle dans le document.
 - Informations données par l'utilisateur après le cadrage : il travaille avec Android Studio sur une autre app (il avait d'abord dit Capacitor, puis corrigé) ; son compte personnel a environ un an et a déjà publié une application. Le choix de Capacitor n'est pas encore confirmé : le document le recommande seulement.
 
+- Après la 1re revue (validé avec 6 réserves) : les 6 points sont repris dans le document (source App Links de Capacitor, tranche d'âge à décider avant le test fermé, raisonnement sur le Premium marqué à confirmer, sort des anciens liens, Capacitor 9, sources 13 à 15). La source [1] reste un forum, signalé comme tel.
+
 ## Notes du testeur
+### Verdict du 2026-12-17 : VALIDÉ (avec réserves non bloquantes)
+- Tests : aucun `npm test` (document seul, demandé ainsi). `git diff main...ticket/603 --stat` : seulement `docs/audit/play-store.md` et le ticket ; aucun fichier de `front/`. Version relue : après le commit `0635a95` (correction « Android Studio et non Capacitor »).
+- Critères :
+  - 6 parties présentes, exigences de Google liées, non vérifié marqué « à confirmer » ✅ (parties 1 à 6 ; 12 sources ; « à confirmer » aux endroits non prouvés)
+  - Recommandation claire + liste des décisions de l'utilisateur ✅ (« En bref » et 5 décisions numérotées)
+  - Aucun fichier de `front/` modifié ✅
+- Vérification des sources (pages ouvertes par curl le 17/12/2026) :
+  - [8] 12 testeurs, 14 jours consécutifs, comptes créés après le 13/11/2023, questions de la demande de production : exact. La page ne dit rien d'une 2e app : l'incertitude du document est honnête.
+  - [9] API 36 pour les nouvelles apps et mises à jour à partir du 31/08/2026 : exact.
+  - [10] 13-15 ans « may be considered to include children in some locales » ; Familles, SDK publicitaires auto-certifiés : exact. [11] facturation Google Play obligatoire pour les contenus numériques, programmes alternatifs : exact.
+  - [12] « unique and permanent… can't be deleted or re-used », nom modifiable : exact. [5] webviews sans permission du propriétaire : exact.
+  - [3] Digital Goods API et Payment Request, Chrome 101+ : exact. [4] Capacitor 8.x = API 36 : exact. [6] `localhost` par défaut, `server.hostname` : exact. [2] AdMob communautaire : rewarded, consentement UMP, option `npa` : exact.
+  - Code : `defi.js:36` et `reprise.js:287` prennent bien `location.href` sans le `#` ; `vite.config.js:87` `base: '/Histomap/'` ; `HISTORIQUE.md:155` décision 25 « On reste PWA/TWA », validée le 16/11/2026 ; `assetlinks.json` en 404 sur `knightborn-studio.fr` (Apache) et `as2joker-svg.github.io` ; `/Histomap/` en 200.
+  - Passages corrigés : « Capacitor produit un projet Android qui s'ouvre, se compile et se signe dans Android Studio » : la doc Capacitor dit « Capacitor Android apps are configured and managed through Android Studio », donne `open` dans Android Studio et le lancement depuis Android Studio ; la page de publication dit que l'app se déploie « just like any other native Android app ». « Se signe » n'est pas écrit mot pour mot (déduit de cette phrase), et ces pages ne sont pas citées dans les sources du document. Paragraphe Kotlin : raisonnement sans fait externe, cohérent avec la recommandation. Ligne « Entretien » : cohérente avec la puce de « En bref ».
+- Diff : conforme (aucun `front/`, aucun `.env`).
+- Relecture factuelle (contenu) : sans objet (document d'étude) ; environ 25 affirmations vérifiées, 0 erreur factuelle.
+- Réserves (non bloquantes) :
+  1. Section 2, dernière puce : l'exigence de `/.well-known/assetlinks.json` pour ouvrir un lien dans l'app Capacitor cite la source [7], qui ne parle que des TWA à plusieurs origines. Vrai pour les Android App Links en général, non vérifié ici pour Capacitor : ajouter « à confirmer » ou citer la page Android « App Links ».
+  2. Section 4 (âge) : la source [10] dit que la tranche d'âge cible se déclare à la création de l'app. La décision 4 doit donc être prise avant le test fermé (étape 7), pas seulement « avant de brancher la pub » ; l'étape 3 de la section 5 pourrait la mentionner.
+  3. Section 6 : « l'achat est lié au compte Google Play du joueur » et « le site ne peut pas vérifier l'achat sans serveur » sont du raisonnement, sans source : ajouter « à confirmer » ou un lien Play Billing.
+  4. Source [1] (forums AdMob/TWA) : la copie kiwix répond 401 à curl, le fil Google Groups est rendu en JavaScript et n'a pas pu être relu. L'affirmation reste correctement marquée comme venant de forums.
+  5. Section 3 : un sous-domaine change aussi le chemin (`/Histomap/` vers `/`) ; préciser le sort des anciens liens `github.io/Histomap/#/…` (principe 4 de `CLAUDE.md`).
+  6. Capacitor est maintenant en version 9 (API 37, page `setting-target-sdk` courante) ; le document cite la version 8 (API 36). Sans conséquence (37 est au moins 36), mais à mettre à jour. Ajouter aussi aux sources les pages `capacitorjs.com/docs/android` et `.../deploying-to-google-play` pour la phrase sur Android Studio.
+- Corrections demandées : aucune bloquante.

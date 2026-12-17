@@ -3,7 +3,8 @@
  * ===========================================================================
  * Tout est stocké en local (localStorage, clé `histomap_progress`) : rien ne
  * part sur un serveur. Conséquence : la progression est propre à un appareil
- * et à un navigateur (pas de synchronisation téléphone ↔ ordinateur).
+ * et à un navigateur. Pour continuer sur un autre (téléphone ↔ ordinateur), le joueur
+ * ouvre un lien qui la contient : voir lib/reprise.js, `appliquerReprise` et `annulerReprise`.
  *
  * Schéma (version 5) :
  *   fiches    { [civId]: { firstAt, lastAt, views } }      fiches complètes ouvertes
@@ -24,6 +25,7 @@ import PARCOURS from '../data/parcours.json'
 import { createParcours, estTronc, etapeAccessible } from '../lib/aventure'
 import * as prog from '../lib/progression'
 import { noteQuiz } from '../lib/questions'
+import { fusionner } from '../lib/reprise'
 
 const VERSION = 5
 const MAX_DAYS = 60
@@ -109,6 +111,22 @@ export const useProgress = create(
       },
       choisirTitre(id) {
         set((s) => ({ aventure: { ...s.aventure, titreAffiche: id } }))
+      },
+
+      // ── Lien de reprise (lib/reprise.js) ─────────────────────────────────────
+      /**
+       * Réunit la progression de cet appareil et celle d'un lien (`reprise` : lue et contrôlée par lireReprise),
+       * en gardant le meilleur des deux. Renvoie l'état d'avant, à donner à `annulerReprise` pour revenir en arrière.
+       */
+      appliquerReprise(reprise) {
+        const { aventure, fiches, chapters, quizzes } = get()
+        const avant = { aventure, fiches, chapters, quizzes }
+        set(fusionner(avant, reprise, PARCOURS_AVENTURE, { maintenant: Date.now() }))
+        return avant
+      },
+      /** Remet l'état renvoyé par `appliquerReprise`. */
+      annulerReprise({ aventure, fiches, chapters, quizzes }) {
+        set({ aventure, fiches, chapters, quizzes })
       },
 
       /** À appeler à l'ouverture d'une fiche complète. Renvoie true la 1re fois. */

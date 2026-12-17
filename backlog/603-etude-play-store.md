@@ -1,7 +1,7 @@
 ---
 id: 603
 titre: Étude Play Store — TWA ou Capacitor, adresse du site, étapes jusqu'à la sortie
-statut: ready
+statut: review
 executant: dev-moteur
 complexite: haute
 ux: non
@@ -33,10 +33,13 @@ Vérifié le 17/12/2026 : `knightborn-studio.fr` répond (Apache), `/.well-known
 - [ ] Aucun fichier de `front/` modifié.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 1
-- [ ] Étape 1 : recherche et sources
-- [ ] Étape 2 : `docs/audit/play-store.md`
+Dernier moteur : chef de projet (Claude Code) | En cours : terminé (2/2)
+- [x] Étape 1 : recherche et sources
+- [x] Étape 2 : `docs/audit/play-store.md`
 
 ## Notes du développeur
+- Recherche et rédaction par le chef de projet (exception prévue au Contexte). Pages officielles de Google, Chrome et Capacitor ouvertes le 17/12/2026 pour les sources 2 et 5 à 12 (le contenu utile a été extrait par script) ; sources 1, 3 et 4 connues par les résultats de recherche seulement.
+- Seule affirmation importante sans source officielle : AdMob absent d'une TWA (forums). Elle est signalée comme telle dans le document.
+- Informations données par l'utilisateur après le cadrage : il utilise déjà Capacitor pour une autre app ; son compte personnel a environ un an et a déjà publié une application. Le choix de Capacitor n'est pas encore confirmé : le document le recommande seulement.
 
 ## Notes du testeur

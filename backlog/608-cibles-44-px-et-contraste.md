@@ -1,7 +1,7 @@
 ---
 id: 608
 titre: Accessibilité : cibles tactiles à 44 px partout, contraste des cartes de salle
-statut: review
+statut: ready
 executant: dev-front
 complexite: standard
 ux: oui
@@ -89,3 +89,17 @@ Dernier moteur : claude-sonnet (palier 3) | Heure : 18/12/2026 | En cours : term
 
 
 ## Notes du testeur
+### Verdict du 2026-12-18 : RENVOYÉ
+- Tests : `npm test` → lint 0 erreur (21 avertissements existants), 96 tests unitaires (≈ 7 s, budget 15 s respecté), build, 6 e2e réussis. `npm run data` non lancé (ticket sans contenu).
+- Critères :
+  - Cibles ≥ 44 px (360 × 640 et 1440 × 900, `getBoundingClientRect` sur toutes les pages du tableau) : ✅ pour tous les éléments du tableau (onglets, puces, ancres, filtres, zoom, sélecteur, fermer, carte, MiniMap, fil d'Ariane, logo, menu PC). Reste < 44 px, hors tableau : liens `ref-link` en ligne, barres de civilisation de la frise, flèches « La suite », « Voir sur la carte » (EpochPage), étiquettes d'époque de la carte, crédit historical-basemaps, et les boutons de phase du dossier de guerre (29 × 44 px à 360 px : hauteur conforme, largeur non listée au tableau).
+  - Marqueur de bataille ≥ 44 px : ❌ voir correction 1 (la zone de 44 px existe mais fait ouvrir la mauvaise bataille).
+  - Aucun débordement à 360 px : ✅ `scrollWidth` = 360 (fiche rome × 3 onglets, dossier de guerre, Guerres, frise, carte, Aventure) ; 1440 = 1440 aussi.
+  - `fondCarteSalle` dans `color.js`, utilisé par `CoverCard` et l'élément « courant » : ✅ (`solidBg` ne reste que sur les pastilles l. 161 et 308 de `RevisionCard.jsx`) ; `WorldMap.jsx` non modifié ✅.
+  - Test : ✅ un seul test, 214 salles ; remplacé par `solidBg` il échoue (`hominides-est`, `sahara-pasteurs`, `europe-paleo`, … : 144 salles) ; annulé, `git status` propre.
+  - `npm test` vert, lint 0 erreur : ✅.
+- Diff : conforme (15 fichiers, tous dans la liste ; `index.css` non touché, légitime ; aucun `.env`, aucun test retiré, couleurs en classes de thème).
+- Relecture factuelle (contenu) : sans objet (ticket d'interface).
+- Corrections demandées :
+  1. `front/src/components/war/WarMap.jsx` (cercle transparent, `r={Math.max(10, CIBLE_PX / echelle)}`) — les zones de 22 px se chevauchent : mesuré à 360 px (SVG de 326 px) sur les 5 dossiers, un toucher au centre du marqueur visible ouvre une AUTRE bataille dans 8 phases : Guerre de Cent Ans phase 1 (Écluse et Crécy → Calais), phase 2 (Pontvallain → La Rochelle), phase 5 (Orléans → Patay) ; Napoléoniennes phase 2 (Eylau → Friedland), phase 3 (Essling → Wagram) ; 1re Guerre mondiale phase 3 (Verdun → Somme), phase 5 (Marne 1918 → Amiens) ; 2e Guerre mondiale phase 2 (Bataille de France → Dunkerque). Avant le ticket, les marqueurs de Crécy, Écluse, Pontvallain, Verdun, Marne 1918 et France (16 à 25 px d'écart) se touchaient chacun sur leur propre dessin : c'est une régression. Attendu : limiter le rayon de la zone de chaque marqueur actif à la moitié de la distance au marqueur actif le plus proche (jamais moins que le dessin visible, rayon 6 + trait ≈ 7 unités ; au plus 22 px), pour que le centre de chaque marqueur visible appartienne toujours à sa propre bataille. Les paires quasi confondues (Orléans/Patay 4 unités, Eylau/Friedland 3, Essling/Wagram 1) ne peuvent pas atteindre 44 px chacune : le dire dans les Notes (les puces « batailles » sous la carte restent l'accès sûr). Vérification attendue : script Playwright à 360 px, `document.elementFromPoint` au centre de chaque marqueur visible (cercle `r="6"`) de chaque phase des 5 dossiers renvoie le bouton de la même bataille ; pas de nouveau e2e (budget).
+- Remarques non bloquantes : (a) focus clavier et `aria-label` des marqueurs inchangés (`role="button"` sans `tabindex` avant comme après : pas une régression) ; (b) pastille de la liste à `solidBg(civ.color)` avec `opacity` 0,8 à 1 (RevisionCard l. 161) : texte blanc sous 4,5:1 possible pour les teintes limites, hors périmètre de ce ticket, à noter pour un ticket d'accessibilité ; (c) les boutons de phase du dossier de guerre (29 px de large à 360 px) et les éléments « hors tableau » restent à traiter dans un ticket dédié si souhaité.

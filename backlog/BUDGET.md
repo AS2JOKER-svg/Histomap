@@ -32,3 +32,5 @@
 | 17/12/2026 | 601 | relais → Claude Code, `dev-moteur` sur Opus | environ 160 000 tokens (développement) + 86 000 (revue, Sonnet) | les deux réserves `agy` à 0 % ; validé sans réserve au premier passage |
 | 17/12/2026 | 603 | chef de projet (recherche web) | environ 60 000 puis 74 000 tokens (deux revues, Sonnet) | document seul ; 6 réserves mineures corrigées en une fois |
 | 17/12/2026 | 026 | relais → Claude Code, `redacteur` sur Sonnet | environ 27 000 tokens | 2 lignes du guide ; conforme du premier coup |
+| 18/12/2026 | 602 | relais → Claude Code, `dev-front` sur Opus | environ 176 000 tokens (développement et correction) ; 2e passage : testeur environ 49 000, testeur UX environ 53 000 (Sonnet) ; 1ers passages non relevés | réserves `agy` toujours à 0 % ; UX MAJEUR au 1er passage, une boucle de correction, puis validé sans réserve |
+| 18/12/2026 | audit UX | testeur-ux sur Sonnet (mode audit) | environ 169 000 tokens, 18 min | 12 captures, téléphone + PC ; 5 majeurs → idées 607 à 611 |

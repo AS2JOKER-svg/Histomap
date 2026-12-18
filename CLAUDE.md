@@ -26,9 +26,9 @@ npm run dev                          # compile le contenu puis lance le serveur 
 npm run data                         # compile le contenu + valide (À LANCER APRÈS TOUTE MODIF DE CONTENU : 0 erreur, 0 alerte)
 npm run build                        # compile, valide, construit front/dist/ (+ service worker)
 npm run preview                      # sert le build (tester le hors-ligne ici)
-npm test                             # LA vérification : lint + contenu + validateurs + 84 tests unitaires + build + 5 tests e2e, chaque étape une seule fois (≈ 40 s, port libre choisi au lancement depuis le ticket 017)
+npm test                             # LA vérification : lint + contenu + validateurs + 95 tests unitaires + build + 6 tests e2e, chaque étape une seule fois (≈ 40 s, port libre choisi au lancement depuis le ticket 017)
 npm run lint                         # ESLint seul (0 erreur exigée)
-npm --prefix front run test:unit     # tests unitaires de l'Aventure seuls (84 aujourd’hui)
+npm --prefix front run test:unit     # tests unitaires de l'Aventure seuls (95 aujourd’hui)
 npm run test:cible [-- --dry-run]    # pendant le travail : vérifications choisies d'après les fichiers modifiés par rapport à main (dans le doute : npm test) ; jamais à la place du npm test de la revue, de la fusion ni de la CI
 npm --prefix front run test:e2e      # build + Playwright (Chrome du Mac ; PW_CHROMIUM=1 pour le Chromium de Playwright)
 ```
@@ -42,7 +42,7 @@ Outils de contenu (dans `front/`) : `npm run coverage`, `links` (réseau), `ecla
 - **`front/content/` = source de tout le contenu** (JSON, un fichier par unité) : `epochs.json` (plan), `civs/<id>.json` (214 fiches), `people/`, `events/`, `discoveries/` (811 fiches liées), `wars/<id>.json` (5 dossiers), `parcours.json` (Aventure : troncs, branches, ancres, noms courts, fils rouges), `lineages.json`, `regions.json`, `conflicts.json`, `ignore-territories.json`.
 - **`front/src/data/revision/<id>.js`** : un chapitre par civilisation (cartes de révision + questions rédigées, champ `carte` obligatoire). `index.js` et `revision-meta.json` sont générés.
 - **Généré, jamais édité** : `front/src/data/` (sauf `revision/<id>.js` et `map-years.json`), par `front/scripts/build-content.mjs`. Validateurs : `scripts/validate-content.mjs`, `scripts/validate-revision.mjs`, tests `scripts/test-aventure.mjs`.
-- **Logique pure et testée** : `front/src/lib/` (`aventure.js`, `xp.js`, `progression.js`, `epreuve.js`, `questionsCartes.js`, `eclairs.js`, `carteParcours.js`, `ecransSalle.js`, `profil.js`, `rappels.js` (recopié dans le service worker, donc sans import), `defi.js`, `random.js`…). État : `front/src/store/` (`progress.js`, clé `histomap_progress` v5). `localStorage` : toujours via `src/lib/storage.js`.
+- **Logique pure et testée** : `front/src/lib/` (`aventure.js`, `xp.js`, `progression.js`, `epreuve.js`, `questionsCartes.js`, `eclairs.js`, `carteParcours.js`, `ecransSalle.js`, `profil.js`, `rappels.js` (recopié dans le service worker, donc sans import), `defi.js`, `reprise.js` (lien de reprise d’un appareil à l’autre ; `ordreReprise.js` : listes en ajout seul), `random.js`…). État : `front/src/store/` (`progress.js`, clé `histomap_progress` v5). `localStorage` : toujours via `src/lib/storage.js`.
 - Écrans : `front/src/pages/` ; composants : `front/src/components/` ; thème : `front/src/index.css` ; service worker : `front/sw/sw.js` ; cartes historiques : `front/public/map/` (GPL-3.0 : garder LICENSE et NOTICE.md).
 - Couleurs : classes de thème uniquement (`text-ink`, `bg-surface`, `bg-accentbtn`, `text-gold`…), jamais `bg-white` ni `text-gray-500` ; couleur d'une civilisation : `civTextStyle` / `solidBg` (`src/lib/color.js`).
 

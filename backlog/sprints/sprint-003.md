@@ -12,7 +12,7 @@ Ouvert le 17/12/2026. Chef de projet : conversation principale (Opus).
 | 2 | 602 | Écran « Continuer sur un autre appareil » | dev-front | haute | M | oui | non | done (abb9de0) |
 | 3 | 603 | Étude Play Store (document) | dev-moteur (écrit par le chef de projet, voir le ticket) | haute | S | non | non | done (facb0bc) |
 | 4 | 026 | Guide d'édition, ligne 364 et règle du lien de reprise | redacteur | standard | S | non | non | done (e874dcc) |
-| 5 | - | Audit UX téléphone + PC (testeur-ux, mode audit) | - | - | - | - | - | à faire |
+| 5 | - | Audit UX téléphone + PC (testeur-ux, mode audit) | - | - | - | - | - | fait (`docs/audit/ux-2026-12-18.md`) |
 
 ## Décisions du cadrage (17/12/2026)
 - **Deux visions, web et mobile**, à partir du même code. Le compte Play Console est validé, compte **personnel**.
@@ -29,7 +29,7 @@ Ouvert le 17/12/2026. Chef de projet : conversation principale (Opus).
 - Antigravity : les deux réserves à 0 % sur la semaine (retour : Claude/GPT le 19/12, Gemini le 20/12, vers 10 h 25) ; le relais passe donc au palier 3.
 
 ## Idées créées
-604 (QR code), 605 (mise en page PC), 606 (finitions de l'écran de reprise).
+604 (QR code), 605 (mise en page PC), 606 (finitions de l'écran de reprise) ; après l'audit : 607 (carte du monde plein écran sur téléphone), 608 (cibles à 44 px et contraste des cartes de salle), 609 (PC : clavier et souris), 610 (moins d'écrans de transition), 611 (petites finitions). Complétées par l'audit : 024, 025, 105, 605.
 
 ## Comptes rendus des tickets
 
@@ -68,3 +68,17 @@ Ouvert le 17/12/2026. Chef de projet : conversation principale (Opus).
 - **602 : reprise le 19/12/2026 après 10 h 25**, au retour de la réserve Claude d'Antigravity (choix de l'utilisateur). Dans cette conversation : « lance le 602 » ; vérifier d'abord `scripts/relais.sh --status`.
 - **Capacitor choisi** pour l'app Android, à faire une fois tous les sprints terminés. Les autres questions de sortie (pub, Premium, adresse, âge, testeurs) sont reportées après la grosse mise à jour : ne pas les reposer d'ici là.
 - Rien n'est poussé depuis `cdd248d`.
+
+### Audit UX complet, téléphone + PC (18/12/2026)
+- Testeur UX (Sonnet), mode audit, sur `main` (ed74a1a) : 360 × 640, 390 × 844 et 1440 × 900, deux thèmes, joueur neuf et joueur avancé. 12 captures. Rapport : `docs/audit/ux-2026-12-18.md`.
+- Bilan : **0 bloquant, 5 majeurs, 9 mineurs, 5 cosmétiques**. Contraste : aucun défaut mesuré (14 écrans × 2 thèmes) ; aucun débordement à 360 px ; aucune erreur de console.
+- Majeurs : (M1) sur PC, chaque page est une colonne étroite de largeur différente (Aventure 480 px, Épreuve avec 600 px de vide) → idée 605 complétée ; (M2) sur téléphone, le curseur d'année de la carte du monde est caché sous la barre du bas → 607 ; (M3) carte de l'Aventure et jargon incompréhensibles seuls pour un débutant → 025 et 105 complétées ; (M4) cibles de moins de 44 px sur onglets, filtres et commandes de carte (principe 5) → 608 ; (M5) sur PC, rien n'est pensé pour le clavier et la souris → 609.
+- Pistes pour la refonte : 8 pistes classées dans le rapport. Elles serviront au retour d'ensemble de l'utilisateur sur la refonte visuelle (phase 4).
+
+## Bilan (18/12/2026)
+- **Tous les tickets du sprint sont faits** : 601, 602, 603, 026 fusionnés, et l'audit UX est rendu. Une seule boucle de correction (602, après le test UX).
+- Pour le joueur : depuis Profil › Continuer sur un autre appareil, il crée un lien et l'ouvre sur un autre appareil (téléphone, tablette, PC) ; sa progression y arrive en gardant le meilleur des deux, sans compte ni serveur. Le nouvel appareil y accède depuis la bienvenue (« J'ai déjà une progression »).
+- Tests : 85 → **95** tests unitaires, 5 → **6** parcours e2e ; `npm test` d'environ 50 s (budget : 90 s). Compteurs mis à jour dans `CLAUDE.md`, `docs/ARCHITECTURE.md` et les agents.
+- Décisions prises en route : Capacitor pour l'app Android, à faire une fois tous les sprints passés ; questions de sortie (publicité, Premium, adresse, âge, testeurs) reportées après la grosse mise à jour ; 602 avancé au 18/12 au lieu du 19/12 (l'utilisateur est absent samedi et dimanche).
+- Antigravity : les deux réserves sont restées à 0 % tout le sprint (retour : Claude/GPT le 19/12, Gemini le 20/12, vers 10 h 25) ; tout le développement est passé par Claude Code (palier 3).
+- **Rien n'est poussé** depuis `cdd248d` : le push met le site en ligne, il attend l'accord de l'utilisateur.

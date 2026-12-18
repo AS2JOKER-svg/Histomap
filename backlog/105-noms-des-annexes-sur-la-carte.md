@@ -11,6 +11,7 @@ fichiers: [front/src/components/aventure/CarteParcours.jsx, front/src/lib/carteP
 ---
 ## Contexte
 Les bulles d'annexes n'affichent que des initiales (`front/src/components/aventure/CarteParcours.jsx:270` : « PS », « CN », « EN », « Mé ») : un débutant ne sait pas ce que c'est avant de toucher. La mise en page (`front/src/lib/carteParcours.js`, `disposerCarte`) est testée sur 990 cartes (aucun chevauchement, rien hors de l'écran). Voir `docs/ETAT_DES_LIEUX.md` §5.8.
+Audit UX complet du 18/12/2026 (`docs/audit/ux-2026-12-18.md`, M3) : confirmé ; bulles de deux lettres à 11 px, dont des doublons (« Ch » et « Mé » deux fois), « +8 » et cadenas non expliqués ; noms courts des nœuds en 11-12 px.
 
 ## Spec
 **Choix à trancher au cadrage** (proposition : A) :

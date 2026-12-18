@@ -1,7 +1,7 @@
 ---
 id: 602
 titre: Écran « Continuer sur un autre appareil » — créer le lien, l'ouvrir, vérifier, fusionner
-statut: review
+statut: ready
 executant: dev-front
 complexite: haute
 ux: oui
@@ -91,3 +91,30 @@ Claude Code (opus), palier 3 du relais, 18/12/2026.
 - `CLAUDE.md` annonce 84 tests unitaires et 5 parcours e2e : il y en a maintenant 95 (ticket 601) et 6 (ce ticket).
 
 ## Notes du testeur
+### Verdict du 2026-12-18 : VALIDÉ
+- Tests : `npm test` (racine) → code 0 en 70 s (budget 90 s) : lint 0 erreur (21 avertissements, aucun dans les fichiers du ticket), contenu et validateurs OK, « Aventure : 95 tests réussis », build OK, e2e **6 passed (35,3 s)** (6 parcours ≤ 8).
+- Critères (scripts Playwright jetables, app compilée, contextes séparés ; `/private/tmp/claude-501/s/565975399527/scratchpad/revue602/v.mjs` et `l.mjs`) :
+  - Parcours téléphone 390 × 844 → ordinateur 1440 × 900 vide : salles, XP, étoiles, `toReview` et `failed` identiques, `onboarding` repris ✅
+  - « Annuler » : `histomap_progress` absent (navigateur vide) puis identique octet pour octet (navigateur avec progression) ; « Annuler la reprise » : `aventure`, `fiches`, `chapters`, `quizzes` identiques à l'avant ; bouton absent du Profil ✅
+  - Navigateur vide + `#/reprendre?c=…` : aperçu direct (pas de bienvenue), focus sur le titre, rien d'enregistré ; `#/` → même « Jouer » que l'appareil source (`europe-paleo`) ✅ ; depuis la bienvenue (360 × 640) : lien ≥ 44 px, retour « Retour à la bienvenue », carte du parcours après l'accord ✅
+  - Lien coupé, `c=` vide, caractères bidon, coupé dans le champ → `role="alert"` « incomplet ou abîmé », rien d'enregistré, 0 erreur de console ✅ ; version 2 (CRC valide) → message « version plus récente », rien d'enregistré ✅ ; champ vide → bouton désactivé, espaces autour du lien tolérés ✅
+  - Après l'accord : adresse `#/reprendre` sans `c=` ; entrée du lien remplacée (retour arrière depuis `about:blank` → lien : on quitte l'app, aucun aperçu reproposé) ✅ ; relire le même lien → « Cet appareil est déjà à jour » ✅
+  - 360 × 640, 390 × 844, 1440 × 900, clair et sombre, 7 écrans chacun (bienvenue, vide, aperçu, réussite, accueil avec progression, erreur, profil) : 0 défilement horizontal, aucun bouton/champ de `main` < 44 px ✅ (captures lues : aperçu sombre 360, réussite claire 390, erreur sombre 360)
+  - `git diff main...ticket/602 --stat` : 6 fichiers du ticket + le ticket ✅
+- Diff : conforme (aucun `.env`, aucun fichier généré, aucun id modifié, `lib/` et store intacts, logique de fusion dans `lib/reprise.js` ; l'extraction `surveiller()` du fixture e2e garde le même comportement, aucun test retiré ou affaibli ; tutoiement, classes de thème, apostrophes typographiques).
+- Textes ajoutés hors spec : acceptables (2 toasts, 2 étiquettes de champ, titre de partage « Ma progression HistoMap », retour « Retour à la bienvenue », singulier « 1 salle ancienne ») : tous tutoyés, sans valeur de jeu inventée.
+- Nouveau test e2e : prouve bien le passage d'un appareil à l'autre (second contexte vide, URL réelle du lien, aperçu « Après » = chiffres du téléphone, rien d'enregistré avant l'accord, adresse sans `c=`, Profil identique salles / étoiles / niveau / « À revoir »). Un seul test, aucun doublon de la suite unitaire.
+- Relecture factuelle (contenu) : sans objet (ticket non contenu).
+- Corrections demandées : aucune.
+- Remarques non bloquantes :
+  1. À 360 × 640, « J'ai déjà une progression » est sous la ligne de flottaison de la bienvenue, juste sous le bouton « Commencer » : défilement nécessaire (visible d'emblée à 390 × 844). À regarder au passage du testeur UX.
+  2. Navigation vers `#/reprendre` depuis `#/reprendre` (même composant, pas de remontage) conserve l'écran « C'est bon » : sans effet réel (le Profil remonte la page), mentionné pour mémoire.
+  3. `CLAUDE.md` annonce encore « 84 tests unitaires » et « 5 tests e2e » : réalité 95 et 6 (à mettre à jour sur `main`).
+  4. Branche `aRevoirOmises > 0` (message « erreurs à revoir de n salles anciennes ») non observée à l'écran, relue seulement.
+
+### Renvoi par le chef de projet (18/12/2026), après le testeur UX (verdict MAJEUR, `docs/audit/ux-2026-12-18-ticket-602.md`)
+Corrections à faire (une seule boucle) :
+1. **M1** : ouvert depuis la bienvenue (`state.depuis === 'bienvenue'`), l'écran ne montre **que** « J'ai un lien », sans « Emporter ma progression ». Dans tous les cas, deux surtitres (classe `eyebrow`) : « Sur l'ancien appareil » au-dessus de « Emporter ma progression », « Sur le nouvel appareil » au-dessus de « J'ai un lien ». Sous le titre « J'ai un lien », la phrase : « Sur ton ancien appareil, ouvre Profil › Continuer sur un autre appareil, touche « Partager mon lien » et envoie-le-toi. Ouvre ensuite ce lien ici, ou colle-le ci-dessous. »
+2. **m2** : lien illisible : le champ est prérempli avec le texte reçu (lien de l'adresse ou texte collé), pour que le joueur voie ce qui manque.
+3. **m3** : libellés du tableau d'aperçu : « Dans le lien » → « Sur l'autre appareil » ; « Après » → « Après la reprise ».
+Hors correction : m1 (lien sous la ligne de flottaison à 360 × 640), m4, cosmétiques et points hors ticket.

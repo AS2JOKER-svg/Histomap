@@ -9,7 +9,7 @@ Ouvert le 17/12/2026. Chef de projet : conversation principale (Opus).
 | ordre | id | titre | rôle | complexite | taille | UX | testeur Opus | statut |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 601 | Moteur du lien de reprise | dev-moteur | haute | M | non | non | done (e370e33) |
-| 2 | 602 | Écran « Continuer sur un autre appareil » | dev-front | haute | M | oui | non | ready |
+| 2 | 602 | Écran « Continuer sur un autre appareil » | dev-front | haute | M | oui | non | done (abb9de0) |
 | 3 | 603 | Étude Play Store (document) | dev-moteur (écrit par le chef de projet, voir le ticket) | haute | S | non | non | done (facb0bc) |
 | 4 | 026 | Guide d'édition, ligne 364 et règle du lien de reprise | redacteur | standard | S | non | non | done (e874dcc) |
 | 5 | - | Audit UX téléphone + PC (testeur-ux, mode audit) | - | - | - | - | - | à faire |
@@ -29,7 +29,7 @@ Ouvert le 17/12/2026. Chef de projet : conversation principale (Opus).
 - Antigravity : les deux réserves à 0 % sur la semaine (retour : Claude/GPT le 19/12, Gemini le 20/12, vers 10 h 25) ; le relais passe donc au palier 3.
 
 ## Idées créées
-604 (QR code), 605 (mise en page PC).
+604 (QR code), 605 (mise en page PC), 606 (finitions de l'écran de reprise).
 
 ## Comptes rendus des tickets
 
@@ -54,6 +54,14 @@ Ouvert le 17/12/2026. Chef de projet : conversation principale (Opus).
 ### 026 — Guide d'édition (relais : palier 3, Claude Code Sonnet)
 - `agy-neon` sauté (réserve Gemini à 0 %) → agent `redacteur` sur Sonnet. Deux modifications, textes acceptés par l'utilisateur : la bienvenue (« 2 cartes, 2 questions ») et la règle « une nouvelle salle ou un nouveau titre s'ajoute à la fin » des listes du lien de reprise.
 - Diff relu par le chef de projet. Testeur : **validé sans réserve**. Document seul : `npm test` non lancé. Fusion : e874dcc.
+
+### 602 — Écran « Continuer sur un autre appareil » (relais : palier 3, Claude Code Opus)
+- Avancé au 18/12 sur demande de l'utilisateur (absent samedi et dimanche), sans attendre le retour d'Antigravity. Relais : `agy-claude` et `agy-carbon` sautés (réserves à 0 %) → `CONFIRM_QUOTA_CLAUDE` (relevé de quota absent) → agent `dev-front` sur Opus.
+- Fait : écran `#/reprendre` (`ReprendrePage.jsx`, chargé à la demande) avec deux blocs, « Emporter ma progression » (partager ou copier le lien) et « J'ai un lien » (ouvrir ou coller) ; aperçu « Sur l'autre appareil / Sur cet appareil / Après la reprise » ; **rien n'est enregistré avant « Continuer avec cette progression »** ; « Annuler la reprise » sur l'écran de réussite ; le code disparaît de l'adresse après l'accord. Entrées : Profil (5e ligne) et bienvenue (« J'ai déjà une progression »). 6e parcours e2e : progression du téléphone (390 px) ouverte sur un ordinateur vide (1440 px).
+- Testeur, 1re revue : validé. Testeur UX, 1er passage : **MAJEUR** (M1 : depuis la bienvenue, le nouvel appareil voyait « Emporter ma progression » sans savoir quoi faire) → **une boucle de correction** : seulement « J'ai un lien » depuis la bienvenue, surtitres « Sur l'ancien appareil / Sur le nouvel appareil », phrase d'aide qui donne le chemin, lien illisible gardé dans le champ, libellés du tableau précisés.
+- 2e revue : testeur **validé sans réserve** (`npm test` vert en 51 s, 95 tests unitaires, 6 e2e) ; testeur UX **OK**, rien de bloquant ni de majeur. Diff relu et `npm test` relancé par le chef de projet : vert.
+- Fusion identique à la branche testée (règle du 14/12) : `npm test` non relancé. Fusion : abb9de0.
+- Remarques non bloquantes regroupées dans l'idée **606** (lien de la bienvenue sous la ligne de flottaison à 360 × 640, onglet Profil surligné depuis la bienvenue, bloc « Emporter » vide, cas des salles « à revoir » qui ne tiennent pas dans le lien jamais vu à l'écran…).
 
 ## Point d'étape (17/12/2026)
 - Fusionnés : 601, 603, 026. Restent : **602** et l'audit UX, après le 602.

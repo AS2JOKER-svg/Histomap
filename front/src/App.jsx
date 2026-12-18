@@ -16,6 +16,7 @@ const CollectionsPage = lazy(() => import('./pages/CollectionsPage'))
 const ARevoirListePage = lazy(() => import('./pages/ARevoirListePage'))
 const ReglagesPage = lazy(() => import('./pages/ReglagesPage'))
 const AProposPage = lazy(() => import('./pages/AProposPage'))
+const ReprendrePage = lazy(() => import('./pages/ReprendrePage'))
 const FilRougePage = lazy(() => import('./pages/FilRougePage'))
 const SallePage = lazy(() => import('./pages/SallePage'))
 const BienvenuePage = lazy(() => import('./pages/BienvenuePage'))
@@ -41,11 +42,13 @@ const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
  *   /defis/a-deux             Défi à deux sur le même téléphone
  *   /entrainement             Quiz infini (sans enjeu)
  *   /atlas                    Atlas : ouvre la dernière vue (Frise ou Carte)
- *   /profil                   Profil court : niveau, rang, titre, série, 3 chiffres, 4 entrées (sprint 32)
+ *   /profil                   Profil court : niveau, rang, titre, série, 3 chiffres, 5 entrées (sprint 32, ticket 602)
  *   /profil/collections       Collections : mondes, fils rouges, titres (titre affiché)
  *   /profil/a-revoir          À revoir : salles qui ont des cartes ou des questions à revoir
  *   /profil/reglages          Réglages : sons, musique, vibrations, thème, application, présentation
  *   /profil/a-propos          À propos et licences
+ *   /reprendre                Continuer sur un autre appareil (onglet Profil) : créer le lien de reprise, ou en ouvrir un
+ *                             (?c=<code> : lien reçu, aperçu puis fusion avec l'accord du joueur ; sans passer par la bienvenue)
  *   /frise                    Frise des époques (Atlas)
  *   /frise/:epochId           Une époque : continents et civilisations
  *   /frise/:epochId/:civId    Fiche d'une civilisation (?onglet=histoire|dirigeants|societe|guerres|carte)
@@ -80,6 +83,7 @@ export default function App() {
         <Route path="profil/a-revoir" element={<Lazy><ARevoirListePage /></Lazy>} />
         <Route path="profil/reglages" element={<Lazy><ReglagesPage /></Lazy>} />
         <Route path="profil/a-propos" element={<Lazy><AProposPage /></Lazy>} />
+        <Route path="reprendre" element={<Lazy><ReprendrePage /></Lazy>} />
         <Route path="frise" element={<Lazy><TimelinePage /></Lazy>} />
         <Route path="frise/:epochId" element={<Lazy><EpochPage /></Lazy>} />
         <Route path="frise/:epochId/:civId" element={<Lazy><CivilizationPage /></Lazy>} />

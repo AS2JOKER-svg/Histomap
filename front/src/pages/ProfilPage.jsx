@@ -10,7 +10,8 @@ import { Sceau } from '../components/celebration/elements'
 
 /**
  * Profil court (V3.1, sprint 32, maquette 14, décision 20) : niveau, rang, titre affiché, XP, série et jokers,
- * 3 chiffres (salles, étoiles, jours), puis 4 entrées : Collections, À revoir, Défis, Réglages.
+ * 3 chiffres (salles, étoiles, jours), puis 5 entrées : Collections, À revoir, Défis,
+ * Continuer sur un autre appareil (ticket 602), Réglages.
  */
 const aujourdhui = () => {
   const d = new Date()
@@ -79,11 +80,12 @@ export default function ProfilPage() {
         <Chiffre valeur={chiffres.jours} label={chiffres.jours > 1 ? 'jours joués' : 'jour joué'} />
       </div>
 
-      {/* Les quatre sous-pages */}
+      {/* Les cinq sous-pages */}
       <nav aria-label="Rubriques du profil" className="mt-3.5 border-t border-line">
         <LigneLien grande to="/profil/collections" icone="trophy" titre="Collections" detail={`Mondes, fils rouges et ${titres.length ? pluriel(titres.length, 'titre') : 'titres'}`} />
         <LigneLien grande to="/profil/a-revoir" icone="refresh" titre="À revoir" detail={texteARevoir(revoir, av.aRevoirJour === jour)} />
         <LigneLien grande to="/defis" icone="users" titre="Défis" detail="Par lien, à deux, quiz infini" />
+        <LigneLien grande to="/reprendre" icone="monitor" titre="Continuer sur un autre appareil" detail="Téléphone, tablette ou ordinateur" />
         <LigneLien grande to="/profil/reglages" icone="settings" titre="Réglages" detail="Sons, vibrations, thème, notifications" />
       </nav>
     </section>

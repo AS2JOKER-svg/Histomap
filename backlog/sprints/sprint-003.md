@@ -81,4 +81,4 @@ Ouvert le 17/12/2026. Chef de projet : conversation principale (Opus).
 - Tests : 85 → **95** tests unitaires, 5 → **6** parcours e2e ; `npm test` d'environ 50 s (budget : 90 s). Compteurs mis à jour dans `CLAUDE.md`, `docs/ARCHITECTURE.md` et les agents.
 - Décisions prises en route : Capacitor pour l'app Android, à faire une fois tous les sprints passés ; questions de sortie (publicité, Premium, adresse, âge, testeurs) reportées après la grosse mise à jour ; 602 avancé au 18/12 au lieu du 19/12 (l'utilisateur est absent samedi et dimanche).
 - Antigravity : les deux réserves sont restées à 0 % tout le sprint (retour : Claude/GPT le 19/12, Gemini le 20/12, vers 10 h 25) ; tout le développement est passé par Claude Code (palier 3).
-- **Rien n'est poussé** depuis `cdd248d` : le push met le site en ligne, il attend l'accord de l'utilisateur.
+- **Push des 26 commits** (accord de l'utilisateur, 18/12/2026) : `cdd248d..12b4efd`, vérification complète et déploiement verts sur GitHub, site en ligne.

@@ -1,7 +1,7 @@
 ---
 id: 024
 titre: Bienvenue — finitions UX (bouton collant, retour en haut, « Carte 1 sur 2 », focus clavier)
-statut: ready
+statut: review
 executant: dev-front
 complexite: standard
 ux: oui
@@ -35,25 +35,49 @@ Textes validés par l'utilisateur au cadrage du sprint 004 (18/12/2026).
 Hors périmètre : les 8 fils montrés sur 31 (inchangé), la récompense, le contenu des cartes, le reste de l'idée 606.
 
 ## Critères d'acceptation
-- [ ] À 360 × 640, sur la carte Toumaï, le bouton « Suivant » est visible sans défiler (sa boîte est dans la fenêtre), et la carte reste lisible en défilant au-dessus de lui.
-- [ ] À 360 × 640, à l'étape 0, « Commencer » et « J'ai déjà une progression » sont visibles sans défiler.
-- [ ] Après « Suivant », la carte Lucy s'affiche le haut visible (le conteneur a `scrollTop === 0`).
-- [ ] « Carte 1 sur 2 » puis « Carte 2 sur 2 » s'affichent ; le sous-titre « Lis ces 2 cartes, puis réponds à 2 questions dessus. » est présent.
-- [ ] Au clavier (Tab / Entrée seulement), après chaque transition, `document.activeElement` est le bouton principal du nouvel écran (ou le premier fil rouge à l'étape 1 sans choix), jamais `body`.
-- [ ] À l'étape 1 sans choix, « Continuer » est désactivé et « Choisir plus tard » mène à l'étape 2 ; après le choix d'un fil, « Continuer » est actif et mène à l'étape 2.
-- [ ] « Revoir la présentation » (Profil › Réglages) suit le même parcours, sans erreur de console.
-- [ ] `npm test` vert (6 e2e, avec les deux vérifications ajoutées), `npm run lint` à 0 erreur.
+- [x] À 360 × 640, sur la carte Toumaï, le bouton « Suivant » est visible sans défiler (sa boîte est dans la fenêtre), et la carte reste lisible en défilant au-dessus de lui.
+- [x] À 360 × 640, à l'étape 0, « Commencer » et « J'ai déjà une progression » sont visibles sans défiler.
+- [x] Après « Suivant », la carte Lucy s'affiche le haut visible (le conteneur a `scrollTop === 0`).
+- [x] « Carte 1 sur 2 » puis « Carte 2 sur 2 » s'affichent ; le sous-titre « Lis ces 2 cartes, puis réponds à 2 questions dessus. » est présent.
+- [x] Au clavier (Tab / Entrée seulement), après chaque transition, `document.activeElement` est le bouton principal du nouvel écran (ou le premier fil rouge à l'étape 1 sans choix), jamais `body`.
+- [x] À l'étape 1 sans choix, « Continuer » est désactivé et « Choisir plus tard » mène à l'étape 2 ; après le choix d'un fil, « Continuer » est actif et mène à l'étape 2.
+- [x] « Revoir la présentation » (Profil › Réglages) suit le même parcours, sans erreur de console.
+- [x] `npm test` vert (6 e2e, avec les deux vérifications ajoutées), `npm run lint` à 0 erreur.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 1
-- [ ] Étape 1 : `BienvenuePage.jsx` — zone d'action collante (étapes 0, 1, 2)
-- [ ] Étape 2 : `BienvenuePage.jsx` — retour en haut (ref du conteneur qui défile)
-- [ ] Étape 3 : `BienvenuePage.jsx` (`Cartes`) — compteur et sous-titre
-- [ ] Étape 4 : `BienvenuePage.jsx` — focus après montage
-- [ ] Étape 5 : `BienvenuePage.jsx` — fil rouge : « Continuer » désactivé, lien « Choisir plus tard »
-- [ ] Étape 6 : `front/tests/e2e/parcours.spec.js` — deux vérifications ajoutées
-- [ ] Étape 7 : Notes du développeur, `npm test`, statut `review`
+Dernier moteur : claude-sonnet (palier 3) | Heure : 2026-12-18 | En cours : terminé
+- [x] Étape 1 : `BienvenuePage.jsx` — zone d'action collante (étapes 0, 1, 2)
+- [x] Étape 2 : `BienvenuePage.jsx` — retour en haut (ref du conteneur qui défile)
+- [x] Étape 3 : `BienvenuePage.jsx` (`Cartes`) — compteur et sous-titre
+- [x] Étape 4 : `BienvenuePage.jsx` — focus après montage
+- [x] Étape 5 : `BienvenuePage.jsx` — fil rouge : « Continuer » désactivé, lien « Choisir plus tard »
+- [x] Étape 6 : `front/tests/e2e/parcours.spec.js` — deux vérifications ajoutées
+- [x] Étape 7 : Notes du développeur, `npm test`, statut `review`
 
 ## Notes du développeur
+**Fichiers** : `front/src/pages/BienvenuePage.jsx`, `front/tests/e2e/parcours.spec.js`, ce ticket.
+
+**Fait**
+1. `ZoneAction` (sticky `bottom-0`, `bg-bg`, `pb-[max(1.5rem,env(safe-area-inset-bottom))]`) : étape 0 (Commencer + « J’ai déjà une progression »), étape 1 (phrase d’aide, Continuer, « Choisir plus tard »), étape 2 (Suivant / À toi de jouer). Le padding bas du conteneur n'est gardé qu'à l'étape 3 ; étapes 3 et 4 inchangées.
+2. Retour en haut : contexte `DefileCtx` (ref du dialogue qui défile) + hook `useArrivee(cible, cle)` appelé depuis chaque écran **monté** : `scrollTop = 0` (instantané) puis focus avec `preventScroll`. Cartes : se redéclenche à chaque changement de carte.
+3. Étape 2 : « Lis ces 2 cartes, puis réponds à 2 questions dessus. » (nombres tirés de `cartes.length` et du nombre de questions réellement tirées ; le tirage `questions` est remonté dans `BienvenuePage`, sinon 2 tant que le chapitre n'est pas chargé) et « Carte 1 sur 2 » / « Carte 2 sur 2 » (`tabular-nums`, `aria-live="polite"`).
+4. Focus : l'ancien effet (lu pendant l'animation de sortie) est supprimé ; chaque écran (`Accueil`, `FilRouge`, `Cartes`, `Questions`, `Recompense`) focalise sa cible une fois monté.
+5. Fil rouge : « Continuer » toujours libellé ainsi, `disabled` sans fil (+ `aria-describedby` vers « Choisis un fil rouge pour continuer. ») ; lien « Choisir plus tard » (`min-h-[44px]`, `text-muted`, souligné) vers l'étape 2 sans fil ; focus initial sur le premier fil si rien n'est choisi, sinon sur Continuer.
+6. e2e : deux `expect` ajoutés au parcours « premier lancement… » (Continuer désactivé avant le choix ; « Carte 1 sur 2 » visible), rien d'autre.
+
+**Choix UX** : le lien « Choisir plus tard » n'est affiché que tant qu'aucun fil n'est choisi (une fois un fil choisi il n'a plus de sens ; la phrase d'aide disparaît aussi). Étape 3 (hors liste stricte de la spec, mais critère « jamais `body` ») : le focus va sur le titre « Ce que tu viens de lire » (`tabIndex=-1`, sans contour) puis y revient à chaque question suivante, d'où Tab mène à la première réponse. Pas de séparateur visuel au-dessus de la zone collante (fond `bg-bg` seul). Pluriel géré (`pluriel()`).
+
+**Mesures** (Playwright sur le build, `vite preview`, Chrome ; script jetable hors dépôt ; 360×640 et 390×844, clair/sombre, animations normales/réduites : 8 combinaisons, parcours complet au clavier Entrée) :
+- 360×640 étape 0 : Commencer y 516→568, « J’ai déjà une progression » 572→616 (fenêtre 640) ; contenu 722 px > 640 donc défilement possible, zone visible.
+- 360×640 carte Toumaï : contenu 848 px ; Suivant 564→616, visible sans défiler. Étape 1 : Continuer 516→568 (disabled), Choisir plus tard 572→616.
+- `scrollTop` mis à 200 avant « Suivant » : 0 après (carte Lucy). 
+- `document.activeElement` : Commencer, 1er fil (« France »), Suivant, « À toi de jouer », titre H1 des questions (et après la question 1), « Entrer dans l’Aventure » ; jamais `body`, y compris en réduisant les animations.
+- « Choisir plus tard » → carte 1 sur 2 ; fil choisi → Continuer actif. Parcours « revoir » (onboarding déjà fait) : même chemin, aucune erreur de console (aucune sur les 8 combinaisons).
+- Captures consultées : étape 1 sombre et carte Toumaï claire à 360×640 (zone collante lisible).
+
+**Tests** : `npm test` (racine) → exit 0, 48,7 s : lint 0 erreur (21 warnings préexistants, aucun dans `BienvenuePage.jsx`), 96 tests unitaires réussis, build OK, 6 e2e réussis. `npx eslint src/pages/BienvenuePage.jsx` : propre.
+
+**Points d'attention** : « Passer » reste non collant (en haut, selon la spec). Le sous-titre peut tenir sur 2 lignes à 360 px.
+
 
 ## Notes du testeur

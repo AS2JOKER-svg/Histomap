@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { apporteQuelqueChose, creerReprise, fusionner, lienReprise, lireReprise, resumeReprise } from '../lib/reprise'
 import { PARCOURS_AVENTURE as P, useProgress } from '../store/progress'
@@ -30,6 +30,10 @@ const ERREURS = {
 
 // Titres qui reçoivent le focus à chaque nouvel état (tabIndex -1) : pas de cadre, ce ne sont pas des commandes
 const TITRE = 'font-display text-[24px] font-bold text-ink leading-tight outline-none'
+// Titre de l'écran de réussite : à la taille d'un titre de page, à côté du bloc vert (ticket 606)
+const TITRE_REUSSITE = 'font-display text-[28px] font-bold text-ink leading-tight outline-none min-w-0'
+
+const LIGNES_MAX = 8 // un champ de lien grandit avec son contenu jusqu'à 8 lignes, puis défile
 
 export default function ReprendrePage() {
   const [params] = useSearchParams()
@@ -159,7 +163,7 @@ export default function ReprendrePage() {
             <span aria-hidden="true" className="w-10 h-10 shrink-0 grid place-items-center bg-success/15 text-success">
               <Icon name="check" size={22} />
             </span>
-            <h2 id="titre-fait" ref={titre} tabIndex={-1} className={`${TITRE} pt-1`}>
+            <h2 id="titre-fait" ref={titre} tabIndex={-1} className={`${TITRE_REUSSITE} pt-0.5`}>
               C’est bon, tu peux continuer
             </h2>
           </div>
@@ -211,11 +215,12 @@ function Emporter({ etat, titre }) {
       <h2 id="titre-emporter" ref={titre} tabIndex={-1} className={TITRE}>
         Emporter ma progression
       </h2>
-      <p className="mt-2 text-[15px] leading-relaxed text-ink">Crée un lien avec ta progression, envoie-le-toi, puis ouvre-le sur l’autre appareil.</p>
       {rien ? (
-        <p className="mt-4 card rounded-none p-4 text-[15px] text-ink">Joue d’abord une salle : tu pourras ensuite l’emporter.</p>
+        // Rien à emporter : une seule phrase, pour que « J'ai un lien » reste dans la fenêtre à 360 × 640
+        <p className="mt-2 text-[15px] leading-relaxed text-ink">Joue d’abord une salle : tu pourras ensuite l’emporter.</p>
       ) : (
         <>
+          <p className="mt-2 text-[15px] leading-relaxed text-ink">Crée un lien avec ta progression, envoie-le-toi, puis ouvre-le sur l’autre appareil.</p>
           <Resume aventure={etat.aventure} />
           <div className="mt-4 grid gap-2.5">
             {partage && (
@@ -232,10 +237,10 @@ function Emporter({ etat, titre }) {
           {lienVisible && (
             <label className="block mt-3">
               <span className="block text-sm font-semibold text-ink">Ton lien : sélectionne-le, puis copie-le</span>
-              <textarea
+              <ChampAuto
                 readOnly
                 value={lien}
-                rows={4}
+                rows={2}
                 onFocus={(e) => e.target.select()}
                 className="mt-1.5 w-full px-3 py-2.5 bg-surface border border-line text-ink text-sm break-all resize-none"
               />
@@ -259,9 +264,10 @@ function Emporter({ etat, titre }) {
 
 /** « J'ai un lien » : coller le lien reçu ; message d'erreur au-dessus du champ (prérempli) si le précédent est illisible. */
 function JaiUnLien({ champ, setChamp, onVoir, erreur, cle, titre, className = '' }) {
+  const vide = !champ.trim()
   const envoyer = (e) => {
     e.preventDefault()
-    if (champ.trim()) onVoir(champ)
+    if (!vide) onVoir(champ)
   }
   return (
     <section aria-labelledby="titre-lien" className={className}>
@@ -282,7 +288,7 @@ function JaiUnLien({ champ, setChamp, onVoir, erreur, cle, titre, className = ''
         <label htmlFor="lien-recu" className="block text-[15px] font-semibold text-ink">
           Colle ici le lien de ton autre appareil
         </label>
-        <textarea
+        <ChampAuto
           id="lien-recu"
           value={champ}
           onChange={(e) => setChamp(e.target.value)}
@@ -294,12 +300,43 @@ function JaiUnLien({ champ, setChamp, onVoir, erreur, cle, titre, className = ''
           aria-describedby={erreur ? 'erreur-lien' : undefined}
           className="mt-1.5 w-full px-3 py-2.5 bg-surface border border-line text-ink text-base break-all resize-none focus:border-ink placeholder:text-muted"
         />
-        <button type="submit" disabled={!champ.trim()} className="btn-primary h-12 w-full mt-2.5 text-[15px] font-semibold">
+        <button type="submit" disabled={vide} aria-describedby={vide ? 'aide-lien' : undefined} className="btn-primary h-12 w-full mt-2.5 text-[15px] font-semibold">
           Voir ma progression
         </button>
+        {vide && (
+          <p id="aide-lien" className="mt-2 text-sm text-muted">
+            Colle d’abord le lien reçu.
+          </p>
+        )}
       </form>
     </section>
   )
+}
+
+/**
+ * Champ de lien qui grandit avec son contenu (`rows` lignes au moins, 8 au plus), puis défile :
+ * un lien de 2 000 caractères reste atteignable jusqu'à sa fin (ticket 606).
+ */
+function ChampAuto({ rows, value, ...autres }) {
+  const ref = useRef(null)
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const ajuster = () => {
+      const st = getComputedStyle(el)
+      const ligne = parseFloat(st.lineHeight) || parseFloat(st.fontSize) * 1.5
+      const cadre = parseFloat(st.paddingTop) + parseFloat(st.paddingBottom) + parseFloat(st.borderTopWidth) + parseFloat(st.borderBottomWidth)
+      el.style.height = 'auto' // `rows` donne la hauteur minimale ; scrollHeight, celle du contenu
+      const haut = el.scrollHeight + parseFloat(st.borderTopWidth) + parseFloat(st.borderBottomWidth)
+      const max = ligne * LIGNES_MAX + cadre
+      el.style.height = `${Math.min(haut, max)}px`
+      el.style.overflowY = haut > max ? 'auto' : 'hidden'
+    }
+    ajuster()
+    window.addEventListener('resize', ajuster) // la largeur change le nombre de lignes
+    return () => window.removeEventListener('resize', ajuster)
+  }, [value])
+  return <textarea ref={ref} rows={rows} value={value} {...autres} />
 }
 
 /** Salles, étoiles et niveau d'une progression, en trois chiffres (comme le Profil). */

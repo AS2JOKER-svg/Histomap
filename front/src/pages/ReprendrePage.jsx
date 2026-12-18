@@ -270,7 +270,7 @@ function JaiUnLien({ champ, setChamp, onVoir, erreur, cle, titre, className = ''
         J’ai un lien
       </h2>
       <p className="mt-2 text-[15px] leading-relaxed text-ink">
-        Sur ton ancien appareil, ouvre Profil › Continuer sur un autre appareil, touche « Partager mon lien » et envoie-le-toi. Ouvre ensuite ce lien ici, ou colle-le ci-dessous.
+        Sur ton ancien appareil, ouvre Profil › Continuer sur un autre appareil, touche « Partager mon lien » (ou « Copier le lien ») et envoie-le-toi. Ouvre ensuite ce lien ici, ou colle-le ci-dessous.
       </p>
       {erreur && (
         <p key={cle} id="erreur-lien" role="alert" className="mt-3 flex items-start gap-2.5 border-l-4 border-danger bg-danger/10 px-3 py-2.5 text-[15px] leading-snug text-ink">

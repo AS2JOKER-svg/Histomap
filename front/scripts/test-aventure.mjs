@@ -2,7 +2,7 @@
 // Lancé par `npm run validate` (donc par `npm run data` et `npm run build`).
 import assert from 'node:assert/strict'
 import { readFileSync } from 'fs'
-import { loadContent } from './lib/content.mjs'
+import { assemble, loadContent } from './lib/content.mjs'
 import { loadParcours, validateParcours } from './lib/parcours.mjs'
 import { contexteQuestions } from './lib/questions-cartes.mjs'
 import {
@@ -47,6 +47,7 @@ import { codeRappels, codeServiceWorker } from './lib/service-worker.mjs'
 import { analyserArguments, choisirVerifications, filtrerFichiersModifies } from './lib/test-cible.mjs'
 import { signauxBiais } from './lib/biais.mjs'
 import { ORDRE_REPRISE, TITRES_REPRISE } from '../src/lib/ordreReprise.js'
+import { OPACITE_TEXTE_CARTE, contrasteBlancSur, fondCarteSalle } from '../src/lib/color.js'
 import { apporteQuelqueChose, creerReprise, fusionner, lienReprise, lireReprise, resumeReprise } from '../src/lib/reprise.js'
 import { createHash } from 'node:crypto'
 import vm from 'node:vm'
@@ -1711,6 +1712,13 @@ test('biais : totaux sur tous les chapitres (garde-fou reponseDansEnonce)', () =
     }
   }
   assert.equal(totalReponseDansEnonce, 27)
+})
+
+test('contraste : le texte blanc de la carte de salle (opacité la plus faible comprise) atteint 4,5:1 sur les 214 salles', () => {
+  const salles = [...assemble(content).byId.values()].map((w) => w.civ) // la couleur vient de la lignée
+  assert.equal(salles.length, 214)
+  const tropPales = salles.filter((c) => !c.color || contrasteBlancSur(fondCarteSalle(c.color), OPACITE_TEXTE_CARTE) < 4.5).map((c) => c.id)
+  assert.deepEqual(tropPales, [])
 })
 
 console.log(`✅ Aventure : ${n} tests réussis (chemin, ouverture, à rattraper, étoiles, XP, rangs, progression, migrations, épreuve sur les cartes vues, défis, questions éclair, questions des cartes, carte du parcours, écrans d’une salle, profil et collections, rappels et service worker, lien de reprise, validateur, tests ciblés).`)

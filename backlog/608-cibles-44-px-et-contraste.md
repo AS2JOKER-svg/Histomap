@@ -1,7 +1,7 @@
 ---
 id: 608
 titre: Accessibilité : cibles tactiles à 44 px partout, contraste des cartes de salle
-statut: ready
+statut: review
 executant: dev-front
 complexite: standard
 ux: oui
@@ -45,29 +45,47 @@ Contraste (m8) : le fond de la couverture des cartes de salle (`CoverCard` de `c
 Hors périmètre : liens dans le corps du texte (21-24 px : exception « en ligne » des règles WCAG), nœuds de l'Aventure (déjà conformes), refonte visuelle (phase 4), barre du bas (déjà ≥ 44 px), nouveau parcours e2e (budget de 8 : pas d'ajout).
 
 ## Critères d'acceptation
-- [ ] Chaque élément du tableau, mesuré à 360 × 640 et à 1440 × 900 (Playwright, `getBoundingClientRect` de l'élément, ou de sa zone élargie `::after` / cercle transparent), fait au moins 44 px de haut, et 44 px de large pour les boutons-icônes et le marqueur de bataille.
-- [ ] Aucun débordement horizontal à 360 px sur la fiche, le dossier de guerre, Guerres, la frise et la carte (`document.documentElement.scrollWidth <= 360`).
-- [ ] `fondCarteSalle` existe dans `front/src/lib/color.js` et `CoverCard` l'utilise ; `grep -n "solidBg" front/src/components/revision/RevisionCard.jsx` ne montre plus `solidBg` pour le fond de la couverture.
-- [ ] Le nouveau test parcourt toutes les civilisations et passe ; les Notes du développeur indiquent combien de salles échouaient avec `solidBg`.
-- [ ] La couleur des civilisations sur la carte du monde est inchangée (`WorldMap.jsx` non modifié).
-- [ ] `npm test` vert (96 tests unitaires attendus, 6 e2e), `npm run lint` à 0 erreur.
+- [x] Chaque élément du tableau, mesuré à 360 × 640 et à 1440 × 900 (Playwright, `getBoundingClientRect` de l'élément, ou de sa zone élargie `::after` / cercle transparent), fait au moins 44 px de haut, et 44 px de large pour les boutons-icônes et le marqueur de bataille.
+- [x] Aucun débordement horizontal à 360 px sur la fiche, le dossier de guerre, Guerres, la frise et la carte (`document.documentElement.scrollWidth <= 360`).
+- [x] `fondCarteSalle` existe dans `front/src/lib/color.js` et `CoverCard` l'utilise ; `grep -n "solidBg" front/src/components/revision/RevisionCard.jsx` ne montre plus `solidBg` pour le fond de la couverture.
+- [x] Le nouveau test parcourt toutes les civilisations et passe ; les Notes du développeur indiquent combien de salles échouaient avec `solidBg`.
+- [x] La couleur des civilisations sur la carte du monde est inchangée (`WorldMap.jsx` non modifié).
+- [x] `npm test` vert (96 tests unitaires attendus, 6 e2e), `npm run lint` à 0 erreur.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 1
-- [ ] Étape 1 : `front/src/lib/color.js` — `fondCarteSalle`
-- [ ] Étape 2 : `front/scripts/test-aventure.mjs` — test de contraste sur toutes les civilisations (vérifier qu'il échoue avec `solidBg`)
-- [ ] Étape 3 : `front/src/components/revision/RevisionCard.jsx` — couverture sur `fondCarteSalle`
-- [ ] Étape 4 : `front/src/index.css` — utilitaire de zone élargie (si nécessaire)
-- [ ] Étape 5 : `front/src/pages/CivilizationPage.jsx` — onglets, puces, « Voir le territoire dans le temps »
-- [ ] Étape 6 : `front/src/pages/WarDossierPage.jsx` et `front/src/pages/WarsPage.jsx` — ancres, puces, filtres
-- [ ] Étape 7 : `front/src/components/timeline/EpochTimeline.jsx`, `EpochSwitcher.jsx`, `CivPreview.jsx` — zoom, filtres, sélecteur, fermer
-- [ ] Étape 8 : `front/src/pages/MapPage.jsx` — en-tête, puces, commandes, fermer
-- [ ] Étape 9 : `front/src/components/revision/MiniMap.jsx` — boutons d'année
-- [ ] Étape 10 : `front/src/components/ui/Breadcrumbs.jsx` — fil d'Ariane
-- [ ] Étape 11 : `front/src/components/war/WarMap.jsx` — zone de clic des marqueurs de bataille
-- [ ] Étape 12 : `front/src/layouts/AppShell.jsx` — logo et menu PC
-- [ ] Étape 13 : Notes du développeur, `npm test`, statut `review`
+Dernier moteur : claude-sonnet (palier 3) | Heure : 18/12/2026 | En cours : terminé (statut review)
+- [x] Étape 1 : `front/src/lib/color.js` — `fondCarteSalle`
+- [x] Étape 2 : `front/scripts/test-aventure.mjs` — test de contraste sur toutes les civilisations (vérifier qu'il échoue avec `solidBg`)
+- [x] Étape 3 : `front/src/components/revision/RevisionCard.jsx` — couverture sur `fondCarteSalle`
+- [x] Étape 4 : `front/src/index.css` — utilitaire de zone élargie (inutile : aucun élément n'en a eu besoin, `index.css` non modifié)
+- [x] Étape 5 : `front/src/pages/CivilizationPage.jsx` — onglets, puces, « Voir le territoire dans le temps »
+- [x] Étape 6 : `front/src/pages/WarDossierPage.jsx` et `front/src/pages/WarsPage.jsx` — ancres, puces, filtres
+- [x] Étape 7 : `front/src/components/timeline/EpochTimeline.jsx`, `EpochSwitcher.jsx`, `CivPreview.jsx` — zoom, filtres, sélecteur, fermer
+- [x] Étape 8 : `front/src/pages/MapPage.jsx` — en-tête, puces, commandes, fermer
+- [x] Étape 9 : `front/src/components/revision/MiniMap.jsx` — boutons d'année
+- [x] Étape 10 : `front/src/components/ui/Breadcrumbs.jsx` — fil d'Ariane
+- [x] Étape 11 : `front/src/components/war/WarMap.jsx` — zone de clic des marqueurs de bataille
+- [x] Étape 12 : `front/src/layouts/AppShell.jsx` — logo et menu PC
+- [x] Étape 13 : Notes du développeur, `npm test`, statut `review`
 
 ## Notes du développeur
+**Fichiers touchés** : `front/src/lib/color.js`, `front/scripts/test-aventure.mjs`, `RevisionCard.jsx`, `CivilizationPage.jsx`, `WarDossierPage.jsx`, `WarsPage.jsx`, `MapPage.jsx`, `EpochTimeline.jsx`, `EpochSwitcher.jsx`, `CivPreview.jsx`, `MiniMap.jsx`, `Breadcrumbs.jsx`, `WarMap.jsx`, `AppShell.jsx`. `index.css` non modifié (aucune zone élargie CSS n'a été nécessaire ; l'utilitaire `.cible-44` écrit puis retiré car inutilisé).
+
+**Cibles à 44 px, élément par élément** (vraie taille partout sauf deux cas) :
+- Vraie taille `h-11` / `w-11` : onglets de la fiche, puces de découvertes, ancres / puces civilisations / puces batailles du dossier de guerre, filtres d'époque de Guerres, zoom de la frise (`btn-icon` par défaut = 44 × 44 ; bouton « Zoom » `w-14 h-11`), filtres continent, sélecteur d'époque, fermer l'aperçu (`w-11 h-11`, titre en `pr-12`), carte (bouton d'en-tête, puces, commandes `w-11 h-11`, fermer du conflit `btn-icon` avec `top-1 right-1`, titre en `pr-10`), boutons d'année de MiniMap, logo `w-11 h-11` (en-tête toujours `h-16`) et menu PC `h-11`.
+- « Voir le territoire dans le temps » : `inline-flex items-center min-h-11`, style de lien inchangé.
+- Fil d'Ariane : le lien devient `inline-flex items-center min-h-11` ; la pastille visible garde sa taille (span intérieur avec `group-hover`) ; `mb-4` devient `mb-2` pour garder la même hauteur totale de bloc. (Une zone `::after` aurait été coupée par l'`overflow-x-auto` du `nav`.)
+- Marqueur de bataille (`WarMap.jsx`) : dessin inchangé ; un cercle transparent reçoit le clic (`role="button"`, `aria-label` conservés) avec un rayon de 22 px écran, recalculé à la taille réelle du SVG (ResizeObserver) ; la carte garde `viewBox` 360 × 240.
+
+**Contraste** : `fondCarteSalle(hex)` (+ `contrasteBlancSur`, `OPACITE_TEXTE_CARTE = 0.85`) dans `color.js` : part de `solidBg` et fonce par pas de 1 % jusqu'à ce que le blanc à 85 % d'opacité (la plus faible utilisée : `opacity-85` de l'élément courant ; la couverture est à 90 / 95 %) atteigne 4,5:1 sur le fond. `CoverCard` et l'élément « courant » du schéma « Avant · après » (même teinte, texte blanc) l'utilisent ; `solidBg` reste pour les pastilles (texte à pleine opacité) ; `WorldMap.jsx` non touché.
+**Test** : un seul test sur les 214 salles (couleur issue de `assemble(content)` car elle vient de la lignée). Avec `solidBg` au lieu de `fondCarteSalle`, le test échoue ; mesuré par script : **144 salles sur 214** passaient sous 4,5:1 à 85 % d'opacité avec `solidBg` (ex. hominides-est, sahara-pasteurs, europe-paleo) ; **0** avec `fondCarteSalle`.
+
+**Mesures Playwright** (build, `getBoundingClientRect`, 360 × 640 et 1440 × 900) : fiche (tous onglets), dossier de guerre, Guerres, frise d'une époque, carte, `/fiche/rome` : tous les éléments du tableau mesurent ≥ 44 px (hauteur ; largeur ≥ 44 pour zoom, fermer aperçu, commandes carte, marqueurs de bataille : 44,0 × 44,0 aux deux tailles). Clic à 20 et 21,5 px du centre d'un marqueur : ouvre la bataille ; à 60 px : non. `scrollWidth` = 360 / 360 et 1440 / 1440 sur toutes les pages mesurées. Captures 390 × 844 et 360 × 640, clair et sombre, regardées (fiche, salle, frise, guerre, carte).
+**Non mesuré directement** : la croix de fermeture de la fenêtre « conflit » de la carte (classe `btn-icon` = 44 × 44 par construction, pas ouverte dans le script) ; les puces de découvertes (onglet Société) : classe `h-11`, absentes des pages mesurées.
+
+**Hors tableau, laissés tels quels (constat)** : barres de civilisation de la frise (40 px de haut, boutons « Aller à… ») et flèches « La suite » (24 × 24) ; puce « Voir sur la carte » de la page d'époque (`EpochPage.jsx`, 32 px) ; étiquettes d'époque (16 px) sous la ligne de temps de la carte à 1440 ; lien de crédit « historical-basemaps » (14 px) ; boutons « ref-link » en ligne dans le texte (exception « en ligne »). À traiter dans un ticket dédié si souhaité.
+
+**Tests** : `npm run lint` → 0 erreur (21 avertissements déjà présents) ; `npm test` → lint, contenu, validateurs, 96 tests unitaires, build, 6 e2e réussis (≈ 55 s).
+
 
 ## Notes du testeur

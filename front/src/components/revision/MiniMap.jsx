@@ -107,7 +107,7 @@ export default function MiniMap({ civ, years, quiz = false }) {
                 setIndex(i)
               }}
               onPointerDownCapture={(e) => e.stopPropagation()}
-              className={`flex-1 h-9 rounded-lg text-sm font-medium tabular-nums transition ${i === index ? 'bg-surface text-ink shadow-sm' : 'text-muted hover:text-ink'}`}
+              className={`flex-1 h-11 rounded-lg text-sm font-medium tabular-nums transition ${i === index ? 'bg-surface text-ink shadow-sm' : 'text-muted hover:text-ink'}`}
             >
               {formatYear(y)}
             </button>

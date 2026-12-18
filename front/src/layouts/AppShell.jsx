@@ -47,7 +47,7 @@ export default function AppShell() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center gap-3">
           <Link to="/" className="flex items-center gap-2.5 rounded-xl" aria-label="HistoMap — Aventure">
             <span
-              className="w-9 h-9 rounded-xl grid place-items-center text-white font-display font-bold text-lg shadow-soft"
+              className="w-11 h-11 rounded-xl grid place-items-center text-white font-display font-bold text-lg shadow-soft"
               style={{ backgroundImage: 'linear-gradient(135deg, rgb(var(--c-accent)), rgb(var(--c-accent-2)))' }}
             >
               H
@@ -64,7 +64,7 @@ export default function AppShell() {
               return (
               <Link key={item.to} to={item.to} aria-current={isActive ? 'page' : undefined} className="relative">
                   <span
-                    className={`relative z-10 flex items-center gap-2 px-4 h-9 rounded-xl text-sm font-medium transition-colors ${
+                    className={`relative z-10 flex items-center gap-2 px-4 h-11 rounded-xl text-sm font-medium transition-colors ${
                       isActive ? 'text-ink' : 'text-muted hover:text-ink'
                     }`}
                   >

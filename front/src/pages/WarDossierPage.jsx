@@ -100,7 +100,7 @@ function Dossier({ d }) {
           ['comprendre', 'Comprendre'],
           ['quiz', 'Quiz'],
         ].map(([anchor, label]) => (
-          <a key={anchor} href={`#${anchor}`} onClick={(e) => { e.preventDefault(); document.getElementById(anchor)?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }} className="chip shrink-0 h-9 hover:bg-line/70">
+          <a key={anchor} href={`#${anchor}`} onClick={(e) => { e.preventDefault(); document.getElementById(anchor)?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }} className="chip shrink-0 h-11 hover:bg-line/70">
             {label}
           </a>
         ))}
@@ -155,7 +155,7 @@ function Dossier({ d }) {
               .map(findCivilization)
               .filter(Boolean)
               .map(({ epoch, civ }) => (
-                <Link key={civ.id} to={`/frise/${epoch.id}/${civ.id}?onglet=guerres`} className="chip h-10 hover:bg-line/70">
+                <Link key={civ.id} to={`/frise/${epoch.id}/${civ.id}?onglet=guerres`} className="chip h-11 hover:bg-line/70">
                   <span className="w-2.5 h-2.5 rounded-full" style={{ background: civ.color }} aria-hidden="true" />
                   {civ.label}
                 </Link>
@@ -277,7 +277,7 @@ function Phases({ d, battles, camp, onBattle }) {
               {phase.batailles.map((id) => {
                 const b = battles.get(id)
                 return (
-                  <button key={id} type="button" onClick={() => onBattle(b)} className="chip h-10 hover:bg-line/70">
+                  <button key={id} type="button" onClick={() => onBattle(b)} className="chip h-11 hover:bg-line/70">
                     <span className="w-2.5 h-2.5 rounded-full" style={{ background: camp[b.vainqueur]?.couleur ?? 'rgb(var(--c-muted))' }} aria-hidden="true" />
                     {b.nom}
                   </button>

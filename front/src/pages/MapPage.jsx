@@ -167,7 +167,7 @@ export default function MapPage() {
         </div>
         <Link
           to={`/frise/${epoch.id}`}
-          className="inline-flex items-center gap-2 h-10 pl-2 pr-3.5 rounded-xl bg-surface border border-line text-sm font-medium text-ink hover:border-muted/40 transition"
+          className="inline-flex items-center gap-2 h-11 pl-2 pr-3.5 rounded-xl bg-surface border border-line text-sm font-medium text-ink hover:border-muted/40 transition"
         >
           <span className="w-6 h-6 rounded-lg" style={{ background: epoch.color }} />
           {epoch.label} <span className="text-muted">· voir la frise</span>
@@ -274,7 +274,7 @@ export default function MapPage() {
                 key={link.civ.id}
                 type="button"
                 onClick={() => selectFromList(link)}
-                className={`inline-flex items-center gap-2 h-10 px-3.5 rounded-xl border text-sm transition ${
+                className={`inline-flex items-center gap-2 h-11 px-3.5 rounded-xl border text-sm transition ${
                   selected?.civ.id === link.civ.id ? 'border-ink bg-surface text-ink font-medium' : 'border-line bg-surface text-ink hover:border-muted/40'
                 }`}
               >
@@ -313,7 +313,7 @@ function MapButton({ label, onClick, active, children }) {
       aria-label={label}
       title={label}
       aria-pressed={active}
-      className={`grid place-items-center w-10 h-10 rounded-xl shadow-soft border transition active:scale-95 ${
+      className={`grid place-items-center w-11 h-11 rounded-xl shadow-soft border transition active:scale-95 ${
         active === false ? 'bg-surface/80 text-muted border-line' : active ? 'bg-ink text-bg border-ink' : 'bg-surface/90 text-ink border-line hover:bg-surface'
       }`}
     >
@@ -342,13 +342,13 @@ function ConflictCard({ conflict, onClose }) {
       role="dialog"
       aria-label={conflict.nom}
     >
-      <button onClick={onClose} className="btn-icon absolute top-1.5 right-1.5 w-9 h-9" aria-label="Fermer">
+      <button onClick={onClose} className="btn-icon absolute top-1 right-1" aria-label="Fermer">
         <Icon name="close" size={18} />
       </button>
       <p className="eyebrow text-danger flex items-center gap-1.5">
         <Icon name="swords" size={14} /> Conflit · {formatYear(conflict.annee)}
       </p>
-      <h3 className="font-display text-lg font-semibold text-ink leading-tight mt-1 pr-8">{conflict.nom}</h3>
+      <h3 className="font-display text-lg font-semibold text-ink leading-tight mt-1 pr-10">{conflict.nom}</h3>
       {conflict.adversaires?.length > 0 && (
         <p className="text-xs text-muted mt-2">
           <span className="font-semibold text-ink">Face à : </span>

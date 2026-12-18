@@ -62,3 +62,30 @@ export function civTextStyle(hex) {
 
 /** Fond pour du texte blanc : la couleur, assombrie si besoin (contraste ≥ 4,5:1). */
 export const solidBg = (hex) => (hex ? readableOn(hex, '#ffffff') : hex)
+
+/** Opacité la plus faible du texte blanc posé sur la couverture et sur l'élément « courant » des cartes de salle. */
+export const OPACITE_TEXTE_CARTE = 0.85
+
+/** Couleur du texte blanc d'opacité `opacite` posé sur ce fond (mélange, en hexadécimal). */
+function blancSur(fond, opacite) {
+  const [r, g, b] = toRgb(fond).map((v) => Math.round(opacite * 255 + (1 - opacite) * v))
+  return `#${((r << 16) | (g << 8) | b).toString(16).padStart(6, '0')}`
+}
+
+/** Contraste réel du texte blanc d'opacité `opacite` sur ce fond. */
+export function contrasteBlancSur(fond, opacite = 1) {
+  return contrast(blancSur(fond, opacite), fond)
+}
+
+/**
+ * Fond des cartes de salle (couverture, élément « courant ») : la couleur de la
+ * civilisation, foncée par pas de 1 % jusqu'à ce que le texte blanc, même à
+ * l'opacité la plus faible utilisée sur la carte, atteigne 4,5:1. La couleur
+ * de la civilisation sur la carte du monde ne change pas (voir `solidBg`).
+ */
+export function fondCarteSalle(hex, opacite = OPACITE_TEXTE_CARTE) {
+  if (!hex) return hex
+  let c = solidBg(hex)
+  for (let i = 0; i < 100 && contrasteBlancSur(c, opacite) < 4.5; i++) c = shade(c, -1)
+  return c
+}

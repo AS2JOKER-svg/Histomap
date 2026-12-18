@@ -1,7 +1,7 @@
 ---
 id: 024
 titre: Bienvenue — finitions UX (bouton collant, retour en haut, « Carte 1 sur 2 », focus clavier)
-statut: review
+statut: done
 executant: dev-front
 complexite: standard
 ux: oui
@@ -81,3 +81,18 @@ Dernier moteur : claude-sonnet (palier 3) | Heure : 2026-12-18 | En cours : term
 
 
 ## Notes du testeur
+### Verdict du 2026-12-18 : VALIDÉ
+- Tests : `npm test` (racine) → exit 0 : lint 0 erreur (21 warnings préexistants), 96 tests unitaires réussis, build OK, 6 e2e réussis (22,7 s). Pas de contenu touché, `npm run data` OK au passage.
+- Critères (Playwright sur le build via `vite preview`, 360 × 640, clair/sombre x animations normales/réduites = 4 combinaisons, parcours complet Tab/Entrée) :
+  - Suivant visible sans défiler sur Toumaï ✅ (y 564-616 pour une fenêtre de 640 ; capture à scrollTop 150 : carte lisible au-dessus du bouton, fond `bg-bg`)
+  - Étape 0 : Commencer 516-568 et « J'ai déjà une progression » 572-616 ✅
+  - Carte Lucy : `scrollTop` mis à 200 avant « Suivant », 0 après ✅
+  - « Carte 1 sur 2 » / « Carte 2 sur 2 » et sous-titre « Lis ces 2 cartes, puis réponds à 2 questions dessus. » présents ✅
+  - Focus (jamais `body`, 4 combinaisons) : Commencer → premier fil → Suivant → « À toi de jouer » → titre des questions (et retour au titre après la question 1) → « Entrer dans l'Aventure » ✅
+  - Étape 1 : Continuer désactivé sans fil, « Choisir plus tard » mène à la carte 1 sur 2 ; après un fil, Continuer actif (lien et phrase d'aide disparus) ✅
+  - « Revoir la présentation » (Profil › Réglages) : mêmes étapes, focus correct, récompense « Tu connais déjà la maison », 0 erreur de console ✅
+  - `npm test` vert avec les deux vérifications e2e ajoutées, lint 0 erreur ✅ (diff e2e : 2 `expect` ajoutés, rien retiré ni assoupli)
+- Écarts du développeur, jugés acceptables : focus sur le titre à l'étape 3 (Tab mène ensuite à la zone défilante des réponses puis à la réponse A : comportement du `QuestionView`, hors périmètre) ; « Choisir plus tard » et phrase d'aide masqués après un choix ; « Passer » non collant (la spec ne le demande pas).
+- Remarque : un fil choisi ne peut pas être désélectionné (re-Entrée sur le fil le garde choisi), donc « Choisir plus tard » ne revient jamais une fois un fil pris ; comportement d'avant le ticket, sans conséquence.
+- Diff : conforme (`BienvenuePage.jsx`, `parcours.spec.js`, ticket ; aucun `.env`, aucune donnée générée, pas de nouveau test unitaire, budgets inchangés ; textes tutoyés, classes de thème).
+- Relecture factuelle (contenu) : sans objet.

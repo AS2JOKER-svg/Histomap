@@ -174,7 +174,7 @@ test('continuer sur un autre appareil : le lien du téléphone ouvre la même pr
   surveiller(pc, erreurs)
   await pc.goto(lien)
   await expect(pc.getByRole('heading', { name: 'On garde le meilleur des deux : rien n’est perdu.' })).toBeVisible()
-  await expect(pc.getByRole('row', { name: /^Après/ }).getByRole('cell')).toHaveText(['1', /^2/, telephone.niveau.replace('Niveau ', '')])
+  await expect(pc.getByRole('row', { name: /^Après la reprise/ }).getByRole('cell')).toHaveText(['1', /^2/, telephone.niveau.replace('Niveau ', '')])
   expect(await pc.evaluate(() => localStorage.getItem('histomap_progress')), 'rien d’enregistré avant l’accord').toBeNull()
 
   await pc.getByRole('button', { name: 'Continuer avec cette progression' }).click()

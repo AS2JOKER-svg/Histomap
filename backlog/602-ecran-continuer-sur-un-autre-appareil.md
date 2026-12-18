@@ -1,7 +1,7 @@
 ---
 id: 602
 titre: Écran « Continuer sur un autre appareil » — créer le lien, l'ouvrir, vérifier, fusionner
-statut: ready
+statut: review
 executant: dev-front
 complexite: haute
 ux: oui
@@ -42,13 +42,14 @@ Vérifié le 17/12/2026 (commit cdd248d) : sous-pages du Profil = `front/src/com
 - [x] `npm test` → vert, 6 parcours e2e.
 
 ## Journal de relais
-Dernier moteur : Claude Code (opus) | Heure : 18/12/2026 | En cours : terminé (review)
+Dernier moteur : Claude Code (opus) | Heure : 18/12/2026 | En cours : terminé (review après correction UX)
 - [x] Étape 1 : `front/src/App.jsx` (route) et `front/src/layouts/AppShell.jsx` (onglet Profil)
 - [x] Étape 2 : `front/src/pages/ReprendrePage.jsx` — « Emporter ma progression » et « J'ai un lien »
 - [x] Étape 3 : `front/src/pages/ReprendrePage.jsx` — aperçu, erreurs, accord, annulation
 - [x] Étape 4 : `front/src/pages/ProfilPage.jsx` (entrée) et `front/src/pages/BienvenuePage.jsx` (lien de l'étape 0)
 - [x] Étape 5 : `front/tests/e2e/parcours.spec.js` — parcours entre deux contextes
 - [x] Étape 6 : Notes du développeur, `npm test`, statut `review`
+- [x] Correction après UX (M1, m2, m3) : `ReprendrePage.jsx`, `parcours.spec.js`, `npm test`, statut `review`
 
 ## Notes du développeur
 Claude Code (opus), palier 3 du relais, 18/12/2026.
@@ -89,6 +90,14 @@ Claude Code (opus), palier 3 du relais, 18/12/2026.
 - À 360 × 640, le lien « J’ai déjà une progression » de la bienvenue est sous « Commencer » : il faut défiler un peu pour le voir (`bienvenue-bas-360x640-light.png`) ; à 390 × 844 il est visible d'emblée.
 - `aRevoirOmises > 0` n'arrive qu'au-delà de 2 000 caractères : branche relue mais pas observée à l'écran.
 - `CLAUDE.md` annonce 84 tests unitaires et 5 parcours e2e : il y en a maintenant 95 (ticket 601) et 6 (ce ticket).
+
+### Correction après UX (18/12/2026, Claude Code opus)
+- **M1** (`ReprendrePage.jsx`) : venu de la bienvenue (`state.depuis === 'bienvenue'`), l'écran sans lien ne montre que « J’ai un lien » (le titre de cette section reçoit alors le focus au retour à l'accueil). Surtitres `eyebrow` « Sur l’ancien appareil » (au-dessus d'« Emporter ma progression ») et « Sur le nouvel appareil » (au-dessus de « J’ai un lien », donc aussi sur l'écran d'erreur). Sous « J’ai un lien », la phrase demandée, au mot près (espaces ordinaires avant « › » et dans les guillemets, comme le reste du fichier).
+- **m2** : un lien illisible ouvert par l'adresse remplit le champ avec le lien entier reconstruit par `lienReprise(code)` (le joueur voit l'adresse qu'il a reçue, coupée) ; un texte collé illisible reste dans le champ (il n'est vidé qu'après « Annuler » ou l'accord).
+- **m3** : lignes du tableau « Sur l’autre appareil », « Sur cet appareil », « Après la reprise ». Parcours e2e : la ligne cherchée devient `/^Après la reprise/`.
+- Rien d'autre (m1 à 360 × 640, m4 et cosmétiques hors correction). Fichiers : `front/src/pages/ReprendrePage.jsx`, `front/tests/e2e/parcours.spec.js`, le ticket.
+- Vérification (script jetable `/private/tmp/claude-501/s/565975399527/scratchpad/corr/verif-corr.mjs`, app compilée sur `vite preview` 4173, arrêté ensuite) : 72 vérifications OK, 0 échec, à 360 × 640 et 390 × 844, clair et sombre — depuis la bienvenue (pas d'« Emporter », un seul surtitre, phrase d'aide), depuis le Profil (deux surtitres, phrase), erreur par l'adresse (champ = lien reçu) et par texte collé (texte gardé), aperçu (en-têtes de ligne exacts) ; aucun défilement horizontal, cibles de `main` ≥ 44 px, aucune erreur de console. Captures : `/private/tmp/claude-501/s/565975399527/scratchpad/corr/<écran>-<l>x<h>-<light|dark>.png` (vue) et `…-page.png` (pleine page), écran = `depuis-bienvenue`, `depuis-profil`, `erreur-adresse`, `apercu` (ex. `/private/tmp/claude-501/s/565975399527/scratchpad/corr/depuis-bienvenue-360x640-light.png`, `/private/tmp/claude-501/s/565975399527/scratchpad/corr/erreur-adresse-360x640-dark.png`, `/private/tmp/claude-501/s/565975399527/scratchpad/corr/depuis-profil-390x844-dark-page.png`, `/private/tmp/claude-501/s/565975399527/scratchpad/corr/apercu-360x640-light.png`).
+- `npm run lint` → 0 erreur, 21 avertissements (aucun dans `ReprendrePage.jsx`). `npm test` (racine) → code 0 : « ✅ Aventure : 95 tests réussis », build OK, e2e **6 passed (22.1s)**.
 
 ## Notes du testeur
 ### Verdict du 2026-12-18 : VALIDÉ

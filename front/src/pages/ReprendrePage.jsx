@@ -9,6 +9,7 @@ import SousPage from '../components/profil/SousPage'
 /**
  * Continuer sur un autre appareil (ticket 602) : le lien de reprise de lib/reprise.js, sans compte ni serveur.
  *   - sans lien reçu : « Emporter ma progression » (créer le lien, le partager ou le copier) et « J'ai un lien » (le coller) ;
+ *     venu de la bienvenue (nouvel appareil), seulement « J'ai un lien » ; un lien illisible reste dans le champ, à compléter ;
  *   - lien reçu (#/reprendre?c=<code>, ou collé dans le champ) : aperçu « dans le lien / sur cet appareil / après »,
  *     RIEN n'est enregistré avant « Continuer avec cette progression » ;
  *   - après l'accord : l'adresse perd le code (le bouton retour ne repropose pas la fusion), « Annuler la reprise »
@@ -48,11 +49,13 @@ export default function ReprendrePage() {
   const [avant, setAvant] = useState(null) // état d'avant l'accord : présent = écran de réussite
   const titre = useRef(null)
 
-  // Un autre lien ouvert pendant que la page est affichée remplace le précédent
+  // Un autre lien ouvert pendant que la page est affichée remplace le précédent ; s'il est illisible,
+  // le champ le montre en entier (le joueur voit ce qui manque et peut le compléter)
   useEffect(() => {
     if (codeAdresse === null) return
     setSaisi(null)
     setAvant(null)
+    setChamp(lienReprise(codeAdresse))
   }, [codeAdresse])
 
   const texte = saisi ?? codeAdresse
@@ -101,8 +104,15 @@ export default function ReprendrePage() {
     >
       {vue === 'accueil' && (
         <>
-          <Emporter etat={etat} titre={titre} />
-          <JaiUnLien champ={champ} setChamp={setChamp} onVoir={voir} className="mt-8 pt-6 border-t border-line" />
+          {/* Le nouvel appareil (venu de la bienvenue) n'a rien à emporter : seulement « J'ai un lien » */}
+          {!depuisBienvenue && <Emporter etat={etat} titre={titre} />}
+          <JaiUnLien
+            champ={champ}
+            setChamp={setChamp}
+            onVoir={voir}
+            titre={depuisBienvenue ? titre : undefined}
+            className={depuisBienvenue ? '' : 'mt-8 pt-6 border-t border-line'}
+          />
         </>
       )}
 
@@ -114,9 +124,9 @@ export default function ReprendrePage() {
             On garde le meilleur des deux : rien n’est perdu.
           </h2>
           <Apercu lignes={[
-            ['Dans le lien', resumeReprise(lecture.reprise)],
+            ['Sur l’autre appareil', resumeReprise(lecture.reprise)],
             ['Sur cet appareil', resumeReprise(aventure)],
-            ['Après', resumeReprise(fusion.aventure)],
+            ['Après la reprise', resumeReprise(fusion.aventure)],
           ]} />
           <div className="mt-5 grid gap-2.5">
             <button type="button" onClick={accepter} className="btn-accent h-[52px] w-full text-base font-bold">
@@ -197,6 +207,7 @@ function Emporter({ etat, titre }) {
 
   return (
     <section aria-labelledby="titre-emporter">
+      <p className="eyebrow mb-1">Sur l’ancien appareil</p>
       <h2 id="titre-emporter" ref={titre} tabIndex={-1} className={TITRE}>
         Emporter ma progression
       </h2>
@@ -246,7 +257,7 @@ function Emporter({ etat, titre }) {
   )
 }
 
-/** « J'ai un lien » : coller le lien reçu ; message d'erreur au-dessus du champ si le précédent est illisible. */
+/** « J'ai un lien » : coller le lien reçu ; message d'erreur au-dessus du champ (prérempli) si le précédent est illisible. */
 function JaiUnLien({ champ, setChamp, onVoir, erreur, cle, titre, className = '' }) {
   const envoyer = (e) => {
     e.preventDefault()
@@ -254,9 +265,13 @@ function JaiUnLien({ champ, setChamp, onVoir, erreur, cle, titre, className = ''
   }
   return (
     <section aria-labelledby="titre-lien" className={className}>
-      <h2 id="titre-lien" ref={erreur ? titre : undefined} tabIndex={-1} className={TITRE}>
+      <p className="eyebrow mb-1">Sur le nouvel appareil</p>
+      <h2 id="titre-lien" ref={titre} tabIndex={-1} className={TITRE}>
         J’ai un lien
       </h2>
+      <p className="mt-2 text-[15px] leading-relaxed text-ink">
+        Sur ton ancien appareil, ouvre Profil › Continuer sur un autre appareil, touche « Partager mon lien » et envoie-le-toi. Ouvre ensuite ce lien ici, ou colle-le ci-dessous.
+      </p>
       {erreur && (
         <p key={cle} id="erreur-lien" role="alert" className="mt-3 flex items-start gap-2.5 border-l-4 border-danger bg-danger/10 px-3 py-2.5 text-[15px] leading-snug text-ink">
           <Icon name="alert" size={20} className="shrink-0 mt-0.5 text-danger" />

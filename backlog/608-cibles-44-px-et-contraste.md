@@ -1,7 +1,7 @@
 ---
 id: 608
 titre: Accessibilité : cibles tactiles à 44 px partout, contraste des cartes de salle
-statut: ready
+statut: review
 executant: dev-front
 complexite: standard
 ux: oui
@@ -87,6 +87,13 @@ Dernier moteur : claude-sonnet (palier 3) | Heure : 18/12/2026 | En cours : term
 
 **Tests** : `npm run lint` → 0 erreur (21 avertissements déjà présents) ; `npm test` → lint, contenu, validateurs, 96 tests unitaires, build, 6 e2e réussis (≈ 55 s).
 
+
+### Correction après la 1re revue
+- `WarMap.jsx` : le rayon de la zone touchable de chaque bataille de la phase vaut `min(max(6, 22 px à l'écran), moitié de la distance au marqueur actif le plus proche de la même phase)` (fonction `rayonZone`). Un toucher au centre d'un marqueur visible ouvre donc toujours sa propre bataille.
+- Deuxième cause trouvée à la vérification : le halo pulsant (`map-pulse`, r = 10) d'un marqueur voisin captait aussi le toucher ; il reçoit maintenant `pointerEvents="none"` (dessin inchangé).
+- Écart assumé : le plancher de 6 (dessin visible) ne vaut que pour la partie « 22 px » ; pour les paires quasi confondues (Orléans/Patay, Eylau/Friedland, Essling/Wagram : 1 à 4 px de zone) c'est la moitié de la distance qui l'emporte, sans quoi le centre d'un marqueur appartiendrait à son voisin. Ces paires n'atteignent pas 44 px : les puces « batailles » sous la carte restent l'accès sûr.
+- Vérification Playwright (build, 360 × 640, scroll sous l'en-tête fixe) : 5 dossiers, toutes les phases, `elementFromPoint` au centre de chacune des 65 zones de bataille : **0 cas faux** (12 avant la correction du halo). 36 de ces 65 zones mesurent encore 44 × 44 ; les 29 autres sont réduites (de 1 à 42 px) parce qu'un marqueur actif est trop proche. Pas de nouvel e2e (budget).
+- `npm test` complet après correction : lint 0 erreur, 96 tests unitaires, build, 6 e2e réussis.
 
 ## Notes du testeur
 ### Verdict du 2026-12-18 : RENVOYÉ

@@ -6,6 +6,22 @@ import { loadLand, loadSnapshot } from '../../lib/map'
 const W = 360
 const H = 240
 const CIBLE_PX = 22 // rayon de la zone touchable d'une bataille à l'écran (44 px de diamètre)
+const R_MARQUEUR = 6 // rayon du marqueur dessiné
+
+/**
+ * Rayon (unités du dessin) de la zone touchable d'une bataille de la phase : 22 px à l'écran
+ * (au moins le marqueur visible), sans dépasser la moitié de la distance au marqueur actif le
+ * plus proche, pour qu'un toucher au centre d'un marqueur ouvre toujours sa propre bataille.
+ */
+function rayonZone(pins, pin, echelle) {
+  let rayon = Math.max(R_MARQUEUR, CIBLE_PX / echelle)
+  for (const o of pins) {
+    if (!o.current || o.b === pin.b) continue
+    const d = Math.hypot(o.x - pin.x, o.y - pin.y)
+    rayon = Math.min(rayon, d / 2)
+  }
+  return rayon
+}
 
 /**
  * Carte d'une phase d'un dossier de guerre : la carte historique de `dossier.carte.annee`,
@@ -129,11 +145,11 @@ export default function WarMap({ dossier, phaseIndex, onBattle }) {
                     transition={{ delay: 0.35 + order * 0.3, type: 'spring', stiffness: 260, damping: 18 }}
                     style={{ x, y }}
                   >
-                    <circle r="10" fill={camp[b.vainqueur]?.couleur ?? '#555'} className="map-pulse" />
+                    <circle r="10" fill={camp[b.vainqueur]?.couleur ?? '#555'} className="map-pulse" pointerEvents="none" />
                     <circle r="6" fill={camp[b.vainqueur]?.couleur ?? '#555'} stroke="#fff" strokeWidth="2" pointerEvents="none" />
-                    {/* zone touchable invisible : 44 px à l'écran, quel que soit le zoom de la carte */}
+                    {/* zone touchable invisible : 44 px à l'écran au mieux, réduite pour ne jamais recouvrir le centre d'un marqueur voisin */}
                     <circle
-                      r={Math.max(10, CIBLE_PX / echelle)}
+                      r={rayonZone(pins, { b, x, y }, echelle)}
                       fill="transparent"
                       className="cursor-pointer"
                       onClick={() => onBattle?.(b)}

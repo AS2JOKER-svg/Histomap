@@ -1,7 +1,7 @@
 ---
 id: 608
 titre: Accessibilité : cibles tactiles à 44 px partout, contraste des cartes de salle
-statut: done
+statut: review
 executant: dev-front
 complexite: standard
 ux: oui
@@ -94,6 +94,15 @@ Dernier moteur : claude-sonnet (palier 3) | Heure : 18/12/2026 | En cours : term
 - Écart assumé : le plancher de 6 (dessin visible) ne vaut que pour la partie « 22 px » ; pour les paires quasi confondues (Orléans/Patay, Eylau/Friedland, Essling/Wagram : 1 à 4 px de zone) c'est la moitié de la distance qui l'emporte, sans quoi le centre d'un marqueur appartiendrait à son voisin. Ces paires n'atteignent pas 44 px : les puces « batailles » sous la carte restent l'accès sûr.
 - Vérification Playwright (build, 360 × 640, scroll sous l'en-tête fixe) : 5 dossiers, toutes les phases, `elementFromPoint` au centre de chacune des 65 zones de bataille : **0 cas faux** (12 avant la correction du halo). 36 de ces 65 zones mesurent encore 44 × 44 ; les 29 autres sont réduites (de 1 à 42 px) parce qu'un marqueur actif est trop proche. Pas de nouvel e2e (budget).
 - `npm test` complet après correction : lint 0 erreur, 96 tests unitaires, build, 6 e2e réussis.
+
+### 2e correction après test UX (M1, accordée exceptionnellement)
+- `WarMap.jsx` : `rayon = max(R_MARQUEUR, min(22 px à l'écran, d/2))` : la zone ne descend jamais sous le marqueur dessiné (r = 6). Pour les paires quasi confondues, le disque dessiné au-dessus (dernier dans l'ordre du SVG) l'emporte là où ils se recouvrent, comme avant le ticket. Aucune phrase ajoutée sous la carte.
+- Vérification Playwright à 360 × 640, 5 dossiers, toutes les phases, 65 zones de bataille (`elementFromPoint`) :
+  - (a) 57 batailles non quasi confondues (voisin le plus proche à 12 unités ou plus) : le centre ouvre sa propre bataille, **0 cas faux**.
+  - (b) 8 batailles en paires proches (Crécy/Calais 10,8 ; Orléans/Patay 4,0 ; Eylau/Friedland 3,3 ; Essling/Wagram 1,0) : chacune est touchable quelque part sur son disque dessiné (grille de points sur le disque), y compris Eylau, Orléans et Essling. Le centre d'Orléans, d'Eylau et d'Essling ouvre la bataille voisine (le disque du dessus l'emporte dans la partie recouverte) ; ceux de Crécy et de Calais ouvrent la leur.
+  - Comparaison avec `main` (build de `main` copié hors du dépôt, même script) : sur `main`, Crécy, Orléans, Eylau et Essling n'étaient touchables **nulle part** (le halo pulsant du marqueur voisin, dessiné après, captait le toucher) et le centre de 4 autres batailles non confondues (Écluse, Pontvallain, Marne 1918, Bataille de France) n'ouvrait pas la bonne. La branche corrige donc ces cas déjà cassés avant le ticket (halo en `pointerEvents="none"`).
+  - (c) 36 zones sur 65 mesurent 44 × 44 px ; les 29 autres sont réduites par un voisin trop proche (les puces « batailles » restent l'accès sûr). Sur `main`, aucune n'atteignait 44 px.
+- `npm test` complet après la 2e correction : lint 0 erreur, 96 tests unitaires, build, 6 e2e réussis.
 
 ## Notes du testeur
 ### Verdict du 2026-12-18 : RENVOYÉ

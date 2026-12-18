@@ -9,18 +9,18 @@ const CIBLE_PX = 22 // rayon de la zone touchable d'une bataille à l'écran (44
 const R_MARQUEUR = 6 // rayon du marqueur dessiné
 
 /**
- * Rayon (unités du dessin) de la zone touchable d'une bataille de la phase : 22 px à l'écran
- * (au moins le marqueur visible), sans dépasser la moitié de la distance au marqueur actif le
- * plus proche, pour qu'un toucher au centre d'un marqueur ouvre toujours sa propre bataille.
+ * Rayon (unités du dessin) de la zone touchable d'une bataille de la phase : 22 px à l'écran,
+ * sans dépasser la moitié de la distance au marqueur actif le plus proche (pour qu'un toucher au
+ * centre d'un marqueur ouvre sa propre bataille), et jamais moins que le marqueur dessiné.
+ * Pour deux marqueurs presque confondus, le disque dessiné au-dessus l'emporte là où ils se recouvrent.
  */
 function rayonZone(pins, pin, echelle) {
-  let rayon = Math.max(R_MARQUEUR, CIBLE_PX / echelle)
+  let rayon = CIBLE_PX / echelle
   for (const o of pins) {
     if (!o.current || o.b === pin.b) continue
-    const d = Math.hypot(o.x - pin.x, o.y - pin.y)
-    rayon = Math.min(rayon, d / 2)
+    rayon = Math.min(rayon, Math.hypot(o.x - pin.x, o.y - pin.y) / 2)
   }
-  return rayon
+  return Math.max(R_MARQUEUR, rayon)
 }
 
 /**

@@ -23,3 +23,11 @@
 - `npm test` relancé par le chef de projet après chaque correction : vert (96 tests unitaires, 6 e2e, environ 53 s).
 - Fusion identique à la branche testée : `npm test` non relancé. Fusion : 20410e9.
 - Idée créée : **612** (batailles superposées, Ulm/Austerlitz à 41,6 px, boutons de phase, curseur d'année, frise, toast de la fiche, pastille de `RevisionCard`).
+
+### 024 — Bienvenue, finitions UX (relais : palier 3, Claude Code Sonnet)
+- Relais : moteurs `agy` sautés (réserves à 0 %) → `CONFIRM_QUOTA_CLAUDE`, confirmé par l'utilisateur (34 % restants sur la fenêtre de 5 h) → agent `dev-front` sur Sonnet.
+- Fait : zone d'action collante aux étapes 0, 1 et 2 (le lien « J'ai déjà une progression » est visible sans défiler à 360 × 640 : point m1 de l'idée 606 réglé) ; retour en haut et focus placé une fois chaque écran monté (`useArrivee`) ; « Carte 1 sur 2 » et « Lis ces 2 cartes, puis réponds à 2 questions dessus. » ; au fil rouge, « Continuer » désactivé sans choix, avec « Choisis un fil rouge pour continuer. » et le lien « Choisir plus tard ». 2 vérifications ajoutées au parcours e2e existant.
+- Écarts acceptés par le testeur : focus sur le titre des questions à l'étape 3 ; « Choisir plus tard » masqué une fois un fil choisi ; « Passer » non collant.
+- `npm test` relancé par le chef de projet : vert (96 tests unitaires, 6 e2e). Testeur : **validé sans réserve** au 1er passage. Testeur UX : **OK** (4 mineurs, 2 cosmétiques).
+- Fusion identique à la branche testée : `npm test` non relancé. Fusion : 5813606.
+- Idée créée : **613** (liste coupée par la zone collante, fils coupés, focus d'un fil, « Continuer » grisé en sombre, fil non désélectionnable).

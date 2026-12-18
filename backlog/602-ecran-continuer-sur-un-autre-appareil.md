@@ -1,7 +1,7 @@
 ---
 id: 602
 titre: Écran « Continuer sur un autre appareil » — créer le lien, l'ouvrir, vérifier, fusionner
-statut: review
+statut: done
 executant: dev-front
 complexite: haute
 ux: oui
@@ -127,3 +127,15 @@ Corrections à faire (une seule boucle) :
 2. **m2** : lien illisible : le champ est prérempli avec le texte reçu (lien de l'adresse ou texte collé), pour que le joueur voie ce qui manque.
 3. **m3** : libellés du tableau d'aperçu : « Dans le lien » → « Sur l'autre appareil » ; « Après » → « Après la reprise ».
 Hors correction : m1 (lien sous la ligne de flottaison à 360 × 640), m4, cosmétiques et points hors ticket.
+
+### Verdict du 2026-12-18 (revue 2, après la correction M1 / m2 / m3) : VALIDÉ
+- Tests : `npm test` (racine) → code 0 en 51 s (budget 90 s) : lint 0 erreur, contenu et validateurs OK, tests unitaires de l'Aventure OK, build OK, e2e **6 passed (22,8 s)** (6 parcours ≤ 8, aucun test retiré ni affaibli : seul le motif de ligne du parcours passe à `/^Après la reprise/`).
+- Critères (les 8 déjà cochés au premier passage ; code de `lib/` et du store inchangé, `git diff main...ticket/602 -- front/src/lib front/src/store` vide, `VERSION` donc inchangée, rien écrit avant l'accord) : ✅. Revérification de la correction par script Playwright jetable (app compilée, 360 × 640 clair et 390 × 844 sombre) :
+  - Depuis la bienvenue : « Emporter ma progression » absent, un seul surtitre « Sur le nouvel appareil », phrase d'aide exacte avec « (ou « Copier le lien ») » ✅
+  - Depuis le Profil (`#/reprendre`) : les deux surtitres « Sur l'ancien appareil » / « Sur le nouvel appareil » ✅
+  - Lien d'adresse coupé : `role="alert"` « incomplet ou abîmé », champ prérempli avec le lien reçu en entier, `histomap_progress` absent, 0 erreur de console, aucun défilement horizontal ✅ ; cibles ≥ 44 px (retour 44, champ 94, bouton 48 ; une première mesure prise en pleine transition de page était fausse, remesurée stable) ✅
+  - Libellés du tableau « Sur l'autre appareil » / « Sur cet appareil » / « Après la reprise » : relus dans le diff, couverts par le parcours e2e (qui cherche la ligne `/^Après la reprise/`) ✅
+- Diff : conforme pour `front/` (6 fichiers du ticket). Hors liste `fichiers` mais admis (pilotage) : `docs/audit/ux-2026-12-18-ticket-602.md` et ses 6 captures. Aucun `.env`, rien de généré, tutoiement, classes de thème.
+- Relecture factuelle (contenu) : sans objet (ticket non contenu).
+- Corrections demandées : aucune.
+- Remarques non bloquantes : (1) m1 (lien de la bienvenue sous la ligne de flottaison à 360 × 640) hors correction, laissé tel quel ; (2) `CLAUDE.md` annonce encore 84 tests unitaires et 5 e2e (réalité : 95 et 6) à mettre à jour sur `main` ; (3) branche `aRevoirOmises > 0` toujours relue seulement.

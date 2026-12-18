@@ -1,10 +1,27 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { geoNaturalEarth1, geoPath } from 'd3-geo'
 import { loadLand, loadSnapshot } from '../../lib/map'
 
 const W = 360
 const H = 240
+const CIBLE_PX = 22 // rayon de la zone touchable d'une bataille à l'écran (44 px de diamètre)
+const R_MARQUEUR = 6 // rayon du marqueur dessiné
+
+/**
+ * Rayon (unités du dessin) de la zone touchable d'une bataille de la phase : 22 px à l'écran,
+ * sans dépasser la moitié de la distance au marqueur actif le plus proche (pour qu'un toucher au
+ * centre d'un marqueur ouvre sa propre bataille), et jamais moins que le marqueur dessiné.
+ * Pour deux marqueurs presque confondus, le disque dessiné au-dessus l'emporte là où ils se recouvrent.
+ */
+function rayonZone(pins, pin, echelle) {
+  let rayon = CIBLE_PX / echelle
+  for (const o of pins) {
+    if (!o.current || o.b === pin.b) continue
+    rayon = Math.min(rayon, Math.hypot(o.x - pin.x, o.y - pin.y) / 2)
+  }
+  return Math.max(R_MARQUEUR, rayon)
+}
 
 /**
  * Carte d'une phase d'un dossier de guerre : la carte historique de `dossier.carte.annee`,
@@ -18,6 +35,22 @@ export default function WarMap({ dossier, phaseIndex, onBattle }) {
   const [error, setError] = useState(false)
   const [picked, setPicked] = useState(null) // nom du territoire touché
   const phase = dossier.phases[phaseIndex]
+  const svgRef = useRef(null)
+  const [echelle, setEchelle] = useState(1) // pixels écran par unité du dessin
+
+  useEffect(() => {
+    const svg = svgRef.current
+    if (!svg) return undefined
+    const mesurer = () => {
+      const w = svg.getBoundingClientRect().width
+      if (w > 0) setEchelle(w / W)
+    }
+    mesurer()
+    if (typeof ResizeObserver === 'undefined') return undefined
+    const ro = new ResizeObserver(mesurer)
+    ro.observe(svg)
+    return () => ro.disconnect()
+  }, [])
 
   useEffect(() => {
     let alive = true
@@ -78,7 +111,7 @@ export default function WarMap({ dossier, phaseIndex, onBattle }) {
   return (
     <div>
       <div className="relative rounded-2xl overflow-hidden border border-line" style={{ background: 'var(--map-sea)' }}>
-        <svg viewBox={`0 0 ${W} ${H}`} className="block w-full h-auto map-svg" role="img" aria-label={`Carte : ${phase.nom}`}>
+        <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} className="block w-full h-auto map-svg" role="img" aria-label={`Carte : ${phase.nom}`}>
           <defs>
             <pattern id="war-occupe" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
               <rect width="6" height="6" fill={occupant?.couleur} fillOpacity="0.28" />
@@ -112,12 +145,12 @@ export default function WarMap({ dossier, phaseIndex, onBattle }) {
                     transition={{ delay: 0.35 + order * 0.3, type: 'spring', stiffness: 260, damping: 18 }}
                     style={{ x, y }}
                   >
-                    <circle r="10" fill={camp[b.vainqueur]?.couleur ?? '#555'} className="map-pulse" />
+                    <circle r="10" fill={camp[b.vainqueur]?.couleur ?? '#555'} className="map-pulse" pointerEvents="none" />
+                    <circle r="6" fill={camp[b.vainqueur]?.couleur ?? '#555'} stroke="#fff" strokeWidth="2" pointerEvents="none" />
+                    {/* zone touchable invisible : 44 px à l'écran au mieux, réduite pour ne jamais recouvrir le centre d'un marqueur voisin */}
                     <circle
-                      r="6"
-                      fill={camp[b.vainqueur]?.couleur ?? '#555'}
-                      stroke="#fff"
-                      strokeWidth="2"
+                      r={rayonZone(pins, { b, x, y }, echelle)}
+                      fill="transparent"
                       className="cursor-pointer"
                       onClick={() => onBattle?.(b)}
                       role="button"

@@ -120,7 +120,7 @@ export default function CivilizationPage() {
               aria-selected={tab === t.id}
               aria-controls="panneau-fiche"
               onClick={() => showTab(t.id)}
-              className={`shrink-0 h-10 px-4 rounded-xl text-sm font-semibold transition ${
+              className={`shrink-0 h-11 px-4 rounded-xl text-sm font-semibold transition ${
                 tab === t.id ? 'bg-surface text-ink shadow-soft border border-line' : 'text-muted hover:text-ink'
               }`}
             >
@@ -178,7 +178,7 @@ function Resume({ civ, epoch, continent, onTab }) {
       {years.length > 0 && (
         <div className="mt-6">
           <MiniMap civ={civ} years={[years[Math.floor(years.length / 2)]]} />
-          <button onClick={() => onTab('carte')} className="mt-2 text-sm ref-link">
+          <button onClick={() => onTab('carte')} className="mt-1 inline-flex items-center min-h-11 text-sm ref-link">
             Voir le territoire dans le temps
           </button>
         </div>
@@ -519,7 +519,7 @@ function Societe({ civ }) {
       {k === 'sciences' && civ.decouvertes?.length > 0 && (
         <div className="flex flex-wrap gap-2 mt-3">
           {civ.decouvertes.map((d) => (
-            <button key={d.id} type="button" onClick={() => openSheet({ id: d.id, title: d.nom })} className="chip h-9 hover:bg-line/70 transition">
+            <button key={d.id} type="button" onClick={() => openSheet({ id: d.id, title: d.nom })} className="chip h-11 hover:bg-line/70 transition">
               <span className="w-2 h-2 rounded-full bg-success" /> {d.nom}
             </button>
           ))}

@@ -79,7 +79,7 @@ export default function CivPreview({ civ, epoch, continent, onClose }) {
           <button
             ref={closeRef}
             onClick={onClose}
-            className="absolute top-3 right-3 grid place-items-center w-10 h-10 rounded-xl hover:bg-black/10 transition"
+            className="absolute top-3 right-3 grid place-items-center w-11 h-11 rounded-xl hover:bg-black/10 transition"
             aria-label="Fermer l'aperçu"
           >
             <Icon name="close" />
@@ -87,7 +87,7 @@ export default function CivPreview({ civ, epoch, continent, onClose }) {
           <p className="text-[11px] font-semibold uppercase tracking-[.14em] opacity-80">
             {epoch.label} · {continent.label}
           </p>
-          <h2 className="font-display text-2xl font-semibold leading-tight mt-1 pr-10">{civ.label}</h2>
+          <h2 className="font-display text-2xl font-semibold leading-tight mt-1 pr-12">{civ.label}</h2>
           <p className="text-sm opacity-90 mt-1 tabular-nums flex flex-wrap items-center gap-x-2">
             {civ.period} · {formatDuration(civ.start, civ.end)}
             {read && (

@@ -165,17 +165,17 @@ export default function EpochTimeline({ epoch, selectedId, onSelect, focusId }) 
         </div>
 
         <div className="flex items-center gap-1 bg-surface2 rounded-xl p-1 ml-auto">
-          <button className="btn-icon w-9 h-9" onClick={() => zoomTo(zoom / 1.5)} disabled={zoom <= ZOOM_MIN} aria-label="Dézoomer">
+          <button className="btn-icon" onClick={() => zoomTo(zoom / 1.5)} disabled={zoom <= ZOOM_MIN} aria-label="Dézoomer">
             <Icon name="minus" size={18} />
           </button>
           <button
-            className="text-xs font-medium text-muted hover:text-ink w-14 h-9 rounded-lg tabular-nums"
+            className="text-xs font-medium text-muted hover:text-ink w-14 h-11 rounded-lg tabular-nums"
             onClick={() => zoomTo(1)}
             title="Revenir à la vue d'ensemble"
           >
             {zoom === 1 ? 'Zoom' : `×${zoom.toFixed(1).replace('.0', '')}`}
           </button>
-          <button className="btn-icon w-9 h-9" onClick={() => zoomTo(zoom * 1.5)} disabled={zoom >= ZOOM_MAX} aria-label="Zoomer">
+          <button className="btn-icon" onClick={() => zoomTo(zoom * 1.5)} disabled={zoom >= ZOOM_MAX} aria-label="Zoomer">
             <Icon name="plus" size={18} />
           </button>
         </div>
@@ -407,7 +407,7 @@ function FilterChip({ active, onClick, children }) {
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`shrink-0 h-9 px-3.5 rounded-xl text-sm font-medium transition-colors ${
+      className={`shrink-0 h-11 px-3.5 rounded-xl text-sm font-medium transition-colors ${
         active ? 'bg-ink text-bg' : 'bg-surface2 text-muted hover:text-ink'
       }`}
     >

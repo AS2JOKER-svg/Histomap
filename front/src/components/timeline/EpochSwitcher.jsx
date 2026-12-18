@@ -22,7 +22,7 @@ export default function EpochSwitcher({ epochs, currentId }) {
                 ref={active ? activeRef : null}
                 to={`/frise/${e.id}`}
                 aria-current={active ? 'page' : undefined}
-                className={`flex items-center gap-2 h-10 pl-2 pr-3.5 rounded-xl text-sm font-medium border transition ${
+                className={`flex items-center gap-2 h-11 pl-2 pr-3.5 rounded-xl text-sm font-medium border transition ${
                   active ? 'border-transparent shadow-soft' : 'bg-surface border-line text-muted hover:text-ink'
                 }`}
                 style={active ? { background: e.color, color: readableText(e.color) } : undefined}

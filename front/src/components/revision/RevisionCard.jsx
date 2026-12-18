@@ -1,5 +1,5 @@
 import { formatYear } from '../../lib/time'
-import { readableText, shade, civTextStyle, solidBg } from '../../lib/color'
+import { readableText, shade, civTextStyle, solidBg, fondCarteSalle } from '../../lib/color'
 import Icon from '../ui/Icon'
 import MiniMap from './MiniMap'
 
@@ -52,8 +52,8 @@ const Title = ({ children }) => <h2 className="font-display text-2xl sm:text-[1.
 const TYPE_LABEL = { map: 'Carte', dates: 'Dates', leaders: 'Dirigeants', person: 'Personnage', war: 'Guerre', lineage: 'Avant · après', steps: 'Schéma' }
 
 function CoverCard({ card, civ, epoch, round, deck }) {
-  // fond assombri garanti (texte blanc ≥ 4,5:1), plus foncé encore vers le bas
-  const fond = solidBg(civ.color)
+  // fond assombri garanti (texte blanc, même à 85 % d'opacité, ≥ 4,5:1), plus foncé encore vers le bas
+  const fond = fondCarteSalle(civ.color)
   const fg = '#ffffff'
   const total = deck.length
   // « Au programme » : les thèmes des cartes de la séance, sans doublon
@@ -283,7 +283,7 @@ function LineageCard({ civ }) {
             <li
               key={m.civId}
               className={`flex items-center gap-3 p-3 rounded-xl ${current ? 'text-white shadow-soft' : 'bg-surface2/70'}`}
-              style={current ? { background: solidBg(civ.color) } : undefined}
+              style={current ? { background: fondCarteSalle(civ.color) } : undefined}
             >
               <span className={`w-2 h-2 rounded-full shrink-0 ${current ? 'bg-white' : ''}`} style={current ? undefined : { background: civ.color }} />
               <span className="min-w-0">

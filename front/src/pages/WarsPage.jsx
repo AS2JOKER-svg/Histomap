@@ -168,7 +168,7 @@ function Featured({ d }) {
 
 function FilterChip({ on, onClick, children }) {
   return (
-    <button type="button" onClick={onClick} className={`chip shrink-0 h-9 transition ${on ? '!bg-ink !text-bg' : 'hover:bg-line/70'}`}>
+    <button type="button" onClick={onClick} className={`chip shrink-0 h-11 transition ${on ? '!bg-ink !text-bg' : 'hover:bg-line/70'}`}>
       {children}
     </button>
   )

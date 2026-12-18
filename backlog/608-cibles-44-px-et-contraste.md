@@ -1,7 +1,7 @@
 ---
 id: 608
 titre: Accessibilité : cibles tactiles à 44 px partout, contraste des cartes de salle
-statut: review
+statut: done
 executant: dev-front
 complexite: standard
 ux: oui
@@ -125,3 +125,8 @@ Dernier moteur : claude-sonnet (palier 3) | Heure : 18/12/2026 | En cours : term
 - Critères : marqueur de bataille ✅ au sens de la correction demandée : à 360 px, `elementFromPoint` au centre de chaque marqueur visible, 5 dossiers, 34 phases, 65 zones : 0 cas où la mauvaise bataille s'ouvre (avant : 8 phases fausses). 36 zones sur 65 restent à 44 × 44 ; les autres sont réduites par un voisin (9,8 à 41,6 px ; Orléans/Patay 3,7 px, Eylau/Friedland 3 px, Essling/Wagram 0,9 px de diamètre). Les autres critères sont inchangés depuis la 1re revue (✅).
 - Diff : conforme. Relecture factuelle : sans objet.
 - Réserve (acceptée, non bloquante) : avant le ticket, dans les 3 paires quasi confondues, la bataille dessinée au-dessus (la 2e : Patay, Friedland, Wagram) se touchait sur tout son disque (12 unités) et la 1re seulement sur un croissant de 1 à 4 unités ; maintenant les deux zones sont minuscules, donc ces 3 batailles sont moins faciles à toucher au doigt sur la carte qu'avant. Un toucher à côté ouvre le pays, jamais une mauvaise bataille ; l'accès sûr reste les puces « batailles » (44 px) sous la carte. À traiter si souhaité : garder un rayon plein au marqueur du dessus et réduire seulement l'autre.
+
+### Verdict (3e revue, point WarMap seul) du 2026-12-18 : VALIDÉ, réserve levée
+- Tests : build propre ; `npm test` relancé par le chef de projet (vert). Diff de la 2e correction relu : seul `rayonZone` change (`max(6, min(22 px écran, d/2))`).
+- Mesure : 360 × 640, 5 dossiers, 34 phases, 65 zones, `elementFromPoint` au centre et sur une grille de points (pas de 0,5 px) du disque dessiné de chaque marqueur. 62 centres ouvrent leur propre bataille (les 57 batailles isolées et 5 des 8 batailles des paires) ; 3 centres ouvrent la voisine, uniquement dans les paires quasi confondues (Orléans → Patay, Eylau → Friedland, Essling → Wagram), attendu puisque le disque du dessus l'emporte. Aucune bataille sans point propre sur son disque dessiné : Orléans 115 points sur 300, Eylau 88 sur 300 (Eylau s'ouvre de nouveau, contrairement à `main`), Essling 11 sur 300 (croissant d'environ 1 px). 35 zones sur 65 à 44 × 44 (36 annoncées par le développeur ; différence d'un pixel d'arrondi, sans effet).
+- Réserve de la 2e revue : levée. Patay, Friedland et Wagram sont de nouveau touchables sur tout leur disque (comme avant le ticket) et plus aucune bataille n'est en dessous de l'état de `main`. Reste, hors périmètre : le croissant d'Essling est très étroit (1 unité d'écart avec Wagram) ; l'accès sûr reste les puces « batailles » de 44 px sous la carte.

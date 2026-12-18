@@ -71,11 +71,13 @@ test('premier lancement : bienvenue, fil rouge, 2 cartes, 2 questions, puis la c
 
   const fils = page.getByRole('group', { name: 'Fils rouges' })
   const premierFil = fils.getByRole('button').first()
+  await expect(page.getByRole('button', { name: 'Continuer', exact: true })).toBeDisabled()
   await premierFil.tap()
   await expect(premierFil).toHaveAttribute('aria-pressed', 'true')
   await page.getByRole('button', { name: 'Continuer', exact: true }).tap()
 
   await expect(page.getByRole('heading', { name: 'Toumaï' })).toBeVisible()
+  await expect(page.getByText('Carte 1 sur 2')).toBeVisible()
   await page.getByRole('button', { name: 'Suivant', exact: true }).tap()
   await expect(page.getByRole('heading', { name: 'Lucy' })).toBeVisible()
   await page.getByRole('button', { name: 'À toi de jouer', exact: true }).tap()

@@ -1,7 +1,7 @@
 ---
 id: 602
 titre: Écran « Continuer sur un autre appareil » — créer le lien, l'ouvrir, vérifier, fusionner
-statut: ready
+statut: review
 executant: dev-front
 complexite: haute
 ux: oui
@@ -32,24 +32,62 @@ Vérifié le 17/12/2026 (commit cdd248d) : sous-pages du Profil = `front/src/com
 - Hors périmètre : QR code (idée 604), mise en page PC des autres écrans (idée 605), nom Musaeum (phase 5).
 
 ## Critères d'acceptation
-- [ ] Parcours complet observé entre deux contextes de navigateur séparés (390 × 844 → 1440 × 900) : salles, étoiles, niveau et « à revoir » identiques à l'arrivée.
-- [ ] Ouvrir un lien puis « Annuler » : `localStorage.histomap_progress` inchangé. « Annuler la reprise » : `aventure`, `fiches`, `chapters` et `quizzes` redeviennent ceux d'avant.
-- [ ] Sur un navigateur vide, `#/reprendre?c=<code>` montre l'aperçu sans passer par la bienvenue, puis `#/` ouvre la carte du parcours à la bonne salle.
-- [ ] Lien coupé au milieu → message d'erreur, aucune erreur de console, rien d'enregistré.
-- [ ] Après l'accord, l'adresse ne contient plus `c=`, et le bouton retour ne repropose pas la fusion.
-- [ ] À 360 × 640, 390 × 844 et 1440 × 900, clair et sombre : aucun défilement horizontal, boutons ≥ 44 px.
-- [ ] `git diff main --stat` → seulement les 6 fichiers du ticket (et le ticket).
-- [ ] `npm test` → vert, 6 parcours e2e.
+- [x] Parcours complet observé entre deux contextes de navigateur séparés (390 × 844 → 1440 × 900) : salles, étoiles, niveau et « à revoir » identiques à l'arrivée.
+- [x] Ouvrir un lien puis « Annuler » : `localStorage.histomap_progress` inchangé. « Annuler la reprise » : `aventure`, `fiches`, `chapters` et `quizzes` redeviennent ceux d'avant.
+- [x] Sur un navigateur vide, `#/reprendre?c=<code>` montre l'aperçu sans passer par la bienvenue, puis `#/` ouvre la carte du parcours à la bonne salle.
+- [x] Lien coupé au milieu → message d'erreur, aucune erreur de console, rien d'enregistré.
+- [x] Après l'accord, l'adresse ne contient plus `c=`, et le bouton retour ne repropose pas la fusion.
+- [x] À 360 × 640, 390 × 844 et 1440 × 900, clair et sombre : aucun défilement horizontal, boutons ≥ 44 px.
+- [x] `git diff main --stat` → seulement les 6 fichiers du ticket (et le ticket).
+- [x] `npm test` → vert, 6 parcours e2e.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 1
-- [ ] Étape 1 : `front/src/App.jsx` (route) et `front/src/layouts/AppShell.jsx` (onglet Profil)
-- [ ] Étape 2 : `front/src/pages/ReprendrePage.jsx` — « Emporter ma progression » et « J'ai un lien »
-- [ ] Étape 3 : `front/src/pages/ReprendrePage.jsx` — aperçu, erreurs, accord, annulation
-- [ ] Étape 4 : `front/src/pages/ProfilPage.jsx` (entrée) et `front/src/pages/BienvenuePage.jsx` (lien de l'étape 0)
-- [ ] Étape 5 : `front/tests/e2e/parcours.spec.js` — parcours entre deux contextes
-- [ ] Étape 6 : Notes du développeur, `npm test`, statut `review`
+Dernier moteur : Claude Code (opus) | Heure : 18/12/2026 | En cours : terminé (review)
+- [x] Étape 1 : `front/src/App.jsx` (route) et `front/src/layouts/AppShell.jsx` (onglet Profil)
+- [x] Étape 2 : `front/src/pages/ReprendrePage.jsx` — « Emporter ma progression » et « J'ai un lien »
+- [x] Étape 3 : `front/src/pages/ReprendrePage.jsx` — aperçu, erreurs, accord, annulation
+- [x] Étape 4 : `front/src/pages/ProfilPage.jsx` (entrée) et `front/src/pages/BienvenuePage.jsx` (lien de l'étape 0)
+- [x] Étape 5 : `front/tests/e2e/parcours.spec.js` — parcours entre deux contextes
+- [x] Étape 6 : Notes du développeur, `npm test`, statut `review`
 
 ## Notes du développeur
+Claude Code (opus), palier 3 du relais, 18/12/2026.
+
+**Fichiers** (`git diff main --stat` : les 6 fichiers du ticket + le ticket, 427 lignes ajoutées, 17 retirées ; `front/src/lib/reprise.js` et le store intacts)
+- `front/src/pages/ReprendrePage.jsx` (nouveau) : écran complet. États : `accueil` (Emporter + J'ai un lien), `erreur`, `apercu`, `a-jour`, `fait`. Texte lu = champ envoyé, sinon `?c=` de l'adresse ; `lireReprise(texte, { jour })` puis `fusionner(...)` en mémoire pour l'aperçu, `apporteQuelqueChose` pour « déjà à jour » ; seul « Continuer avec cette progression » appelle `appliquerReprise` (qui rend l'état d'avant, gardé pour « Annuler la reprise »).
+- `front/src/App.jsx` : route `reprendre` chargée à la demande, plan du site (et « 5 entrées » du Profil).
+- `front/src/layouts/AppShell.jsx` : `'/reprendre'` dans `match` de l'onglet Profil.
+- `front/src/pages/ProfilPage.jsx` : 5e entrée avant « Réglages » (icône `monitor`).
+- `front/src/pages/BienvenuePage.jsx` : étape 0, lien « J’ai déjà une progression » sous « Commencer » (44 px, `text-muted` souligné : discret).
+- `front/tests/e2e/parcours.spec.js` : 6e parcours ; les écouteurs d'erreurs du fixture sont sortis dans `surveiller(page, erreurs)` pour surveiller aussi la page du second contexte (comportement du fixture inchangé).
+
+**Choix d'interface**
+- Un lien qui arrive par l'adresse ne montre que l'état utile (aperçu, erreur, déjà à jour) : sur 360 × 640 le message et les boutons sont visibles sans défiler. En erreur, seule la section « J’ai un lien » reste, message au-dessus du champ (`role="alert"`, champ relié par `aria-describedby`).
+- Aperçu : vrai `<table>` (`th scope="col"` / `scope="row"`, légende masquée « Salles, étoiles et niveau »), ligne « Après » mise en avant ; titre de l'aperçu = la phrase de la spec « On garde le meilleur des deux : rien n’est perdu. » (pas de titre inventé).
+- Focus : à chaque nouvel état (et à chaque autre lien ouvert), sur le `h2` de l'état (`tabIndex=-1`, sans cadre : ce n'est pas une commande) ; pas de focus forcé à l'ouverture sans lien. Réussite et « déjà à jour » dans un `role="status"` limité au titre.
+- Résumé (salles, étoiles, niveau) en trois cases comme le Profil (`dl`), chiffres Cormorant `lining-nums`, étoile en `--carte-etoiles`.
+- Sans `navigator.share`, « Copier le lien » devient le bouton principal. Copie refusée → champ en lecture seule, sélection au focus.
+- Venue de la bienvenue (`state.depuis`) : la flèche retour ramène à la bienvenue (« Retour à la bienvenue ») au lieu du Profil, l'état est gardé quand l'adresse perd le code.
+- Pas d'animation propre (la transition de page de la coque suffit) : rien à couper pour « réduire les animations ».
+
+**Écarts / textes ajoutés (non écrits dans la spec)** : apostrophes typographiques (’) comme le reste de l'app ; message de copie réussie « Lien copié : envoie-le-toi, puis ouvre-le sur l’autre appareil » (toast) ; message après « Annuler la reprise » « Reprise annulée : cet appareil a retrouvé sa progression d’avant » (toast, retour à l'écran d'accueil) ; étiquettes « Colle ici le lien de ton autre appareil » (champ) et « Ton lien : sélectionne-le, puis copie-le » (lien affiché si la copie échoue) ; titre du partage natif « Ma progression HistoMap » ; singulier « de 1 salle ancienne ». Bouton de « déjà à jour » : « Reprendre l’Aventure » (même libellé que l'écran de réussite).
+
+**Commandes et résultats**
+- `npm run lint` → 0 erreur, 21 avertissements (aucun dans les fichiers créés ; ceux d'`AppShell.jsx` lignes 57 et 110 existaient déjà).
+- `npm run test:cible -- --dry-run` → niveau complet (AppShell.jsx), donc `npm test`.
+- `npm test` (racine) → code 0 : lint 0 erreur, contenu et validateurs OK, « ✅ Aventure : 95 tests réussis », build OK, **6 passed (24.1s)** en e2e.
+- Le 6e parcours échoue bien si la fusion est cassée (vérifié deux fois avec `npx vite build` + `npx playwright test -g "autre appareil"`, puis `git checkout front/src/lib/reprise.js`) : `fusionner` qui rend l'état sans changement → « element(s) not found » sur le titre de l'aperçu ; fusion sans les listes « À revoir » → Profil différent (« Rien à revoir pour l’instant » au lieu de « 2 cartes et 1 question »). NB : `npm run build` refuse déjà ces deux cassures (tests unitaires de `prebuild`).
+
+**Observation (script jetable `/private/tmp/claude-501/s/565975399527/scratchpad/verif602.mjs`, app compilée servie par `vite preview` sur 4173, arrêté ensuite)** — 123 vérifications OK, 0 échec :
+- A (390 × 844 tactile, progression v5 préparée : 1 salle, 2 ★, 450 XP, 2 cartes + 1 question à revoir) → lien de 400 caractères → B (1440 × 900, vide) : aperçu sans bienvenue, `histomap_progress` absent avant l'accord ; « Annuler » → toujours absent, plus de `c=` ; lien coupé (champ et adresse) → « Ce lien est incomplet ou abîmé… », rien d'enregistré ; accord → adresse `#/reprendre`, focus sur « C’est bon, tu peux continuer », retour arrière sans aperçu ; Profil A = Profil B (niveau 4, 1 salle, 2 ★, « 2 cartes et 1 question ») ; `#/` ouvre la carte avec le même « Jouer » que A (`europe-paleo`).
+- C : accord puis « Annuler la reprise » → `aventure`, `fiches`, `chapters`, `quizzes` identiques à avant (comparaison JSON du `localStorage`).
+- D : un second lien ouvert sur la page déjà affichée met l'aperçu à jour (niveau 4 → 9) et remet le focus sur le titre.
+- 360 × 640, 390 × 844, 1440 × 900, clair et sombre, 8 écrans chacun (bienvenue, accueil vide, accueil avec progression, aperçu, réussite, erreur, déjà à jour, Profil) : aucun défilement horizontal, toutes les cibles de `main` ≥ 44 px, aucune erreur de console.
+- Captures : `/private/tmp/claude-501/s/565975399527/scratchpad/<écran>-<largeur>x<hauteur>-<light|dark>.png` avec écran = `bienvenue`, `bienvenue-bas`, `accueil-vide`, `accueil`, `apercu`, `fait`, `erreur`, `a-jour`, `profil` (ex. `/private/tmp/claude-501/s/565975399527/scratchpad/apercu-360x640-light.png`, `/private/tmp/claude-501/s/565975399527/scratchpad/fait-390x844-light.png`, `/private/tmp/claude-501/s/565975399527/scratchpad/erreur-360x640-dark.png`, `/private/tmp/claude-501/s/565975399527/scratchpad/apercu-1440x900-dark.png`), plus `/private/tmp/claude-501/s/565975399527/scratchpad/profil-entree-390x844-light.png` et `-dark.png` (entrée du Profil, 64 px). Les captures « pleine page » montrent la barre d'onglets fixe au milieu : artefact de capture, pas de l'app.
+
+**Points d'attention**
+- À 360 × 640, le lien « J’ai déjà une progression » de la bienvenue est sous « Commencer » : il faut défiler un peu pour le voir (`bienvenue-bas-360x640-light.png`) ; à 390 × 844 il est visible d'emblée.
+- `aRevoirOmises > 0` n'arrive qu'au-delà de 2 000 caractères : branche relue mais pas observée à l'écran.
+- `CLAUDE.md` annonce 84 tests unitaires et 5 parcours e2e : il y en a maintenant 95 (ticket 601) et 6 (ce ticket).
 
 ## Notes du testeur

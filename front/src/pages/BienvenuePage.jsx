@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { findCivilization, getStats, useCiv } from '../lib/data'
 import { useChapter } from '../lib/chapters'
@@ -111,6 +111,8 @@ export default function BienvenuePage() {
                   <li className="flex gap-3"><span className="font-display text-xl font-bold text-accent w-6">3</span> L’Atlas reste ouvert : frise, carte, fiches</li>
                 </ul>
                 <button ref={bouton} onClick={() => setEtape(1)} className="btn-accent h-[52px] w-full text-base font-bold mt-auto">Commencer</button>
+                {/* Joueur qui a déjà joué sur un autre appareil : le lien de reprise (ticket 602) */}
+                <Link to="/reprendre" state={{ depuis: 'bienvenue' }} className="mt-1 min-h-[44px] inline-flex items-center justify-center text-[15px] font-semibold text-muted hover:text-ink underline underline-offset-4 decoration-1">J’ai déjà une progression</Link>
               </>
             )}
 

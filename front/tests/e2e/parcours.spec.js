@@ -6,20 +6,25 @@
  */
 import { test as base, expect } from '@playwright/test'
 
+/** Relève dans `erreurs` les erreurs de console, les exceptions et les requêtes qui quittent l'app, sur `page`. */
+function surveiller(page, erreurs) {
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') erreurs.push(`console : ${msg.text()}`)
+  })
+  page.on('pageerror', (err) => erreurs.push(`pageerror : ${err.message}`))
+  // Aucune requête ne doit quitter l'app (polices comprises) : tout est servi par le serveur local.
+  page.on('request', (req) => {
+    const url = new URL(req.url())
+    if ((url.protocol === 'http:' || url.protocol === 'https:') && url.hostname !== 'localhost') erreurs.push(`requête externe : ${req.url()}`)
+  })
+}
+
 /** Erreurs de console et exceptions de page, relevées pendant tout le test puis vérifiées à la fin. */
 const test = base.extend({
   erreurs: [
     async ({ page }, use) => {
       const erreurs = []
-      page.on('console', (msg) => {
-        if (msg.type() === 'error') erreurs.push(`console : ${msg.text()}`)
-      })
-      page.on('pageerror', (err) => erreurs.push(`pageerror : ${err.message}`))
-      // Aucune requête ne doit quitter l'app (polices comprises) : tout est servi par le serveur local.
-      page.on('request', (req) => {
-        const url = new URL(req.url())
-        if ((url.protocol === 'http:' || url.protocol === 'https:') && url.hostname !== 'localhost') erreurs.push(`requête externe : ${req.url()}`)
-      })
+      surveiller(page, erreurs)
       await use(erreurs)
       expect(erreurs, 'aucune erreur de console ni de page').toEqual([])
     },
@@ -124,4 +129,59 @@ test('anciens liens : #/reviser et #/aventure/mondes mènent à l’Aventure', a
     await expect(page.getByRole('heading', { name: 'Aventure : la carte du parcours' })).toBeAttached()
     await expect(page.getByRole('link', { name: /^Jouer : / })).toBeVisible()
   }
+})
+
+/** Les chiffres du Profil qui doivent voyager avec le lien de reprise : niveau, salles, étoiles, « À revoir ». */
+async function chiffresProfil(page) {
+  await expect(page.getByRole('link', { name: /^Continuer sur un autre appareil/ })).toBeVisible()
+  return {
+    niveau: await page.getByText(/^Niveau \d+$/).textContent(),
+    salles: await page.getByText(/^salles? découvertes?$/).locator('..').textContent(),
+    etoiles: await page.getByText(/^\d+ ★$/).textContent(),
+    aRevoir: await page.getByRole('link', { name: /^À revoir/ }).textContent(),
+  }
+}
+
+test('continuer sur un autre appareil : le lien du téléphone ouvre la même progression sur un ordinateur vide', async ({ page, browser, erreurs }) => {
+  // Téléphone : un joueur qui a avancé (progression v5 préparée : 1re salle découverte, 2 étoiles, 450 XP, erreurs à revoir)
+  await passerBienvenue(page)
+  const salle = (await page.getByRole('link', { name: /^Jouer : / }).getAttribute('href')).match(/salle\/([^/]+)\//)[1]
+  await page.evaluate((salle) => {
+    const p = JSON.parse(localStorage.getItem('histomap_progress'))
+    p.state.aventure.salles[salle] = { decouverte: true, approfondi: false, etoiles: 2, essais: 1, enCours: null }
+    p.state.aventure.xp = 450
+    p.state.chapters[salle] = { rounds: 1, toReview: ['carte-a', 'carte-b'], current: null, finishedAt: Date.now() }
+    p.state.quizzes[salle] = { attempts: 1, best: 8, failed: ['question-a'], asked: [], history: [], current: null, lastAt: Date.now() }
+    localStorage.setItem('histomap_progress', JSON.stringify(p))
+  }, salle)
+  await page.reload()
+  await page.goto('#/profil')
+  const telephone = await chiffresProfil(page)
+  expect(telephone.salles).toContain('1')
+  expect(telephone.etoiles).toBe('2 ★')
+  expect(telephone.aRevoir).toContain('2 cartes et 1 question')
+
+  // Le lien : la copie est refusée ici (presse-papiers indisponible), il s'affiche alors dans un champ
+  await page.getByRole('link', { name: /^Continuer sur un autre appareil/ }).tap()
+  await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: () => Promise.reject(new Error('refus')) } }))
+  await page.getByRole('button', { name: 'Copier le lien' }).tap()
+  const lien = await page.getByLabel('Ton lien : sélectionne-le, puis copie-le').inputValue()
+  expect(lien).toMatch(/#\/reprendre\?c=[\w-]+$/)
+
+  // Ordinateur : un second contexte vide (autre localStorage), en 1440 × 900, qui n'est jamais passé par la bienvenue
+  const ordinateur = await browser.newContext({ baseURL: test.info().project.use.baseURL, locale: 'fr-FR', viewport: { width: 1440, height: 900 }, isMobile: false, hasTouch: false })
+  const pc = await ordinateur.newPage()
+  surveiller(pc, erreurs)
+  await pc.goto(lien)
+  await expect(pc.getByRole('heading', { name: 'On garde le meilleur des deux : rien n’est perdu.' })).toBeVisible()
+  await expect(pc.getByRole('row', { name: /^Après/ }).getByRole('cell')).toHaveText(['1', /^2/, telephone.niveau.replace('Niveau ', '')])
+  expect(await pc.evaluate(() => localStorage.getItem('histomap_progress')), 'rien d’enregistré avant l’accord').toBeNull()
+
+  await pc.getByRole('button', { name: 'Continuer avec cette progression' }).click()
+  await expect(pc.getByRole('status').filter({ hasText: 'C’est bon, tu peux continuer' })).toBeVisible()
+  await expect(pc).toHaveURL(/#\/reprendre$/)
+
+  await pc.getByRole('link', { name: 'Profil', exact: true }).click()
+  expect(await chiffresProfil(pc)).toEqual(telephone)
+  await ordinateur.close()
 })

@@ -14,7 +14,7 @@ export const NAV = [
   { to: '/',        label: 'Aventure', icon: 'compass', match: ['/aventure', '/reviser', '/bienvenue'], exact: '/' },
   { to: '/atlas',   label: 'Atlas',    icon: 'atlas',   match: ['/atlas', '/frise', '/carte', '/fiche', '/recherche'] },
   { to: '/guerres', label: 'Guerres',  icon: 'swords',  match: ['/guerres'] },
-  { to: '/profil',  label: 'Profil',   icon: 'user',    match: ['/profil', '/defis', '/defi', '/entrainement'] },
+  { to: '/profil',  label: 'Profil',   icon: 'user',    match: ['/profil', '/defis', '/defi', '/entrainement', '/reprendre'] },
 ]
 
 /** L'onglet est-il actif pour cette adresse ? */

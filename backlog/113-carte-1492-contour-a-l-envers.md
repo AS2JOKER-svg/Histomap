@@ -1,7 +1,7 @@
 ---
 id: 113
 titre: Carte du monde de 1492 masquée par un contour à l'envers
-statut: ready
+statut: en-cours
 executant: dev-moteur
 complexite: standard
 ux: oui

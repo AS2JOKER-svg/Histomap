@@ -1,7 +1,7 @@
 ---
 id: 111
 titre: Fin de Découvrir — « Voir sur la carte » et « Voir sur la frise »
-statut: review
+statut: done
 executant: dev-front
 complexite: standard
 ux: oui
@@ -134,3 +134,19 @@ Défaut hors ticket, confirmé sur `main` (ticket à prévoir) : dans `front/pub
 - Salles entièrement masquées (32) : aborigenes-australie, hongrie-medievale, france-capet, serg, angleterre, ecosse, moscovie, khanat-de-crimee, italie-maritime, etats-pontificaux, japon-feodal, champa, dai-viet, ayutthaya, sultanat-de-malacca, sultanat-de-delhi, vijayanagara, kanem-bornou, mamelouks, mali, royaume-du-benin, songhai, kongo, monomotapa, maoris, portugal, france-mod, angleterre-mod, songhai-mod, kongo-mod, oyo, chine-mod.
 - Partiellement (3) : horde-d-or, reconquista-royaumes, espagne.
 - Dont carte de révision « Où sur la carte ? » avec 1492 : france-capet, serg, angleterre, moscovie, khanat-de-crimee, italie-maritime, reconquista-royaumes, japon-feodal, sultanat-de-malacca, vijayanagara, mali, songhai, kongo, monomotapa, espagne, france-mod, angleterre-mod, songhai-mod, kongo-mod, oyo, chine-mod.
+
+### Verdict du 2026-12-24 (2e revue, commit 6447fcd) : VALIDÉ
+- Tests : `npm test` (racine) → vert : lint 0 erreur (21 alertes), 97 tests unitaires, 6 e2e réussis.
+- Critères :
+  - Aucun bouton principal visible sur `main` ne sort de l'écran ✅ (Carthage, Chine impériale à longue liste, Hominidés ; largeurs 360, 375, 390 ; 19 hauteurs de 600 à 900 dont 701, 712, 740, 775 : 0 problème, aucun bouton plus bas que sur `main`). Carthage à 360 × 740 : « Approfondir » à y 678–722 comme sur `main`.
+  - Une seule copie des liens, 44 px ✅ ; tabulation « Passer l'épreuve » → « Salle suivante » → « Approfondir » → carte → frise ✅.
+  - Pas de liens en fin d'Approfondir ni au résultat d'annexe (Phéniciens, joué jusqu'au bout) ✅ ; Union européenne : frise seule ✅.
+  - Deux destinations puis retour → `#/` ✅ (360 × 740 et 390 × 844), aucune erreur de console.
+- Diff : conforme (`SallePage.jsx` seul côté `front/`).
+- Relecture factuelle (contenu) : sans objet.
+- Corrections demandées : aucune (les deux de la 1re revue sont réglées ; la double copie n'existe plus).
+
+Remarques non bloquantes
+- Quand il reste de la place (390 × 844 par exemple), les boutons principaux sont jusqu'à 52 px **plus haut** que sur `main`. C'est l'effet direct du placement décidé ; la formule « boutons principaux inchangés » du critère 5 s'entend désormais « même ordre, même poids, jamais repoussés ».
+- Sur les petits écrans (et à 360 × 740 avec une liste), les liens sont sous la ligne de flottaison : il faut défiler pour les voir.
+- Les remarques non bloquantes et le défaut `world_1492.json` de la 1re revue restent valables.

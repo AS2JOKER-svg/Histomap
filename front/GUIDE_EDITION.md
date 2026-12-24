@@ -227,6 +227,7 @@ Pour ajouter des questions rédigées à la main, compléter le tableau `quiz` d
 - Un énoncé ne doit **pas donner la réponse d'une autre question du chapitre** : deux questions peuvent tomber dans
   la même épreuve (« Jusqu'à quand la Bohême reste-t-elle aux Habsbourg ? » trahit « À quelle dynastie passe la
   couronne en 1526 ? »). Vérifier aussi qu'aucun leurre n'est vrai d'après une autre carte.
+- La bonne réponse n'est pas nettement plus longue que les leurres. Les leurres sont plausibles, du même type et de la même époque. Par époque, 40 à 60 % des vrai / faux ont pour réponse "vrai". L'énoncé ne contient pas la réponse.
 - Règles (V3.1, `src/lib/epreuve.js`) : l'**Épreuve** d'une salle du tronc = 12 questions sur les cartes de Découvrir (+ Approfondir s'il est fait), ★ 9, ★★ 11, ★★★ 12 ; la **mini-épreuve** d'une annexe = 8 questions sur ses cartes de Découvrir, ★ 6, ★★ 7, ★★★ 8 ; ≈ 70 % de questions rédigées, le reste généré depuis les cartes ; après une épreuve, 3 questions ratées reviennent (2 pour une annexe). Défis, quiz infini et « À revoir » : cartes de Découvrir et d'Approfondir.
 - **Questions éclair** (Découvrir, Approfondir) : seulement des questions rédigées dont **la carte a été lue** dans la séance (la question du milieu : dans la 1re moitié du paquet), d'après le champ `carte` (`src/lib/eclairs.js`). `npm run eclairs` → `reports/questions-eclair.md` (questions posées, salle par salle).
 

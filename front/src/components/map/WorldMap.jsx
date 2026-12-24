@@ -10,6 +10,7 @@ import { cadreTerritoire, linkTerritoryFor } from '../../lib/map'
 // Cadre affiché : on coupe l'Antarctique et le Grand Nord, inutiles ici
 const FRAME = { type: 'MultiPoint', coordinates: [[-179.9, -56], [179.9, -56], [-179.9, 82], [179.9, 82], [0, -56], [0, 82]] }
 const K_MAX = 14
+const K_SALLE = 5 // zoom d'arrivée le plus fort de la vue d'une salle : côtes et voisins restent reconnaissables
 const LABEL_MIN_AREA = 900 // px² (à zoom 1) pour afficher le nom d'un territoire
 const PETIT_TERRITOIRE = 1500 // px² à l'écran (une fois centré) : en dessous, on ajoute un repère
 
@@ -103,7 +104,7 @@ const WorldMap = forwardRef(function WorldMap(
       .map((g) => ({ aire: path.area(g), ...emprise(g, path), civ: g.civ }))
     if (!morceaux.length) return null
     const [[x0, y0], [x1, y1]] = cadreTerritoire(morceaux, w, h)
-    const k = Math.max(1, Math.min(K_MAX, 0.6 / Math.max((x1 - x0) / w, (y1 - y0) / h)))
+    const k = Math.max(1, Math.min(K_SALLE, 0.6 / Math.max((x1 - x0) / w, (y1 - y0) / h)))
     const principal = morceaux.reduce((a, b) => (b.aire > a.aire ? b : a))
     const aire = morceaux.reduce((n, m) => n + m.aire, 0) * k * k // à l'écran, une fois centré
     return { k, x: (x0 + x1) / 2, y: (y0 + y1) / 2, repere: aire < PETIT_TERRITOIRE ? principal : null }
@@ -113,11 +114,18 @@ const WorldMap = forwardRef(function WorldMap(
   useEffect(() => {
     if (!zoomRef.current) return
     const z = zoomRef.current
-    // territoire minuscule au bord du monde (Hawaï, Tonga) : on laisse la carte déborder pour le centrer
-    const [mx, my] = vue?.repere ? [w / 2, h / 2] : [0, 0]
-    z.translateExtent([[-mx, -my], [vw + mx, h + my]])
-    if (!vue) return
-    const cible = z.constrain()(zoomIdentity.translate(w / 2, h / 2).scale(vue.k).translate(-vue.x, -vue.y), [[0, 0], [w, h]], z.translateExtent())
+    const normal = [[0, 0], [vw, h]]
+    if (!vue) {
+      z.translateExtent(normal)
+      return
+    }
+    const centre = zoomIdentity.translate(w / 2, h / 2).scale(vue.k).translate(-vue.x, -vue.y)
+    const borne = z.constrain()(centre, [[0, 0], [w, h]], normal)
+    // au bord du monde (Hawaï, Tonga, Nouvelle-Zélande), la borne pousserait le territoire sur le côté, voire hors de
+    // l'écran : on laisse alors la carte déborder pour le centrer
+    const deborde = vue.repere || Math.abs(borne.applyX(vue.x) - w / 2) > w / 4
+    z.translateExtent(deborde ? [[-w / 2, -h / 2], [vw + w / 2, h + h / 2]] : normal)
+    const cible = deborde ? z.constrain()(centre, [[0, 0], [w, h]], z.translateExtent()) : borne
     const svg = select(svgRef.current)
     if (sansAnimation) svg.call(z.transform, cible)
     else svg.transition().duration(750).call(z.transform, cible)

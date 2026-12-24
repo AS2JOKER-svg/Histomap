@@ -1,7 +1,7 @@
 ---
 id: 111
 titre: Fin de Découvrir — « Voir sur la carte » et « Voir sur la frise »
-statut: done
+statut: review
 executant: dev-front
 complexite: standard
 ux: oui
@@ -24,6 +24,7 @@ Vérifié dans le code :
 - Les liens passent par `faire(...)`, comme les autres boutons, pour ne pas sauter une récompense en attente.
 - Retour depuis la carte ou la frise : la carte du parcours, jamais la séance terminée (qui se relancerait).
 - Hors périmètre : fin d'Approfondir, résultats d'épreuve et de mini-épreuve, refonte de la carte du monde.
+- Correction 2, décision de l'utilisateur du 24/12/2026 : le zoom automatique de la vue `?salle=` est limité à environ ×5 (côtes et voisins reconnaissables) ; le zoom manuel est inchangé.
 
 ## Critères d'acceptation
 - [x] Fin de Découvrir de Carthage : « Voir sur la carte du monde » ouvre une année où Carthage est colorée et sélectionnée ; « Voir sur la frise » ouvre l'Antiquité centrée sur Carthage.
@@ -104,6 +105,13 @@ Journal de relais (suite) :
 ### Corrections (après la 1re revue)
 - Décision du chef de projet : une seule copie des liens, toujours après « Passer l'épreuve », « Salle suivante » et « Approfondir », sans requête sur la hauteur ; les deux variantes et `ouvreQuelqueChose` sont supprimés (corrige les demandes 1 et 2 du testeur). Contrepartie : sur une salle à longue liste, il faut défiler pour voir les liens.
 - Contrôle Playwright comparé à `main` (compilé à part) : hauteurs de 600 à 900 px par pas de 20, plus 701, 712 et 775, à 360 et 390 px de large ; Carthage, Chine impériale (nouveau monde et 6 annexes), Carthage « Découvrir revu », Union européenne (sans territoire). Aucun bouton visible sur `main` ne sort de l'écran, aucun ne descend ; quand le contenu de `main` dépasse l'écran, les boutons sont au même pixel ; sinon ils peuvent remonter de la hauteur des liens. Aucune erreur de console.
+- `npm test` (racine) : code 0 ; lint 0 erreur (21 alertes), 97 tests unitaires, 6 e2e réussis.
+
+### Corrections 2 (après le test UX, point majeur M1)
+- `WorldMap.jsx` : `K_SALLE = 5` borne le zoom d'arrivée ; `K_MAX` (14) reste le maximum au doigt et à la molette. ×5 gardé : autour des Républiques maritimes, de Göbekli Tepe, du Portugal et des États pontificaux, on reconnaît mers et péninsules ; la côte du Kongo reste lisible. **Limite** : à Hawaï et Tonga il n'y a que l'océan et les îles voisines ; voir un continent demanderait environ ×1,5, ce qui noierait tous les autres petits territoires.
+- Le repère rond apparaît désormais sur plus de petits territoires (Républiques maritimes, États pontificaux ; à 360 px aussi Portugal, Göbekli Tepe, Kongo), nom au-dessus.
+- Ajout signalé, même effet : quand la borne de la carte repousserait le territoire hors de la moitié centrale de l'écran (Nouvelle-Zélande, coupée au bord droit avant), la carte déborde pour le centrer, comme déjà pour les territoires minuscules.
+- Contrôle Playwright : 200 salles à 360 × 640 et 390 × 844, territoire ou repère visible sans geste (400 / 400) ; captures de 10 salles à 360, 390 et 1440 × 900. Sans `salle`, les bornes de la carte sont celles d'avant.
 - `npm test` (racine) : code 0 ; lint 0 erreur (21 alertes), 97 tests unitaires, 6 e2e réussis.
 
 ## Notes du testeur

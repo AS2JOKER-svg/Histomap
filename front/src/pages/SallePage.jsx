@@ -2,7 +2,7 @@ import { useEffect, useId, useMemo, useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { findCivilization } from '../lib/data'
-import { buildDeck, chapterCards, chapterSize } from '../lib/revision'
+import { anneeCarte, buildDeck, chapterCards, chapterSize } from '../lib/revision'
 import { composerEpreuve, prepareQuestion, questionPool } from '../lib/quiz'
 import { bonneReponse, premiereSansReponse } from '../lib/questions'
 import { choisirEclairs } from '../lib/eclairs'
@@ -294,6 +294,17 @@ function EtapeFin({ refCiv, etape, evenements, justes, total, cartes }) {
   const n = epreuveDe(P, civ.id).questions
   const tailles = chapterSize(refCiv)
   const { faire, ecran } = useApresCelebrations(evenements)
+  const annee = anneeCarte(civ)
+  // La séance terminée laisse sa place à la carte du parcours dans l'historique : « retour » ne la relance pas
+  const voir = (page) =>
+    faire(() => {
+      navigate('/', { replace: true })
+      navigate(page)
+    })
+  const liens = [
+    ...(annee === null ? [] : [{ page: `/carte?annee=${annee}&salle=${civ.id}`, icone: 'globe', texte: 'Voir sur la carte du monde' }]),
+    { page: `/frise/${refCiv.epoch.id}?focus=${civ.id}`, icone: 'timeline', texte: 'Voir sur la frise' },
+  ]
   useEffect(() => {
     if (premiere) haptic('recompense')
   }, [premiere])
@@ -388,6 +399,17 @@ function EtapeFin({ refCiv, etape, evenements, justes, total, cartes }) {
           </button>
         )}
       </div>
+      {/* Après les boutons : les liens ne les repoussent jamais hors de l'écran */}
+      {etape === 'decouvrir' && (
+        <div className="relative mt-2 flex flex-wrap justify-center gap-x-2">
+          {liens.map((l) => (
+            <button key={l.page} onClick={() => voir(l.page)} className="min-h-[44px] px-1 inline-flex items-center gap-1.5 text-[13px] font-medium text-ink underline decoration-muted/50 underline-offset-4 hover:text-accent hover:decoration-accent transition">
+              <Icon name={l.icone} size={16} className="shrink-0 text-muted" />
+              {l.texte}
+            </button>
+          ))}
+        </div>
+      )}
       {ecran}
     </motion.div>
   )

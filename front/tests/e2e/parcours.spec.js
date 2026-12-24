@@ -170,6 +170,14 @@ test('Atlas : la fiche de Carthage et ses 6 onglets', async ({ page }) => {
   for (const onglet of ['Résumé', 'Histoire', 'Dirigeants', 'Société', 'Guerres', 'Carte']) {
     await expect(page.getByRole('tab', { name: onglet, exact: true })).toBeVisible()
   }
+
+  // ticket 111 : la croix de l'aperçu reçoit le toucher (frise et carte)
+  for (const adresse of ['#/frise/antiquite?civ=carthage', '#/carte?annee=-323&civ=carthage']) {
+    await page.goto(adresse)
+    const apercu = page.getByRole('dialog', { name: 'Aperçu : Carthage' })
+    await apercu.getByRole('button', { name: 'Fermer l\'aperçu' }).tap()
+    await expect(apercu).toBeHidden()
+  }
 })
 
 test('Guerres : le dossier de la Seconde Guerre mondiale et son bouton « Lecture »', async ({ page }) => {

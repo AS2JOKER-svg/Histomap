@@ -1,7 +1,7 @@
 ---
 id: 108a
 titre: Passe de qualité sur les questions rédigées — Préhistoire (10 salles)
-statut: ready
+statut: en-cours
 executant: redacteur
 complexite: haute
 ux: non

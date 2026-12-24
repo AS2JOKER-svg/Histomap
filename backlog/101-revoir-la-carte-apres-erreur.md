@@ -1,7 +1,7 @@
 ---
 id: 101
 titre: Revoir la carte après une erreur (éclairs, À revoir, bienvenue, résultat d'épreuve)
-statut: review
+statut: ready
 executant: dev-front
 complexite: standard
 ux: oui
@@ -74,3 +74,26 @@ Points d'attention :
 - Hors ticket : `repondre()` (e2e) cherche « Valider l’ordre » avec une apostrophe typographique alors que le bouton a une apostrophe droite ; sans effet aujourd'hui.
 
 ## Notes du testeur
+
+### Verdict du 2026-12-24 : RENVOYÉ
+- Tests : `npm test` (racine) → code 0 ; lint 0 erreur (21 avertissements), 96 tests unitaires réussis, build OK, 6 tests e2e réussis (34,7 s). Pas de contenu modifié. Vérifications à l'écran : Playwright jetable (Chrome) sur l'app compilée, 390 × 844 et 360 × 640, clair et sombre.
+- Critères :
+  - Éclair ratée, feuille (titre et texte), « Fermer » revient à la même question ✅ (Découvrir, question d'étape, Approfondir)
+  - Deux cartes ou plus : « Revoir les cartes » les montre ✅ (4 et 5 cartes)
+  - Réponse juste : pas de bouton ✅
+  - Épreuve et mini-épreuve d'annexe : aucun bouton pendant, y compris après rechargement ; au résultat (réussi et raté), un bouton par erreur, bonne carte ✅
+  - « À revoir » et bienvenue : bouton présent, feuille au-dessus ✅
+  - Clavier : Entrée sur le bouton ouvre, Entrée sur « Fermer » et Échap ferment ✅ ; mais « la question ne change pas » ❌ : feuille ouverte, Tab atteint l'écran derrière et Entrée l'actionne (correction 1)
+  - Boutons ≥ 44 px (44 et 48), lisible aux deux tailles et thèmes, aucune carte écrasée (territoire, guerre, dates, schéma, personnage, chiffre) ✅
+  - `npm test` vert ✅
+- Spec, accessibilité (`aria-modal`, raccourcis suspendus, « Entrée sur le bouton ou sur Fermer ne déclenche jamais Question suivante ») : ❌ voir correction 1.
+- Diff : conforme (6 fichiers du champ `fichiers`, `CarteSource.jsx` nouveau, plus le ticket) ; aucun `.env`, aucun test retiré ou affaibli.
+- Relecture factuelle (contenu) : sans objet.
+- Corrections demandées :
+  1. `front/src/components/quiz/CarteSource.jsx` (effet de `Feuille`, `inert` sur `#root`) — les écrans de salle, de résultat et « À revoir » ne sont pas dans `#root` : `ChapterGate.jsx:59` les rend par portail sur `document.body`. `inert` ne les couvre donc pas (seule la bienvenue est protégée). Reproduit, feuille ouverte : dans « À revoir », Tab × 5 depuis « Fermer » donne le focus à « Question suivante », Entrée passe à la question 2 ; Tab × 2 donne « Quitter la séance », Entrée quitte la séance ; dans Découvrir (question d'étape), Tab × 5 puis Entrée saute la question et revient aux cartes. Attendu : tant que la feuille est ouverte, le focus ne peut pas sortir d'elle, sur tous les écrans (par exemple `inert` sur tous les enfants de `body` sauf le portail de la feuille, en rétablissant l'état d'avant à la fermeture et au démontage, ou un piège à focus dans la feuille).
+  2. `front/tests/e2e/parcours.spec.js` (`revoirLaCarteAuClavier`) — ajouter, sans nouveau parcours, la vérification que Tab répété (au moins 6 fois) feuille ouverte ne fait jamais sortir le focus du dialogue ; elle doit échouer sans le correctif 1.
+- Vérifié et conforme (à ne pas casser) : Entrée hors bouton et sur « Question suivante » avance d'une seule question (À revoir, épreuve, entraînement, défi, quiz express) ; double Entrée : une seule question ; retour du navigateur feuille ouverte (À revoir, bienvenue, changement d'étape) : `inert` retiré, app utilisable ; voile, Échap, Espace sur « Fermer » ferment et rendent le focus ; mouvement réduit : pas de translation.
+- Correction annexe d'`ARevoirPage.jsx` : confirmée. Sur `origin/main`, `?? []` dans le sélecteur donne un écran vide (erreur React #185) dès qu'un des deux champs manque : cartes marquées « à revoir » sans épreuve passée (reproduit par le parcours réel dans Découvrir) ou questions ratées sans chapitre. Le cas avec les deux champs présents fonctionne. `origin/main` (a2426be) contient ce code : le site en ligne est donc concerné (sous réserve que le dernier déploiement ait abouti, non vérifié). Disparu sur la branche.
+- Remarques non bloquantes :
+  - Écran d'échec : « Revoir les cartes » (bouton existant, retour à Découvrir) côtoie les « Revoir la carte » des erreurs ; libellé à faire juger par le testeur UX.
+  - Aucune question ne cite de carte « dirigeants » : ce type n'apparaît jamais dans la feuille (non testable).

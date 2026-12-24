@@ -13,6 +13,8 @@ import { useAmbiance } from '../lib/musique'
 import { PARCOURS_AVENTURE as P, useProgress } from '../store/progress'
 import RevisionCard from '../components/revision/RevisionCard'
 import QuestionView from '../components/quiz/QuestionView'
+import { sourcesDe } from '../components/quiz/CarteSource'
+import { chapterCards } from '../lib/revision'
 import { EFFET, Particules } from '../components/celebration/elements'
 
 /**
@@ -308,6 +310,7 @@ function Serie({ refCiv, questions, titre, onFin }) {
   const [i, setI] = useState(0)
   const [justes, setJustes] = useState(0)
   const fini = useRef(false)
+  const sources = useMemo(() => sourcesDe(chapterCards(refCiv)), [refCiv])
   // Question suivante : le bouton cliqué disparaît, le focus revient au titre plutôt que sur `body`.
   useEffect(() => {
     if (i > 0) titre.current?.focus({ preventScroll: true })
@@ -329,6 +332,7 @@ function Serie({ refCiv, questions, titre, onFin }) {
           index={i}
           total={questions.length}
           civ={refCiv.civ}
+          {...sources(q)}
           onAnswer={(_, ok) => ok && setJustes((n) => n + 1)}
           onNext={() => (i < questions.length - 1 ? setI(i + 1) : onFin(justes, questions.length))}
           isLast={i === questions.length - 1}

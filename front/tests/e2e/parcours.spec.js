@@ -89,6 +89,51 @@ test('premier lancement : bienvenue, fil rouge, 2 cartes, 2 questions, puis la c
   await expect(page.getByRole('link', { name: /^Jouer : / })).toBeVisible()
 })
 
+/**
+ * Ticket 101 : séance « À revoir » d'une seule question (id stable, ordre des options fixe d'un chargement à
+ * l'autre). On essaie les options jusqu'à une erreur, puis : « Revoir la carte » au clavier, sans que Entrée
+ * ni Échap ne fassent avancer la question.
+ */
+async function revoirLaCarteAuClavier(page) {
+  await page.evaluate(() => {
+    const p = JSON.parse(localStorage.getItem('histomap_progress'))
+    p.state.quizzes['hominides-est'] = { attempts: 1, best: 0, failed: ['hand-lucy-pays'], asked: [], history: [], current: null, lastAt: Date.now() }
+    localStorage.setItem('histomap_progress', JSON.stringify(p))
+  })
+  // l'app relit la progression au rechargement
+  await page.reload()
+  await page.goto('#/aventure/a-revoir/hominides-est')
+
+  const question = page.getByRole('group', { name: 'Question 1', exact: true })
+  const suivant = page.getByRole('button', { name: 'Voir mon résultat' })
+  const revoir = page.getByRole('button', { name: 'Revoir la carte' })
+  for (let i = 0; i < 4; i++) {
+    if (i > 0) await page.reload()
+    await expect(question).toBeVisible()
+    await expect(async () => {
+      await question.getByRole('listitem').getByRole('button').nth(i).tap()
+      await expect(suivant).toBeVisible({ timeout: 1_000 })
+    }).toPass({ timeout: 10_000 })
+    if (await revoir.isVisible()) break
+  }
+
+  const feuille = page.getByRole('dialog', { name: 'Revoir la carte' })
+  const fermer = feuille.getByRole('button', { name: 'Fermer' })
+  for (const touche of ['Enter', 'Escape']) {
+    await revoir.focus()
+    await page.keyboard.press('Enter')
+    await expect(feuille.getByRole('heading', { name: 'Lucy' })).toBeVisible()
+    await expect(fermer).toBeFocused()
+    await page.keyboard.press(touche)
+    await expect(feuille).toBeHidden()
+    await expect(revoir).toBeFocused()
+    await expect(suivant).toBeVisible()
+  }
+  await suivant.focus()
+  await page.keyboard.press('Enter')
+  await expect(page.getByText('Séance terminée')).toBeVisible()
+}
+
 test('une salle : « Jouer », « Commencer », puis « Compris » sur 3 cartes fait avancer la progression', async ({ page }) => {
   await passerBienvenue(page)
   await page.getByRole('link', { name: /^Jouer : / }).tap()
@@ -104,6 +149,8 @@ test('une salle : « Jouer », « Commencer », puis « Compris » sur 3 cartes 
     await page.getByRole('button', { name: 'Compris', exact: true }).tap()
     await expect(titre).toHaveText(new RegExp(` · carte ${carte} / ${total}$`))
   }
+
+  await revoirLaCarteAuClavier(page)
 })
 
 test('Atlas : la fiche de Carthage et ses 6 onglets', async ({ page }) => {

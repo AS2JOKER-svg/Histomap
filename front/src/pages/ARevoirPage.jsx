@@ -13,7 +13,11 @@ import Icon from '../components/ui/Icon'
 import CardDeck from '../components/revision/CardDeck'
 import ChapterGate from '../components/revision/ChapterGate'
 import QuestionView from '../components/quiz/QuestionView'
+import { sourcesDe } from '../components/quiz/CarteSource'
 import { useApresCelebrations } from '../components/celebration/Celebrations'
+
+// Liste vide partagée : un `[]` neuf à chaque lecture du store ferait boucler l'écran (salle sans épreuve ou sans cartes).
+const AUCUN = []
 
 /**
  * Séance « À revoir » d'une salle (V3, sprint 23) : les cartes marquées « à revoir » au dernier
@@ -25,8 +29,8 @@ import { useApresCelebrations } from '../components/celebration/Celebrations'
 export default function ARevoirPage() {
   const { civId } = useParams()
   const ref = findCivilization(civId)
-  const cartes = useProgress((s) => s.chapters[civId]?.toReview ?? [])
-  const questions = useProgress((s) => s.quizzes[civId]?.failed ?? [])
+  const cartes = useProgress((s) => s.chapters[civId]?.toReview ?? AUCUN)
+  const questions = useProgress((s) => s.quizzes[civId]?.failed ?? AUCUN)
   useDocumentTitle(ref ? `À revoir · ${ref.civ.label}` : 'À revoir')
   useAmbiance(ref ? civId : null)
   // Rien à revoir (ou plus rien) : la liste « À revoir » du Profil
@@ -50,6 +54,7 @@ function Seance({ refCiv, cartesIds, questionsIds }) {
     const pool = Object.fromEntries(questionPool(refCiv).map((q) => [q.id, q]))
     return ids.questions.map((id) => pool[id] && prepareQuestion(pool[id], 1)).filter(Boolean)
   }, [ids, refCiv])
+  const sources = useMemo(() => sourcesDe(chapterCards(refCiv)), [refCiv])
   const aDesCartes = cartes.length > 1
   const [phase, setPhase] = useState(aDesCartes ? 'cartes' : 'questions')
   const [pos, setPos] = useState(0)
@@ -109,6 +114,7 @@ function Seance({ refCiv, cartesIds, questionsIds }) {
               index={qi}
               total={questions.length}
               civ={civ}
+              {...sources(questions[qi])}
               onAnswer={(_, ok) => ok && setQuestionsOk((l) => [...l, questions[qi].id])}
               onNext={() => (qi < questions.length - 1 ? setQi(qi + 1) : finir(questionsOk))}
               isLast={qi === questions.length - 1}

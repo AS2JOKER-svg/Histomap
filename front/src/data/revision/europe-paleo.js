@@ -144,7 +144,7 @@ export default {
   ],
 
   quiz: [
-    { id: 'tautavel', carte: 'tautavel', type: 'mcq', prompt: "Dans quelle région de France a-t-on trouvé l'Homme de Tautavel ?", options: ['Pyrénées-Orientales', 'Charente-Maritime', 'Bouches-du-Rhône', 'Alpes-de-Haute-Provence'], answer: 0 },
+    { id: 'tautavel', carte: 'tautavel', type: 'mcq', prompt: "Dans quel département de France a-t-on trouvé l'Homme de Tautavel ?", options: ['Pyrénées-Orientales', 'Charente-Maritime', 'Bouches-du-Rhône', 'Alpes-de-Haute-Provence'], answer: 0 },
     { id: 'tautavel-age', carte: 'tautavel', type: 'mcq', prompt: "Quel âge a environ le crâne de Tautavel ?", options: ['450 000 ans', '45 000 ans', '4 500 ans', '4,5 millions d’années'], answer: 0 },
     { id: 'feu', carte: 'feu', type: 'tf', prompt: 'Le feu est maîtrisé en Europe depuis environ 400 000 ans.', answer: true },
     { id: 'neandertal-mort', carte: 'neandertal', type: 'mcq', prompt: 'Quand Néandertal disparaît-il ?', options: ['Il y a environ 40 000 ans', 'Il y a environ 12 000 ans', 'Il y a environ 300 000 ans', 'Il y a environ 4 000 ans'], answer: 0 },
@@ -152,10 +152,10 @@ export default {
     { id: 'sapiens-origine', carte: 'sapiens', type: 'mcq', prompt: "D'où viennent les Homo sapiens qui arrivent en Europe ?", options: ["D'Afrique", "D'Amérique", "D'Australie", 'Ils sont nés en Europe'], answer: 0 },
     { id: 'cro-magnon', carte: 'sapiens', type: 'mcq', prompt: 'Dans quelle région se trouve l’abri de Cro-Magnon ?', options: ['Dordogne', 'Ardèche', 'Provence', 'Alsace'], answer: 0 },
     { id: 'adn', carte: 'cohabitation', type: 'mcq', prompt: "Quelle part d'ADN néandertalien portent les humains non africains ?", options: ['Environ 2 %', 'Environ 15 %', 'Environ 25 %', 'Environ 50 %'], answer: 0 },
-    { id: 'chauvet', carte: 'chauvet', type: 'mcq', prompt: 'Quelle grotte abrite des peintures d’environ 36 000 ans ?', options: ['Chauvet', 'Lascaux', 'Altamira', 'Cosquer'], answer: 0 },
+    { id: 'chauvet', carte: 'chauvet', type: 'mcq', prompt: 'Quelle grotte abrite des peintures d’environ 36 000 ans ?', options: ['Chauvet', 'Lascaux', 'Niaux', 'Rouffignac'], answer: 0 },
     { id: 'lascaux-date', carte: 'lascaux', type: 'mcq', prompt: 'En quelle année la grotte de Lascaux est-elle découverte ?', options: ['1940', '1868', '1994', '1971'], answer: 0 },
     { id: 'art-ordre', carte: ['tautavel', 'art', 'fin'], type: 'order', prompt: "Remets dans l'ordre chronologique.", items: ['Homme de Tautavel', 'Grotte Chauvet', 'Grotte de Lascaux', 'Fin de la glaciation'] },
-    { id: 'mer', carte: 'glaciation', type: 'tf', prompt: "Pendant la dernière glaciation, le niveau de la mer était plus élevé qu'aujourd'hui.", answer: false, explanation: "Le niveau de la mer était au contraire plus bas d'environ 120 m : on pouvait marcher de la France à l'Angleterre." },
+    { id: 'mer', carte: 'glaciation', type: 'tf', prompt: "Pendant la dernière glaciation, le niveau de la mer était plus élevé qu'aujourd'hui.", answer: false, explanation: "Au plus froid, la mer était au contraire environ 120 m plus bas qu'aujourd'hui : on pouvait marcher de la France à l'Angleterre." },
     { id: 'animaux', carte: 'glaciation', type: 'mcq', prompt: 'Quel animal ne vit PAS dans les steppes glaciaires d’Europe ?', options: ['Le dromadaire', 'Le mammouth', 'Le renne', 'Le rhinocéros laineux'], answer: 0 },
     { id: 'propulseur', carte: 'propulseur', type: 'mcq', prompt: 'À quoi sert le propulseur ?', options: ['Lancer une sagaie plus loin', 'Allumer un feu rapidement', 'Coudre des peaux de bêtes', 'Peindre le fond des grottes'], answer: 0 },
     { id: 'aiguille', carte: 'outils', type: 'tf', prompt: "L'aiguille à chas apparaît bien avant Néandertal.", answer: false, explanation: "Elle apparaît il y a environ 20 000 ans, chez Homo sapiens." },

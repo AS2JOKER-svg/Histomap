@@ -145,7 +145,7 @@ export default {
     { id: 'zhoukoudian', carte: 'pekin', type: 'mcq', prompt: "Dans quel site a-t-on découvert l'Homme de Pékin ?", options: ['La grotte de Zhoukoudian', 'Le village ancien de Banpo', 'La grande cité de Liangzhu', 'La grotte ornée de Lascaux'], answer: 0 },
     { id: 'poterie', carte: 'poterie', type: 'mcq', prompt: 'Quel âge ont environ les plus anciennes poteries trouvées en Chine ?', options: ['20 000 ans', '2 000 ans', '200 000 ans', '5 000 ans'], answer: 0 },
     { id: 'poterie-avant', carte: 'poterie', type: 'tf', prompt: "En Chine, la poterie apparaît bien avant l'agriculture.", answer: true },
-    { id: 'nord', carte: 'deux-chines', type: 'mcq', prompt: 'Quelle céréale cultive-t-on surtout dans la vallée du fleuve Jaune ?', options: ['Le millet', 'Le riz', 'Le maïs', 'Le sarrasin'], answer: 0 },
+    { id: 'nord', carte: 'deux-chines', type: 'mcq', prompt: 'Au Néolithique, quelle céréale cultive-t-on surtout dans la vallée du fleuve Jaune ?', options: ['Le millet', 'Le riz', 'Le maïs', 'Le sarrasin'], answer: 0 },
     { id: 'sud', carte: 'deux-chines', type: 'mcq', prompt: 'Quelle céréale est cultivée dans la vallée du Yangtsé ?', options: ['Le riz', 'Le millet', 'Le maïs', "L'orge"], answer: 0 },
     { id: 'importee', carte: 'deux-chines', type: 'tf', prompt: "L'agriculture chinoise a été apportée par des paysans venus du Proche-Orient.", answer: false, explanation: "Elle est née sur place, de façon indépendante, autour du millet et du riz." },
     { id: 'yangshao', carte: 'chronologie', type: 'mcq', prompt: 'Par quoi la culture de Yangshao est-elle connue ?', options: ['Ses poteries peintes', 'Ses pyramides en pierre', 'Son écriture alphabétique', 'Ses outils en fer'], answer: 0 },

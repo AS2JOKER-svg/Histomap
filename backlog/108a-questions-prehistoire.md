@@ -1,7 +1,7 @@
 ---
 id: 108a
 titre: Passe de qualité sur les questions rédigées — Préhistoire (10 salles)
-statut: ready
+statut: review
 executant: redacteur
 complexite: haute
 ux: non
@@ -54,7 +54,7 @@ Dernier moteur : agy-carbon | Heure : 00:18 | En cours : terminé (étapes 0 à 
 - **Chiffres avant → après** :
   - Cartes : inchangées sur les 10 salles.
   - Questions rédigées : **176 → 176** (133 QCM, 33 vrai / faux, 10 questions d'ordre) ; **0 `id` renommé, supprimé ou ajouté** ; liaisons `carte` inchangées.
-  - QCM et leurres : rééquilibrage des longueurs et du registre sur les 10 salles (bonnes réponses raccourcies à sens égal et/ou leurres étoffés dans la même époque et le même type ; ratio `longueur(bonne réponse) / moyenne(leurres) ≤ 1,15` sur les 133 QCM, aucune exception restante à justifier). Retrait des 2 leurres suspects (`uniquement` dans `sahara-pasteurs/pluies`, `À chaque pleine lune` / `À midi tous les jours` remplacés par les équinoxes dans `megalithes-europe/newgrange-soleil`) et des leurres anachroniques ou ambigus (`Des filets en nylon` dans `sahara-pasteurs/harpon`, `28 kilos` dans `megalithes-europe/er-grah`, `Au Moyen Âge` dans `europe-paleo/neandertal-mort` et `gobekli-tepe/fin`, `L'araignée` retirée de `chine-neo/soie`, car elle produit aussi de la soie ; leurres définitifs : voir les retouches ci-dessous).
+  - QCM et leurres : rééquilibrage des longueurs et du registre sur les 10 salles (bonnes réponses raccourcies à sens égal et/ou leurres étoffés dans la même époque et le même type ; ratio `longueur(bonne réponse) / moyenne(leurres) ≤ 1,15` sur 128 des 133 QCM ; 5 QCM non modifiés le dépassent un peu, maximum 1,25, sans être signalés par le rapport : `hominides-est/olduvai`, `sahara-pasteurs/savane`, `europe-neo/danube`, `europe-neo/carnac`, `gobekli-tepe/pays`). Retrait des 2 leurres suspects (`uniquement` dans `sahara-pasteurs/pluies`, `À chaque pleine lune` / `À midi tous les jours` remplacés par les équinoxes dans `megalithes-europe/newgrange-soleil`) et des leurres anachroniques ou ambigus (`Des filets en nylon` dans `sahara-pasteurs/harpon`, `28 kilos` dans `megalithes-europe/er-grah`, `Au Moyen Âge` dans `europe-paleo/neandertal-mort` et `gobekli-tepe/fin`, `L'araignée` retirée de `chine-neo/soie`, car elle produit aussi de la soie ; leurres définitifs : voir les retouches ci-dessous).
   - Vrai / faux : **20 / 33 « vrai » (60,6 %) → 16 / 33 « vrai » (48,5 %)** et 17 « faux » (51,5 %), via la réécriture de 4 questions en affirmations fausses plausibles dotées d'une `explanation` fidèle à leur carte : `hominides-est/buisson`, `europe-paleo/mer`, `europe-neo/inegalites`, `megalithes-europe/pyramides`. Répartition par salle : `hominides-est` 1V/2F, `sahara-pasteurs` 2V/1F, `europe-paleo` 2V/2F, `europe-neo` 2V/2F, `megalithes-europe` 1V/2F, `chine-neo` 2V/1F, `mesopotamie-prehist` 2V/1F, `gobekli-tepe` 2V/2F, `caral-supe` 1V/3F, `aborigenes-australie` 1V/1F.
 - **Commandes lancées et résultat exact** :
   - `npm run data` → code 0 : `Contenu valide : 5 époques, 214 civilisations, 811 fiches liées (348 personnes, 269 événements, 194 découvertes), 5 dossier(s) de guerre` ; `Chapitres rédigés valides : 214 chapitres, 2978 cartes, 3672 questions (3672 reliées à une carte, 0 hors cartes) + 2106 générées depuis les cartes` ; `Aventure : 98 tests réussis` (0 erreur, 0 alerte).
@@ -64,6 +64,7 @@ Dernier moteur : agy-carbon | Heure : 00:18 | En cours : terminé (étapes 0 à 
 - **Retouches après relecture du chef de projet** (agent `redacteur`, Claude Code) :
   - `caral-supe/calebasses` : leurre « Des grands vases coulés en bronze » corrigé en « De grands vases coulés en bronze ».
   - `chine-neo/soie` : « La larve du scarabée » et « L’abeille domestique » remplacées par « Le mouton des steppes » et « Le yack des plateaux » (les larves d'abeilles et de certains coléoptères filent de la soie ; ces deux animaux d'élevage donnent de la laine ou du poil, jamais de soie).
+- **Corrections après revue du 25/12/2026** (agent `redacteur`, Claude Code) : `aborigenes-australie/woomera` (énoncé et leurres) et `feu` (leurre), `europe-paleo/mer` (explication), `chauvet` (« Altamira » et « Cosquer » remplacées par « Niaux » et « Rouffignac », attribuées au Magdalénien) et `tautavel` (« département »), `gobekli-tepe/debat` (bonne réponse plus prudente), `europe-neo/anatolie` (« basse vallée du Nil »), `chine-neo/nord` (« Au Néolithique »). `id`, `carte`, `type`, `answer` et cartes identiques à `main` (comparés par script, hors `answer` des 4 vrai / faux réécrits).
 - **Reste à vérifier par Claude Code et le testeur** (commandes non autorisées dans le relais, cases laissées non cochées) :
   - Critère 2 : lancer `npm --prefix front run biais` (attendu : 0 question signalée sur les 10 salles, 0 leurre suspect, 0 réponse dans l'énoncé) ; rapports optionnels `npm --prefix front run questions-cartes` et `npm --prefix front run eclairs`.
   - Critère 4 (vérifié manuellement : 176/176 `id` identiques dans le même ordre) : lancer le script de comparaison avec `main` :

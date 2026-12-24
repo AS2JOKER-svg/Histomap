@@ -28,7 +28,7 @@ Qualité d'abord : un travail solide, vérifié et soigné, jamais bâclé.
 Pendant le travail, `npm run test:cible` (racine) lance les vérifications utiles d'après tes fichiers modifiés ; à la fin, toujours `npm test` complet.
 
 ## À la fin
-1. Lance `npm test` depuis la racine (lint, 96 tests unitaires, build, 6 tests e2e), sortie réduite. Tout doit être vert. Vérifie chaque critère d'acceptation.
+1. Lance `npm test` depuis la racine (lint, 98 tests unitaires, build, 6 tests e2e), sortie réduite. Tout doit être vert. Vérifie chaque critère d'acceptation.
 2. Relis ton diff (`git diff main --stat`, puis le diff utile).
 3. Remplis « Notes du développeur » : fichiers touchés, commandes et résultat exact, choix UX/design et leur raison, points d'attention. Coche les critères. Passe `statut:` à `review`.
 4. `git branch --show-current` (doit afficher `ticket/<id>`), `git add` des fichiers du ticket uniquement, `git commit -m "ticket <id> : <titre du ticket>"` avec la ligne d'attribution du système.

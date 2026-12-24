@@ -33,3 +33,11 @@
 - `npm test` relancé par le chef de projet après chaque étape : vert (96 → **97** tests unitaires, 6 e2e).
 - Fusion identique à la branche testée : `npm test` non relancé. Fusion : 29dd82e.
 - Créés : **113** (carte de 1492, ajouté au sprint par l'utilisateur), idées **114** (finitions de la carte vue depuis une salle) et **115** (Républiques maritimes en 1279).
+
+### 113 — Carte du monde de 1492 réparée (relais : palier 3, Claude Code Sonnet)
+- Ajouté au sprint par l'utilisateur. Un seul contour à l'envers (« Kalinago ») couvrait le monde entier : 32 salles entièrement masquées en 1492, 3 en partie, mini-cartes comprises. Défaut présent sur le site en ligne.
+- Fait : une seule valeur changée dans `world_1492.json` ; `redresserContours` (`scripts/lib/contours.mjs`) appliqué par `build-map.mjs` pour survivre à une régénération ; `NOTICE.md` signale la modification (GPL-3.0) ; le service worker retire une seule fois l'ancienne carte de 1492 du cache des joueurs ; animation de zoom interrompue quand on quitte la carte. `build-map.mjs` non exécuté (réseau).
+- Testeur : **validé sans réserve** au 1er passage. Testeur UX : **OK**, rien de causé par le ticket.
+- `npm test` relancé par le chef de projet : vert (97 → **98** tests unitaires, dont un sur les 54 cartes du monde ; 6 e2e).
+- Fusion identique à la branche testée : `npm test` non relancé. Fusion : c87bec2.
+- Idées créées : **116** (Aztèques et Incas en 1492), **117** (mini-carte et onglets de la fiche).

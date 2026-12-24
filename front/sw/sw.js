@@ -10,6 +10,10 @@ const VERSION = '__VERSION__'
 const SHELL = `histomap-shell-${VERSION}`
 const RUNTIME = 'histomap-runtime-v1'
 const PRECACHE = __PRECACHE__
+// Fonds de carte corrigés depuis leur première publication : à retirer une fois du cache des cartes, qui n'est jamais
+// vidé. Nouvelle correction : compléter la liste et augmenter le numéro du témoin (un cache vide, gardé ensuite).
+const CARTES_CORRIGEES = ['map/world_1492.json']
+const TEMOIN_CORRECTIONS = 'histomap-cartes-corrigees-1'
 
 /* __RAPPELS__ */
 
@@ -21,9 +25,18 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(keys.filter((k) => k.startsWith('histomap-shell-') && k !== SHELL).map((k) => caches.delete(k))))
+      .then(retirerCartesCorrigees)
       .then(() => self.clients.claim())
   )
 })
+
+// Une seule fois par appareil : les mises à jour suivantes gardent la carte corrigée disponible hors ligne.
+async function retirerCartesCorrigees() {
+  if (await caches.has(TEMOIN_CORRECTIONS)) return
+  const cartes = await caches.open(RUNTIME)
+  await Promise.all(CARTES_CORRIGEES.map((c) => cartes.delete(new URL(c, self.registration.scope).href, { ignoreVary: true })))
+  await caches.open(TEMOIN_CORRECTIONS)
+}
 
 self.addEventListener('message', (event) => {
   if (event.data?.type === 'SKIP_WAITING') self.skipWaiting()

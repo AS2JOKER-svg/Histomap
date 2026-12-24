@@ -13,6 +13,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync, copyFileSync, statS
 import { execFileSync } from 'child_process'
 import { fileURLToPath } from 'url'
 import { dirname, join } from 'path'
+import { redresserContours } from './lib/contours.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const CACHE = join(ROOT, '.cache', 'historical-basemaps')
@@ -53,6 +54,12 @@ for (const { year, filename } of years) {
     { stdio: 'pipe', cwd: ROOT }
   )
   const topo = JSON.parse(readFileSync(dest, 'utf-8'))
+  // Un contour à l'envers couvrirait le reste du globe : on le redresse (réécriture seulement dans ce cas)
+  const redresses = redresserContours(topo)
+  if (redresses.length) {
+    writeFileSync(dest, JSON.stringify(topo))
+    console.log(`  contour redressé : ${redresses.join(', ')}`)
+  }
   const geoms = topo.objects.world.geometries
   const uniq = (key) => [...new Set(geoms.map((g) => g.properties?.[key]).filter(Boolean))].sort()
   const names = uniq('NAME')
@@ -72,6 +79,8 @@ writeFileSync(
 - **Frontières historiques** : [historical-basemaps](https://github.com/aourednik/historical-basemaps)
   par André Ourednik et contributeurs — licence GPL-3.0 (voir LICENSE).
   Fichiers simplifiés (${SIMPLIFY}) et convertis en TopoJSON par \`scripts/build-map.mjs\`.
+  Modification des données : un contour parcouru à l'envers (le territoire aurait couvert le reste du globe) est
+  redressé, en changeant seulement le sens de lecture de ses arcs (tracé inchangé) ; carte concernée : 1492.
 - **Terres émergées** : Natural Earth 1:110m via [world-atlas](https://github.com/topojson/world-atlas) — domaine public.
 
 Les frontières anciennes sont approximatives : à vérifier avant tout usage académique.

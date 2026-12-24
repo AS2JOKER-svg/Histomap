@@ -1,7 +1,9 @@
 // Tests des règles de l'Aventure (src/lib/aventure.js, xp.js, progression.js, epreuve.js) et du validateur du parcours.
 // Lancé par `npm run validate` (donc par `npm run data` et `npm run build`).
 import assert from 'node:assert/strict'
-import { readFileSync } from 'fs'
+import { readdirSync, readFileSync } from 'fs'
+import { geoArea } from 'd3-geo'
+import { feature } from 'topojson-client'
 import { assemble, loadContent } from './lib/content.mjs'
 import { loadParcours, validateParcours } from './lib/parcours.mjs'
 import { contexteQuestions } from './lib/questions-cartes.mjs'
@@ -1755,6 +1757,17 @@ test('carte du monde : anneeCarte rend, pour les 214 salles, une année de prés
     if (!colore) sansCouleur.push(`${id} (${annee})`)
   }
   assert.deepEqual(sansCouleur, [])
+})
+
+test('fonds de carte : sur les 54 cartes du monde, aucun territoire ne dépasse un hémisphère (un contour à l’envers masquerait le monde)', () => {
+  const dossier = new URL('../public/map/', import.meta.url)
+  const cartes = readdirSync(dossier).filter((f) => /^world_.*\.json$/.test(f))
+  assert.equal(cartes.length, 54)
+  const aLEnvers = cartes.flatMap((f) => {
+    const topo = JSON.parse(readFileSync(new URL(f, dossier)))
+    return feature(topo, topo.objects.world).features.filter((t) => geoArea(t) > 2 * Math.PI).map((t) => `${f} : ${t.properties.NAME}`)
+  })
+  assert.deepEqual(aLEnvers, [])
 })
 
 console.log(`✅ Aventure : ${n} tests réussis (chemin, ouverture, à rattraper, étoiles, XP, rangs, progression, migrations, épreuve sur les cartes vues, défis, questions éclair, questions des cartes, carte du parcours, écrans d’une salle, profil et collections, rappels et service worker, lien de reprise, validateur, tests ciblés).`)

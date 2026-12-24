@@ -1,5 +1,5 @@
 import { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { geoArea, geoBounds, geoCentroid, geoGraticule10, geoNaturalEarth1, geoPath } from 'd3-geo'
+import { geoBounds, geoCentroid, geoGraticule10, geoNaturalEarth1, geoPath } from 'd3-geo'
 import { select } from 'd3-selection'
 import { zoom as d3zoom, zoomIdentity, zoomTransform } from 'd3-zoom'
 import 'd3-transition' // active selection.transition() pour les zooms animés
@@ -71,16 +71,17 @@ const WorldMap = forwardRef(function WorldMap(
     svg.call(z).on('dblclick.zoom', null)
     svg.call(z.transform, home)
     zoomRef.current = z
-    return () => svg.on('.zoom', null)
+    return () => {
+      // page quittée pendant un zoom animé : il continuerait d'écrire sur des éléments disparus
+      svg.interrupt()
+      svg.on('.zoom', null)
+    }
   }, [w, h, vw, home])
 
   // ── Territoires de l'année ──────────────────────────────────────────────
   const shapes = useMemo(() => {
     if (!path || !features) return []
-    // Vue d'une salle : un contour à l'envers dans le fond de carte (1492, Kalinago) couvrirait le monde entier,
-    // territoire de la salle compris
-    const lus = vuDe ? features.features.filter((f) => geoArea(f) <= 2 * Math.PI) : features.features
-    const liste = lus.map((f, i) => ({
+    const liste = features.features.map((f, i) => ({
       key: `${i}-${f.properties.NAME}`,
       d: path(f),
       name: f.properties.NAME,

@@ -17,9 +17,14 @@ export const NAV = [
   { to: '/profil',  label: 'Profil',   icon: 'user',    match: ['/profil', '/defis', '/defi', '/entrainement', '/reprendre'] },
 ]
 
-/** L'onglet est-il actif pour cette adresse ? */
-export const isNavActive = (item, pathname) =>
-  pathname === item.exact || item.match.some((m) => pathname === m || pathname.startsWith(m + '/'))
+/**
+ * L'onglet est-il actif pour cette adresse ?
+ * `state` : l'état de la navigation. « Continuer sur un autre appareil » ouvert depuis la bienvenue
+ * (`depuis: 'bienvenue'`) n'allume aucun onglet : le joueur n'a encore rien commencé (ticket 606).
+ */
+export const isNavActive = (item, pathname, state) =>
+  !(pathname === '/reprendre' && state?.depuis === 'bienvenue') &&
+  (pathname === item.exact || item.match.some((m) => pathname === m || pathname.startsWith(m + '/')))
 
 /**
  * Coque de l'application :
@@ -29,7 +34,7 @@ export const isNavActive = (item, pathname) =>
  *   - transition douce entre les pages + retour en haut de page
  */
 export default function AppShell() {
-  const { pathname } = useLocation()
+  const { pathname, state } = useLocation()
   const outlet = useOutlet()
 
   useEffect(() => {
@@ -60,7 +65,7 @@ export default function AppShell() {
 
           <nav aria-label="Navigation principale" className="hidden md:flex items-center gap-1 mx-auto bg-surface2/70 p-1 rounded-2xl">
             {NAV.map((item) => {
-              const isActive = isNavActive(item, pathname)
+              const isActive = isNavActive(item, pathname, state)
               return (
               <Link key={item.to} to={item.to} aria-current={isActive ? 'page' : undefined} className="relative">
                   <span
@@ -118,7 +123,7 @@ export default function AppShell() {
 }
 
 function MobileTabBar() {
-  const { pathname } = useLocation()
+  const { pathname, state } = useLocation()
   return (
     <nav
       aria-label="Navigation principale"
@@ -126,7 +131,7 @@ function MobileTabBar() {
     >
       <ul className="grid grid-cols-4 h-[4.25rem] px-1">
         {NAV.map((item) => {
-          const isActive = isNavActive(item, pathname)
+          const isActive = isNavActive(item, pathname, state)
           return (
           <li key={item.to}>
             <Link

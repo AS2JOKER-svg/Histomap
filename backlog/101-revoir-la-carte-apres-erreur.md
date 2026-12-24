@@ -1,7 +1,7 @@
 ---
 id: 101
 titre: Revoir la carte après une erreur (éclairs, À revoir, bienvenue, résultat d'épreuve)
-statut: ready
+statut: en-cours
 executant: dev-front
 complexite: standard
 ux: oui

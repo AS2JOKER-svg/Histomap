@@ -1,7 +1,7 @@
 ---
 id: 111
 titre: Fin de Découvrir — « Voir sur la carte » et « Voir sur la frise »
-statut: ready
+statut: en-cours
 executant: dev-front
 complexite: standard
 ux: oui

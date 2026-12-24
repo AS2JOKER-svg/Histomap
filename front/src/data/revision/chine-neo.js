@@ -155,7 +155,7 @@ export default {
     { id: 'remparts', carte: 'longshan', type: 'tf', prompt: "À l'époque de Longshan, de nombreux villages s'entourent de murailles en terre damée.", answer: true },
     { id: 'divination', carte: 'divination', type: 'mcq', prompt: 'Que chauffe-t-on pour lire l’avenir à l’époque de Longshan ?', options: ['Des omoplates d’animaux', 'Des feuilles de thé', 'Des tablettes d’argile', 'Des plumes d’oiseaux'], answer: 0 },
     { id: 'jiahu', carte: 'jiahu', type: 'mcq', prompt: 'Quel instrument de musique a-t-on retrouvé à Jiahu ?', options: ['Des flûtes en os', 'Des tambours en bronze', 'Des harpes', 'Des cloches en fer'], answer: 0 },
-    { id: 'soie', carte: 'soie', type: 'mcq', prompt: 'Quel animal produit la soie ?', options: ['La chenille du bombyx', 'La larve du scarabée', 'L’abeille domestique', 'La chèvre des montagnes'], answer: 0 },
+    { id: 'soie', carte: 'soie', type: 'mcq', prompt: 'Quel animal produit la soie ?', options: ['La chenille du bombyx', 'Le mouton des steppes', 'Le yack des plateaux', 'La chèvre des montagnes'], answer: 0 },
     { id: 'yu', carte: 'legendes', type: 'mcq', prompt: 'Selon la tradition, qui fonde la dynastie Xia ?', options: ['Yu le Grand', 'Qin Shi Huang', 'Confucius', 'Han Wudi'], answer: 0 },
     { id: 'ordre', carte: ['pekin', 'poterie', 'chronologie'], type: 'order', prompt: "Remets dans l'ordre chronologique.", items: ['Homme de Pékin', 'Poteries de Xianrendong', 'Culture de Yangshao', 'Culture de Longshan'] },
   ],

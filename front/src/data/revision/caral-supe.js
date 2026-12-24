@@ -139,7 +139,7 @@ export default {
     { id: 'guerre', carte: 'paix', type: 'tf', prompt: "On a retrouvé à Caral de puissants remparts et de nombreuses armes.", answer: false, explanation: 'On n’y a trouvé ni remparts ni véritables armes, ce qui fait penser à une société plutôt pacifique.' },
     { id: 'fin', carte: 'fin', type: 'mcq', prompt: 'Vers quelle date Caral est-elle abandonnée ?', options: ['Vers 1800 av. J.-C.', 'Vers 3500 av. J.-C.', 'Vers 500 av. J.-C.', 'Vers 1500 apr. J.-C.'], answer: 0 },
     { id: 'ordre', carte: ['origines', 'fin', 'shady'], type: 'order', prompt: "Remets dans l'ordre.", items: ['Essor de Caral', 'Abandon de Caral', 'Début des fouilles de Ruth Shady', "Inscription à l'UNESCO"] },
-    { id: 'calebasses', carte: 'sans-poterie', type: 'mcq', prompt: 'Qu’utilisent les habitants de Caral comme récipients ?', options: ['Des calebasses, des courges séchées', 'Des grands vases coulés en bronze', 'Des jarres en terre cuite vernissée', 'Des chaudrons martelés en cuivre'], answer: 0 },
+    { id: 'calebasses', carte: 'sans-poterie', type: 'mcq', prompt: 'Qu’utilisent les habitants de Caral comme récipients ?', options: ['Des calebasses, des courges séchées', 'De grands vases coulés en bronze', 'Des jarres en terre cuite vernissée', 'Des chaudrons martelés en cuivre'], answer: 0 },
     { id: 'superficie', carte: 'pyramides', type: 'mcq', prompt: 'Quelle est la superficie de la ville sacrée de Caral ?', options: ['66 hectares', '6 hectares', '660 hectares', '6 600 hectares'], answer: 0 },
   ],
 

@@ -701,7 +701,7 @@ function Resultat({ refCiv, result, onRetry }) {
         <div className="flex-1 min-h-6" />
         <div className="grid gap-2.5">
           <button onClick={() => faire(onRetry)} className="btn-accent h-12 w-full text-[15px] font-bold">{gardees ? 'Rejouer' : 'Retenter'}</button>
-          <button onClick={() => faire(() => navigate(`/aventure/salle/${civ.id}/decouvrir`))} className="btn-secondary h-12 w-full">Revoir les cartes</button>
+          <button onClick={() => faire(() => navigate(`/aventure/salle/${civ.id}/decouvrir`))} className="btn-secondary h-12 w-full">Relire toute la salle</button>
           <button onClick={() => faire(() => navigate('/'))} className="btn-ghost h-11 w-full">Retour à la carte</button>
         </div>
         {ecran}

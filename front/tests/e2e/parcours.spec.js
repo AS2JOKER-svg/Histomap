@@ -91,7 +91,8 @@ test('premier lancement : bienvenue, fil rouge, 2 cartes, 2 questions, puis la c
 
 /**
  * Ticket 101 : séance « À revoir » d'une seule question (id stable, ordre des options fixe d'un chargement à
- * l'autre). On essaie les options jusqu'à une erreur, puis : « Revoir la carte » au clavier, sans que Entrée
+ * l'autre). On essaie les options jusqu'à une erreur, sur un petit écran : la bonne réponse (la 3e) doit rester
+ * entièrement visible au-dessus de la correction. Puis : « Revoir la carte » au clavier, sans que Entrée
  * ni Échap ne fassent avancer la question.
  */
 async function revoirLaCarteAuClavier(page) {
@@ -100,6 +101,8 @@ async function revoirLaCarteAuClavier(page) {
     p.state.quizzes['hominides-est'] = { attempts: 1, best: 0, failed: ['hand-lucy-pays'], asked: [], history: [], current: null, lastAt: Date.now() }
     localStorage.setItem('histomap_progress', JSON.stringify(p))
   })
+  // petit écran : sans défilement, la correction recouvrirait la bonne réponse
+  await page.setViewportSize({ width: 360, height: 520 })
   // l'app relit la progression au rechargement
   await page.reload()
   await page.goto('#/aventure/a-revoir/hominides-est')
@@ -116,6 +119,8 @@ async function revoirLaCarteAuClavier(page) {
     }).toPass({ timeout: 10_000 })
     if (await revoir.isVisible()) break
   }
+  await expect(question.getByRole('button', { name: 'En Éthiopie' })).toBeInViewport({ ratio: 0.99 })
+  await page.setViewportSize({ width: 390, height: 844 })
 
   const feuille = page.getByRole('dialog', { name: 'Revoir la carte' })
   const fermer = feuille.getByRole('button', { name: 'Fermer' })

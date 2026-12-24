@@ -1,7 +1,7 @@
 ---
 id: 101
 titre: Revoir la carte après une erreur (éclairs, À revoir, bienvenue, résultat d'épreuve)
-statut: done
+statut: review
 executant: dev-front
 complexite: standard
 ux: oui
@@ -26,6 +26,13 @@ Décision de l'utilisateur (cadrage du sprint 005, 24/12/2026, option A) : **pen
 - Résultat d'épreuve et de mini-épreuve : dans « Revoir mes erreurs » (`Erreurs`, `SallePage.jsx`), un bouton « Revoir la carte » par question ratée. Pendant l'épreuve, l'écran reste celui d'aujourd'hui.
 - Accessibilité : boutons d'au moins 44 px, `role="dialog"`, `aria-modal`, nom accessible ; focus dans la feuille à l'ouverture, rendu au bouton à la fermeture ; Échap ferme ; « réduire les animations » respecté.
 - Hors périmètre : rédiger des explications ; défis, quiz infini, quiz express ; barème et étoiles.
+
+### Correction 2, décision de l'utilisateur du 24/12/2026, option A (audit UX : M1, m1, m3)
+Remplace, sur ces points, la spec ci-dessus.
+- Après une réponse, juste ou fausse, la bonne option (QCM, carte, vrai / faux, y compris question déjà répondue) est entièrement visible dans la zone des réponses : la zone seule défile, au plus court, sans prendre le focus ; instantané avec « réduire les animations » ; rien ne bouge si elle n'est pas rognée. Question d'ordre : rien.
+- Réponse fausse avec cartes : la ligne « Se lit sur la carte » et le bouton fusionnent. Une carte : « Revoir la carte : <titre> » (deux lignes au plus, nom accessible entier). Plusieurs : « Revoir les N cartes ». Réponse juste ou sans cartes : la ligne reste.
+- Résultat : « Revoir la carte » ou « Revoir les N cartes » ; écran d'échec, le bouton « Revoir les cartes » devient « Relire toute la salle ».
+- Hors périmètre : poignée et fondu de la feuille, coupures des énoncés.
 
 ## Critères d'acceptation
 - [x] Question éclair ratée : « Revoir la carte » ouvre la feuille avec le titre et le texte de la carte liée ; « Fermer » revient à la même question, correction toujours visible.
@@ -79,6 +86,16 @@ Points d'attention :
 - `parcours.spec.js` : 8 Tab puis 8 Maj+Tab feuille ouverte, le focus reste dans la feuille ou sur `body` (barre du navigateur). Sans le correctif : échec (« Tab reste dans la feuille ») ; avec : réussi 4 fois de suite.
 - À l'écran (Playwright jetable, app compilée, 390 × 844 et 360 × 640) : bienvenue, Découvrir (question d'étape et éclair), Approfondir (éclair), résultat d'épreuve, « À revoir » : aucune sortie de focus, Entrée après tabulation sans effet derrière, Échap rend le focus au bouton, aucun `inert` restant. `inert` déjà présent conservé ; nœud ajouté isolé puis libéré ; retour du navigateur feuille ouverte : rien d'inerte.
 - `npm test` (racine) : code de sortie 0 : lint 0 erreur (21 avertissements), 96 tests unitaires, build, 6 tests e2e réussis.
+
+### Correction 2 (24/12/2026, audit UX)
+- `QuestionView.jsx` : un `ResizeObserver` sur la zone ramène la bonne option (`data-etat="right"`) une fois le bloc posé, par `scrollBy` sur la zone seule (`scrollIntoView` aurait aussi déplacé la page). Ligne et bouton fusionnés.
+- `CarteSource.jsx` : libellé avec le titre ou le nombre ; le titre de la feuille reprend « Revoir les N cartes » (répond aussi à m2).
+- `SallePage.jsx` : « Relire toute la salle ».
+- `parcours.spec.js` : écran de 360 × 520, la bonne réponse (C) doit être entièrement dans la fenêtre. Sans le défilement : échec (visible à 17 %) ; avec : 4 réussites de suite. La hauteur est volontairement basse : à 600 px, la fusion suffisait déjà pour cette question courte.
+- À l'écran (app compilée, clair et sombre, 360 × 640, 360 × 670, 390 × 844) : bonnes réponses en C et D, justes et fausses, longues explications (QCM et vrai / faux), ordre à 5 cartes, bienvenue, Découvrir, résultat, défi, entraînement, quiz express, titre de 54 caractères. La bonne option est dans la zone partout ; focus sur le bouton suivant. « Réduire les animations » : défilement `instant`. Reprise (dernière question de l'épreuve, rechargement) : visible.
+- Limite, non causée par le ticket : quiz express à 360 px de large, la page se déroule jusqu'à « Question suivante » (`autoFocus`) et la bonne réponse peut sortir de la fenêtre par le haut. La zone n'y défile pas et la correction y est celle de `main` : laissé tel quel (la spec interdit de déplacer la page).
+- Non vus : question de type carte, résultat avec une erreur à plusieurs cartes (même composant que « À revoir »), résultat d'annexe, vrai téléphone, lecteur d'écran.
+- `npm test` (racine) : code de sortie 0 (lint 0 erreur, 96 tests unitaires, build, 6 tests e2e réussis).
 
 ## Notes du testeur
 

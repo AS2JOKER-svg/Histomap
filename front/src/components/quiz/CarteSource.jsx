@@ -21,13 +21,14 @@ export function sourcesDe(toutes) {
 
 /**
  * « Revoir la carte » (ticket 101) : bouton + feuille du bas en lecture seule, sans écriture dans la progression.
+ * Le bouton dit le nombre de cartes s'il y en a plusieurs ; `titre` : s'il n'y en a qu'une, son titre, à la suite.
  * `nuit` : bouton posé sur fond encre. `decritPar` : id du texte de la question, quand plusieurs boutons se suivent.
  */
-export default function CarteSource({ cartes, civ, nuit, decritPar, className = '' }) {
+export default function CarteSource({ cartes, civ, titre, nuit, decritPar, className = '' }) {
   const [ouvert, setOuvert] = useState(false)
   const bouton = useRef(null)
   if (!cartes?.length) return null
-  const libelle = cartes.length > 1 ? 'Revoir les cartes' : 'Revoir la carte'
+  const libelle = cartes.length > 1 ? `Revoir les ${cartes.length} cartes` : 'Revoir la carte'
   return (
     <>
       <button
@@ -36,10 +37,12 @@ export default function CarteSource({ cartes, civ, nuit, decritPar, className = 
         onClick={() => setOuvert(true)}
         aria-haspopup="dialog"
         aria-describedby={decritPar}
-        className={`${nuit ? 'btn border hover:brightness-125' : 'btn-secondary'} font-semibold ${className}`}
+        className={`${nuit ? 'btn border hover:brightness-125' : 'btn-secondary'} font-semibold py-2 ${className}`}
         style={nuit ? { borderColor: '#a8791c', color: '#e0c27a' } : undefined}
       >
-        <Icon name="cards" size={17} /> {libelle}
+        <Icon name="cards" size={17} className="shrink-0" />
+        {/* deux lignes au plus ; le nom accessible garde le titre entier */}
+        <span className="min-w-0 line-clamp-2 leading-snug">{titre && cartes.length === 1 ? `${libelle}\u00a0: ${titre}` : libelle}</span>
       </button>
       {ouvert && <Feuille cartes={cartes} civ={civ} titre={libelle} opener={bouton} onClose={() => setOuvert(false)} />}
     </>

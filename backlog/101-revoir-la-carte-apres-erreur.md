@@ -1,7 +1,7 @@
 ---
 id: 101
 titre: Revoir la carte après une erreur (éclairs, À revoir, bienvenue, résultat d'épreuve)
-statut: ready
+statut: review
 executant: dev-front
 complexite: standard
 ux: oui
@@ -72,6 +72,13 @@ Points d'attention :
 - Écran d'échec du tronc : le bouton existant « Revoir les cartes » (retour à Découvrir) porte le même libellé que le nouveau bouton des questions à plusieurs cartes. À juger par le testeur UX.
 - À 360 × 640, la correction est plus haute d'environ 55 px : les réponses défilent davantage au-dessus.
 - Hors ticket : `repondre()` (e2e) cherche « Valider l’ordre » avec une apostrophe typographique alors que le bouton a une apostrophe droite ; sans effet aujourd'hui.
+
+### Correction (24/12/2026, renvoi du testeur)
+- Cause : `ChapterGate` pose les écrans de salle, de résultat et « À revoir » sur `body`, hors de `#root`. Mon contrôle ne regardait que `#root` : il ne pouvait pas voir la fuite, et la mention « aucun Tab vers l'application » ci-dessus était fausse pour ces écrans.
+- `CarteSource.jsx` : `isoler()` rend inertes tous les enfants de `body` sauf la feuille, y compris ceux ajoutés pendant l'ouverture (`MutationObserver`), puis retire seulement les `inert` qu'il a posés, à la fermeture et au démontage, avant de rendre le focus au bouton. Remplace l'`inert` sur `#root` décrit plus haut.
+- `parcours.spec.js` : 8 Tab puis 8 Maj+Tab feuille ouverte, le focus reste dans la feuille ou sur `body` (barre du navigateur). Sans le correctif : échec (« Tab reste dans la feuille ») ; avec : réussi 4 fois de suite.
+- À l'écran (Playwright jetable, app compilée, 390 × 844 et 360 × 640) : bienvenue, Découvrir (question d'étape et éclair), Approfondir (éclair), résultat d'épreuve, « À revoir » : aucune sortie de focus, Entrée après tabulation sans effet derrière, Échap rend le focus au bouton, aucun `inert` restant. `inert` déjà présent conservé ; nœud ajouté isolé puis libéré ; retour du navigateur feuille ouverte : rien d'inerte.
+- `npm test` (racine) : code de sortie 0 : lint 0 erreur (21 avertissements), 96 tests unitaires, build, 6 tests e2e réussis.
 
 ## Notes du testeur
 

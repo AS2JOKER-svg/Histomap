@@ -47,20 +47,42 @@ export default function CarteSource({ cartes, civ, nuit, decritPar, className = 
 }
 
 /**
+ * Rend inerte tout enfant de `body` sauf `garde`, y compris ceux ajoutés ensuite : le focus et les touchers
+ * ne peuvent plus atteindre la page. Les écrans plein écran sont eux-mêmes posés sur `body` (ChapterGate),
+ * pas dans `#root`. Rend la fonction qui rétablit l'état d'avant (un `inert` déjà là n'est pas touché).
+ */
+function isoler(garde) {
+  const poses = new Set()
+  const inerter = (n) => {
+    if (n === garde || !(n instanceof HTMLElement) || n.hasAttribute('inert')) return
+    n.setAttribute('inert', '')
+    poses.add(n)
+  }
+  Array.from(document.body.children).forEach(inerter)
+  const veille = new MutationObserver((lots) => lots.forEach((lot) => lot.addedNodes.forEach(inerter)))
+  veille.observe(document.body, { childList: true })
+  return () => {
+    veille.disconnect()
+    poses.forEach((n) => n.removeAttribute('inert'))
+  }
+}
+
+/**
  * La feuille, au-dessus des écrans plein écran (z-50, et z-[60] de la bienvenue). Posée sur `body` (les
- * ancêtres animés par framer-motion fausseraient `position: fixed`), l'application restant inerte derrière.
+ * ancêtres animés par framer-motion fausseraient `position: fixed`), tout le reste de la page étant inerte.
  */
 function Feuille({ cartes, civ, titre, opener, onClose }) {
+  const conteneur = useRef(null)
   const fermer = useRef(null)
   const idTitre = useId()
 
   useEffect(() => {
-    const app = document.getElementById('root')
     const retour = opener.current
-    app?.setAttribute('inert', '')
+    const liberer = isoler(conteneur.current)
     fermer.current?.focus({ preventScroll: true })
     return () => {
-      app?.removeAttribute('inert')
+      // d'abord libérer : un bouton inerte ne peut pas reprendre le focus
+      liberer()
       if (retour && document.contains(retour)) retour.focus({ preventScroll: true })
     }
   }, [opener])
@@ -79,7 +101,7 @@ function Feuille({ cartes, civ, titre, opener, onClose }) {
   }, [onClose])
 
   return createPortal(
-    <div className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center sm:p-4">
+    <div ref={conteneur} className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center sm:p-4">
       <motion.div className="absolute inset-0 bg-black/50 backdrop-blur-[2px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} onClick={onClose} />
       <motion.section
         role="dialog"

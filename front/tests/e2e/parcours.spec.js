@@ -124,6 +124,12 @@ async function revoirLaCarteAuClavier(page) {
     await page.keyboard.press('Enter')
     await expect(feuille.getByRole('heading', { name: 'Lucy' })).toBeVisible()
     await expect(fermer).toBeFocused()
+    // Tab et Maj+Tab ne mènent jamais à la page derrière (`body` = passage par la barre du navigateur)
+    for (const tab of [...Array(8).fill('Tab'), ...Array(8).fill('Shift+Tab')]) {
+      await page.keyboard.press(tab)
+      expect(await feuille.evaluate((el) => el.ownerDocument.activeElement === el.ownerDocument.body || el.contains(el.ownerDocument.activeElement)), `${tab} reste dans la feuille`).toBe(true)
+    }
+    await fermer.focus()
     await page.keyboard.press(touche)
     await expect(feuille).toBeHidden()
     await expect(revoir).toBeFocused()

@@ -1,7 +1,7 @@
 ---
 id: 108a
 titre: Passe de qualité sur les questions rédigées — Préhistoire (10 salles)
-statut: review
+statut: ready
 executant: redacteur
 complexite: haute
 ux: non
@@ -71,3 +71,31 @@ Dernier moteur : agy-carbon | Heure : 00:18 | En cours : terminé (étapes 0 à 
   - Critère 6 : relecture factuelle séparée par le testeur (Opus).
 
 ## Notes du testeur
+
+### Verdict du 2026-12-25 : RENVOYÉ
+- Tests : `npm test` → code 0 (build OK, e2e `6 passed (31.5s)`) ; `npm run data` → code 0, 0 erreur, 0 alerte, 214 chapitres, 2978 cartes, 3672 questions, `98 tests réussis` ; `npm --prefix front run biais` → code 0, aucune des 10 salles dans le rapport.
+- Critères :
+  - Règle du guide mot pour mot, au bon endroit, seule modification du guide ✅ (1 ligne ajoutée, l. 230, comparée par script au texte du ticket)
+  - `npm run biais` : au plus 5 signalées ✅ (0 signalée, 0 leurre suspect, 0 réponse dans l'énoncé)
+  - Vrai / faux entre 40 et 60 % ✅ (16 « vrai » sur 33, 48,5 %)
+  - Liste des `id` identique à `main` ✅ (176 = 176 ; ordre, `carte`, `type`, `cards`, `recap` et `readingTime` identiques, comparés sur les modules chargés)
+  - `npm run data` et `npm test` verts ✅
+  - Relecture factuelle : 0 erreur, une seule bonne réponse ❌ (corrections 1 à 3)
+- Diff : conforme (guide, 10 chapitres, ticket ; aucun test ni code touché, aucun secret).
+- Relecture factuelle (contenu) : 74 questions modifiées relues face à leur carte, 102 non modifiées parcourues ; 3 erreurs bloquantes (2 dans des questions modifiées, 1 préexistante).
+- Corrections demandées (bloquantes) :
+  1. `front/src/data/revision/aborigenes-australie.js:156`, `woomera` — deux leurres sont vrais : dans les déserts du centre et de l'ouest, le woomera est un outil à tout faire, qui sert aussi à faire du feu (scie à feu, source consultée) et à marquer le rythme (de mémoire, non revérifié) ; « piéger les poissons » est douteux aussi (pêche à la sagaie). Défaut déjà présent avant le ticket, gardé dans la réécriture — attendu : `prompt: 'À quoi sert surtout le propulseur (woomera) ?'`, `options: ['À lancer une sagaie plus loin', 'À moudre les graines sauvages', 'À coudre des manteaux de peau', 'À tresser des paniers en jonc']`.
+  2. `front/src/data/revision/europe-paleo.js:158`, `mer` (`explanation`) — « plus bas d'environ 120 m » est donné pour toute la glaciation ; la carte dit « au plus froid » — attendu : « Au plus froid, la mer était au contraire environ 120 m plus bas qu'aujourd'hui : on pouvait marcher de la France à l'Angleterre. »
+  3. `front/src/data/revision/europe-paleo.js:155`, `chauvet` (question non modifiée) — le leurre « Altamira » est défendable : un signe rouge y est daté d'environ 36 000 ans (uranium-thorium, étude de 2012), donc deux bonnes réponses possibles — attendu : remplacer « Altamira » par « Niaux » (peintures magdaléniennes, bien plus récentes).
+- À faire dans le même passage (non bloquant seul) :
+  4. `front/src/data/revision/gobekli-tepe.js:155`, `debat` — « des traces d'habitat » affirme ce que la carte présente avec prudence (« bâtiments qui ressemblent à des maisons ») — proposé : « Des citernes, des meules et de possibles maisons ».
+  5. `front/src/data/revision/aborigenes-australie.js:153`, `feu` — « signaux aux navires lointains » est faux tel quel, mais des feux de signalisation entre groupes ont existé — proposé, plus net : « Pour produire du charbon destiné aux forges ». « Réchauffer les campements » est faux pour le brûlage de la végétation : à garder.
+- Points tranchés, acceptés : `jarmo` (Kurdistan irakien = nord de l'Irak, et la carte `chronologie` dit « dans le nord ») ; `harpon` (aucun métal chez ces pêcheurs) ; `karahan` (Çatal Höyük vers 7500 – 5600 av. J.-C., Tell Halaf vers 6100 – 5400 : après l'abandon vers 8000) ; `engrain` ; `peche` ; `lucy-age` ; `laetoli` ; `soie` (facile, une seule bonne réponse) ; vrai / faux inversés `buisson`, `inegalites`, `pyramides` (faux sans ambiguïté, explications exactes).
+- Remarques non bloquantes :
+  - `europe-paleo/tautavel` : les quatre options sont des départements, l'énoncé dit « région » ; « département » serait plus juste.
+  - `europe-neo/anatolie` : « vallée du bas Nil » → « basse vallée du Nil ».
+  - `chine-neo/nord` : énoncé au présent sans époque, alors que le maïs y est très cultivé aujourd'hui ; ajouter « au Néolithique ».
+  - `mesopotamie-prehist` : `ordre` écrit « Village de Jarmo », ce qui aide pour `jarmo` (préexistant).
+  - `aborigenes-australie/cook` et `uluru` : « revendique » et « Anangu » ne sont pas sur les cartes (préexistant).
+  - Leurres encore anachroniques, donc faciles, malgré la nouvelle règle « même époque » : `harpon`, `halaf`, `gobekli-tepe/debat`, `yangshao`.
+  - Notes du développeur inexactes : « ratio ≤ 1,15 sur les 133 QCM » ; mesuré en nombre de caractères, 5 QCM non modifiés le dépassent un peu (`danube`, `carnac`, `pays` de Göbekli Tepe, `olduvai`, `savane` ; maximum 1,25), sans être signalés par le rapport.

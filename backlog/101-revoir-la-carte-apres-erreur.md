@@ -1,7 +1,7 @@
 ---
 id: 101
 titre: Revoir la carte après une erreur (éclairs, À revoir, bienvenue, résultat d'épreuve)
-statut: review
+statut: done
 executant: dev-front
 complexite: standard
 ux: oui
@@ -133,3 +133,16 @@ Points d'attention :
 - Relecture factuelle (contenu) : sans objet.
 - Limites : vérifié avec Chrome seulement (ni Safari, ni lecteur d'écran, ni vrai téléphone).
 - Remarques non bloquantes : celles du premier verdict restent (libellé « Revoir les cartes » sur l'écran d'échec, à juger par le testeur UX ; aucune question ne cite de carte « dirigeants »).
+
+### Verdict du 2026-12-24 (3e revue, commit 2fde4d5, correction 2) : VALIDÉ
+- Tests : `npm test` (racine) → code 0 ; lint 0 erreur (21 avertissements), 96 tests unitaires réussis, build OK, 6 tests e2e réussis ; 51,6 s au total.
+- M1, bonne réponse visible ✅ : 192 erreurs dans « À revoir » à 360 × 640 et 360 × 670 (bonne option en A, B, C et D, 38 avec explication), toutes entièrement visibles, 2 lignes au plus sur le bouton, focus sur « Question suivante », page immobile ; zone déplacée 59 fois seulement quand l'option aurait été rognée, immobile les 133 autres ; défilement libre ensuite (y compris après ouverture et fermeture de la feuille). Aussi vrai en bienvenue, Découvrir, Approfondir, épreuve et mini-épreuve d'annexe, et à la reprise après rechargement d'une question déjà répondue.
+- Libellés ✅ : « Revoir la carte : <titre> » (nom accessible entier), « Revoir les N cartes » (2 et 5, la feuille en montre autant) ; ligne « Se lit sur la carte » inchangée après une bonne réponse et pendant une épreuve ; aucun bouton pendant une épreuve.
+- m1 ✅ : « Relire toute la salle » mène à `…/decouvrir` ; « Revoir les cartes » d'Approfondir (`SalleSheet.jsx`) inchangé.
+- Points non vus par le développeur : résultat d'annexe avec une erreur à plusieurs cartes vérifié (360 × 640 et 390 × 844) ; question de type carte : aucune n'existe dans les réserves de questions des salles (les « map » des chapitres sont des cartes, pas des questions), non testable.
+- Non-régression : quiz express et défi identiques à `origin/main` (mêmes positions, 360 × 640 et 390 × 844 ; au quiz express, même nombre de bonnes réponses hors écran que sur main) ; entraînement : tirage non reproductible d'une version à l'autre, bonne réponse visible 6 fois sur 6 sur la branche.
+- Focus et `inert` ✅ (360 × 640) : aucune sortie de focus, aucun `inert` restant après « Fermer », Échap, voile.
+- Test e2e ✅ : sans le défilement, échec (`toBeInViewport`, ratio 0,17 ; 1 échec, 5 réussis), fichier rétabli ensuite ; avec, 8 passages sur 8 ; rien de retiré ni d'affaibli, aucun nouveau parcours.
+- Diff : conforme (4 fichiers du champ `fichiers`, plus le ticket). Relecture factuelle : sans objet.
+- Limites : Chrome seulement (ni Safari, ni lecteur d'écran, ni vrai téléphone).
+- Remarque non bloquante : à 360 px, 12 titres de cartes sur 2 978 dépasseraient deux lignes et sont coupés par « … » à l'écran (le nom accessible reste entier, conforme à la spec).

@@ -1,9 +1,10 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { isCorrect } from '../../lib/questions'
 import { haptic } from '../../lib/haptics'
 import useDelai from '../../lib/useDelai'
 import Icon from '../ui/Icon'
+import CarteSource from './CarteSource'
 import { civTextStyle } from '../../lib/color'
 
 // carte (d3) chargée seulement pour les questions « carte »
@@ -18,11 +19,13 @@ const TYPE_LABEL = { mcq: 'QCM', tf: 'Vrai ou faux', order: 'Remettre dans l’o
  *   onNext()                    : question suivante (ou résultat)
  *   answered                    : réponse déjà donnée (reprise d'un quiz)
  *   source                      : titre(s) de la carte où se lit la réponse (Aventure, V3.1), affiché à la correction
+ *   cartes                      : ces cartes ; après une réponse fausse, un bouton « Revoir… » les rouvre et remplace
+ *                                 la ligne des titres (ticket 101)
  * Verrou anti double toucher (sprint 26) : une seule réponse et un seul « suivant » par question, et
  * aucune réponse dans les 300 premières ms (le 2e toucher d'un double toucher sur « Question suivante »
  * ne répond pas à la question qui arrive).
  */
-export default function QuestionView({ question: q, index, total, civ, answered, onAnswer, onNext, isLast, source }) {
+export default function QuestionView({ question: q, index, total, civ, answered, onAnswer, onNext, isLast, source, cartes }) {
   const [response, setResponse] = useState(answered?.response ?? null)
   const [order, setOrder] = useState([]) // sélection en cours (type « order »)
   const done = response !== null
@@ -30,6 +33,8 @@ export default function QuestionView({ question: q, index, total, civ, answered,
   const pret = useDelai(300)
   const repondu = useRef(answered != null)
   const parti = useRef(false)
+  const zone = useRef(null)
+  const reduit = useReducedMotion()
 
   const submit = (r) => {
     if (done || repondu.current || !pret()) return
@@ -45,10 +50,33 @@ export default function QuestionView({ question: q, index, total, civ, answered,
     onNext()
   }
 
-  // Raccourcis : 1-4 / A-D pour répondre, V/F, Entrée pour continuer
+  // Le bloc de correction réduit la zone des réponses : la bonne réponse, si elle est rognée, y est ramenée.
+  // Seule la zone défile (`scrollIntoView` déplacerait aussi la page). « Ordre » : le bon ordre est dans le bloc.
+  useEffect(() => {
+    const z = zone.current
+    if (!done || q.type === 'order' || !z) return
+    const montrer = () => {
+      const bonne = z.querySelector('[data-etat="right"]')
+      if (!bonne) return
+      const cadre = z.getBoundingClientRect()
+      const r = bonne.getBoundingClientRect()
+      let ecart = 0
+      if (r.bottom > cadre.bottom) ecart = Math.min(r.bottom - cadre.bottom + 4, r.top - cadre.top)
+      else if (r.top < cadre.top) ecart = r.top - cadre.top - 4
+      if (ecart) z.scrollBy({ top: ecart, behavior: reduit ? 'instant' : 'smooth' })
+    }
+    // appelé une fois le bloc posé, puis à chaque changement de taille de la zone
+    const veille = new ResizeObserver(montrer)
+    veille.observe(z)
+    return () => veille.disconnect()
+  }, [done, q.type, reduit])
+
+  // Raccourcis : 1-4 / A-D pour répondre, V/F, Entrée pour continuer.
+  // Entrée sur un bouton (ou un lien) n'active que lui : « Question suivante » l'est par son propre clic.
+  // La feuille « Revoir la carte » retient toutes les touches tant qu'elle est ouverte (CarteSource).
   useEffect(() => {
     const onKey = (e) => {
-      if (done && e.key === 'Enter') return suivant()
+      if (done && e.key === 'Enter') return e.target.closest?.('button, a, summary') ? undefined : suivant()
       if (done) return
       if ((q.type === 'mcq' || q.type === 'map') && /^[1-4]$/.test(e.key) && q.options[+e.key - 1] !== undefined) submit(+e.key - 1)
       if (q.type === 'tf' && (e.key === 'v' || e.key === 'f')) submit(e.key === 'v')
@@ -67,7 +95,7 @@ export default function QuestionView({ question: q, index, total, civ, answered,
       className="w-full max-w-[560px] mx-auto flex flex-col min-h-0 flex-1"
     >
       {/* zone qui défile : atteignable au clavier même quand les réponses sont désactivées (WCAG, axe scrollable-region-focusable) */}
-      <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain pb-4" tabIndex={0} role="group" aria-label={`Question ${index + 1}`}>
+      <div ref={zone} className="flex-1 min-h-0 overflow-y-auto overscroll-contain pb-4" tabIndex={0} role="group" aria-label={`Question ${index + 1}`}>
         <p className="eyebrow mb-2 civ-text" style={civTextStyle(civ.color)}>
           Question {index + 1}{total ? ` / ${total}` : ''} · {TYPE_LABEL[q.type]}
         </p>
@@ -134,10 +162,14 @@ export default function QuestionView({ question: q, index, total, civ, answered,
             {!correct && q.type === 'order' && <p className="text-sm text-ink mt-2"><strong>Bon ordre :</strong> {q.items.join(' → ')}</p>}
             {!correct && q.type === 'tf' && <p className="text-sm text-ink mt-2">C'était <strong>{q.answer ? 'vrai' : 'faux'}</strong>.</p>}
             {q.explanation && <p className="text-sm text-ink/80 mt-2 leading-relaxed">{q.explanation}</p>}
-            {source && (
-              <p className="text-[13px] text-muted mt-2 flex items-start gap-1.5">
-                <Icon name="cards" size={15} className="shrink-0 mt-px" /> <span>Se lit sur la carte : {source}</span>
-              </p>
+            {!correct && cartes?.length ? (
+              <CarteSource cartes={cartes} civ={civ} titre={source} className="w-full mt-2.5" />
+            ) : (
+              source && (
+                <p className="text-[13px] text-muted mt-2 flex items-start gap-1.5">
+                  <Icon name="cards" size={15} className="shrink-0 mt-px" /> <span>Se lit sur la carte : {source}</span>
+                </p>
+              )
             )}
             <button onClick={suivant} className="btn-primary w-full h-12 mt-3" autoFocus>
               {isLast ? 'Voir mon résultat' : 'Question suivante'} <Icon name="arrowRight" size={18} />
@@ -160,6 +192,7 @@ function OptionButton({ state, letter, big, children, ...props }) {
     <button
       type="button"
       {...props}
+      data-etat={state}
       className={`w-full flex items-center gap-3 text-left rounded-2xl border-2 px-4 transition ${big ? 'h-20 justify-center text-lg font-semibold' : 'min-h-[56px] py-3'} ${styles}`}
     >
       {letter && (

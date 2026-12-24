@@ -1,11 +1,10 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useId, useMemo, useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { findCivilization } from '../lib/data'
 import { buildDeck, chapterCards, chapterSize } from '../lib/revision'
 import { composerEpreuve, prepareQuestion, questionPool } from '../lib/quiz'
 import { bonneReponse, premiereSansReponse } from '../lib/questions'
-import { cartesDe } from '../lib/questionsCartes'
 import { choisirEclairs } from '../lib/eclairs'
 import { imageResultat, partagerImage } from '../lib/partage'
 import { cheminDe, epreuveDe, estTronc, etapeAccessible, etoilesEpreuve, initiales, niveauxVus, nomCourt, salleDe, salleEnCours, seuilsEtoiles, titresObtenus } from '../lib/aventure'
@@ -24,6 +23,7 @@ import Icon from '../components/ui/Icon'
 import CardDeck from '../components/revision/CardDeck'
 import ChapterGate from '../components/revision/ChapterGate'
 import QuestionView from '../components/quiz/QuestionView'
+import CarteSource, { sourcesDe } from '../components/quiz/CarteSource'
 import { ETAPE_LABEL } from '../components/aventure/EtatSalle'
 import NotFoundPage from './NotFoundPage'
 
@@ -101,15 +101,9 @@ function Barre({ titre, onClose, segments, xp, cartes }) {
   )
 }
 
-/** Titre(s) des cartes où se lit la réponse d'une question (« Les guerres puniques contre Rome »). */
+/** Pour une question : les cartes où se lit sa réponse et leur(s) titre(s) (voir sourcesDe). */
 function useSources(refCiv) {
-  return useMemo(() => {
-    const titres = Object.fromEntries(chapterCards(refCiv).map((c) => [c.id, c.title ?? c.nom ?? c.kicker]))
-    return (q) => {
-      const ids = (cartesDe(q) ?? []).filter((id) => titres[id])
-      return ids.length ? ids.map((id) => titres[id]).join(' ; ') : null
-    }
-  }, [refCiv])
+  return useMemo(() => sourcesDe(chapterCards(refCiv)), [refCiv])
 }
 
 const themeDe = (civId) => P.mondes[P.monde.get(civId)].theme
@@ -244,7 +238,7 @@ function Etape({ refCiv, etape }) {
               index={0}
               total={questions.length}
               civ={civ}
-              source={sources(questions[0])}
+              {...sources(questions[0])}
               onAnswer={(_, ok) => setJustes((j) => [...j, ok])}
               onNext={() => {
                 setQi(1)
@@ -274,7 +268,7 @@ function Etape({ refCiv, etape }) {
               index={qi}
               total={questions.length}
               civ={civ}
-              source={sources(questions[qi])}
+              {...sources(questions[qi])}
               onAnswer={(_, ok) => setJustes((j) => [...j, ok])}
               onNext={() => (qi < questions.length - 1 ? setQi(qi + 1) : terminer())}
               isLast={qi === questions.length - 1}
@@ -500,7 +494,8 @@ function Epreuve({ refCiv }) {
               index={index}
               total={questions.length}
               civ={civ}
-              source={sources(q)}
+              // pas de `cartes` pendant l'épreuve : une carte porte souvent la réponse d'une autre question (ticket 101)
+              source={sources(q).source}
               answered={answers.find((a) => a.id === q.id)}
               onAnswer={(response, correct) => answerQuestion(civ.id, q.id, response, correct)}
               onNext={suivante}
@@ -578,8 +573,10 @@ function lignesXp(ev, { reussi, tronc }) {
   ].filter(([, v]) => v > 0)
 }
 
-/** Erreurs de l'épreuve, repliées. `nuit` : sur fond encre. */
-function Erreurs({ questions, answers, nuit }) {
+/** Erreurs de l'épreuve, repliées, chacune avec « Revoir la carte ». `nuit` : sur fond encre. */
+function Erreurs({ refCiv, questions, answers, nuit }) {
+  const sources = useSources(refCiv)
+  const prefixe = useId()
   const erreurs = questions.filter((q) => answers.some((a) => a.id === q.id && !a.correct))
   if (!erreurs.length) return null
   return (
@@ -591,8 +588,9 @@ function Erreurs({ questions, answers, nuit }) {
       <ul className="mt-1 mb-2 space-y-3 text-sm">
         {erreurs.map((q) => (
           <li key={q.id}>
-            <p className={nuit ? '' : 'text-muted'} style={nuit ? { color: '#d8c7a6' } : undefined}>{q.prompt}</p>
+            <p id={`${prefixe}-${q.id}`} className={nuit ? '' : 'text-muted'} style={nuit ? { color: '#d8c7a6' } : undefined}>{q.prompt}</p>
             <p className="font-semibold mt-0.5">→ {bonneReponse(q)}</p>
+            <CarteSource cartes={sources(q).cartes} civ={refCiv.civ} nuit={nuit} decritPar={`${prefixe}-${q.id}`} className="mt-1.5" />
           </li>
         ))}
       </ul>
@@ -666,7 +664,7 @@ function Resultat({ refCiv, result, onRetry }) {
           </div>
           {!reussi && <p className="mt-3 text-sm text-center">{gardees ? 'Tes étoiles restent acquises.' : `Annexe faite. ${objectif} : rejoue la mini-épreuve quand tu veux.`}</p>}
           <XP />
-          <Erreurs questions={result.questions} answers={result.answers} />
+          <Erreurs refCiv={refCiv} questions={result.questions} answers={result.answers} />
           <p className="mt-3 text-[13px] text-muted text-center">Toutes ses cartes restent lisibles dans la fiche.</p>
           <div className="flex-1 min-h-6" />
           <div className="grid gap-2.5">
@@ -699,11 +697,11 @@ function Resultat({ refCiv, result, onRetry }) {
           <SeuilsEtoiles seuils={seuils} atteint={0} />
         </div>
         <XP />
-        <Erreurs questions={result.questions} answers={result.answers} />
+        <Erreurs refCiv={refCiv} questions={result.questions} answers={result.answers} />
         <div className="flex-1 min-h-6" />
         <div className="grid gap-2.5">
           <button onClick={() => faire(onRetry)} className="btn-accent h-12 w-full text-[15px] font-bold">{gardees ? 'Rejouer' : 'Retenter'}</button>
-          <button onClick={() => faire(() => navigate(`/aventure/salle/${civ.id}/decouvrir`))} className="btn-secondary h-12 w-full">Revoir les cartes</button>
+          <button onClick={() => faire(() => navigate(`/aventure/salle/${civ.id}/decouvrir`))} className="btn-secondary h-12 w-full">Relire toute la salle</button>
           <button onClick={() => faire(() => navigate('/'))} className="btn-ghost h-11 w-full">Retour à la carte</button>
         </div>
         {ecran}
@@ -729,7 +727,7 @@ function Resultat({ refCiv, result, onRetry }) {
         <XP nuit />
         <p className="relative w-full text-left text-xs mt-2" style={{ color: '#c9b48c' }}>Niveau {n.niveau} · {n.rang} · {av.xp.toLocaleString('fr-FR')} XP</p>
         <div className="relative w-full">
-          <Erreurs questions={result.questions} answers={result.answers} nuit />
+          <Erreurs refCiv={refCiv} questions={result.questions} answers={result.answers} nuit />
         </div>
         <div className="flex-1 min-h-6" />
         <div className="relative w-full grid gap-2.5">

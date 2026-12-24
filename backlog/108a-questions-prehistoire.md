@@ -1,7 +1,7 @@
 ---
 id: 108a
 titre: Passe de qualité sur les questions rédigées — Préhistoire (10 salles)
-statut: review
+statut: ready
 executant: redacteur
 complexite: haute
 ux: non
@@ -100,3 +100,22 @@ Dernier moteur : agy-carbon | Heure : 00:18 | En cours : terminé (étapes 0 à 
   - `aborigenes-australie/cook` et `uluru` : « revendique » et « Anangu » ne sont pas sur les cartes (préexistant).
   - Leurres encore anachroniques, donc faciles, malgré la nouvelle règle « même époque » : `harpon`, `halaf`, `gobekli-tepe/debat`, `yangshao`.
   - Notes du développeur inexactes : « ratio ≤ 1,15 sur les 133 QCM » ; mesuré en nombre de caractères, 5 QCM non modifiés le dépassent un peu (`danube`, `carnac`, `pays` de Göbekli Tepe, `olduvai`, `savane` ; maximum 1,25), sans être signalés par le rapport.
+
+### Verdict du 2026-12-25 (2e revue, commits 30df820 et 3e82bb9) : RENVOYÉ
+- Tests : `npm test` → code 0 (e2e `6 passed (23.3s)`) ; `npm run data` → code 0, 0 erreur, 0 alerte, 3672 questions, `98 tests réussis` ; `npm --prefix front run biais` → code 0, aucune des 10 salles dans le rapport.
+- Critères :
+  - Règle du guide mot pour mot, seule modification du guide ✅ (inchangé depuis la 1re revue)
+  - `npm run biais` ✅ (0 signalée, 0 leurre suspect, 0 réponse dans l'énoncé)
+  - Vrai / faux entre 40 et 60 % ✅ (16 sur 33, 48,5 %)
+  - Liste des `id` identique à `main` ✅ (176 = 176 ; ordre, `carte`, `type`, `cards`, `recap` identiques ; 76 questions modifiées, 100 inchangées)
+  - `npm run data` et `npm test` verts ✅
+  - Relecture factuelle à 0 erreur ❌ (1 erreur, ci-dessous)
+- Diff : conforme ; corrections 1 à 5, `tautavel`, `anatolie` et `nord` appliquées.
+- Relecture factuelle (contenu) : 10 questions retouchées et 100 non modifiées relues, 1 erreur (préexistante, que j'aurais dû relever à la 1re revue). Textes nouveaux justes. Niaux (Salon noir daté d'environ 13 000 ans au carbone 14) et Rouffignac (attribuée au Magdalénien par le style, sans datation directe) ne sont pas défendables pour « environ 36 000 ans ». `chine-neo/sud` : « surtout » et « Au Néolithique » laissent le riz seule bonne réponse.
+- Correction demandée (bloquante) :
+  1. `front/src/data/revision/europe-paleo.js:161`, `aiguille` (`explanation`) — « Elle apparaît il y a environ 20 000 ans » n'est vrai que pour l'Europe de l'Ouest (Solutréen) ; les plus anciennes aiguilles à chas connues ont 45 000 à 40 000 ans, en Sibérie et en Chine (d'Errico et al., « The origin and evolution of sewing technologies in Eurasia and North America »). La réponse « faux » reste juste — attendu : « En Europe de l'Ouest, elle apparaît il y a environ 20 000 ans, chez Homo sapiens, bien après les premiers Néandertaliens. »
+- À faire dans le même passage (non bloquant seul) :
+  2. `front/src/data/revision/sahara-pasteurs.js:136`, `pluies` — « Les orages venus d'Europe » : des pluies d'hiver méditerranéennes ont sans doute aussi arrosé le nord du Sahara ; la mousson reste la meilleure réponse, mais un leurre plus net éviterait la discussion — proposé : « Les typhons du Pacifique ».
+- Remarques non bloquantes :
+  - Carte `outils` de `europe-paleo` : même date de 20 000 ans pour l'aiguille, sans « en Europe de l'Ouest ». Cartes hors périmètre ici : ticket à part.
+  - `caral-supe/flutes` : l'année 2001 vient de la carte ; je n'ai pas pu la confirmer par une source extérieure, ni trouvé de source qui la contredise.

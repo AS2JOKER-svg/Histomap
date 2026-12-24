@@ -305,19 +305,6 @@ function EtapeFin({ refCiv, etape, evenements, justes, total, cartes }) {
     ...(annee === null ? [] : [{ page: `/carte?annee=${annee}&salle=${civ.id}`, icone: 'globe', texte: 'Voir sur la carte du monde' }]),
     { page: `/frise/${refCiv.epoch.id}?focus=${civ.id}`, icone: 'timeline', texte: 'Voir sur la frise' },
   ]
-  const ouvreQuelqueChose = ouvre.mondes.length + ouvre.chemin.length + ouvre.annexes.length > 0
-  // Sous « Ce qui s'ouvre » ; sur petit écran avec une liste, après les boutons pour ne pas pousser « Passer l'épreuve »
-  const liensAtlas = (place) =>
-    etape === 'decouvrir' && (
-      <div className={`relative mt-2 flex flex-wrap justify-center gap-x-2 ${place}`}>
-        {liens.map((l) => (
-          <button key={l.page} onClick={() => voir(l.page)} className="min-h-[44px] px-1 inline-flex items-center gap-1.5 text-[13px] font-medium text-ink underline decoration-muted/50 underline-offset-4 hover:text-accent hover:decoration-accent transition">
-            <Icon name={l.icone} size={16} className="shrink-0 text-muted" />
-            {l.texte}
-          </button>
-        ))}
-      </div>
-    )
   useEffect(() => {
     if (premiere) haptic('recompense')
   }, [premiere])
@@ -383,8 +370,6 @@ function EtapeFin({ refCiv, etape, evenements, justes, total, cartes }) {
         </div>
       )}
 
-      {liensAtlas(ouvreQuelqueChose ? '[@media(max-height:700px)]:hidden' : '')}
-
       <div className="flex-1 min-h-6" />
       <div className="relative grid gap-2.5 pb-2">
         <button
@@ -414,7 +399,17 @@ function EtapeFin({ refCiv, etape, evenements, justes, total, cartes }) {
           </button>
         )}
       </div>
-      {ouvreQuelqueChose && liensAtlas('[@media(min-height:701px)]:hidden')}
+      {/* Après les boutons : les liens ne les repoussent jamais hors de l'écran */}
+      {etape === 'decouvrir' && (
+        <div className="relative mt-2 flex flex-wrap justify-center gap-x-2">
+          {liens.map((l) => (
+            <button key={l.page} onClick={() => voir(l.page)} className="min-h-[44px] px-1 inline-flex items-center gap-1.5 text-[13px] font-medium text-ink underline decoration-muted/50 underline-offset-4 hover:text-accent hover:decoration-accent transition">
+              <Icon name={l.icone} size={16} className="shrink-0 text-muted" />
+              {l.texte}
+            </button>
+          ))}
+        </div>
+      )}
       {ecran}
     </motion.div>
   )

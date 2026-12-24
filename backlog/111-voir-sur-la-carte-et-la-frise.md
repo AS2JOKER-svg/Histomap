@@ -1,7 +1,7 @@
 ---
 id: 111
 titre: Fin de Découvrir — « Voir sur la carte » et « Voir sur la frise »
-statut: ready
+statut: review
 executant: dev-front
 complexite: standard
 ux: oui
@@ -19,7 +19,7 @@ Vérifié dans le code :
 
 ## Spec
 - Nouvelle fonction pure `anneeCarte(civ)` dans `lib/revision.js` : l'année du milieu de la liste de présence, ou `null` si la liste est vide.
-- Fin de Découvrir, sous « Ce qui s'ouvre » : deux liens discrets, « Voir sur la carte du monde » et « Voir sur la frise ». Sans année de carte : seulement la frise (décision de l'utilisateur, 24/12/2026).
+- Fin de Découvrir : deux liens discrets, « Voir sur la carte du monde » et « Voir sur la frise », **après les boutons principaux** (décision du chef de projet après la 1re revue ; d'abord prévus sous « Ce qui s'ouvre »). Sans année de carte : seulement la frise (décision de l'utilisateur, 24/12/2026).
 - Les boutons principaux (« Passer l'épreuve », « Salle suivante », « Approfondir ») gardent leur place, leur ordre et leur poids visuel.
 - Les liens passent par `faire(...)`, comme les autres boutons, pour ne pas sauter une récompense en attente.
 - Retour depuis la carte ou la frise : la carte du parcours, jamais la séance terminée (qui se relancerait).
@@ -67,7 +67,7 @@ Journal de relais (suite) :
 - `anneeCarte` : élément du milieu de la liste de présence (même arrondi que `mapYears` pour sa carte du milieu) ; Carthage → -323.
 - Retour : au clic, l'entrée d'historique de la séance est remplacée par `/`, puis la page est ouverte. Le tout passe par `faire(...)`.
 - Liens en une ligne (globe / frise), 13 px, soulignés, `text-ink`, 44 px de haut, focus global visible. Ce sont des `button` (comme les autres actions de l'écran, à cause de `faire`).
-- **Écart de placement à relire** : sur écran de 700 px de haut ou moins ET quand « Ce qui s'ouvre » a une liste, les liens sont sous les boutons principaux (il faut défiler pour les voir). Sous la liste, ils poussaient « Passer l'épreuve » hors de l'écran à 360 × 640 sur la toute première salle (y 564 → 660). Partout ailleurs ils sont sous « Ce qui s'ouvre ». Rendu en double, masqué en CSS (`display:none`) : un seul exemplaire visible et focusable, ordre de lecture = ordre à l'écran.
+- Placement : voir « Corrections » plus bas (les liens sont après les boutons principaux).
 - Test : `lib/revision.js` dépend de Vite (`import.meta.glob`, JSON), le test le charge donc par `ssrLoadModule` puis referme le serveur (environ 0,5 s). Il vérifie aussi que l'année est une année de `map-years.json`, donc affichée telle quelle par la page Carte.
 
 **Vérifications**
@@ -100,6 +100,11 @@ Journal de relais (suite) :
 - Parcours e2e « Atlas » complété (croix touchée sur la frise et la carte) ; sans le `z-10`, il échoue (`intercepts pointer events`).
 - Playwright jetable, app compilée : les 200 salles à 360 × 640, territoire ou repère visible sans geste (200 / 200) ; Carthage depuis la fin de Découvrir à 390 × 844 et 360 × 640, clair et sombre, puis retour → `#/` ; captures de 10 salles extrêmes (minuscules, Mongols, Russie, 5 citées) ; liste, aperçu, changement d'année, id inconnu, `?annee` et `?civ` seuls ; glisser l'en-tête ferme toujours l'aperçu ; croix au toucher (360) et à la souris (1280).
 - Non vérifié : vrai téléphone, Safari, lecteur d'écran, pincement après un débordement de carte.
+
+### Corrections (après la 1re revue)
+- Décision du chef de projet : une seule copie des liens, toujours après « Passer l'épreuve », « Salle suivante » et « Approfondir », sans requête sur la hauteur ; les deux variantes et `ouvreQuelqueChose` sont supprimés (corrige les demandes 1 et 2 du testeur). Contrepartie : sur une salle à longue liste, il faut défiler pour voir les liens.
+- Contrôle Playwright comparé à `main` (compilé à part) : hauteurs de 600 à 900 px par pas de 20, plus 701, 712 et 775, à 360 et 390 px de large ; Carthage, Chine impériale (nouveau monde et 6 annexes), Carthage « Découvrir revu », Union européenne (sans territoire). Aucun bouton visible sur `main` ne sort de l'écran, aucun ne descend ; quand le contenu de `main` dépasse l'écran, les boutons sont au même pixel ; sinon ils peuvent remonter de la hauteur des liens. Aucune erreur de console.
+- `npm test` (racine) : code 0 ; lint 0 erreur (21 alertes), 97 tests unitaires, 6 e2e réussis.
 
 ## Notes du testeur
 

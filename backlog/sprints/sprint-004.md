@@ -52,3 +52,4 @@
 - Antigravity : les deux réserves sont restées à 0 % pendant tout le sprint ; tout le développement est passé par Claude Code (palier 3, Sonnet).
 - Idées créées : 612 (suite des cibles à 44 px), 613 (finitions de la bienvenue), 614 (finitions de l'écran de reprise).
 - **Rien n'est poussé** depuis `12b4efd` : push à proposer à l'utilisateur (il met le site en ligne).
+- **Push des 23 commits** (accord de l'utilisateur, 24/12/2026) : `12b4efd..a2426be`. Déploiement GitHub non vérifié par le chef de projet (`gh` absent de la machine) : à regarder dans l'onglet Actions.

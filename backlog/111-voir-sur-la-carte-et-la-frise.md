@@ -1,7 +1,7 @@
 ---
 id: 111
 titre: Fin de Découvrir — « Voir sur la carte » et « Voir sur la frise »
-statut: review
+statut: ready
 executant: dev-front
 complexite: standard
 ux: oui
@@ -102,3 +102,30 @@ Journal de relais (suite) :
 - Non vérifié : vrai téléphone, Safari, lecteur d'écran, pincement après un débordement de carte.
 
 ## Notes du testeur
+
+### Verdict du 2026-12-24 : RENVOYÉ
+- Tests : `npm test` (racine) → vert : lint 0 erreur (21 alertes), 97 tests unitaires, 6 e2e réussis. Sans le `z-10` (copie jetable), le parcours « Atlas » échoue (`intercepts pointer events`) : le test protège bien le défaut.
+- Critères :
+  - Carthage, carte et frise ✅ (`#/carte?annee=-323&salle=carthage`, puis `#/frise/antiquite?focus=carthage`).
+  - Retour → `#/` ✅ (carte, y compris après deux changements d'année, et frise ; « avancer » puis double retour sans erreur ; « Nouveau rang » affiché avant la destination).
+  - Tronc sans territoire ✅ (`union-europeenne` : frise seule). Pas de liens en fin d'Approfondir ✅ ; résultat d'annexe ✅ (lu dans le code).
+  - Test des 214 salles ✅. Liens 44 px et boutons identiques à `main` au pixel à 390 × 844 et 360 × 640 ✅.
+  - Territoire visible sans geste, sans aperçu ✅ (200 / 200 à 360 × 640 et 390 × 844, 0 échec).
+  - Croix au toucher et à la souris, frise et carte ✅ (390, 360, 1280).
+  - Carte sans `salle` comme sur `main` ✅ (22 étapes comparées à 390 et 1440 : mêmes transformations, seules différences la croix réparée et un bruit de quelques px après 8 « Dézoomer » rapides).
+  - Spec « les boutons principaux gardent leur place » ❌ entre 701 et environ 775 px de haut (voir ci-dessous).
+- Diff : conforme (fichiers de la liste et le ticket ; aucun `.env`, aucun test affaibli, contenu inchangé).
+- Relecture factuelle (contenu) : sans objet.
+- Corrections demandées :
+  1. `front/src/pages/SallePage.jsx` (`liensAtlas`, seuil 700 / 701 px) : quand « Ce qui s'ouvre » a une liste et que l'écran fait plus de 700 px, les liens poussent les boutons de 52 px. Carthage à 360 × 740 : « Approfondir » passe de y 678–722 (visible sur `main`) à y 730–774, **entièrement hors écran** ; à 360 × 701 et 375 × 712, « Salle suivante » est en plus coupée (bas à 720). Attendu : à toute hauteur entre 640 et 900 px (vérifier 701, 712, 740, 760, 780, 800), aucun bouton principal visible sur `main` ne sort de l'écran ; par exemple seuil relevé vers 800–820 px, à vérifier aussi sur une salle à longue liste (nouveau monde et annexes).
+  2. Même endroit : entre 700 et 701 px (hauteur fractionnaire, zoom du navigateur), aucune des deux requêtes CSS ne s'applique et les deux copies des liens s'affichent. Attendu : deux conditions exactement complémentaires.
+
+Remarques non bloquantes
+- Test unitaire : environ 0,55 s (fichier complet 7,6 s, budget 15 s tenu). Malgré `hmr: false`, Vite 4 ouvre un WebSocket sur le port 24678 le temps du chargement ; port occupé → message « WebSocket server error: Port is already in use », sans échec (vérifié).
+- `CLAUDE.md` annonce 96 tests unitaires, il y en a 97 : à mettre à jour à la fusion.
+- Après une vue de salle, changer d'année conserve le zoom (comme pour tout changement d'année) ; sur Hawaï ou Tonga, la carte peut rester débordée jusqu'au prochain geste ou « Vue d'ensemble ».
+
+Défaut hors ticket, confirmé sur `main` (ticket à prévoir) : dans `front/public/map/world_1492.json`, « Kalinago (Island Carib) » a un contour à l'envers (geoArea 12,57). Seul cas parmi les 54 `world_*.json`, seule année touchée : 1492. Il masque tout ce qui est dessiné avant lui, sur la carte du monde sans `salle` et sur les mini-cartes (vu : fiche Songhaï, onglet Carte, carte uniformément vide).
+- Salles entièrement masquées (32) : aborigenes-australie, hongrie-medievale, france-capet, serg, angleterre, ecosse, moscovie, khanat-de-crimee, italie-maritime, etats-pontificaux, japon-feodal, champa, dai-viet, ayutthaya, sultanat-de-malacca, sultanat-de-delhi, vijayanagara, kanem-bornou, mamelouks, mali, royaume-du-benin, songhai, kongo, monomotapa, maoris, portugal, france-mod, angleterre-mod, songhai-mod, kongo-mod, oyo, chine-mod.
+- Partiellement (3) : horde-d-or, reconquista-royaumes, espagne.
+- Dont carte de révision « Où sur la carte ? » avec 1492 : france-capet, serg, angleterre, moscovie, khanat-de-crimee, italie-maritime, reconquista-royaumes, japon-feodal, sultanat-de-malacca, vijayanagara, mali, songhai, kongo, monomotapa, espagne, france-mod, angleterre-mod, songhai-mod, kongo-mod, oyo, chine-mod.

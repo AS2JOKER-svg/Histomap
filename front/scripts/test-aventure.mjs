@@ -51,6 +51,8 @@ import { OPACITE_TEXTE_CARTE, contrasteBlancSur, fondCarteSalle } from '../src/l
 import { apporteQuelqueChose, creerReprise, fusionner, lienReprise, lireReprise, resumeReprise } from '../src/lib/reprise.js'
 import { createHash } from 'node:crypto'
 import vm from 'node:vm'
+import { fileURLToPath } from 'node:url'
+import { createServer } from 'vite'
 
 let n = 0
 const test = (nom, fn) => {
@@ -1719,6 +1721,24 @@ test('contraste : le texte blanc de la carte de salle (opacité la plus faible c
   assert.equal(salles.length, 214)
   const tropPales = salles.filter((c) => !c.color || contrasteBlancSur(fondCarteSalle(c.color), OPACITE_TEXTE_CARTE) < 4.5).map((c) => c.id)
   assert.deepEqual(tropPales, [])
+})
+
+// lib/revision.js dépend de Vite (import.meta.glob, JSON) : chargé à travers Vite, puis serveur refermé.
+const vite = await createServer({ root: fileURLToPath(new URL('..', import.meta.url)), configFile: false, logLevel: 'error', appType: 'custom', server: { middlewareMode: true, hmr: false, watch: null }, optimizeDeps: { disabled: true } })
+const { anneeCarte } = await vite.ssrLoadModule('/src/lib/revision.js')
+await vite.close()
+
+test('carte du monde : anneeCarte rend, pour les 214 salles, une année de présence affichable, ou null sans territoire', () => {
+  const presence = JSON.parse(readFileSync(new URL('../src/data/map-presence.json', import.meta.url)))
+  const annees = JSON.parse(readFileSync(new URL('../src/data/map-years.json', import.meta.url)))
+  const ids = [...assemble(content).byId.keys()]
+  assert.equal(ids.length, 214)
+  for (const id of ids) {
+    const liste = presence[id] ?? []
+    const annee = anneeCarte({ id })
+    if (!liste.length) assert.equal(annee, null, id)
+    else assert.ok(liste.includes(annee) && annees.includes(annee), `${id} : ${annee}`)
+  }
 })
 
 console.log(`✅ Aventure : ${n} tests réussis (chemin, ouverture, à rattraper, étoiles, XP, rangs, progression, migrations, épreuve sur les cartes vues, défis, questions éclair, questions des cartes, carte du parcours, écrans d’une salle, profil et collections, rappels et service worker, lien de reprise, validateur, tests ciblés).`)

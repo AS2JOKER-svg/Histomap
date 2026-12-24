@@ -180,6 +180,12 @@ function hasMap(civ) {
   return !!PRESENCE[civ.id]?.length
 }
 
+/** Année de carte du milieu de la période de présence (« Voir sur la carte »), null sans territoire. */
+export function anneeCarte(civ) {
+  const years = PRESENCE[civ.id] ?? []
+  return years.length ? years[Math.round((years.length - 1) / 2)] : null
+}
+
 /** Jusqu'à `max` années de carte (3 par défaut) où la civilisation a un territoire, réparties sur sa période. */
 export function mapYears(civ, max = 3) {
   const years = PRESENCE[civ.id] ?? []

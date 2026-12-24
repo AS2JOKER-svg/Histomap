@@ -1,16 +1,17 @@
 import { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { geoGraticule10, geoNaturalEarth1, geoPath } from 'd3-geo'
+import { geoArea, geoBounds, geoCentroid, geoGraticule10, geoNaturalEarth1, geoPath } from 'd3-geo'
 import { select } from 'd3-selection'
 import { zoom as d3zoom, zoomIdentity } from 'd3-zoom'
 import 'd3-transition' // active selection.transition() pour les zooms animés
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { formatYear } from '../../lib/time'
-import { linkTerritory } from '../../lib/map'
+import { cadreTerritoire, linkTerritoryFor } from '../../lib/map'
 
 // Cadre affiché : on coupe l'Antarctique et le Grand Nord, inutiles ici
 const FRAME = { type: 'MultiPoint', coordinates: [[-179.9, -56], [179.9, -56], [-179.9, 82], [179.9, 82], [0, -56], [0, 82]] }
 const K_MAX = 14
 const LABEL_MIN_AREA = 900 // px² (à zoom 1) pour afficher le nom d'un territoire
+const PETIT_TERRITOIRE = 1500 // px² à l'écran (une fois centré) : en dessous, on ajoute un repère
 
 /**
  * Carte du monde historique (SVG + d3-geo).
@@ -18,9 +19,11 @@ const LABEL_MIN_AREA = 900 // px² (à zoom 1) pour afficher le nom d'un territo
  * mouvement) : fluide même avec 800 territoires (carte de 1492).
  *
  * ref → { zoomBy(f), reset(), focusCiv(civId) }
+ * vuDe : civilisation d'une salle de l'Aventure ; ses territoires sont à son nom (linkTerritoryFor), la carte se
+ * centre dessus et un repère signale un territoire minuscule.
  */
 const WorldMap = forwardRef(function WorldMap(
-  { year, features, land, conflicts, selectedCivId, onSelectTerritory, onSelectConflict, selectedConflictKey },
+  { year, features, land, conflicts, vuDe, selectedCivId, onSelectTerritory, onSelectConflict, selectedConflictKey },
   ref
 ) {
   const wrapRef = useRef(null)
@@ -73,27 +76,63 @@ const WorldMap = forwardRef(function WorldMap(
   // ── Territoires de l'année ──────────────────────────────────────────────
   const shapes = useMemo(() => {
     if (!path || !features) return []
-    return features.features.map((f, i) => ({
+    // Vue d'une salle : un contour à l'envers dans le fond de carte (1492, Kalinago) couvrirait le monde entier,
+    // territoire de la salle compris
+    const lus = vuDe ? features.features.filter((f) => geoArea(f) <= 2 * Math.PI) : features.features
+    const liste = lus.map((f, i) => ({
       key: `${i}-${f.properties.NAME}`,
       d: path(f),
       name: f.properties.NAME,
-      link: linkTerritory(f.properties, year),
+      link: linkTerritoryFor(f.properties, year, vuDe),
+      geometry: f.geometry,
       area: path.area(f),
       centroid: path.centroid(f),
       bounds: path.bounds(f),
     }))
-  }, [features, path, year])
+    // le territoire de la salle est dessiné en dernier : aucun voisin ne le recouvre
+    if (vuDe) liste.sort((a, b) => (a.link?.civ.id === vuDe) - (b.link?.civ.id === vuDe))
+    return liste
+  }, [features, path, year, vuDe])
+
+  // ── Territoire de la salle d'où l'on vient : cadrage et repère ──────────
+  const vue = useMemo(() => {
+    if (!vuDe) return null
+    const morceaux = shapes
+      .filter((s) => s.link?.civ.id === vuDe && !s.link.colony)
+      .flatMap((s) => (s.geometry.type === 'MultiPolygon' ? s.geometry.coordinates : [s.geometry.coordinates]).map((coordinates) => ({ type: 'Polygon', coordinates, civ: s.link.civ })))
+      .map((g) => ({ aire: path.area(g), ...emprise(g, path), civ: g.civ }))
+    if (!morceaux.length) return null
+    const [[x0, y0], [x1, y1]] = cadreTerritoire(morceaux, w, h)
+    const k = Math.max(1, Math.min(K_MAX, 0.6 / Math.max((x1 - x0) / w, (y1 - y0) / h)))
+    const principal = morceaux.reduce((a, b) => (b.aire > a.aire ? b : a))
+    const aire = morceaux.reduce((n, m) => n + m.aire, 0) * k * k // à l'écran, une fois centré
+    return { k, x: (x0 + x1) / 2, y: (y0 + y1) / 2, repere: aire < PETIT_TERRITOIRE ? principal : null }
+  }, [vuDe, shapes, path, w, h])
+
+  const sansAnimation = useReducedMotion()
+  useEffect(() => {
+    if (!zoomRef.current) return
+    const z = zoomRef.current
+    // territoire minuscule au bord du monde (Hawaï, Tonga) : on laisse la carte déborder pour le centrer
+    const [mx, my] = vue?.repere ? [w / 2, h / 2] : [0, 0]
+    z.translateExtent([[-mx, -my], [vw + mx, h + my]])
+    if (!vue) return
+    const cible = z.constrain()(zoomIdentity.translate(w / 2, h / 2).scale(vue.k).translate(-vue.x, -vue.y), [[0, 0], [w, h]], z.translateExtent())
+    const svg = select(svgRef.current)
+    if (sansAnimation) svg.call(z.transform, cible)
+    else svg.transition().duration(750).call(z.transform, cible)
+  }, [vue, home, vw]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Un nom par civilisation, sur son plus grand territoire
   const labels = useMemo(() => {
     const best = new Map()
     for (const s of shapes) {
-      if (!s.link || s.link.colony || s.area < LABEL_MIN_AREA || !Number.isFinite(s.centroid[0])) continue
+      if (!s.link || s.link.colony || (s.area < LABEL_MIN_AREA && s.link.civ.id !== vuDe) || !Number.isFinite(s.centroid[0])) continue
       const prev = best.get(s.link.civ.id)
       if (!prev || s.area > prev.area) best.set(s.link.civ.id, s)
     }
     return [...best.values()]
-  }, [shapes])
+  }, [shapes, vuDe])
 
   useImperativeHandle(ref, () => ({
     zoomBy(f) {
@@ -153,20 +192,28 @@ const WorldMap = forwardRef(function WorldMap(
                   onSelect={onSelectTerritory}
                   onMove={onMove}
                 />
-                {labels.map((s) => (
-                  <g key={s.key} transform={`translate(${s.centroid[0]},${s.centroid[1]})`} pointerEvents="none">
-                    <g className="map-fixed">
-                      <text
-                        textAnchor="middle"
-                        dy="0.35em"
-                        className="font-body"
-                        style={{ fontSize: 10.5, fontWeight: 600, fill: '#fff', paintOrder: 'stroke', stroke: 'rgba(0,0,0,.45)', strokeWidth: 2.5, letterSpacing: '.01em' }}
-                      >
-                        {s.link.civ.label}
-                      </text>
+                {labels.map((s) => {
+                  // territoire minuscule de la salle : le nom suit le repère (le centre de l'ensemble peut être loin)
+                  const avecRepere = vue?.repere && s.link.civ.id === vuDe
+                  const [x, y] = avecRepere ? vue.repere.centre : s.centroid
+                  return (
+                    <g key={s.key} transform={`translate(${x},${y})`} pointerEvents="none">
+                      {/* le nom s'écarte du repère d'un territoire minuscule : décalage hors de map-fixed, à taille d'écran */}
+                      <g style={avecRepere ? { transform: 'translateY(calc(-21px / var(--k, 1)))' } : undefined}>
+                        <g className="map-fixed">
+                          <text
+                            textAnchor="middle"
+                            dy="0.35em"
+                            className="font-body"
+                            style={{ fontSize: 10.5, fontWeight: 600, fill: '#fff', paintOrder: 'stroke', stroke: 'rgba(0,0,0,.45)', strokeWidth: 2.5, letterSpacing: '.01em' }}
+                          >
+                            {s.link.civ.label}
+                          </text>
+                        </g>
+                      </g>
                     </g>
-                  </g>
-                ))}
+                  )
+                })}
               </motion.g>
             </AnimatePresence>
 
@@ -197,6 +244,15 @@ const WorldMap = forwardRef(function WorldMap(
                 </g>
               )
             })}
+
+            {vue?.repere && (
+              <g transform={`translate(${vue.repere.centre[0]},${vue.repere.centre[1]})`} pointerEvents="none">
+                <g className="map-fixed">
+                  <circle r="11" fill={vue.repere.civ.color} className="map-pulse motion-reduce:hidden" />
+                  <circle r="6" fill={vue.repere.civ.color} stroke="rgb(var(--c-ink))" strokeWidth="2" />
+                </g>
+              </g>
+            )}
           </g>
         </svg>
       )}
@@ -225,6 +281,18 @@ const WorldMap = forwardRef(function WorldMap(
 })
 
 export default WorldMap
+
+/**
+ * Cadre et centre à l'écran d'un morceau de territoire. À cheval sur le 180e méridien, il est coupé aux deux bords
+ * de la carte : on ne garde que le côté où se trouve son centre (sinon la carte se centrerait à l'opposé).
+ */
+function emprise(g, path) {
+  const [[ouest], [est]] = geoBounds(g)
+  if (ouest <= est) return { boite: path.bounds(g), centre: path.centroid(g) }
+  const milieu = geoCentroid(g)
+  const cote = g.coordinates[0].filter(([lon]) => lon >= 0 === milieu[0] >= 0)
+  return { boite: path.bounds({ type: 'MultiPoint', coordinates: cote }), centre: path.projection()(milieu) }
+}
 
 /** Couche des territoires : mémorisée pour ne pas être recalculée au survol. */
 const Territories = memo(function Territories({ shapes, selectedCivId, onSelect, onMove }) {

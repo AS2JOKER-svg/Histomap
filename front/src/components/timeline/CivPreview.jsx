@@ -79,7 +79,7 @@ export default function CivPreview({ civ, epoch, continent, onClose }) {
           <button
             ref={closeRef}
             onClick={onClose}
-            className="absolute top-3 right-3 grid place-items-center w-11 h-11 rounded-xl hover:bg-black/10 transition"
+            className="absolute z-10 top-3 right-3 grid place-items-center w-11 h-11 rounded-xl hover:bg-black/10 transition"
             aria-label="Fermer l'aperçu"
           >
             <Icon name="close" />

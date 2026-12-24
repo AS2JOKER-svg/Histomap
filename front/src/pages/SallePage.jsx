@@ -302,7 +302,7 @@ function EtapeFin({ refCiv, etape, evenements, justes, total, cartes }) {
       navigate(page)
     })
   const liens = [
-    ...(annee === null ? [] : [{ page: `/carte?annee=${annee}&civ=${civ.id}`, icone: 'globe', texte: 'Voir sur la carte du monde' }]),
+    ...(annee === null ? [] : [{ page: `/carte?annee=${annee}&salle=${civ.id}`, icone: 'globe', texte: 'Voir sur la carte du monde' }]),
     { page: `/frise/${refCiv.epoch.id}?focus=${civ.id}`, icone: 'timeline', texte: 'Voir sur la frise' },
   ]
   const ouvreQuelqueChose = ouvre.mondes.length + ouvre.chemin.length + ouvre.annexes.length > 0

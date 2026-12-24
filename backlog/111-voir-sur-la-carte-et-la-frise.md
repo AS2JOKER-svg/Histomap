@@ -1,7 +1,7 @@
 ---
 id: 111
 titre: Fin de Découvrir — « Voir sur la carte » et « Voir sur la frise »
-statut: en-cours
+statut: review
 executant: dev-front
 complexite: standard
 ux: oui
@@ -34,7 +34,7 @@ Vérifié dans le code :
 - [x] `npm test` vert.
 
 ## Journal de relais
-Dernier moteur : claude-sonnet (palier 3) | En cours : terminé
+Dernier moteur : claude-sonnet (palier 3) | En cours : terminé (élargissement compris)
 - [x] Étape 1 : `anneeCarte` dans `lib/revision.js`
 - [x] Étape 2 : test sur les 214 salles
 - [x] Étape 3 : liens et retour dans `EtapeFin`
@@ -48,16 +48,16 @@ Constats du chef de projet et du développeur : sur téléphone, `&civ=` ouvre l
 - Hors périmètre : `build-content.mjs`, les données de territoires, la mise en page de la carte (607).
 
 Critères ajoutés :
-- [ ] À 390 × 844 et 360 × 640, depuis la fin de Découvrir de Carthage, le territoire coloré et mis en valeur est visible sans aucun geste, sans aperçu par-dessus.
-- [ ] Les 200 salles avec territoire : au moins un territoire est coloré au nom de la salle à l'année ouverte (contrôle par script ou test, dont les cinq salles citées).
-- [ ] La croix de l'aperçu ferme l'aperçu au toucher, sur la frise et sur la carte (vérification ajoutée à un parcours e2e existant, qui échoue sans le correctif).
-- [ ] `#/carte?annee=…`, `#/carte?annee=…&civ=…` et la carte ouverte depuis l'Atlas se comportent comme sur `main`.
+- [x] À 390 × 844 et 360 × 640, depuis la fin de Découvrir de Carthage, le territoire coloré et mis en valeur est visible sans aucun geste, sans aperçu par-dessus.
+- [x] Les 200 salles avec territoire : au moins un territoire est coloré au nom de la salle à l'année ouverte (contrôle par script ou test, dont les cinq salles citées).
+- [x] La croix de l'aperçu ferme l'aperçu au toucher, sur la frise et sur la carte (vérification ajoutée à un parcours e2e existant, qui échoue sans le correctif).
+- [x] `#/carte?annee=…`, `#/carte?annee=…&civ=…` et la carte ouverte depuis l'Atlas se comportent comme sur `main`.
 
 Journal de relais (suite) :
-- [ ] Étape 5 : `lib/map.js` et `MapPage.jsx` / `WorldMap.jsx` (paramètre, centrage, mise en valeur)
-- [ ] Étape 6 : lien dans `EtapeFin`
-- [ ] Étape 7 : croix de `CivPreview.jsx` et vérification e2e
-- [ ] Étape 8 : Notes du développeur, `npm test`, statut `review`
+- [x] Étape 5 : `lib/map.js` et `MapPage.jsx` / `WorldMap.jsx` (paramètre, centrage, mise en valeur)
+- [x] Étape 6 : lien dans `EtapeFin`
+- [x] Étape 7 : croix de `CivPreview.jsx` et vérification e2e
+- [x] Étape 8 : Notes du développeur, `npm test`, statut `review`
 
 ## Notes du développeur
 
@@ -81,9 +81,24 @@ Journal de relais (suite) :
   - Aucune erreur de console.
 - Non vérifié : vrai téléphone Android (bouton retour matériel), Safari, lecteur d'écran.
 
-**Points d'attention (hors périmètre, non corrigés)**
-- La présence sur la carte est calculée sur les noms de territoires, sans tenir compte de la fiche qui gagne le territoire : `gobekli-tepe` (tronc), `iberes`, `songhai` et `kongo` ne sont colorés à **aucune** de leurs années, et `al-andalus` ne l'est pas en 1200 (année du milieu). Pour ces 5 salles, le lien ouvre la carte avec le panneau de la civilisation mais sans son territoire. Correction dans `front/scripts/build-content.mjs` : ticket à prévoir.
-- Sur téléphone, la carte s'ouvre avec le panneau de la civilisation par-dessus : le territoire se voit après l'avoir fermé.
-- `CivPreview` : la croix « Fermer l'aperçu » est recouverte par l'en-tête du panneau (le clic ne l'atteint pas, à 390 et 360 px) ; toucher hors du panneau le ferme. Composant non modifié par ce ticket.
+(Les trois points d'attention de la première passe sont traités par l'élargissement ci-dessous.)
+
+### Élargissement (étapes 5 à 8)
+**Choix**
+- Paramètre `?salle=<id>` (distinct de `civ`) ; le lien de fin de Découvrir devient `#/carte?annee=…&salle=…`. Il est ignoré si l'id est inconnu ou si la salle n'a pas de territoire cette année-là : on retombe sur la carte du monde.
+- **Changer d'année efface `salle`** (curseur, flèches, lecture) : la carte redevient celle du monde. Toucher un territoire ou la liste le garde : l'aperçu s'ouvre par-dessus, et sa fermeture revient à la vue de la salle.
+- Couleur, liste « Sur cette carte » et toucher passent tous par `linkTerritoryFor` ; sans paramètre il donne le même résultat que `linkTerritory`.
+- Centrage (après chargement de la carte de l'année) sur le plus grand morceau du territoire, plus les morceaux notables qui tiennent avec lui (`cadreTerritoire`, `lib/map.js`) ; zoom 1 à 14 ; 750 ms, sans animation si « réduire les animations ». La page défile pour amener la carte à l'écran.
+- Territoire de la salle dessiné en dernier, contour encre, voisins atténués ; territoire minuscule : repère rond et nom au-dessus. Morceau à cheval sur le 180e méridien (Tonga) : on ne cadre que le côté de son centre. Pour un territoire minuscule au bord du monde (Hawaï, Tonga), la carte peut déborder afin de le centrer.
+- Croix de `CivPreview` : `z-10` (le surtitre en `opacity-80` passait au-dessus).
+
+**Trouvé en vérifiant : contour à l'envers dans `world_1492.json`** (« Kalinago (Island Carib) », surface d3 d'environ 4π). Il couvre le monde entier et masque tous les territoires dessinés avant lui : **sur `main`, la carte du monde de 1492 est cassée** (Songhaï et Kongo invisibles). Avec `salle`, ce contour n'est pas dessiné. Sans paramètre, rien n'est changé (critère « comme sur `main` ») : à corriger dans les données, ticket à prévoir. Les mini-cartes de révision en 1492 sont probablement touchées (non vérifié).
+
+**Vérifications**
+- `npm test` (racine) : code 0 ; lint 0 erreur (21 alertes), 97 tests unitaires, 6 e2e réussis, 48 s.
+- Le test des 214 salles vérifie aussi que chaque salle avec territoire a un territoire à son nom à l'année ouverte (`linkTerritoryFor`). Il ne voit pas le dessin.
+- Parcours e2e « Atlas » complété (croix touchée sur la frise et la carte) ; sans le `z-10`, il échoue (`intercepts pointer events`).
+- Playwright jetable, app compilée : les 200 salles à 360 × 640, territoire ou repère visible sans geste (200 / 200) ; Carthage depuis la fin de Découvrir à 390 × 844 et 360 × 640, clair et sombre, puis retour → `#/` ; captures de 10 salles extrêmes (minuscules, Mongols, Russie, 5 citées) ; liste, aperçu, changement d'année, id inconnu, `?annee` et `?civ` seuls ; glisser l'en-tête ferme toujours l'aperçu ; croix au toucher (360) et à la souris (1280).
+- Non vérifié : vrai téléphone, Safari, lecteur d'écran, pincement après un débordement de carte.
 
 ## Notes du testeur

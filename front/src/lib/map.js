@@ -110,6 +110,22 @@ export function linkTerritoryFor(props, year, civId) {
 }
 
 /**
+ * Cadre { boite } d'un territoire fait de plusieurs morceaux ({ aire, boite: [[x0, y0], [x1, y1]] }, en px à zoom 1) :
+ * le plus grand morceau, puis les autres morceaux notables qui tiennent avec lui à l'écran. Un empire aux deux
+ * bouts de la carte ne la centre ainsi jamais entre ses morceaux, sur une zone où il n'est pas.
+ */
+export function cadreTerritoire(morceaux, largeur, hauteur) {
+  const [principal, ...autres] = [...morceaux].sort((a, b) => b.aire - a.aire)
+  let [[x0, y0], [x1, y1]] = principal.boite
+  for (const { aire, boite } of autres) {
+    if (aire < principal.aire * 0.05) break
+    const [a, b, c, d] = [Math.min(x0, boite[0][0]), Math.min(y0, boite[0][1]), Math.max(x1, boite[1][0]), Math.max(y1, boite[1][1])]
+    if (c - a <= largeur * 0.9 && d - b <= hauteur * 0.7) [x0, y0, x1, y1] = [a, b, c, d]
+  }
+  return [[x0, y0], [x1, y1]]
+}
+
+/**
  * Guerres affichées sur la carte de `year` : chaque guerre apparaît sur la
  * carte la plus proche de sa date (entre les deux milieux d'intervalles).
  */

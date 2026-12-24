@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { MAP_YEARS, conflictsAt, epochOfYear, loadLand, loadSnapshot, nearestMapYear, linkTerritory } from '../lib/map'
+import { MAP_YEARS, conflictsAt, epochOfYear, loadLand, loadSnapshot, nearestMapYear, linkTerritoryFor } from '../lib/map'
+import { mapYears } from '../lib/revision'
 import { findCivilization } from '../lib/data'
 import { formatYear } from '../lib/time'
 import { haptic } from '../lib/haptics'
@@ -31,6 +32,14 @@ export default function MapPage() {
   const index = MAP_YEARS.indexOf(year)
   const epoch = epochOfYear(year)
   const selected = params.get('civ') ? findCivilization(params.get('civ')) : null
+  // ?salle= (fin de Découvrir) : carte vue depuis cette civilisation, centrée sur elle, sans aperçu.
+  // Ignoré si l'id est inconnu ou si elle n'a pas de territoire cette année-là.
+  const salleId = params.get('salle')
+  const salle = useMemo(() => {
+    const ref = salleId ? findCivilization(salleId) : null
+    return ref && mapYears(ref.civ, Infinity).includes(year) ? ref : null
+  }, [salleId, year])
+  const vuDe = salle?.civ.id
 
   useDocumentTitle(`Carte du monde · ${formatYear(year)}`)
 
@@ -56,9 +65,10 @@ export default function MapPage() {
     (i) => {
       const y = MAP_YEARS[Math.max(0, Math.min(MAP_YEARS.length - 1, i))]
       save(YEAR_KEY, y)
-      update({ annee: y })
+      // changer d'année, c'est quitter la vue de la salle : la carte redevient celle du monde
+      update(y === year ? { annee: y } : { annee: y, salle: null })
     },
-    [update]
+    [update, year]
   )
 
   // ── Données ─────────────────────────────────────────────────────────────
@@ -120,11 +130,17 @@ export default function MapPage() {
     if (!features || shownYear == null) return []
     const seen = new Map()
     for (const f of features.features) {
-      const link = linkTerritory(f.properties, shownYear)
+      const link = linkTerritoryFor(f.properties, shownYear, vuDe)
       if (link && !link.colony && !seen.has(link.civ.id)) seen.set(link.civ.id, link)
     }
     return [...seen.values()].sort((a, b) => a.civ.label.localeCompare(b.civ.label, 'fr'))
-  }, [features, shownYear])
+  }, [features, shownYear, vuDe])
+
+  // Arrivée depuis une salle : la carte est amenée à l'écran (sur téléphone, l'en-tête la pousse vers le bas)
+  const carteRef = useRef(null)
+  useEffect(() => {
+    if (vuDe && shownYear === year) carteRef.current?.scrollIntoView({ block: 'center' })
+  }, [vuDe, shownYear, year])
 
   const [toast, setToast] = useState(null)
   useEffect(() => {
@@ -177,14 +193,15 @@ export default function MapPage() {
 
       <div className="card overflow-hidden">
         {/* Carte */}
-        <div className="relative h-[58vh] sm:h-[62vh] min-h-[360px] max-h-[760px] overflow-hidden">
+        <div ref={carteRef} className="relative h-[58vh] sm:h-[62vh] min-h-[360px] max-h-[760px] overflow-hidden">
           <WorldMap
             ref={mapRef}
             year={shownYear ?? year}
             features={features}
             land={land}
             conflicts={conflicts}
-            selectedCivId={selected?.civ.id}
+            vuDe={vuDe}
+            selectedCivId={selected?.civ.id ?? vuDe}
             onSelectTerritory={onSelectTerritory}
             onSelectConflict={(c) => {
               haptic('select')

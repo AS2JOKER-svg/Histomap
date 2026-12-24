@@ -1,7 +1,7 @@
 import { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { geoArea, geoBounds, geoCentroid, geoGraticule10, geoNaturalEarth1, geoPath } from 'd3-geo'
 import { select } from 'd3-selection'
-import { zoom as d3zoom, zoomIdentity } from 'd3-zoom'
+import { zoom as d3zoom, zoomIdentity, zoomTransform } from 'd3-zoom'
 import 'd3-transition' // active selection.transition() pour les zooms animés
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { formatYear } from '../../lib/time'
@@ -111,14 +111,19 @@ const WorldMap = forwardRef(function WorldMap(
   }, [vuDe, shapes, path, w, h])
 
   const sansAnimation = useReducedMotion()
+  const dansUneSalle = useRef(false)
   useEffect(() => {
     if (!zoomRef.current) return
     const z = zoomRef.current
     const normal = [[0, 0], [vw, h]]
     if (!vue) {
       z.translateExtent(normal)
+      // en quittant la vue d'une salle (année, lecture, paramètre retiré), la carte revient dans les limites du monde
+      if (dansUneSalle.current) ramenerDansLeMonde(select(svgRef.current), z, [w, h], normal, sansAnimation)
+      dansUneSalle.current = false
       return
     }
+    dansUneSalle.current = true
     const centre = zoomIdentity.translate(w / 2, h / 2).scale(vue.k).translate(-vue.x, -vue.y)
     const borne = z.constrain()(centre, [[0, 0], [w, h]], normal)
     // au bord du monde (Hawaï, Tonga, Nouvelle-Zélande), la borne pousserait le territoire sur le côté, voire hors de
@@ -289,6 +294,21 @@ const WorldMap = forwardRef(function WorldMap(
 })
 
 export default WorldMap
+
+/**
+ * Ramène la position courante dans les limites du monde, au même zoom (rien si elle y est déjà). Interrompt d'abord
+ * le zoom d'arrivée, qui viserait encore hors des limites ; en plein vol, il peut aussi être sous le zoom 1.
+ */
+function ramenerDansLeMonde(svg, z, [w, h], limites, sansAnimation) {
+  svg.interrupt()
+  const ici = zoomTransform(svg.node())
+  const milieu = ici.invert([w / 2, h / 2])
+  const aZoomPermis = ici.k >= 1 ? ici : zoomIdentity.translate(w / 2, h / 2).translate(-milieu[0], -milieu[1])
+  const cible = z.constrain()(aZoomPermis, [[0, 0], [w, h]], limites)
+  if (cible.k === ici.k && Math.hypot(cible.x - ici.x, cible.y - ici.y) < 0.5) return
+  if (sansAnimation) svg.call(z.transform, cible)
+  else svg.transition().duration(300).call(z.transform, cible)
+}
 
 /**
  * Cadre et centre à l'écran d'un morceau de territoire. À cheval sur le 180e méridien, il est coupé aux deux bords

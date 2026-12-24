@@ -1,7 +1,7 @@
 ---
 id: 111
 titre: Fin de Découvrir — « Voir sur la carte » et « Voir sur la frise »
-statut: ready
+statut: review
 executant: dev-front
 complexite: standard
 ux: oui
@@ -25,6 +25,7 @@ Vérifié dans le code :
 - Retour depuis la carte ou la frise : la carte du parcours, jamais la séance terminée (qui se relancerait).
 - Hors périmètre : fin d'Approfondir, résultats d'épreuve et de mini-épreuve, refonte de la carte du monde.
 - Correction 2, décision de l'utilisateur du 24/12/2026 : le zoom automatique de la vue `?salle=` est limité à environ ×5 (côtes et voisins reconnaissables) ; le zoom manuel est inchangé.
+- Correction 3, décision de l'utilisateur du 24/12/2026 : en quittant la vue de salle (année changée, lecture, paramètre retiré), la carte revient dans les limites du monde, au même zoom.
 
 ## Critères d'acceptation
 - [x] Fin de Découvrir de Carthage : « Voir sur la carte du monde » ouvre une année où Carthage est colorée et sélectionnée ; « Voir sur la frise » ouvre l'Antiquité centrée sur Carthage.
@@ -112,6 +113,11 @@ Journal de relais (suite) :
 - Le repère rond apparaît désormais sur plus de petits territoires (Républiques maritimes, États pontificaux ; à 360 px aussi Portugal, Göbekli Tepe, Kongo), nom au-dessus.
 - Ajout signalé, même effet : quand la borne de la carte repousserait le territoire hors de la moitié centrale de l'écran (Nouvelle-Zélande, coupée au bord droit avant), la carte déborde pour le centrer, comme déjà pour les territoires minuscules.
 - Contrôle Playwright : 200 salles à 360 × 640 et 390 × 844, territoire ou repère visible sans geste (400 / 400) ; captures de 10 salles à 360, 390 et 1440 × 900. Sans `salle`, les bornes de la carte sont celles d'avant.
+- `npm test` (racine) : code 0 ; lint 0 erreur (21 alertes), 97 tests unitaires, 6 e2e réussis.
+
+### Corrections 3 (après la 3e revue)
+- `WorldMap.jsx` : à la sortie d'une vue de salle, `ramenerDansLeMonde` interrompt le zoom d'arrivée puis ramène la position dans `[[0, 0], [vw, h]]` (`z.constrain`), zoom conservé (remonté à 1 si la sortie tombe en plein vol sous 1), en 300 ms ou instantanément avec « réduire les animations ». Rien ne bouge si elle y est déjà. Sans vue de salle préalable, ce code ne s'exécute pas : la carte sans `?salle=` n'a aucun déplacement ajouté.
+- Contrôle Playwright : après changement d'année, position dans les limites et petit déplacement sans saut pour les 200 salles à 360 × 640 et 390 × 844 et les 4 salles débordantes à 1440 × 900 ; pour ces 4 salles à 360 et 390 : paramètre retiré, passage vers Carthage, redimensionnement puis sortie, année changée pendant le zoom d'arrivée, lecture lancée aussitôt. 444 vérifications, 0 échec. Sur le code précédent, les 36 vérifications du sous-ensemble « cas » (4 salles) échouent toutes.
 - `npm test` (racine) : code 0 ; lint 0 erreur (21 alertes), 97 tests unitaires, 6 e2e réussis.
 
 ## Notes du testeur

@@ -1,14 +1,14 @@
 ---
 id: 111
 titre: Fin de Découvrir — « Voir sur la carte » et « Voir sur la frise »
-statut: review
+statut: en-cours
 executant: dev-front
 complexite: standard
 ux: oui
 contenu: non
 taille: S
 phase: 1
-fichiers: [front/src/pages/SallePage.jsx, front/src/lib/revision.js, front/scripts/test-aventure.mjs]
+fichiers: [front/src/pages/SallePage.jsx, front/src/lib/revision.js, front/scripts/test-aventure.mjs, front/src/pages/MapPage.jsx, front/src/components/timeline/CivPreview.jsx, front/src/components/map/WorldMap.jsx, front/src/lib/map.js, front/tests/e2e/parcours.spec.js]
 ---
 ## Contexte
 L'Aventure et l'Atlas sont deux mondes séparés : après une salle, rien n'invite à voir le territoire sur la carte du monde ni la place de la civilisation sur la frise, alors que c'est notre force. Écran de fin : `EtapeFin` (`front/src/pages/SallePage.jsx:291`). Pont léger en attendant la collection (phase 3). À faire après : 101 (même fichier).
@@ -39,6 +39,25 @@ Dernier moteur : claude-sonnet (palier 3) | En cours : terminé
 - [x] Étape 2 : test sur les 214 salles
 - [x] Étape 3 : liens et retour dans `EtapeFin`
 - [x] Étape 4 : Notes du développeur, `npm test`, statut `review`
+
+## Élargissement (décision de l'utilisateur du 24/12/2026, option A)
+Constats du chef de projet et du développeur : sur téléphone, `&civ=` ouvre l'aperçu (`CivPreview`) qui recouvre toute la carte ; la croix de cet aperçu ne reçoit pas le toucher (défaut présent sur `main` : le surtitre de l'en-tête, avec son opacité, passe au-dessus du bouton) ; `gobekli-tepe`, `iberes`, `songhai`, `kongo` et `al-andalus` ne sont pas colorés à l'année ouverte.
+- Le lien « Voir sur la carte du monde » ouvre la carte à l'année choisie, **centrée sur le territoire de la salle, mis en valeur, sans aperçu**. Toucher un territoire ouvre l'aperçu, comme aujourd'hui.
+- La carte ouverte ainsi colore le territoire au nom de la salle d'où l'on vient, avec la règle des petites cartes de révision (`linkTerritoryFor`, `lib/map.js`). Sans ce paramètre, la carte du monde est inchangée. `?annee=` et `?civ=` gardent leur sens actuel.
+- La croix de `CivPreview` fonctionne au toucher et à la souris, sur la frise et sur la carte, sur téléphone et sur PC.
+- Hors périmètre : `build-content.mjs`, les données de territoires, la mise en page de la carte (607).
+
+Critères ajoutés :
+- [ ] À 390 × 844 et 360 × 640, depuis la fin de Découvrir de Carthage, le territoire coloré et mis en valeur est visible sans aucun geste, sans aperçu par-dessus.
+- [ ] Les 200 salles avec territoire : au moins un territoire est coloré au nom de la salle à l'année ouverte (contrôle par script ou test, dont les cinq salles citées).
+- [ ] La croix de l'aperçu ferme l'aperçu au toucher, sur la frise et sur la carte (vérification ajoutée à un parcours e2e existant, qui échoue sans le correctif).
+- [ ] `#/carte?annee=…`, `#/carte?annee=…&civ=…` et la carte ouverte depuis l'Atlas se comportent comme sur `main`.
+
+Journal de relais (suite) :
+- [ ] Étape 5 : `lib/map.js` et `MapPage.jsx` / `WorldMap.jsx` (paramètre, centrage, mise en valeur)
+- [ ] Étape 6 : lien dans `EtapeFin`
+- [ ] Étape 7 : croix de `CivPreview.jsx` et vérification e2e
+- [ ] Étape 8 : Notes du développeur, `npm test`, statut `review`
 
 ## Notes du développeur
 

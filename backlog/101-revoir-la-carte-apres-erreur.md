@@ -1,7 +1,7 @@
 ---
 id: 101
 titre: Revoir la carte après une erreur (éclairs, À revoir, bienvenue, résultat d'épreuve)
-statut: review
+statut: done
 executant: dev-front
 complexite: standard
 ux: oui
@@ -104,3 +104,15 @@ Points d'attention :
 - Remarques non bloquantes :
   - Écran d'échec : « Revoir les cartes » (bouton existant, retour à Découvrir) côtoie les « Revoir la carte » des erreurs ; libellé à faire juger par le testeur UX.
   - Aucune question ne cite de carte « dirigeants » : ce type n'apparaît jamais dans la feuille (non testable).
+
+### Verdict du 2026-12-24 (2e revue, commit 9456c77) : VALIDÉ
+- Tests : `npm test` (racine) → code 0 ; lint 0 erreur (21 avertissements), 96 tests unitaires réussis, build OK, 6 tests e2e réussis ; 35,6 s au total.
+- Correction 1 (focus gardé dans la feuille) ✅ : dans « À revoir », Découvrir (question d'étape), Approfondir, résultat d'épreuve et bienvenue, à 390 × 844 et 360 × 640, 14 Tab puis 14 Maj+Tab sans aucune sortie (`body` mis à part) ; Tab × 1 à 7 puis Entrée : l'écran derrière ne change jamais.
+- Correction 2 (test e2e) ✅ : avec `CarteSource.jsx` de 9c3698e, échec « Tab reste dans la feuille » (1 échec, 5 réussis), fichier rétabli ensuite ; avec le correctif, 8 passages sur 8.
+- Aucun `inert` restant après « Fermer », Échap, voile (focus rendu au bouton) ni après retour du navigateur feuille ouverte ; application utilisable.
+- « Vérifié et conforme » du premier verdict : toujours vrai (Entrée sur les cinq écrans, double Entrée, mouvement réduit, aucun bouton pendant épreuve et mini-épreuve même après rechargement, un bouton par erreur au résultat, cartes non écrasées).
+- Critères : les huit cochés sont vérifiés.
+- Diff de la correction : conforme (`CarteSource.jsx`, `parcours.spec.js`, ticket) ; aucun test retiré ou affaibli, aucun nouveau parcours.
+- Relecture factuelle (contenu) : sans objet.
+- Limites : vérifié avec Chrome seulement (ni Safari, ni lecteur d'écran, ni vrai téléphone).
+- Remarques non bloquantes : celles du premier verdict restent (libellé « Revoir les cartes » sur l'écran d'échec, à juger par le testeur UX ; aucune question ne cite de carte « dirigeants »).

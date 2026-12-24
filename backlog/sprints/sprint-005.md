@@ -24,3 +24,12 @@
 - `npm test` relancé par le chef de projet après chaque étape : vert (96 tests unitaires, 6 e2e). Vérifications ajoutées à un parcours existant.
 - Fusion identique à la branche testée : `npm test` non relancé. Fusion : 2df7cba.
 - Idée créée : **112** (quiz express, énoncé, titres longs, feuille).
+
+### 111 — Voir sur la carte et sur la frise (relais : palier 3, Claude Code Sonnet)
+- Fait : à la fin de Découvrir, deux liens sous les boutons principaux. La carte s'ouvre à une année où la salle a un territoire, centrée sur lui et colorée à son nom (`?salle=<id>`), sans aperçu ; la frise s'ouvre centrée sur la civilisation. « Retour » mène à la carte du parcours. 14 salles sans territoire : lien vers la frise seul.
+- **Élargissement accordé par l'utilisateur** : la spec du chef de projet ouvrait l'aperçu, qui cachait toute la carte sur téléphone ; cinq salles n'étaient pas colorées (Göbekli Tepe, Ibères, Songhaï, Kongo, Al-Andalus). Fichiers ajoutés : `MapPage.jsx`, `WorldMap.jsx`, `CivPreview.jsx`, `lib/map.js`.
+- **Bug corrigé, présent avant** : la croix de l'aperçu d'une civilisation (frise et carte) ne recevait pas le toucher.
+- 1re revue : **renvoyé** (liens qui poussaient les boutons hors de l'écran entre 701 et 775 px) → une seule position, sous les boutons (décision du chef de projet). 2e revue : validé ; testeur UX : **MAJEUR** (zoom ×14 sur les petits territoires) → 2e correction accordée par l'utilisateur (×5). 3e revue : **renvoyé** (carte hors du monde en quittant la vue de 4 salles du Pacifique) → arrêt, 3e correction accordée par l'utilisateur. 4e revue : **validé sans réserve** ; 2e passage UX : **OK**.
+- `npm test` relancé par le chef de projet après chaque étape : vert (96 → **97** tests unitaires, 6 e2e).
+- Fusion identique à la branche testée : `npm test` non relancé. Fusion : 29dd82e.
+- Créés : **113** (carte de 1492, ajouté au sprint par l'utilisateur), idées **114** (finitions de la carte vue depuis une salle) et **115** (Républiques maritimes en 1279).

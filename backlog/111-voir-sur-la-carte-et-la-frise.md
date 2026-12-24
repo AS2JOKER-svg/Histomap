@@ -1,7 +1,7 @@
 ---
 id: 111
 titre: Fin de Découvrir — « Voir sur la carte » et « Voir sur la frise »
-statut: review
+statut: ready
 executant: dev-front
 complexite: standard
 ux: oui
@@ -158,3 +158,21 @@ Remarques non bloquantes
 - Quand il reste de la place (390 × 844 par exemple), les boutons principaux sont jusqu'à 52 px **plus haut** que sur `main`. C'est l'effet direct du placement décidé ; la formule « boutons principaux inchangés » du critère 5 s'entend désormais « même ordre, même poids, jamais repoussés ».
 - Sur les petits écrans (et à 360 × 740 avec une liste), les liens sont sous la ligne de flottaison : il faut défiler pour les voir.
 - Les remarques non bloquantes et le défaut `world_1492.json` de la 1re revue restent valables.
+
+### Verdict du 2026-12-24 (3e revue, commit 3ab9ff4) : RENVOYÉ
+- Tests : `npm test` (racine) → vert : lint 0 erreur (21 alertes), 97 tests unitaires, 6 e2e réussis.
+- Critères :
+  - Zoom d'arrivée plafonné à ×5, zoom manuel jusqu'à ×14 ✅.
+  - 200 / 200 salles visibles sans geste à 360 × 640 et 390 × 844, aucun petit territoire sans repère (44 et 26 repères) ✅.
+  - Déplacement et « Vue d'ensemble » après une vue qui déborde (Hawaï, Tonga, Maoris) ✅ ; redimensionnement identique à un chargement à froid ✅ ; « réduire les animations » ✅ ; aucune erreur de console.
+  - Carte sans `salle` en arrivée directe comme sur `main` ✅ (22 étapes à 390 et 1440).
+  - Sortie de la vue : rien ne reste débordé ❌.
+- Diff : conforme (`WorldMap.jsx` seul côté `front/`).
+- Relecture factuelle (contenu) : sans objet.
+- Correction demandée :
+  1. `front/src/components/map/WorldMap.jsx`, effet de cadrage, branche `if (!vue)` : elle remet les limites mais pas la position. Après un changement d'année ou pendant la lecture, la carte reste hors du monde jusqu'au premier geste, puis saute. Salles touchées (4) : `lapita`, `maoris`, `tui-tonga`, `royaume-hawai`, aux deux tailles. Maoris à 390 × 844 : environ 60 % de la largeur est au-delà du bord ; Tui Tonga à 1600 : l'écran entier est au-delà du bord, plus rien du monde n'est visible hors le triangle et deux îlots. Hawaï à 1440 : la moitié gauche est vide (translate x = 504, puis 0 au premier geste). `main` ne permet jamais cet état. Attendu : à la sortie de la vue, la position courante est ramenée dans `[[0, 0], [vw, h]]` (par exemple `z.constrain()` appliqué à `zoomTransform(svg)`, sans effet quand elle y est déjà), en gardant le zoom ; vérifier les 4 salles après « Carte suivante » et pendant la lecture, et que la carte sans `salle` reste inchangée.
+
+Remarques non bloquantes
+- En vue de salle débordante, « Dézoomer » et le glissement permettent de sortir du monde d'une demi-largeur (voulu pour le centrage) ; « Vue d'ensemble » recentre bien.
+- La 1re revue signalait déjà ce débordement pour Hawaï et Tonga comme non bloquant ; je le requalifie : mesuré maintenant, il est plus étendu (Maoris, Lapita) et peut vider presque tout l'écran.
+- Le défaut `world_1492.json` reste à traiter.

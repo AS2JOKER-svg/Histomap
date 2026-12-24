@@ -1,7 +1,7 @@
 ---
 id: 111
 titre: Fin de Découvrir — « Voir sur la carte » et « Voir sur la frise »
-statut: review
+statut: done
 executant: dev-front
 complexite: standard
 ux: oui
@@ -182,3 +182,18 @@ Remarques non bloquantes
 - En vue de salle débordante, « Dézoomer » et le glissement permettent de sortir du monde d'une demi-largeur (voulu pour le centrage) ; « Vue d'ensemble » recentre bien.
 - La 1re revue signalait déjà ce débordement pour Hawaï et Tonga comme non bloquant ; je le requalifie : mesuré maintenant, il est plus étendu (Maoris, Lapita) et peut vider presque tout l'écran.
 - Le défaut `world_1492.json` reste à traiter.
+
+### Verdict du 2026-12-24 (4e revue, commit da08bcf) : VALIDÉ
+- Tests : `npm test` (racine) → vert : lint 0 erreur (21 alertes), 97 tests unitaires, 6 e2e réussis.
+- Critères :
+  - `lapita`, `maoris`, `tui-tonga`, `royaume-hawai` à 360 × 640, 390 × 844 et 1440 × 900, avec et sans « réduire les animations » : après changement d'année, lecture ou retrait du paramètre, carte dans les limites, zoom gardé, premier geste sans saut ✅ (528 contrôles, 0 échec).
+  - Année changée pendant l'animation d'arrivée (30, 200, 500 ms), salle → salle, redimensionnement puis sortie, retour du navigateur ✅.
+  - Position choisie par le joueur dans les limites : inchangée au changement d'année ✅.
+  - Carte sans `salle` comme sur `main` ✅ (22 étapes à 390 et 1440 ; seules différences : la croix réparée, et « dézoom minimal » après 8 clics en rafale, bruit d'animation : rejoué avec attentes, transformations identiques).
+  - 200 / 200 salles visibles à l'arrivée à 360 × 640 et 390 × 844, repères présents, zoom ≤ ×5 ✅.
+- Diff : conforme (`WorldMap.jsx` seul côté `front/`).
+- Relecture factuelle (contenu) : sans objet.
+- Corrections demandées : aucune (celle de la 3e revue est réglée).
+
+Remarques non bloquantes
+- Les remarques des revues précédentes restent valables (liens sous la ligne de flottaison sur petit écran ; débordement possible à la main en vue de salle ; défaut `world_1492.json` à traiter ; `CLAUDE.md` annonce 96 tests au lieu de 97).

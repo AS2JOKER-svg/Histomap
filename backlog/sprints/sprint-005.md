@@ -15,3 +15,12 @@
 - Antigravity : les deux réserves à 0 % sur la semaine, retour le 29/12/2026 ; aucun moteur en pause.
 
 ## Comptes rendus des tickets
+
+### 101 — Revoir la carte après une erreur (relais : palier 3, Claude Code Sonnet)
+- Relais : `agy-claude` et `agy-neon` sautés (réserves à 0 %) → `CONFIRM_QUOTA_CLAUDE` (quota donné par l'utilisateur au cadrage) → agent `dev-front` sur Sonnet.
+- Fait : après une erreur, « Revoir la carte : <titre> » (ou « Revoir les N cartes ») ouvre la carte dans une feuille du bas (`CarteSource.jsx`) : questions éclair, « À revoir », bienvenue ; au résultat d'épreuve, un bouton par question ratée. Rien pendant une épreuve (option A). La bonne réponse défile toute seule dans la zone visible. Écran d'échec : « Relire toute la salle » remplace « Revoir les cartes ».
+- **Bug en ligne corrigé** : « À revoir » s'ouvrait sur un écran vide (erreur React #185) pour une salle avec des cartes marquées mais sans épreuve passée (`?? []` dans un sélecteur de `ARevoirPage.jsx`). Reproduit sur `origin/main` par le testeur. Corrigé en ligne seulement après un push.
+- 1re revue : **renvoyé** (Tab sortait de la feuille et actionnait l'écran derrière) → correction, 2e revue : validé sans réserve. Testeur UX : **MAJEUR** (bonne réponse cachée par le bloc de correction sur petit écran). Arrêt ; l'utilisateur accorde une **2e correction** (option A) si ces écrans sont courants : 360 × 640 est rare, mais 360 × 800 (environ 9 % des mobiles, StatCounter, août 2026) laisse environ 670 px dans Chrome (estimation), où le défaut existait. 3e revue : **validé sans réserve** ; 2e passage UX : **OK**.
+- `npm test` relancé par le chef de projet après chaque étape : vert (96 tests unitaires, 6 e2e). Vérifications ajoutées à un parcours existant.
+- Fusion identique à la branche testée : `npm test` non relancé. Fusion : 2df7cba.
+- Idée créée : **112** (quiz express, énoncé, titres longs, feuille).

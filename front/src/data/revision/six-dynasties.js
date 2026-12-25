@@ -160,7 +160,7 @@ export default {
     { id: 'mulan', carte: 'mulan', type: 'mcq', prompt: 'Dans une ballade chinoise, quelle jeune fille part à la guerre à la place de son père ?', options: ['Mulan', 'Himiko', 'Zhaojun', 'Xi Shi'], answer: 0 },
     { id: 'sui', carte: 'sui', type: 'mcq', prompt: 'Quelle dynastie réunifie la Chine en 589 ?', options: ['Les Sui', 'Les Tang', 'Les Jin', 'Les Ming'], answer: 0 },
     { id: 'etriers', carte: 'etriers', type: 'tf', prompt: 'Des statuettes chinoises de cette époque montrent parmi les plus anciens étriers connus.', answer: true },
-    { id: 'ordre', carte: ['han', 'jin', 'fei', 'sui'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Début des Trois Royaumes', 'Brève réunification de la Chine', 'Une armée du Sud bat celle du Nord', 'Fin de la division entre Nord et Sud'] },
+    { id: 'ordre', carte: ['han', 'jin', 'fei', 'sui'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Début des Trois Royaumes', 'Brève réunification de la Chine', 'Le Sud arrête l’invasion des Qin antérieurs', 'Fin de la division entre Nord et Sud'] },
   ],
 
   recap: [

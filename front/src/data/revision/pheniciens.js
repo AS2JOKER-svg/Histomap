@@ -142,7 +142,7 @@ export default {
 
   quiz: [
     { id: 'pays', carte: 'cites', type: 'mcq', prompt: 'À quel pays actuel correspond à peu près la Phénicie ?', options: ['Le Liban', "L'Égypte", 'La Grèce', 'La Jordanie'], answer: 0 },
-    { id: 'villes', carte: 'tyr', type: 'mcq', prompt: 'Laquelle de ces villes est une cité phénicienne ?', options: ['Tyr', 'Athènes', 'Babylone', 'Ur'], answer: 0 },
+    { id: 'villes', carte: 'cites', type: 'mcq', prompt: 'Laquelle de ces villes est une cité phénicienne ?', options: ['Sidon', 'Athènes', 'Babylone', 'Ur'], answer: 0 },
     { id: 'unifie', carte: 'pouvoir', type: 'tf', prompt: 'La Phénicie est un royaume unifié dirigé par un seul roi.', answer: false, explanation: "C'est un ensemble de cités-États indépendantes, chacune avec son roi." },
     { id: 'activite', carte: 'pouvoir', type: 'mcq', prompt: 'Quelle est la principale activité des Phéniciens ?', options: ['Le commerce maritime', "L'élevage de chevaux", 'La conquête de grands territoires', "L'agriculture de céréales"], answer: 0 },
     { id: 'alphabet', carte: 'alphabet', type: 'mcq', prompt: 'Combien de lettres compte l’alphabet phénicien ?', options: ['22', '16', '26', '108'], answer: 0 },
@@ -150,8 +150,8 @@ export default {
     { id: 'murex', carte: 'pourpre', type: 'mcq', prompt: 'De quel animal les Phéniciens tirent-ils la teinture pourpre ?', options: ['Un coquillage, le murex', 'Un insecte, la cochenille', 'Un céphalopode, la seiche', 'Un crustacé, la langouste'], answer: 0 },
     { id: 'pourpre-rois', carte: 'pourpre', type: 'tf', prompt: 'Très coûteuse, la pourpre devient une couleur réservée aux puissants, comme les rois et les empereurs romains.', answer: true },
     { id: 'cedre', carte: 'hiram', type: 'mcq', prompt: 'Quel bois précieux les Phéniciens exportent-ils ?', options: ['Le cèdre', 'Le bouleau', 'Le teck', 'Le baobab'], answer: 0 },
-    { id: 'bible', carte: 'commerce', type: 'mcq', prompt: 'Quelle cité phénicienne a donné son nom au mot grec biblion, « livre » ?', options: ['Byblos', 'Sidon', 'Arwad', 'Carthage'], answer: 0 },
-    { id: 'carthage', carte: 'comptoirs', type: 'mcq', prompt: 'Quelle cité fonde Carthage vers 814 av. J.-C. selon la tradition ?', options: ['Tyr', 'Byblos', 'Sidon', 'Damas'], answer: 0 },
+    { id: 'bible', carte: 'commerce', type: 'mcq', prompt: 'Quelle cité phénicienne a donné son nom au mot grec biblion, « livre » ?', options: ['Byblos', 'Tyr', 'Arwad', 'Carthage'], answer: 0 },
+    { id: 'carthage', carte: 'comptoirs', type: 'mcq', prompt: 'Quelle cité fonde Carthage vers 814 av. J.-C. selon la tradition ?', options: ['Tyr', 'Byblos', 'Arwad', 'Damas'], answer: 0 },
     { id: 'gadir', carte: 'comptoirs', type: 'mcq', prompt: 'Quelle ville d’Espagne actuelle était le comptoir phénicien de Gadir ?', options: ['Cadix', 'Vigo', 'Saragosse', 'Tarragone'], answer: 0 },
     { id: 'melqart', carte: 'dieux', type: 'mcq', prompt: 'Quel dieu protège la cité de Tyr ?', options: ['Melqart', 'Poséidon', 'Apollon', 'Mardouk'], answer: 0 },
     { id: 'hiram', carte: 'hiram', type: 'mcq', prompt: 'Selon la Bible, à quel roi Hiram de Tyr envoie-t-il du bois et des artisans pour le Temple ?', options: ['Salomon', 'Nabuchodonosor II', 'Ramsès II', 'Cyrus II'], answer: 0 },

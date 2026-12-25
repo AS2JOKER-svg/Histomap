@@ -148,7 +148,7 @@ export default {
     { id: 'napata', carte: 'nubie', type: 'mcq', prompt: 'Quelle est la première capitale du royaume de Koush ?', options: ['Napata', 'Méroé', 'Memphis', 'Aksoum'], answer: 0 },
     { id: 'ta-seti', carte: 'arc', type: 'mcq', prompt: 'Que signifie Ta-Seti, nom égyptien de la Nubie ?', options: ["Le pays de l'arc", "Le pays de l'or", 'Le pays du lion', "Le pays de l'ivoire"], answer: 0 },
     { id: 'piankhy', carte: 'pharaons-noirs', type: 'mcq', prompt: "Quel roi de Koush conquiert l'Égypte vers 728 av. J.-C. ?", options: ['Piânkhy', 'Psammétique', 'Ramsès II', 'Taharqa'], answer: 0 },
-    { id: 'dynastie', carte: 'pharaons-noirs', type: 'tf', prompt: "Des rois de Koush ont été pharaons d'Égypte.", answer: true },
+    { id: 'dynastie', carte: 'pharaons-noirs', type: 'tf', prompt: "Les rois de Koush règnent sur l'Égypte pendant plus de mille ans.", answer: false, explanation: "Leur règne dure moins d'un siècle : vers 663 av. J.-C., les rois koushites se replient en Nubie." },
     { id: 'taharqa', carte: 'taharqa', type: 'mcq', prompt: 'Quel souverain koushite règne de 690 à 664 av. J.-C. ?', options: ['Taharqa', 'Piânkhy', 'Khéops', 'Psammétique'], answer: 0 },
     { id: 'assyriens', carte: 'taharqa', type: 'mcq', prompt: "Quel peuple chasse les Koushites d'Égypte au VIIe siècle av. J.-C. ?", options: ['Les Assyriens', 'Les Babyloniens', 'Les Macédoniens', 'Les Phéniciens'], answer: 0 },
     { id: 'pyramides', carte: 'pyramides', type: 'tf', prompt: "Il y a plus de pyramides en Nubie qu'en Égypte.", answer: true },
@@ -159,9 +159,9 @@ export default {
     { id: 'rome', carte: 'amanirenas', type: 'mcq', prompt: 'Quel dirigeant romain l’armée de Méroé affronte-t-elle au Ier siècle av. J.-C. ?', options: ['Auguste', 'Marc Antoine', 'Jules César', 'Tibère'], answer: 0 },
     { id: 'tete', carte: 'auguste', type: 'mcq', prompt: "Dans quelle cité a-t-on retrouvé en 1910 la tête en bronze d'un empereur romain sous un temple ?", options: ['À Méroé', 'À Rome', 'À Alexandrie', 'À Carthage'], answer: 0 },
     { id: 'ecriture', carte: 'ecriture', type: 'mcq', prompt: 'Comment s’appelle l’écriture propre au royaume de Koush ?', options: ['Le méroïtique', 'Le cunéiforme', 'Le hiératique', 'L’alphabet grec'], answer: 0 },
-    { id: 'ordre', carte: ['pharaons-noirs', 'taharqa', 'rome', 'fin'], type: 'order', prompt: "Remets dans l'ordre.", items: ["Conquête de l'Égypte par Koush", 'Règne de Taharqa', 'Guerre de Méroé contre Rome', 'Disparition du royaume de Méroé'] },
+    { id: 'ordre', carte: ['pharaons-noirs', 'taharqa', 'rome', 'fin'], type: 'order', prompt: "Remets dans l'ordre.", items: ["Conquête de l'Égypte par Koush", 'Repli des rois koushites en Nubie', 'Guerre de Méroé contre Rome', 'Disparition du royaume de Méroé'] },
     { id: 'aksoum', carte: 'fin', type: 'mcq', prompt: 'Quel royaume voisin profite du déclin de Méroé au IVe siècle ?', options: ['Aksoum', 'La Numidie', 'La Maurétanie', 'Palmyre'], answer: 0 },
-    { id: 'pourquoi-independance', carte: 'nubie', type: 'mcq', prompt: 'Pourquoi la Nubie redevient-elle indépendante après 1070 av. J.-C. ?', options: ['Parce que le pouvoir de l’Égypte s’affaiblit', 'Parce qu’une crue géante détruit les villes du nord', 'Parce que les Perses la libèrent', 'Parce que les pharaons quittent la vallée du Nil'], answer: 0 },
+    { id: 'pourquoi-independance', carte: 'nubie', type: 'mcq', prompt: 'Pourquoi la Nubie redevient-elle indépendante après 1070 av. J.-C. ?', options: ['Parce que le pouvoir de l’Égypte s’affaiblit', 'Parce qu’une crue géante détruit les villes du nord', 'Parce que les Perses la libèrent', 'Parce que les pharaons abandonnent le pays'], answer: 0 },
   ],
 
   recap: [

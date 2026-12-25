@@ -1,7 +1,7 @@
 ---
 id: 108b1
 titre: Questions de l'Antiquité, lot 1 — Orient, Égypte et Afrique (10 salles)
-statut: ready
+statut: review
 executant: redacteur
 complexite: haute
 ux: non
@@ -114,6 +114,23 @@ Dernier moteur : agy-carbon | Heure : 20:45 | En cours : terminé (étapes 1 à 
 - **Corrections de fond ou de langue** : `egypte/toutankhamon` ne dit plus que la tombe est « intacte » (elle avait été visitée dans l'Antiquité) ; `koush/candace` : « Les pharaonnes » et « Les basilissas » → « Les vestales » et « Les amazones » ; `mesopotamie/ishtar` : leurres = autres portes réelles de Babylone (Adad, Shamash, Mardouk) ; `mesopotamie/pourquoi-peines`, `mesopotamie/pourquoi-irrigation`, `egypte/pourquoi-crue` : leurres absurdes ou hors sujet réécrits ; `numidie/regne` : 120 ans, impossible, → 40 ans ; `carthage/pere` : « Magon l’Agronome » → « Magon Barca » ; `pount/usage` : « nourrir le bétail » → « éclairer les maisons ».
 - **À regarder de près par le testeur** (vérifiés de mémoire, pas dans une source ouverte) : `mesopotamie/ishtar` (seule la porte d'Ishtar est connue pour ses briques bleues à glaçure) ; `aksoum/mani` (Palmyre, absente de la liste de Mani) ; `carthage/salammbo` (*Hérodias* est un conte de Flaubert, pas un roman, et ne parle pas des Mercenaires) ; `pount/ati` (Tiyi, reine d'Égypte).
 - **Commandes** : `verif.sh` (étapes de `npm test` lancées en parallèle) → code 0 en 33 s : contenu valide, 214 chapitres, 2978 cartes, 3685 questions, 98 tests unitaires réussis, lint 0 erreur (21 avertissements déjà présents), build, e2e 6 réussis. Comparaison avec `main` (`cmp.mjs`) : `cards` et `recap` identiques, 0 `id` retiré, 13 ajoutés. `questions-cartes` : 0 salle sous le seuil. `eclairs` : comparé à `main`, mêmes séances (Découvrir 3 / 3 partout, Approfondir inchangé).
+
+### Corrections (après la revue du 2026-12-25)
+- **Les 8 corrections demandées sont appliquées avec les textes du testeur** : `aksoum/meroe`, `aksoum/ecriture`, `numidie/jugurtha`, `koush/dynastie`, `egypte/alexandrie-fondateur`, `mesopotamie/chute`, `mesopotamie/ordre`, `pount/hathor`. `koush/dynastie` vérifiée : 728 et 663 av. J.-C. se lisent sur `pharaons-noirs` (65 ans), et ni l'énoncé ni l'explication ne nomment Piânkhy, Taharqa ou les Assyriens.
+- **Les 3 remarques aussi** : `carthage/ordre`, `numidie/juba`, `pheniciens/villes` (réponse « Sidon », lue sur la carte `cites`, donc `carte: 'cites'`). « Sidon » était un leurre de `pheniciens/bible` (« Quelle cité phénicienne… ») et de `pheniciens/carthage` : remplacé par « Tyr » et par « Arwad ».
+- **Dernière passe sur les 189 questions** (recherche par script des mots de chaque bonne réponse dans les autres questions du chapitre, puis relecture). Fuites corrigées en plus :
+  - `aksoum/monnaie` : `grec`, `croix` et `ordre` parlent des « pièces d'Aksoum », le fait était donné. L'affirmation porte maintenant sur la rareté des pièces d'or (toujours « vrai ») ;
+  - `aksoum/ordre` : « mer Érythrée » aidait pour `pays` ;
+  - `koush/ordre` : « Règne de Taharqa » aidait pour `taharqa` → « Repli des rois koushites en Nubie » ;
+  - `koush/pourquoi-independance` : le leurre « vallée du Nil » aidait pour `fleuve` ;
+  - `egypte/periodes` et l'explication de `egypte/cleopatre-dynastie` citaient Alexandre, réponse de `alexandrie-fondateur` ; le leurre « Ptolémée Ier Sôter » de celle-ci aidait pour `cleopatre-dynastie` → « Philippe II de Macédoine » ;
+  - `mesopotamie/fleuves` : « Quels fleuves arrosent la Mésopotamie » aidait pour `sens` ; `mesopotamie/louvre` : le leurre « Bagdad » aidait pour `pays` → « Au musée de Pergame, à Berlin » ; `mesopotamie/sargon` : « Gilgamesh d'Uruk » → « Gilgamesh » (`ecriture-ville`) ;
+  - `carthage/tanit` et `carthage/pourquoi-hannibal` : le mot « punique » aidait pour `guerres-nom` ;
+  - `hebreux/salomon`, `nabuchodonosor` et `titus` : « Jérusalem » aidait pour `capitale` ;
+  - `pount/temple` : « monument égyptien » aidait pour `source` ; explication de `pount/localisation` raccourcie (« régions côtières » aidait pour `corne`).
+- **Recoupements laissés** (le nom est seulement cité, sans donner le fait demandé) : Tyr dans `pheniciens`, Massinissa et Jugurtha dans `numidie`, Méroé dans `koush`, les Égyptiens dans `pount`.
+- **Chiffres** : la plus courte 26 / 147 (17,7 %), 33 % au plus dans une salle ; la plus longue 1 / 147 (0,7 %) ; « vrai » 15 / 32 (46,9 %) ; mêmes 5 questions signalées ; 0 leurre suspect ; 0 réponse dans l'énoncé. `cmp.mjs` : cartes et `recap` identiques à `main`, 0 `id` retiré.
+- **Commandes** : `verif.sh` → code 0 (contenu et chapitres valides, 98 tests unitaires, lint 0 erreur et 21 avertissements, build, e2e 6 réussis) ; `biais` ; `questions-cartes` → 0 salle sous le seuil ; `eclairs` → Découvrir 3 / 3 partout, Approfondir inchangé.
 
 ## Notes du testeur
 

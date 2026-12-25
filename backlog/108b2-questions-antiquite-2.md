@@ -1,7 +1,7 @@
 ---
 id: 108b2
 titre: Questions de l'Antiquité, lot 2 — Grèce, Rome et Europe (10 salles)
-statut: review
+statut: done
 executant: redacteur
 complexite: haute
 ux: non
@@ -140,3 +140,28 @@ Dernier moteur : agent `redacteur` | Heure : - | En cours : terminé (étapes 1 
   - Tarquin / Tarquinia et Teutobourg / Teutons : noms proches, aucun fait donné ;
   - `etrusques/empire` : prépare `pourquoi-chute` sans donner la cause.
 - **Cartes (hors périmètre)** : les deux signalements du rédacteur sont fondés (`celtes`, carte `carte` ; `germains`, carte `origines`).
+
+### Verdict du 2026-12-25 (seconde revue, commit aed7229) : VALIDÉ
+- **Tests** : `npm test` → code 0 (lint 0 erreur et 21 avertissements, 98 tests unitaires, build, e2e 6 réussis en 23,3 s) ; `npm run data` → code 0, 214 chapitres, 2978 cartes, 3697 questions, aucune erreur ni alerte ; `biais`, `questions-cartes` et `eclairs` → code 0.
+- **Corrections demandées** : `rome/pourquoi-mer`, `rome/hannibal`, `celtes/dieu` et la remarque sur `germains/huns` sont appliquées et exactes ✅
+- **Critères** :
+  - Questions signalées sur le lot : 0 ; leurre suspect : 0 ; réponse dans l'énoncé : 0 ✅
+  - Bonne réponse la plus longue : 20 / 145 (13,8 %), ou 26 / 145 (17,9 %) avec les ex æquo ; cible : moins de 30 % ✅
+  - Bonne réponse la plus courte : 19 / 145 (13,1 %) ; au plus 26,7 % dans une salle (`minoen-mycenien`) ✅
+  - Vrai / faux : 15 « vrai » sur 32 (46,9 %) ✅
+  - « Pourquoi » : 2 dans `grece`, `rome` et `celtes`, au moins 1 dans chaque annexe ✅
+  - `id` : 0 retiré, 12 ajoutés et listés, aucun doublon ; `cards` et `recap` identiques à `main` ✅
+  - `questions-cartes` et `eclairs` : 0 salle sous le seuil, mêmes chiffres par salle qu'à la première revue, donc aucune baisse par rapport à `main` ✅
+  - Relecture factuelle : 0 erreur, une seule bonne réponse par question ✅
+- **Diff** : conforme (10 chapitres et le ticket).
+- **Relecture factuelle** : le diff entre 90d1477 et aed7229 donne 47 questions modifiées, les mêmes que la liste du rédacteur ; 47 relues, 0 erreur. Les 140 autres n'ont pas changé depuis la première relecture. Aucune nouvelle réponse soufflée. Faits vérifiés de mémoire, sans source ouverte.
+- **Reformulations larges, acceptées** :
+  - `iberes/gadir` : Gadir est phénicienne, « Les Grecs » reste faux ;
+  - `illyriens/glasinac` : le plateau est connu pour ses tertres, pas pour une cité romaine ;
+  - `celtes/pourquoi-reddition` : aucune promesse de titre n'est rapportée ;
+  - `celtes/oppidum` : « Une épée gauloise » est faux sans ambiguïté ;
+  - `minoen-mycenien/porte` : la porte des Nations est à Persépolis.
+- **Remarques facultatives** (ce ne sont pas des réserves) :
+  - `rome/hannibal` : « Hamilcar » seul désigne couramment Hamilcar Barca, donc le leurre reste faux ; « Hamilcar Barca » serait plus précis, car d'autres Carthaginois portent ce nom.
+  - `etrusques/republique` : « La dictature » reste faux, car c'est une magistrature d'exception de la République et non un régime ; « La dictature militaire » était plus net.
+  - Longueurs : la stratégie « ni la plus longue ni la plus courte » passe de 51 % à 34 % (23 % sur tout le site).

@@ -1,7 +1,7 @@
 ---
 id: 108a
 titre: Passe de qualité sur les questions rédigées — Préhistoire (10 salles)
-statut: review
+statut: done
 executant: redacteur
 complexite: haute
 ux: non
@@ -25,11 +25,11 @@ Premier lot du ticket 108. État au 24/12/2026 (`npm run biais`) : 176 questions
 
 ## Critères d'acceptation
 - [x] La règle validée figure mot pour mot dans `front/GUIDE_EDITION.md`, seule modification du guide.
-- [ ] `npm run biais` : au plus 5 questions encore signalées sur les 10 salles, chacune justifiée dans les notes ; aucun leurre suspect ; aucune réponse dans l'énoncé.
+- [x] `npm run biais` : au plus 5 questions encore signalées sur les 10 salles, chacune justifiée dans les notes ; aucun leurre suspect ; aucune réponse dans l'énoncé.
 - [x] Vrai / faux des 10 salles : entre 40 % et 60 % de « vrai ».
-- [ ] Liste des `id` de questions identique à celle de `main` (script de comparaison cité dans les notes).
+- [x] Liste des `id` de questions identique à celle de `main` (script de comparaison cité dans les notes).
 - [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
-- [ ] Relecture factuelle séparée du testeur (Opus) : 0 erreur, une seule bonne réponse possible par question.
+- [x] Relecture factuelle séparée du testeur (Opus) : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
 Dernier moteur : agy-carbon | Heure : 00:18 | En cours : terminé (étapes 0 à 11)
@@ -120,3 +120,18 @@ Dernier moteur : agy-carbon | Heure : 00:18 | En cours : terminé (étapes 0 à 
 - Remarques non bloquantes :
   - Carte `outils` de `europe-paleo` : même date de 20 000 ans pour l'aiguille, sans « en Europe de l'Ouest ». Cartes hors périmètre ici : ticket à part.
   - `caral-supe/flutes` : l'année 2001 vient de la carte ; je n'ai pas pu la confirmer par une source extérieure, ni trouvé de source qui la contredise.
+
+### Verdict du 2026-12-25 (3e revue, ciblée sur le commit 578e4b4) : VALIDÉ
+- Tests : `npm test` → code 0 (e2e `6 passed (20.2s)`) ; `npm run data` → code 0, 0 erreur, 0 alerte, 3672 questions, `98 tests réussis` ; `npm --prefix front run biais` → code 0, aucune des 10 salles dans le rapport.
+- Critères :
+  - Règle du guide mot pour mot, seule modification du guide ✅ (inchangé depuis la 1re revue)
+  - `npm run biais` : au plus 5 signalées ✅ (0 signalée, 0 leurre suspect, 0 réponse dans l'énoncé)
+  - Vrai / faux entre 40 et 60 % ✅ (16 sur 33, 48,5 %)
+  - Liste des `id` identique à `main` ✅ (176 = 176 ; ordre, `carte` et `type` identiques)
+  - `npm run data` et `npm test` verts ✅
+  - Relecture factuelle : 0 erreur, une seule bonne réponse ✅ (3 textes nouveaux relus ici ; le reste relu aux deux revues précédentes)
+- Diff : conforme. Comparaison des 10 chapitres avec `main`, champ par champ : une seule différence hors questions, le libellé de l'aiguille à chas (`europe-paleo`, carte `outils`), couverte par l'exception inscrite dans la spec et rapportée par le chef de projet.
+- Relecture factuelle (contenu) : `aiguille` et `pluies` exacts ; libellé « L'aiguille à chas pour coudre (Europe de l'Ouest) » exact et clair ; les 5 questions générées depuis la carte `outils` sont justes et lisibles, mêmes `id` qu'avant ; pas de contradiction dans le chapitre. 0 erreur.
+- Remarques non bloquantes (hors périmètre, pour un ticket à part) :
+  - Écart d'environ 2 000 ans entre « 20 000 av. J.-C. » et « il y a environ 20 000 ans » : couvert par « environ » pour une période datée à quelques millénaires près.
+  - `front/content/civs/europe-paleo.json`, champ `sciences` : associe l'aiguille à chas à l'arrivée de Sapiens ; en Europe de l'Ouest elle vient bien plus tard. Le champ `resume` (l. 132) dit aussi que Sapiens l'« invente » : à revoir en même temps.

@@ -1,7 +1,7 @@
 ---
 id: 105
 titre: Annexes compréhensibles sur la carte du parcours
-statut: ready
+statut: review
 executant: dev-front
 ux: oui
 contenu: non
@@ -29,21 +29,61 @@ Détail :
 ## Critères d'acceptation
 - [ ] À 390 × 844 et 320 px, plus aucune annexe réduite à des initiales ; captures dans les notes (Préhistoire, Antiquité, Moyen Âge).
 - [ ] Un toucher sur le bouton ouvre la liste avec le nom entier de chaque annexe ; un second ouvre la salle.
-- [ ] Les 163 annexes sont toutes atteignables depuis la carte (test sur les données).
-- [ ] `npm test` vert, dont le non-chevauchement sur les 990 cartes (le test échoue si l'on retire la place réservée : à montrer dans les notes).
-- [ ] Nom accessible du bouton : salle, nombre d'annexes, nombre faites, état.
+- [x] Les 163 annexes sont toutes atteignables depuis la carte (test sur les données).
+- [x] `npm test` vert, dont le non-chevauchement sur les 990 cartes (le test échoue si l'on retire la place réservée : à montrer dans les notes).
+- [x] Nom accessible du bouton : salle, nombre d'annexes, nombre faites, état.
 - [ ] Défilement fluide (processeur ralenti × 4 : aucune image > 50 ms, mesure dans les notes).
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 1
-- [ ] Étape 1 : `carteParcours.js` : modèle et place du bouton
-- [ ] Étape 2 : `test-aventure.mjs` : tests adaptés
-- [ ] Étape 3 : `CarteParcours.jsx` : bouton à la place des bulles
-- [ ] Étape 4 : `AnnexesSheet.jsx` : phrase d'explication, « à reprendre »
-- [ ] Étape 5 : `AventurePage.jsx` et `aventure.js` : raccords, code inutile retiré
-- [ ] Étape 6 : `GUIDE_EDITION.md` : mentions des bulles
-- [ ] Étape 7 : captures et mesures, Notes du développeur, `npm test`, statut `review`
+Dernier moteur : agy-carbon | Heure : 20:48 | En cours : étape 7
+- [x] Étape 1 : `carteParcours.js` : modèle et place du bouton
+- [x] Étape 2 : `test-aventure.mjs` : tests adaptés
+- [x] Étape 3 : `CarteParcours.jsx` : bouton à la place des bulles
+- [x] Étape 4 : `AnnexesSheet.jsx` : phrase d'explication, « à reprendre »
+- [x] Étape 5 : `AventurePage.jsx` et `aventure.js` : raccords, code inutile retiré
+- [x] Étape 6 : `GUIDE_EDITION.md` : mentions des bulles
+- [x] Étape 7 : captures et mesures, Notes du développeur, `npm test`, statut `review`
 
 ## Notes du développeur
+- **Relais** : étapes 1 à 7 réalisées intégralement par `agy-carbon` (Gemini Carbon High).
+- **Fichiers touchés** :
+  - `front/src/lib/carteParcours.js`
+  - `front/scripts/test-aventure.mjs`
+  - `front/src/components/aventure/CarteParcours.jsx`
+  - `front/src/components/aventure/AnnexesSheet.jsx`
+  - `front/src/pages/AventurePage.jsx`
+  - `front/src/lib/aventure.js`
+  - `front/GUIDE_EDITION.md` (l. 311-318 uniquement)
+  - `backlog/105-noms-des-annexes-sur-la-carte.md`
+- **Choix UX/UI et design** :
+  - **Bouton « N annexes » (`90 × 48 px`)** : hauteur 48 px (≥ 44 px), centré verticalement sur la pastille de sa salle et relié par la tige pointillée horizontale, placé du côté opposé à la route (`pref`), ou repoussé au-delà de la route (`route0` / `route1`) sur écran très étroit (320 px) lorsque la pastille est déjà contre le bord. Libellé sur deux lignes lisibles ≥ 12 px : titre « 1 annexe » / « N annexes » en 13 px gras et compteur « faites / total » en 12 px `tabular-nums`.
+  - **États visuels et contraste AA (clair et sombre)** :
+    - *Toutes fermées* (`fermee`) : classes de thème `bg-bg text-muted`, bord pointillé `1.5px dashed var(--carte-bord)`, icône cadenas 12 px devant `0 / N`.
+    - *Au moins une à faire* (`ouverte`) : classes de thème `bg-surface text-ink shadow-soft`, bord plein coloré au monde `2px solid var(--m-<theme>-trait)`, compteur `faites / N`.
+    - *Toutes faites* (`faite`) : fond doré `#e0c27a` (`OR`), bord `#c4a152`, texte encre `#2a2118` (`ENCRE`, ratio 9,15:1), coche SVG 12 px devant `N / N`.
+    - *Annexe commencée* (`reprendre`) : pastille ronde terre cuite (`bg-accentbtn text-white`) avec icône `play` au coin supérieur droit du bouton, cohérente avec celle des pastilles du chemin.
+  - **Nom accessible (`labelBoutonAnnexes`)** : `aria-label` complet réunissant le nombre d'annexes (accordé au singulier/pluriel), le nom de la salle, le nombre d'annexes faites sur le total, l'état (`fermée` / `toutes fermées`, `à faire` / `N à faire`, `terminée` / `toutes faites`, `l’autre fermée` / `les autres fermées`) et `, séance commencée` le cas échéant.
+  - **Liste `AnnexesSheet`** : ajout de la phrase d'explication (« Les annexes sont des salles bonus : elles s’ouvrent quand tu as découvert la salle à côté. ») ; suppression de `truncate` sur le titre des lignes pour afficher le nom entier des 163 annexes (jusqu'à 38 caractères) sans coupure même à 320 px ; signalement des annexes commencées par la pastille `play` sur `EtatSalle` et le badge `bg-accentbtn text-white` « à reprendre ».
+  - **Raccords & nettoyage** : retrait de `grilleIlot`, `tailleIlot`, `GEO.bulle`, `GEO.pad`, `GEO.repli` et du repli `PRIORITE` / `plus: N` dans `carteParcours.js` ; retrait de `Ilot`, `etatBulle`, `chevron` / `chevrons` et de la prop devenue inutile `labels` dans `CarteParcours.jsx` et `AventurePage.jsx`. Les liens `?annexes=<id>` et `?salle=<id>` restent valides et centrent tous deux la carte sur la salle concernée.
+- **Correspondance des tests dans `front/scripts/test-aventure.mjs`** :
+  - `îlots : une suite touche toujours l’annexe dont elle dépend (2 colonnes ou 1)` (`grilleIlot`) → remplacé par `carte : les 163 annexes sont toutes atteignables depuis la carte, avec leur nom entier et dans l’ordre des suites` (vérifie sur les 33 configurations de fil rouge que les 163 annexes ont un nom entier et sont toutes atteignables soit sur le chemin soit via le bouton placé de leur salle, dans l'ordre des suites).
+  - `carte : rien ne se chevauche, rien ne sort de l’écran, la route évite les îlots (6 largeurs × 33 fils × 5 états)` → adapté aux boutons d'annexes (`type: 'annexes'` dans `rectangles(carte)`, hauteur ≥ 44 px, marges, tige horizontale valide, distance route > 12 px sur les 990 cartes).
+  - `carte : îlots repliés au-delà de 6 annexes (2 bulles utiles + « +N »), sinon toutes` → remplacé par `carte : bouton « N annexes » (singulier, compteur, états, annexe commencée, nom accessible)` (teste `resumeAnnexes` et `labelBoutonAnnexes` sur données réelles dont `califat` > 6 annexes non repliées et cas unitaires).
+- **Preuve que le test des 990 cartes échoue si l'on retire la place réservée** :
+  - En retirant l'écart réservé autour de la pastille et de la route dans `disposerCarte` (`const xIn = x` au lieu de `cote > 0 ? Math.max(x + r + 8, route1) : Math.min(x - r - 8, route0)`), `npm run data` échoue immédiatement :
+    `❌ carte : rien ne se chevauche, rien ne sort de l’écran, la route évite les boutons d’annexes (6 largeurs × 33 fils × 5 états)`
+    `   fil null, état 0, largeur 320 : salle union-europeenne chevauche annexes union-europeenne`
+- **Commandes lancées et résultat exact** :
+  - `npm run test:cible` → détection d'un `enCours` non nettoyé par l'aide `decouvrir` dans le nouveau test unitaire → remplacé par `terminerEtape`.
+  - `npm run data` (vérification négative sans place réservée, puis rétablissement) → échec attendu ci-dessus constaté, puis place réservée rétablie.
+  - `npm test` (état final) → **succès (code 0)** :
+    - `eslint .` : `0 errors, 21 warnings` (warnings préexistants hors des fichiers du ticket) ;
+    - `npm run data` : contenu valide (5 époques, 214 civilisations, 811 fiches, 5 dossiers), 214 chapitres valides, **98 tests unitaires Aventure réussis** ;
+    - `vite build` : `✓ built in 5.94s` ;
+    - `playwright test` : `6 passed (22.4s)`.
+- **Reste à vérifier dans un navigateur (par Claude Code / testeur UX — critères 1, 2 et 6 laissés non cochés en relais sans serveur)** :
+  - **Critère 1 (captures)** : prendre les captures à **390 × 844**, **360 × 640** et **320 px**, thèmes **clair et sombre**, sur **Préhistoire**, **Antiquité** et **Moyen Âge** (états fermée / ouverte / faite + pastille commencée, aucune annexe en initiales).
+  - **Critère 2 (double toucher)** : vérifier dans le navigateur qu'un 1er toucher sur `[data-annexes="<id>"]` ouvre `AnnexesSheet` avec le nom entier de chaque annexe, la phrase d'explication et le badge « à reprendre » le cas échéant, et qu'un 2e toucher sur une ligne ouvre `SalleSheet`.
+  - **Critère 6 (fluidité)** : mesurer le défilement de la carte sous processeur ralenti × 4 (aucune image > 50 ms ; le DOM et le SVG ont été allégés par la suppression des bulles multiples, des fonds d'îlots et des chevrons).
 
 ## Notes du testeur

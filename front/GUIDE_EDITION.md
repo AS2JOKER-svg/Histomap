@@ -308,14 +308,14 @@ affiche les questions générées d'une salle pour les relire.
 - Thèmes possibles : `silex`, `papyrus`, `enluminure`, `lapis`, `neon` (un par monde).
 - **Noms courts** (`courts`, V3.1) : obligatoires pour chaque salle qui peut être sur le chemin d'un joueur (salle du tronc,
   ou membre d'une lignée = salle de fil rouge) dont le nom dépasse 16 caractères ; 16 caractères au plus ; les noms affichés
-  sur le chemin (nom court, sinon nom) sont tous différents. Les initiales des pastilles et des bulles en sont tirées
-  (`initiales` dans `src/lib/aventure.js`). Une annexe hors des fils n'en a pas besoin (bulle à initiales).
+  sur le chemin (nom court, sinon nom) sont tous différents. Les initiales des pastilles en sont tirées
+  (`initiales` dans `src/lib/aventure.js`). Une annexe hors des fils n'en a pas besoin (nom entier dans la liste ouverte par le bouton « N annexes »).
 - **Ancres** (`ancres`, V3.1, sprint 30) : obligatoires pour chaque branche dont le parent est dans un monde **précédent**
   (37 aujourd'hui : Lapita, Goryeo, Mamelouks, Canada…), et seulement pour elles. L'ancre est une **salle du tronc du même
-  monde** : sur la carte du parcours, la bulle de l'annexe (et de ses suites) est dessinée à côté d'elle. Choisir la salle
+  monde** : sur la carte du parcours, l'annexe (et ses suites) est rattachée au bouton « N annexes » de cette salle. Choisir la salle
   la plus proche par la géographie, puis par l'histoire (ex. Hawaï → États-Unis, Australie → Royaume-Uni) ; ton neutre
   (Ukraine, Turquie, Grèce moderne → Union européenne, salle « Europe »). L'ouverture ne change pas : parent découvert.
-  Carte du parcours : `src/lib/carteParcours.js` (îlots repliés au-delà de 6 annexes : 2 bulles et « +N »).
+  Carte du parcours : `src/lib/carteParcours.js` (un bouton « N annexes » à côté de chaque salle qui en a).
 - Chemin d'un joueur (V3.1) : le tronc + les annexes de son fil rouge, placées juste après leur parent, sinon (parent dans
   un monde précédent) avant la première salle de leur monde qui commence plus tard qu'elles (date de début de la fiche).
 - Règles du jeu (chemin, ouverture des salles, « à rattraper », étoiles) : `src/lib/aventure.js` ; XP, niveaux, rangs :

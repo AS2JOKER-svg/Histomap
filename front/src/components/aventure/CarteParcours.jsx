@@ -1,7 +1,7 @@
 import { forwardRef, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { initiales } from '../../lib/aventure'
-import { GEO, traceRoute } from '../../lib/carteParcours'
+import { GEO, labelBoutonAnnexes, traceRoute } from '../../lib/carteParcours'
 import Icon from '../ui/Icon'
 import { PICTOS_MONDE, Picto } from './Pictos'
 
@@ -25,7 +25,6 @@ function etatSalle(s) {
   if (s.etat === 'rattraper') return `à rattraper${s.ouvert ? '' : ', fermée'}${reprendre}`
   return (s.etat === 'ouverte' ? 'ouverte' : 'fermée') + reprendre
 }
-const etatBulle = (b) => (b.etat === 'faite' ? `faite${b.nbEtoiles ? `, ${pluriel(b.nbEtoiles, 'étoile')}` : ''}` : b.etat === 'ouverte' ? 'ouverte' : 'fermée') + (b.reprendre ? ', séance commencée' : '')
 
 /**
  * @param carte    disposerCarte(…)
@@ -36,7 +35,7 @@ const etatBulle = (b) => (b.etat === 'faite' ? `faite${b.nbEtoiles ? `, ${plurie
  * @param jouer    { to, onClick } : bouton « Jouer » de la salle en cours
  * @param revoir   { to, nb, label } : bulle « À revoir »
  */
-const CarteParcours = forwardRef(function CarteParcours({ carte, salles, mondes, arrivee, traceDe = null, jouer, revoir, onOuvrir, onAnnexes, labels }, refCours) {
+const CarteParcours = forwardRef(function CarteParcours({ carte, salles, mondes, arrivee, traceDe = null, jouer, revoir, onOuvrir, onAnnexes }, refCours) {
   const W = carte.largeur
   const H = carte.hauteur
   const iCours = salles.findIndex((s) => s.cours)
@@ -49,10 +48,7 @@ const CarteParcours = forwardRef(function CarteParcours({ carte, salles, mondes,
     return () => cancelAnimationFrame(id)
   }, [anime])
 
-  const tiges = carte.salles.filter((s) => s.ilot).map((s) => `M${s.ilot.tige.x1} ${s.ilot.tige.y}H${s.ilot.tige.x2}`).join('')
-  const chevrons = carte.salles
-    .flatMap((s) => (s.ilot?.cellules ?? []).map((c, k, cs) => (c.lien ? chevron(cs[k - 1], c) : '')))
-    .join('')
+  const tiges = carte.salles.filter((s) => s.annexes).map((s) => `M${s.annexes.tige.x1} ${s.annexes.tige.y}H${s.annexes.tige.x2}`).join('')
 
   return (
     <div className="relative mx-auto overflow-hidden select-none" style={{ width: W, height: H }}>
@@ -65,7 +61,7 @@ const CarteParcours = forwardRef(function CarteParcours({ carte, salles, mondes,
         return <Picto key={`${f.w}-${f.k}`} nom={pictos[(f.k + 2) % pictos.length]} taille={GEO.filigrane} trait={1} className="absolute pointer-events-none" style={{ left: f.x, top: f.y, color: `var(--m-${mondes[f.w].theme}-acc)`, opacity: 0.13 }} />
       })}
 
-      {/* Route : chaussée, tracé doré jusqu'à la salle en cours, pointillés ensuite ; tiges et chevrons des îlots */}
+      {/* Route : chaussée, tracé doré jusqu'à la salle en cours, pointillés ensuite ; tiges des boutons d'annexes */}
       <svg aria-hidden="true" className="absolute left-0 top-0 pointer-events-none" width={W} height={H} fill="none" strokeLinecap="round" strokeLinejoin="round">
         <path d={traceRoute(carte.route)} style={{ stroke: 'var(--carte-route)' }} strokeWidth="22" />
         <path d={traceRoute(carte.route, finTrace)} style={{ stroke: 'var(--carte-futur)' }} strokeWidth="4" strokeDasharray="1 11" />
@@ -75,8 +71,7 @@ const CarteParcours = forwardRef(function CarteParcours({ carte, salles, mondes,
           style={{ stroke: 'var(--carte-fait)', strokeDasharray: `${longueur} ${longueur + 40}`, strokeDashoffset: anime ? longueur - carte.longueurs[traceDe] : 0 }}
           strokeWidth="5"
         />
-        <path d={tiges} style={{ stroke: 'var(--carte-tige)' }} strokeWidth="2" strokeDasharray="3 3" strokeLinecap="butt" />
-        <path d={chevrons} style={{ stroke: 'var(--carte-ferme-texte)' }} strokeWidth="1.8" />
+        {tiges && <path d={tiges} style={{ stroke: 'var(--carte-tige)' }} strokeWidth="2" strokeDasharray="3 3" strokeLinecap="butt" />}
       </svg>
 
       {/* Les mondes : porte (en bas), puis les salles du chemin */}
@@ -97,7 +92,6 @@ const CarteParcours = forwardRef(function CarteParcours({ carte, salles, mondes,
                   revoir={salles[i].revoir ? revoir : null}
                   onOuvrir={onOuvrir}
                   onAnnexes={onAnnexes}
-                  labels={labels}
                 />
               ) : null,
             )}
@@ -110,17 +104,6 @@ const CarteParcours = forwardRef(function CarteParcours({ carte, salles, mondes,
   )
 })
 export default CarteParcours
-
-/** Chevron entre deux bulles d'une chaîne (de l'annexe vers sa suite). */
-function chevron(a, b) {
-  const h = GEO.bulle / 2
-  const [ax, ay, bx, by] = [a.x + h, a.y + h, b.x + h, b.y + h]
-  const l = Math.hypot(bx - ax, by - ay) || 1
-  const [ux, uy] = [(bx - ax) / l, (by - ay) / l]
-  const [mx, my] = [(ax + bx) / 2, (ay + by) / 2]
-  const p = (k, n) => `${Math.round((mx + ux * k - uy * n) * 10) / 10} ${Math.round((my + uy * k + ux * n) * 10) / 10}`
-  return `M${p(-2, 4)}L${p(2, 0)}L${p(-2, -4)}`
-}
 
 function Porte({ monde: m, w, y, W }) {
   const [p1, p2] = PICTOS_MONDE[m.theme]
@@ -143,7 +126,7 @@ function Porte({ monde: m, w, y, W }) {
   )
 }
 
-const Salle = forwardRef(function Salle({ p, s, theme, anime, jouer, revoir, onOuvrir, onAnnexes, labels }, ref) {
+const Salle = forwardRef(function Salle({ p, s, theme, anime, jouer, revoir, onOuvrir, onAnnexes }, ref) {
   const d = 2 * p.r
   const style = {
     faite: { background: `var(--m-${theme}-acc)`, border: `3px solid ${OR}`, color: '#fff', boxShadow: '0 3px 8px rgba(42,33,24,.18)' },
@@ -233,54 +216,60 @@ const Salle = forwardRef(function Salle({ p, s, theme, anime, jouer, revoir, onO
       )}
 
       {/* Annexes en dernier : ordre de lecture = la salle, son « Jouer », puis ses annexes */}
-      {p.ilot && <Ilot p={p} s={s} theme={theme} onOuvrir={onOuvrir} onAnnexes={onAnnexes} labels={labels} />}
+      {p.annexes && s.boutonAnnexes && <BoutonAnnexes rect={p.annexes} s={s} theme={theme} onAnnexes={onAnnexes} />}
     </li>
   )
 })
 
-/** Îlot d'annexes d'une salle : fond, bulles (initiales), « +N » quand il est replié. */
-function Ilot({ p, s, theme, onOuvrir, onAnnexes, labels }) {
-  const toutFerme = s.annexes.every((b) => b.etat === 'fermee')
-  const parId = new Map(s.annexes.map((b) => [b.id, b]))
+/** Bouton « N annexes » d'une salle : ouvre la liste complète (AnnexesSheet), montre l'état et l'avancement. */
+function BoutonAnnexes({ rect, s, theme, onAnnexes }) {
+  const b = s.boutonAnnexes
+  const apparence = {
+    fermee: {
+      classe: 'bg-bg text-muted',
+      style: { border: '1.5px dashed var(--carte-bord)' },
+    },
+    ouverte: {
+      classe: 'bg-surface text-ink shadow-soft',
+      style: { border: `2px solid var(--m-${theme}-trait)` },
+    },
+    faite: {
+      classe: 'shadow-soft',
+      style: { background: OR, border: '2px solid #c4a152', color: ENCRE },
+    },
+  }[b.etat]
+
   return (
-    <>
-      <div aria-hidden="true" className="absolute rounded-[24px] pointer-events-none" style={{ left: p.ilot.x, top: p.ilot.y, width: p.ilot.l, height: p.ilot.h, background: 'var(--carte-ilot)', border: `1px ${toutFerme ? 'dashed' : 'solid'} var(--carte-ilot-bord)` }} />
-      <ul aria-label={`Annexes de ${s.label}`}>
-        {p.ilot.cellules.map((c) => {
-          const b = parId.get(c.id)
-          const plus = c.plus !== undefined
-          const label = plus ? '' : labels(c.id)
-          const style = plus
-            ? { background: 'rgb(var(--c-ink))', color: 'rgb(var(--c-bg))' }
-            : {
-                faite: { background: OR, color: ENCRE },
-                ouverte: { background: 'rgb(var(--c-surface))', border: `2px solid var(--m-${theme}-trait)`, color: 'rgb(var(--c-ink))' },
-                fermee: { background: 'var(--carte-bulle-fermee)', border: '1.5px dashed var(--carte-bulle-fermee-bord)', color: 'var(--carte-ferme-texte)' },
-              }[b.etat]
-          return (
-            <li key={c.id}>
-              <button
-                type="button"
-                onClick={() => (plus ? onAnnexes(s.id) : onOuvrir(c.id))}
-                aria-label={plus ? `${c.plus} autres annexes de ${s.label} : voir la liste` : `${label}, annexe de ${s.label}, ${etatBulle(b)}`}
-                className="absolute grid place-items-center rounded-full active:scale-95 transition-transform"
-                style={{ left: c.x - 3, top: c.y - 3, width: GEO.bulle + 6, height: GEO.bulle + 6 }}
-              >
-                <span aria-hidden="true" className="relative grid place-items-center rounded-full text-[13px] font-bold" style={{ width: GEO.bulle, height: GEO.bulle, ...style }}>
-                  {plus ? `+${c.plus}` : initiales(label)}
-                  {!plus && b.etat === 'faite' && b.nbEtoiles > 0 && (
-                    <span className="absolute -right-[5px] -top-[8px] px-1 rounded-lg text-[10px] font-bold leading-[15px]" style={{ background: ENCRE, color: OR }}>
-                      ★{b.nbEtoiles}
-                    </span>
-                  )}
-                  {!plus && b.reprendre && <span className="absolute -left-[3px] -top-[3px] w-3 h-3 rounded-full bg-accentbtn border-2" style={{ borderColor: 'rgb(var(--c-surface))' }} />}
-                </span>
-              </button>
-            </li>
-          )
-        })}
-      </ul>
-    </>
+    <button
+      type="button"
+      data-annexes={s.id}
+      onClick={() => onAnnexes(s.id)}
+      aria-label={labelBoutonAnnexes(s.label, s.annexes)}
+      className={`absolute rounded-2xl px-2 flex flex-col items-center justify-center gap-0.5 transition-transform active:scale-95 ${apparence.classe}`}
+      style={{ left: rect.x, top: rect.y, width: rect.l, height: rect.h, ...apparence.style }}
+    >
+      <span aria-hidden="true" className="text-[13px] font-bold leading-[1.1] whitespace-nowrap">
+        {b.titre}
+      </span>
+      <span aria-hidden="true" className="flex items-center justify-center gap-1 text-xs font-semibold leading-[1.1] tabular-nums whitespace-nowrap">
+        {b.etat === 'fermee' && <Icon name="lock" size={12} strokeWidth={2.4} />}
+        {b.etat === 'faite' && (
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M5 13l4 4L19 7" />
+          </svg>
+        )}
+        <span>{b.compteur}</span>
+      </span>
+      {b.reprendre && (
+        <span
+          aria-hidden="true"
+          className="absolute -right-1.5 -top-1.5 w-[18px] h-[18px] rounded-full grid place-items-center bg-accentbtn text-white border-2"
+          style={{ borderColor: 'rgb(var(--c-surface))' }}
+        >
+          <Icon name="play" size={8} strokeWidth={3} />
+        </span>
+      )}
+    </button>
   )
 }
 

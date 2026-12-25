@@ -1,7 +1,7 @@
 ---
 id: 108b3
 titre: Questions de l'Antiquité, lot 3 — Perse, Anatolie et Arabie (10 salles)
-statut: review
+statut: done
 executant: redacteur
 complexite: haute
 ux: non
@@ -39,7 +39,7 @@ Salles du tronc : `perse`. Les autres sont des annexes.
 - [x] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
 - [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
 - [x] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
-- [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
+- [x] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
 Dernier moteur : agent `redacteur` | Heure : - | En cours : terminé (étapes 1 à 13)
@@ -169,3 +169,27 @@ Dernier moteur : agent `redacteur` | Heure : - | En cours : terminé (étapes 1 
 - Points signalés par le développeur, jugés corrects : `pourquoi-soif`, `richesse`, `parthes/pourquoi-chute`, `hittites/pourquoi-chute`, `saba-himyar/nom` (l'énoncé précise « sud-ouest »), `talmud`, `salamine`, `valerien-seul`.
 - Hors périmètre (cartes et fiches) : d'accord avec les trois cartes signalées par le développeur. S'y ajoutent `content/people/aretas-iv.json` (« étend son royaume jusqu'à Hégra »), `content/discoveries/petra.json` (« révélée aux Européens […] en 1812 »), la phrase « seul empereur romain fait prisonnier » dans `content/civs/sassanides.json` et `content/events/bataille-d-edesse.json`, et la route royale : ≈ 2 700 km sur la carte de `perse`, environ 2 500 km dans la fiche.
 - Limites : sources ouvertes seulement pour les corrections 1 et 3 (Strabon en traduction ; Wikipédia pour la date de 1822). Le reste est relu face aux cartes, aux fiches et de mémoire.
+
+### Verdict du 2026-12-25 (seconde revue, commit c1b4496) : VALIDÉ
+- Tests : `npm test` → code 0 (lint 0 erreur et 21 avertissements, 98 tests unitaires, build, e2e 6 réussis en 17,9 s). `npm run data` → code 0, 0 erreur, 0 alerte (3707 questions). `biais`, `questions-cartes`, `eclairs` → code 0.
+- Critères :
+  - Questions signalées ✅ (0 sur le lot ; 0 leurre suspect ; 0 réponse dans l'énoncé)
+  - Réponse la plus longue ✅ (29 / 145, 20,0 % ; strictement 15,9 %)
+  - Réponse la plus courte ✅ (13,8 % ; au plus 28,6 %, `armenie-antique`)
+  - Indice de longueur ✅ (33 %)
+  - Vrai / faux ✅ (10 « vrai » sur 21, 47,6 %)
+  - « Pourquoi » ✅ (`perse` 2, `nabateens` 2, les autres 1)
+  - `id`, `cards`, `recap` ✅ (aucun `id` retiré, 10 ajoutés, aucun doublon, cartes et récapitulatifs identiques à `main`)
+  - Données et tests ✅
+  - Seuils ✅ (0 salle sous le seuil ; aucun total de salle en baisse face à une copie de `main`)
+  - Relecture factuelle ✅ (0 erreur restante, une seule bonne réponse par question)
+- Diff depuis 1b6b43a : 7 questions dans 4 chapitres, et ce ticket ; options inchangées. Aucun fichier hors liste.
+- Relecture factuelle (contenu) : les 7 questions changées, puis les 4 chapitres concernés relus d'un bloc ; les 6 autres chapitres n'ont pas changé depuis la première relecture. 0 erreur, aucune réponse soufflée.
+  - `nabateens/aretas`, `nabateens/titre` : les dates de règne sont sur la carte `aretas` et écartent les trois autres rois.
+  - `nabateens/burckhardt` : conforme à la carte (un guide le mène à Pétra en 1812).
+  - `greco-bactriens/piece` : formulation prudente, réponse inchangée.
+  - `parthes/carrhes` : se lit entièrement sur la carte ; Crassus est le seul choix possible.
+  - `parthes/ordre` : les quatre éléments se lisent sur les trois cartes citées.
+  - `seleucides/capitale` : se lit mot pour mot dans la légende de la carte `carte` ; aucun leurre défendable.
+- Champ `carte` : 11 changements (9 questions d'ordre, `seleucides/babylone`, `seleucides/capitale`), tous justifiés.
+- Reste hors périmètre : les cartes et fiches signalées plus haut, à traiter dans un autre ticket.

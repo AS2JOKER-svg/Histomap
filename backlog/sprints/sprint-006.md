@@ -23,3 +23,11 @@
 - 1re revue (Opus) : **renvoyé**, deux leurres (`harpon` : hameçons de pierre attestés au Sahara ; `debat` : mal formulé) → correction. 2e revue : **validé sans réserve**.
 - Tests : `npm test` vert (98 tests unitaires, 6 e2e), relancé par le chef de projet avant la revue ; `npm run biais` : 0 question signalée en Préhistoire.
 - Fusion identique à la branche testée : `npm test` non relancé. Fusion : 8a16184.
+
+### 116 — Aztèques sur la carte de 1492 (relais : `agy-neon`)
+- Relais : `agy-claude` sauté (0 %), `agy-neon` du premier coup.
+- Fait : le territoire « Mexihcah (Triple Alliance) » de 1492 est relié à la fiche `azteque`. L'Empire aztèque est coloré et nommé en 1492 ; la carte de 1500 est inchangée. L'onglet Carte de la fiche propose maintenant 1492 et 1500.
+- Incas : non reliés à « Quechua » (ni Quito, ni la côte, ni le Chili central), choix confirmé par la relecture factuelle.
+- Revue (Opus) : **validé sans réserve** au 1er passage. Remarque : le tracé englobe Tlaxcala et Metztitlan, restées indépendantes (simplification de la source, déjà présente en 1500).
+- Tests : vert (98 tests unitaires, 6 e2e), rejoué par le chef de projet ; carte regardée à l'écran.
+- Fusion identique à la branche testée : `npm test` non relancé. Fusion : 2818db4.

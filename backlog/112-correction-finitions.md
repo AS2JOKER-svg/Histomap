@@ -1,7 +1,7 @@
 ---
 id: 112
 titre: Correction d'une question — finitions après le 101 (quiz express, énoncé, titres longs)
-statut: review
+statut: done
 executant: dev-front
 complexite: standard
 ux: oui
@@ -74,3 +74,17 @@ Points d'attention :
 - Après « Question suivante », à 360 de large, le haut de l'énoncé suivant peut passer sous l'en-tête (7 px et -7 px mesurés) : valeurs identiques avant ce ticket, cela vient du `scrollIntoView` de `ExpressQuiz.jsx` (hors `fichiers`).
 
 ## Notes du testeur
+
+### Verdict du 2026-12-25 : VALIDÉ
+- Tests : `verif.sh` (mêmes étapes que `npm test`) → code 0 en 26 s : lint 0 erreur (21 alertes), contenu et chapitres valides, 98 tests unitaires réussis, build, 6 e2e réussis. `npm run data` sans objet (aucun contenu modifié).
+- Critères :
+  - Quiz express ✅ 4 fiches + 5 dossiers de guerre, deux positions de départ, 360 × 640 (avec et sans « réduire les animations »), 390 × 844, 1280 × 720, 667 × 375 : 150 réponses par taille (QCM, vrai/faux, ordre). Aucune bonne réponse hors de la zone libre à 360, 390 et 1280 ; sur main, 118 mesures KO à 360 et 64 à 390. Voir la remarque 1 pour 667 × 375.
+  - Découvrir, « À revoir » ✅ `scrollY` = 0 ; mêmes défilements internes et mêmes positions (bonne réponse, bouton) que la build de main. Idem pour Épreuve, mini-épreuve, quiz infini, défi, défi à deux et bienvenue, à 360 × 520, 360 × 640, 390 × 844, 1280 × 720 et en mouvement réduit : résultats identiques à main, et le bouton a partout un ancêtre `fixed`.
+  - Focus ✅ sur « Question suivante » / « Voir mon résultat » dans toutes les mesures ; Entrée passe à la suite. Le ref est stable (`useReducedMotion` ne s'abonne pas aux changements) : focus et défilement une seule fois par réponse.
+  - Feuille ✅ plus de poignée ; fondu présent seulement s'il reste du contenu (en haut, en bas, après redimensionnement), clair et sombre, 5 tailles ; focus sur « Fermer », Échap ferme et rend le focus à « Revoir la carte ».
+  - `npm test` vert, aucun parcours ajouté ✅ La nouvelle recherche accepte les deux apostrophes (l'ancienne ne trouvait que la typographique) ; test non affaibli.
+- Diff : conforme (les 3 fichiers de `fichiers` + le ticket) ; aucun `.env`, aucun test retiré ou désactivé.
+- Relecture factuelle (contenu) : sans objet.
+- Remarques non bloquantes :
+  1. 667 × 375 (paysage, hors critères), question d'ordre ratée : la page montre le haut du bloc de correction, le bouton reste 34 px sous la zone libre alors que « Bon ordre » + bouton y tiendraient.
+  2. Après « Question suivante » à 360 × 640, le haut de l'énoncé peut passer sous l'en-tête (jusqu'à -72 px) : mêmes valeurs sur main, vient du `scrollIntoView` de `ExpressQuiz.jsx`.

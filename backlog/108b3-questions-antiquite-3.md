@@ -1,7 +1,7 @@
 ---
 id: 108b3
 titre: Questions de l'Antiquité, lot 3 — Perse, Anatolie et Arabie (10 salles)
-statut: ready
+statut: en-cours
 executant: redacteur
 complexite: haute
 ux: non

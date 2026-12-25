@@ -85,5 +85,6 @@ Dernier moteur : agy-carbon | Heure : 20:48 | En cours : étape 7
   - **Critère 1 (captures)** : prendre les captures à **390 × 844**, **360 × 640** et **320 px**, thèmes **clair et sombre**, sur **Préhistoire**, **Antiquité** et **Moyen Âge** (états fermée / ouverte / faite + pastille commencée, aucune annexe en initiales).
   - **Critère 2 (double toucher)** : vérifier dans le navigateur qu'un 1er toucher sur `[data-annexes="<id>"]` ouvre `AnnexesSheet` avec le nom entier de chaque annexe, la phrase d'explication et le badge « à reprendre » le cas échéant, et qu'un 2e toucher sur une ligne ouvre `SalleSheet`.
   - **Critère 6 (fluidité)** : mesurer le défilement de la carte sous processeur ralenti × 4 (aucune image > 50 ms ; le DOM et le SVG ont été allégés par la suppression des bulles multiples, des fonds d'îlots et des chevrons).
+- **Vérifié par le chef de projet** : étapes de `npm test` rejouées (code 0, 98 tests unitaires, 6 e2e) ; écran regardé à 390 × 844, 360 × 640 et 320 px (clair, et sombre à 390) ; premier toucher : liste avec les noms entiers, second : panneau de la salle.
 
 ## Notes du testeur

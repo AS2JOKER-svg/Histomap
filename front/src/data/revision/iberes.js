@@ -137,13 +137,13 @@ export default {
   ],
 
   quiz: [
-    { id: 'region', carte: 'peuples', type: 'mcq', prompt: 'Où vivent principalement les Ibères ?', options: ['Sur les côtes est et sud de l’Espagne', 'Sur les côtes du Portugal', 'Dans les îles Baléares', 'Dans les montagnes du nord de l’Espagne'], answer: 0 },
+    { id: 'region', carte: 'peuples', type: 'mcq', prompt: 'Où vivent principalement les Ibères ?', options: ['Sur les côtes est et sud de l’Espagne', 'Sur les côtes du Portugal', 'Dans les îles Baléares', 'Dans le nord montagneux de l’Espagne'], answer: 0 },
     { id: 'etat', carte: 'peuples', type: 'tf', prompt: 'Les Ibères forment un grand royaume unifié.', answer: false, explanation: 'Ils sont divisés en nombreuses tribus indépendantes.' },
     { id: 'emporion', carte: 'contacts', type: 'mcq', prompt: 'Qui fonde Emporion (Ampurias) vers 575 av. J.-C. ?', options: ['Des Grecs de Marseille', 'Des Romains', 'Des Étrusques', 'Des Carthaginois d’Ibiza'], answer: 0 },
-    { id: 'gadir', carte: 'contacts', type: 'mcq', prompt: 'Quel peuple fonde Gadir, l’actuelle Cadix ?', options: ['Les Phéniciens', 'Les Celtes', 'Les Étrusques', 'Les Grecs de Phocée'], answer: 0 },
-    { id: 'pourquoi-echanges', carte: 'contacts', type: 'mcq', prompt: 'Quelle conséquence les échanges avec les marchands étrangers ont-ils pour les Ibères ?', options: ['Ils adoptent la monnaie et le tour de potier', 'Ils abandonnent l’agriculture', 'Ils s’unissent sous un seul roi', 'Ils abandonnent leurs villages pour la vie nomade'], answer: 0 },
+    { id: 'gadir', carte: 'contacts', type: 'mcq', prompt: 'Quel peuple fonde Gadir, l’actuelle Cadix ?', options: ['Les Phéniciens', 'Les Celtes', 'Les Étrusques', 'Les Grecs'], answer: 0 },
+    { id: 'pourquoi-echanges', carte: 'contacts', type: 'mcq', prompt: 'Quelle conséquence les échanges avec les marchands étrangers ont-ils pour les Ibères ?', options: ['Ils adoptent la monnaie et le tour de potier', 'Ils abandonnent l’agriculture', 'Ils s’unissent sous un seul roi', 'Ils préfèrent la vie nomade à leurs villages'], answer: 0 },
     { id: 'langue', carte: 'ecriture', type: 'tf', prompt: 'On sait lire l’écriture ibère, mais on comprend mal la langue.', answer: true },
-    { id: 'plomb', carte: 'ecriture', type: 'mcq', prompt: 'Sur quel support trouve-t-on souvent des textes ibères ?', options: ['Des plaques de plomb', 'Des papyrus', 'Des écorces d’arbre', 'Des tablettes d’argile'], answer: 0 },
+    { id: 'plomb', carte: 'ecriture', type: 'mcq', prompt: 'Sur quel support trouve-t-on souvent des textes ibères ?', options: ['Des plaques de plomb', 'Des rouleaux de papyrus', 'Des morceaux d’écorce', 'Des tablettes d’argile'], answer: 0 },
     { id: 'dame', carte: 'dame', type: 'mcq', prompt: 'Quel célèbre buste ibère a été découvert en 1897 ?', options: ['La Dame d’Elche', 'La Dame de Vix', 'La Dame de Baza', 'La Dame de Brassempouy'], answer: 0 },
     { id: 'falcata', carte: 'falcata', type: 'mcq', prompt: 'Comment s’appelle l’épée courbe des Ibères ?', options: ['La falcata', 'La falx', 'Le glaive', 'La rhomphaia'], answer: 0 },
     { id: 'mercenaires', carte: 'falcata', type: 'tf', prompt: 'Des Ibères combattent comme mercenaires dans les armées carthaginoises.', answer: true },
@@ -153,7 +153,7 @@ export default {
     { id: 'numance', carte: 'numance', type: 'mcq', prompt: 'Quel général romain prend Numance en 133 av. J.-C. ?', options: ['Scipion Émilien', 'Pompée', 'Jules César', 'Scipion l’Africain'], answer: 0 },
     { id: 'celtiberes', carte: 'numance', type: 'tf', prompt: 'Numance, assiégée par les Romains, est une cité ibère.', answer: false, explanation: 'C’est une cité celtibère.' },
     { id: 'fin', carte: 'romanisation', type: 'mcq', prompt: 'Sous quel empereur la conquête de la péninsule s’achève-t-elle en 19 av. J.-C. ?', options: ['Auguste', 'Claude', 'Trajan', 'Vespasien'], answer: 0 },
-    { id: 'langues', carte: 'romanisation', type: 'mcq', prompt: 'De quelle langue viennent l’espagnol, le catalan et le portugais ?', options: ['Du latin', 'De l’ibère', 'Du grec', 'Du phénicien'], answer: 0 },
+    { id: 'langues', carte: 'romanisation', type: 'mcq', prompt: 'De quelle langue viennent l’espagnol, le catalan et le portugais ?', options: ['Du latin', 'De l’ibère', 'Du grec ancien', 'Du phénicien'], answer: 0 },
     { id: 'ordre', carte: ['contacts', 'chronologie', 'numance', 'romanisation'], type: 'order', prompt: 'Remets ces événements dans l’ordre chronologique.', items: ['Fondation d’Emporion', 'Départ des Carthaginois d’Espagne', 'Prise de Numance', 'Fin des guerres cantabres'] },
   ],
 

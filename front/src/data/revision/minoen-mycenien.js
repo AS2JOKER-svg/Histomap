@@ -142,18 +142,18 @@ export default {
   ],
 
   quiz: [
-    { id: 'ile', carte: 'crete', type: 'mcq', prompt: 'Sur quelle île vivent les Minoens ?', options: ['La Crète', 'La Sicile', 'Chypre', 'La Sardaigne'], answer: 0 },
-    { id: 'nom', carte: 'crete', type: 'mcq', prompt: 'D’où vient le nom de « civilisation minoenne » ?', options: ['De Minos, un roi légendaire', 'D’un port appelé Minoa', 'Du mot grec pour « palais »', 'Du mot égyptien pour « marins »'], answer: 0 },
+    { id: 'ile', carte: 'crete', type: 'mcq', prompt: 'Sur quelle île vivent les Minoens ?', options: ['Crète', 'Sicile', 'Chypre', 'Sardaigne'], answer: 0 },
+    { id: 'nom', carte: 'crete', type: 'mcq', prompt: 'D’où vient le nom de « civilisation minoenne » ?', options: ['Du légendaire roi Minos', 'D’un port du nom de Minoa', 'Du mot grec pour « palais »', 'Du mot égyptien pour « marins »'], answer: 0 },
     { id: 'palais', carte: 'crete', type: 'mcq', prompt: 'Lequel de ces palais a été bâti par les Minoens ?', options: ['Knossos', 'Pylos', 'Tirynthe', 'Mycènes'], answer: 0 },
-    { id: 'labyrinthe', carte: 'knossos', type: 'mcq', prompt: 'Quel mythe grec le plan compliqué d’un palais minoen a-t-il peut-être inspiré ?', options: ['Le Labyrinthe du Minotaure', 'La boîte de Pandore', 'Le combat de Persée contre Méduse', 'Le voyage de Jason et des Argonautes'], answer: 0 },
+    { id: 'labyrinthe', carte: 'knossos', type: 'mcq', prompt: 'Quel mythe grec le plan compliqué d’un palais minoen a-t-il peut-être inspiré ?', options: ['Le Labyrinthe du Minotaure', 'La boîte de Pandore', 'Le combat contre Méduse', 'Le voyage des Argonautes'], answer: 0 },
     { id: 'taureau', carte: 'taureau', type: 'mcq', prompt: 'Au-dessus de quel animal sautent les acrobates des fresques minoennes ?', options: ['Un taureau', 'Un lion', 'Un cheval', 'Un sanglier'], answer: 0 },
-    { id: 'pourquoi-deesses', carte: 'taureau', type: 'mcq', prompt: 'Pourquoi pense-t-on que des divinités féminines comptaient beaucoup pour les Minoens ?', options: ['Des statuettes les montrent avec des serpents', 'Un poète grec a décrit leurs fêtes', 'Leurs palais portent tous un nom de déesse', 'Un texte égyptien raconte toute leur mythologie'], answer: 0 },
+    { id: 'pourquoi-deesses', carte: 'taureau', type: 'mcq', prompt: 'Pourquoi pense-t-on que des divinités féminines comptaient beaucoup pour les Minoens ?', options: ['Des statuettes les montrent avec des serpents', 'Un poète grec a décrit leurs fêtes', 'Leurs palais portent tous un nom de déesse', 'Un texte égyptien raconte leur mythologie'], answer: 0 },
     { id: 'lineaire-a', carte: 'ecritures', type: 'tf', prompt: 'Le linéaire A, l’écriture des Minoens, a été déchiffré.', answer: false, explanation: 'Personne n’y est encore arrivé. C’est une autre écriture, le linéaire B, qui a été déchiffrée en 1952.' },
-    { id: 'lineaire-b', carte: 'ecritures', type: 'mcq', prompt: 'Quelle langue note le linéaire B, déchiffré en 1952 ?', options: ['Le grec ancien', 'Le latin', 'Le phénicien', 'L’égyptien ancien'], answer: 0 },
+    { id: 'lineaire-b', carte: 'ecritures', type: 'mcq', prompt: 'Quelle langue note le linéaire B, déchiffré en 1952 ?', options: ['Le grec', 'Le latin', 'Le phénicien', 'L’égyptien'], answer: 0 },
     { id: 'ventris', carte: 'ecritures', type: 'mcq', prompt: 'Qui a déchiffré le linéaire B ?', options: ['Michael Ventris', 'Howard Carter', 'Arthur Evans', 'Heinrich Schliemann'], answer: 0 },
     { id: 'wanax', carte: 'mycenes', type: 'mcq', prompt: 'Comment s’appelle le roi d’un royaume mycénien ?', options: ['Le wanax', 'Le lugal', 'Le pharaon', 'Le consul'], answer: 0 },
     { id: 'cyclopeens', carte: 'cyclopeens', type: 'mcq', prompt: 'Comment appelle-t-on les murailles de Mycènes faites d’énormes blocs ?', options: ['Des murs cyclopéens', 'Des murs doriques', 'Des murs titanesques', 'Des murs pharaoniques'], answer: 0 },
-    { id: 'porte', carte: 'cyclopeens', type: 'mcq', prompt: 'Par quelle porte célèbre entre-t-on dans la citadelle de Mycènes ?', options: ['La porte des Lionnes', 'La porte d’Ishtar', 'La porte du Soleil', 'La porte de Toutes les Nations'], answer: 0 },
+    { id: 'porte', carte: 'cyclopeens', type: 'mcq', prompt: 'Par quelle porte célèbre entre-t-on dans la citadelle de Mycènes ?', options: ['La porte des Lionnes', 'La porte d’Ishtar', 'La porte du Soleil', 'La porte des Nations'], answer: 0 },
     { id: 'thera', carte: 'thera', type: 'mcq', prompt: 'Quelle île volcanique entre en éruption à l’âge du bronze et ensevelit la ville d’Akrotiri ?', options: ['Théra', 'Naxos', 'Rhodes', 'Ithaque'], answer: 0, explanation: 'On l’appelle aussi Santorin.' },
     { id: 'knossos-myc', carte: 'conquete', type: 'tf', prompt: 'Vers 1450 av. J.-C., les Mycéniens s’imposent chez les Minoens.', answer: true },
     { id: 'homere', carte: 'troie', type: 'mcq', prompt: 'Quel poème d’Homère raconte un épisode de la guerre de Troie ?', options: ["L'Iliade", "L'Énéide", 'Les Métamorphoses', 'La Théogonie'], answer: 0 },
@@ -161,7 +161,7 @@ export default {
     { id: 'masque', carte: 'schliemann', type: 'tf', prompt: 'Le « masque d’Agamemnon » appartient de façon certaine au roi de la guerre de Troie.', answer: false, explanation: 'Il est en réalité plus ancien que l’époque supposée de la guerre de Troie.' },
     { id: 'ordre', carte: ['conquete', 'heritage'], type: 'order', prompt: 'Remets ces événements dans l’ordre chronologique.', items: ['Premiers palais minoens', 'Essor de Mycènes', 'Destruction des palais mycéniens', 'Mise par écrit des poèmes d’Homère'] },
     { id: 'dieux', carte: 'ecritures', type: 'tf', prompt: 'Des tablettes mycéniennes citent déjà Zeus et Poséidon.', answer: true },
-    { id: 'ecriture-perdue', carte: 'effondrement', type: 'mcq', prompt: 'Qu’est-ce qui disparaît de Grèce pendant plusieurs siècles après la fin des palais mycéniens ?', options: ['L’écriture', 'L’élevage', 'L’agriculture', 'La navigation'], answer: 0 },
+    { id: 'ecriture-perdue', carte: 'effondrement', type: 'mcq', prompt: 'Qu’est-ce qui disparaît de Grèce pendant plusieurs siècles après la fin des palais mycéniens ?', options: ['L’écriture', 'L’élevage du bétail', 'L’agriculture', 'La navigation'], answer: 0 },
   ],
 
   recap: [

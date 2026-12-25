@@ -88,4 +88,55 @@ Dernier moteur : agent `redacteur` | Heure : - | En cours : terminé (étapes 1 
   - `celtes`, carte `carte` : « avant d'être soumis par Rome au Ier siècle av. J.-C. » est trop général (la Bretagne est conquise au Ier siècle apr. J.-C. et la carte `heritage` dit que l'Irlande ne l'a jamais été) ;
   - `germains`, carte `origines` : Goths, Francs et Saxons sont cités pour « vers −500 », alors que ces noms ne sont attestés que bien plus tard.
 
+### Correction après revue (2026-12-25 ; remplace les chiffres de longueur ci-dessus)
+- **Demandes du testeur, appliquées telles quelles** : `rome/pourquoi-mer` (énoncé daté « Vers l’an 100 », options gardées, toujours comptée comme « pourquoi »), `rome/hannibal` (« Hannon » → « Syphax »), `celtes/dieu` (« Jupiter » → « Athéna »), `germains/huns` (« L’invasion des Vikings » → « Un tremblement de terre »). `rome/rubicon` n'est pas touchée.
+- **Indice de longueur** : la bonne réponse était toujours entre la plus longue et la plus courte. Options reformulées à sens égal, sans nouveau leurre en dehors des 3 remplacements ci-dessus.
+  - Strictement la plus longue : 0 → **20 / 145 (13,8 %)** ; strictement la plus courte : 0 → **19 / 145 (13,1 %)** ; écart toujours inférieur à 4 caractères.
+  - Stratégie « ni la plus longue ni la plus courte » (`visible.mjs`) : 51 % → **34 %** ; « visiblement la plus longue » et « visiblement la plus courte » : 0 %.
+  - `rome` n'a aucune bonne réponse strictement la plus courte : ses options sont surtout des noms propres, rien n'a été forcé.
+- **47 questions touchées, à relire** :
+  - `minoen-mycenien` : `ile`, `nom`, `labyrinthe`, `pourquoi-deesses`, `lineaire-b`, `porte`, `ecriture-perdue` ;
+  - `grece` : `pourquoi-treve`, `pourquoi-declin`, `eratosthene` ;
+  - `etrusques` : `mer`, `tarquin`, `republique`, `haruspice`, `fin`, `pourquoi-chute` ;
+  - `rome` : `pourquoi-mer`, `hannibal`, `spqr`, `pourquoi-senat` ;
+  - `celtes` : `dieu`, `vae-victis`, `pourquoi-rancon`, `druides`, `oppidum`, `pourquoi-reddition`, `vix`, `tonneau` ;
+  - `germains` : `huns`, `region`, `476` ;
+  - `thraces` : `herodote`, `pelta`, `pourquoi-mort` ;
+  - `daces` : `domitien`, `pourquoi-piliers`, `colonne`, `dragon`, `roumain` ;
+  - `iberes` : `region`, `gadir`, `pourquoi-echanges`, `plomb`, `langues` ;
+  - `illyriens` : `glasinac`, `pourquoi-navires`, `persee`.
+- **Reformulations un peu plus larges, à regarder** : `iberes/gadir` (« Les Grecs de Phocée » → « Les Grecs »), `illyriens/glasinac` (« Les remparts d’une cité romaine » → « Une cité romaine »), `celtes/pourquoi-reddition` (« garder son titre de roi » → « un titre »), `celtes/oppidum` (« Une épée gauloise », leurre déjà présent sur `main`), `minoen-mycenien/porte` (« La porte des Nations », nom court de la porte de Toutes les Nations).
+- **Commandes** : `biais` → 0 question signalée sur le lot (0 « nettement plus longue », 0 leurre suspect, 0 réponse dans l'énoncé) ; `cmp.mjs` → 0 `id` retiré, 12 ajoutés, `cards` et `recap` identiques à `main`, « vrai » 15 / 32, « pourquoi » inchangés ; `npm run data` → 0 erreur, 0 alerte, 3697 questions ; `questions-cartes` → 0 salle sous le seuil ; `eclairs` → mêmes totaux qu'avant la correction ; `npm test` → code 0 (lint 0 erreur et 21 avertissements, 98 tests unitaires, build, e2e 6 réussis).
+
 ## Notes du testeur
+
+### Verdict du 2026-12-25 : RENVOYÉ
+- **Tests** : `npm test` → code 0 (lint 0 erreur et 21 avertissements, 98 tests unitaires, build, e2e 6 réussis en 20,8 s) ; `npm run data` → code 0, 214 chapitres, 2978 cartes, 3697 questions, aucune erreur ni alerte ; `biais`, `questions-cartes` et `eclairs` → code 0.
+- **Critères** :
+  - Questions signalées : 0 sur les 10 salles, 0 leurre suspect, 0 réponse dans l'énoncé ✅
+  - Bonne réponse la plus longue : 0 / 145 ✅ ; la plus courte : 0 / 145, dans chaque salle aussi ✅
+  - Vrai / faux : 15 « vrai » sur 32 (46,9 %) ✅
+  - « Pourquoi » : 2 dans `grece`, `rome` et `celtes`, au moins 1 dans chaque annexe ✅
+  - `id` : 0 retiré, 12 ajoutés et listés, aucun doublon ; `cards` et `recap` identiques à `main` (`cmp.mjs`) ✅
+  - `questions-cartes` et `eclairs` : 0 salle sous le seuil ; comparés à une copie de `main`, aucun total en baisse, `iberes` passe de 2 à 3 en Approfondir ✅
+  - Relecture factuelle, 0 erreur et une seule bonne réponse : ❌ (3 questions, ci-dessous)
+- **Diff** : conforme (10 chapitres et le ticket ; seules des questions changent).
+- **Relecture factuelle** : 187 questions relues sur 187, face à leur carte, au chapitre et à la fiche ; 3 à corriger. Faits vérifiés de mémoire, sans source ouverte.
+- **Champ `carte`** : les 5 changements sont justifiés (chaque élément et sa date se lisent sur les nouvelles cartes).
+- **Corrections demandées** :
+  1. `rome/pourquoi-mer` — cause anachronique : César et Salluste écrivent déjà « notre mer » au Ier siècle av. J.-C., quand l'Égypte et la Maurétanie ne sont pas romaines ; l'empire n'entoure pas encore la mer « entièrement ». La carte ne dit pas non plus que le nom vient de là. — Dater l'énoncé, options inchangées : « Vers l’an 100, qu’est-ce qui justifie que les Romains appellent la Méditerranée « notre mer » ? » (se lit sur la carte de l'an 100 ; toujours comptée comme « pourquoi » par `biais`).
+  2. `rome/hannibal` — leurre défendable, ajouté par ce ticket : un Hannon, neveu et officier d'Hannibal, traverse les Alpes avec lui. — Remplacer « Hannon » par « Syphax » (roi numide).
+  3. `celtes/dieu` — leurre défendable, déjà sur `main` : César (Guerre des Gaules, VI, 17) cite Jupiter parmi les dieux honorés par les Gaulois. — Remplacer « Jupiter » par « Athéna ».
+- **Remarques facultatives** :
+  - `germains/huns` : « L’invasion des Vikings » est d'une autre époque (VIIIe siècle) ; possible : « Un tremblement de terre ».
+  - `rome/rubicon` : l'énoncé demande un fleuve, la Dordogne est une rivière. Peut rester : un leurre de même longueur que la réponse, comme « La Garonne », la ferait compter parmi les plus longues.
+  - Longueurs : écarter la plus longue et la plus courte des options, puis tirer au sort, donne 51 % de bonnes réponses sur le lot (24 % sur tout le site, `visible.mjs`). Les écarts sont souvent d'un ou deux caractères, donc peu visibles ; à surveiller pour les lots suivants.
+- **Points soumis au testeur, acceptés** :
+  - `rome/pourquoi-senat` : sous la République, les consuls sont élus par les assemblées du peuple, et la carte donne le rôle de conseil ;
+  - `illyriens/polybe` : c'est Appien, pas Arrien, qui raconte aussi cette affaire ;
+  - `iberes/hamilcar` : aucun des trois leurres ne commande le débarquement de 237 ;
+  - `thraces/tresor` : les trois autres trésors ne sont ni thraces ni découverts en 1949 ;
+  - `thraces/seuthopolis` : Lysimaque fonde Lysimacheia, pas cette ville ;
+  - Tarquin / Tarquinia et Teutobourg / Teutons : noms proches, aucun fait donné ;
+  - `etrusques/empire` : prépare `pourquoi-chute` sans donner la cause.
+- **Cartes (hors périmètre)** : les deux signalements du rédacteur sont fondés (`celtes`, carte `carte` ; `germains`, carte `origines`).

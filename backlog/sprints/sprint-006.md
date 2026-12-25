@@ -31,3 +31,13 @@
 - Revue (Opus) : **validé sans réserve** au 1er passage. Remarque : le tracé englobe Tlaxcala et Metztitlan, restées indépendantes (simplification de la source, déjà présente en 1500).
 - Tests : vert (98 tests unitaires, 6 e2e), rejoué par le chef de projet ; carte regardée à l'écran.
 - Fusion identique à la branche testée : `npm test` non relancé. Fusion : 2818db4.
+
+### 108b1 — Questions de l'Antiquité, lot 1 : Orient, Égypte et Afrique (relais : `agy-carbon`, puis `redacteur` sur Opus)
+- Relais : `agy-claude` sauté (0 %), `agy-carbon` du premier coup (12 étapes) ; équilibrage et corrections par l'agent `redacteur`.
+- Fait, sur 10 salles : 176 → 189 questions (13 « pourquoi » ajoutées, aucun `id` retiré, cartes inchangées). Bonne réponse la plus longue : 42 % → 1 % des QCM ; « vrai » : 59 % → 47 % ; questions signalées : 19 → 5, justifiées.
+- **Défaut vu par le chef de projet avant la revue** : la bonne réponse était devenue la plus courte dans 48 % des QCM. Critère ajouté (30 % au plus), rééquilibrage : 18 %.
+- 1re revue (Opus, 189 questions relues) : **renvoyé**, aucune erreur de fait, mais 7 réponses données par une autre question du chapitre et 1 leurre douteux → correction, avec 15 autres questions reprises pour le même défaut. 2e revue : **validé sans réserve**.
+- Tests : vert (98 tests unitaires, 6 e2e), rejoué par le chef de projet après chaque étape.
+- Fusion identique à la branche testée : `npm test` non relancé. Fusion : 7241e0f.
+- Pour les lots 108b2 à 108b5 : les deux règles (longueur dans les deux sens, réponses soufflées entre questions) sont ajoutées aux specs.
+- Signalé, hors périmètre : carte `amarna` d'`egypte` (tombe de Toutânkhamon « intacte », règnes brefs omis avant lui).

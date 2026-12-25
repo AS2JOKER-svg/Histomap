@@ -17,8 +17,10 @@ Salles du tronc : `maurya`, `chine-imperiale`. Les autres sont des annexes.
 
 ## Spec
 - **Longueur** : quand la bonne réponse est la plus longue, la raccourcir ou étoffer les leurres, à sens égal. Traiter les questions signalées, puis les autres jusqu'à la cible.
+- **Longueur, dans l'autre sens** : la bonne réponse ne doit pas devenir la plus courte. L'idéal : un leurre aussi court ou plus court qu'elle, et un aussi long. (Lot 1 : 48 % de bonnes réponses les plus courtes après la première passe, à reprendre.)
 - **Leurres** : plausibles, du même type et de la même époque, jamais vrais d'après une autre carte du chapitre ni dans la réalité. Pour un outil ou une invention, vérifier que le leurre n'est pas un second usage réel et que la date vaut pour le lieu indiqué.
 - **Énoncé** : il ne contient pas la réponse et ne donne pas celle d'une autre question du chapitre.
+- **Réponses soufflées** : dans chaque chapitre, vérifier qu'aucun énoncé, leurre, explication ou élément de la question d'ordre ne donne la réponse d'une autre question (lot 1 : « Alexandrie » donnait « Alexandre », « empire d'Akkad » donnait « Sargon d'Akkad »). Les listes d'ordre citent des faits sans le nom demandé ailleurs.
 - **Vrai / faux** : réécrire quelques « vrai » en « faux » plausibles, avec une `explanation` qui rétablit le fait.
 - **« Pourquoi »** (ticket 109) : au moins 1 question de cause, de conséquence ou de rôle par annexe et 2 par salle du tronc, comptées par `npm run biais`. Les ajouter en QCM à 4 choix, avec un nouvel `id` unique ; la réponse se lit sur une carte de **Découvrir** ; les leurres sont des causes crédibles mais fausses.
 - **Relecture complète** : relire toutes les questions des 10 salles, y compris celles qui ne sont pas modifiées, et corriger toute erreur trouvée dans une question. Une erreur dans une **carte** est signalée dans les notes, pas corrigée.
@@ -30,6 +32,7 @@ Salles du tronc : `maurya`, `chine-imperiale`. Les autres sont des annexes.
 ## Critères d'acceptation
 - [ ] `npm run biais` : au plus 5 questions encore signalées sur les 10 salles, chacune justifiée dans les notes ; 0 leurre suspect ; 0 réponse dans l'énoncé.
 - [ ] Bonne réponse plus longue que tous les leurres : moins de 30 % des QCM du lot (avant : 50 %).
+- [ ] Bonne réponse plus courte que tous les leurres : au plus 30 % des QCM du lot, et pas plus de la moitié dans une salle.
 - [ ] Vrai / faux du lot : entre 40 % et 60 % de « vrai ».
 - [ ] « Pourquoi » : au moins 1 par annexe et 2 par salle du tronc.
 - [ ] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
@@ -50,7 +53,7 @@ Dernier moteur : - | Heure : - | En cours : étape 1
 - [ ] Étape 9 : `chine-imperiale.js`
 - [ ] Étape 10 : `six-dynasties.js`
 - [ ] Étape 11 : garde-fou de `test-aventure.mjs`
-- [ ] Étape 12 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte
+- [ ] Étape 12 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte ; longueurs dans les deux sens et réponses soufflées
 - [ ] Étape 13 : comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
 
 ## Notes du développeur

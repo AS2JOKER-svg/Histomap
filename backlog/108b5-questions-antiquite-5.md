@@ -17,7 +17,7 @@ Salles du tronc : `olmeques`. Les autres sont des annexes.
 
 ## Spec
 - **Longueur** : quand la bonne réponse est la plus longue, la raccourcir ou étoffer les leurres, à sens égal. Traiter les questions signalées, puis les autres jusqu'à la cible.
-- **Longueur, dans l'autre sens** : la bonne réponse ne doit pas devenir la plus courte. L'idéal : un leurre aussi court ou plus court qu'elle, et un aussi long. (Lot 1 : 48 % de bonnes réponses les plus courtes après la première passe, à reprendre.)
+- **Longueur, équilibre** : la bonne réponse ne doit être reconnaissable à sa longueur dans aucun sens. Elle est strictement la plus longue dans 10 à 20 % des QCM et strictement la plus courte dans 10 à 20 %, toujours de peu (moins de 4 caractères ou de 15 % d'écart) ; pour le reste, égalités ou longueur intermédiaire. (Lot 1 : 48 % de réponses les plus courtes après la première passe. Lot 2 : 0 % dans les deux sens, donc toujours « au milieu » : écarter la plus longue et la plus courte donnait 51 % de réussite, à reprendre.) Ne jamais forcer une tournure bancale pour un chiffre.
 - **Leurres** : plausibles, du même type et de la même époque, jamais vrais d'après une autre carte du chapitre ni dans la réalité. Pour un outil ou une invention, vérifier que le leurre n'est pas un second usage réel et que la date vaut pour le lieu indiqué.
 - **Énoncé** : il ne contient pas la réponse et ne donne pas celle d'une autre question du chapitre.
 - **Réponses soufflées** : dans chaque chapitre, vérifier qu'aucun énoncé, leurre, explication ou élément de la question d'ordre ne donne la réponse d'une autre question (lot 1 : « Alexandrie » donnait « Alexandre », « empire d'Akkad » donnait « Sargon d'Akkad »). Les listes d'ordre citent des faits sans le nom demandé ailleurs.
@@ -32,6 +32,7 @@ Salles du tronc : `olmeques`. Les autres sont des annexes.
 - [ ] `npm run biais` : au plus 5 questions encore signalées sur les 10 salles, chacune justifiée dans les notes ; 0 leurre suspect ; 0 réponse dans l'énoncé.
 - [ ] Bonne réponse plus longue que tous les leurres : moins de 30 % des QCM du lot (avant : 51 %).
 - [ ] Bonne réponse plus courte que tous les leurres : au plus 30 % des QCM du lot, et pas plus de la moitié dans une salle.
+- [ ] Pas d'indice de longueur : écarter l'option la plus longue et la plus courte, puis tirer au sort, donne au plus 35 % de bonnes réponses sur les QCM du lot (chiffre et méthode dans les notes).
 - [ ] Vrai / faux du lot : entre 40 % et 60 % de « vrai ».
 - [ ] « Pourquoi » : au moins 1 par annexe et 2 par salle du tronc.
 - [ ] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).

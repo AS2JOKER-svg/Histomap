@@ -60,3 +60,12 @@
 - Tests : vert (98 tests unitaires, 6 e2e), rejoué par le chef de projet.
 - Fusion identique à la branche testée : `npm test` non relancé. Fusion : 66dbebc.
 - Idée créée : **120** (quiz express sur petit téléphone : énoncé suivant caché sous l'en-tête, présent avant le ticket).
+
+### 108b2 — Questions de l'Antiquité, lot 2 : Grèce, Rome et Europe (relais : palier 3, Claude Code Opus)
+- Relais : `agy-claude` (0 %) et `agy-carbon` (3 % sur 5 h) sautés → `CONFIRM_QUOTA_CLAUDE` → agent `redacteur` sur Opus.
+- 10 salles, 175 → 187 questions (12 « pourquoi » ajoutées, 0 `id` retiré, cartes identiques). Signalées par `biais` : 23 → 0. Bonne réponse la plus longue : 48 % → 14 % ; la plus courte : 10,5 % → 13 % ; « vrai » : 15 sur 32.
+- Revue (Opus), relecture factuelle des 187 questions : **renvoyé une fois** (`rome/pourquoi-mer` anachronique, leurres défendables dans `rome/hannibal` et `celtes/dieu`), puis **validé sans réserve**.
+- Décision en route : la consigne de longueur du chef de projet poussait la bonne réponse toujours « au milieu » (51 % de réussite en écartant la plus longue et la plus courte). Rééquilibré pendant la correction (34 %) ; specs des lots 3 à 5 complétées.
+- Cartes à revoir (hors périmètre) : `celtes`, carte `carte` (« soumis par Rome au Ier siècle av. J.-C. » : trop général, la Bretagne est conquise plus tard, l'Irlande jamais) ; `germains`, carte `origines` (Goths, Francs et Saxons cités pour « vers −500 »).
+- Tests : vert (98 tests unitaires, 6 e2e), rejoué par le chef de projet.
+- Fusion identique à la branche testée : `npm test` non relancé. Fusion : c3037d4.

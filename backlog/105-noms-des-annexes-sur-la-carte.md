@@ -1,7 +1,7 @@
 ---
 id: 105
 titre: Annexes compréhensibles sur la carte du parcours
-statut: review
+statut: done
 executant: dev-front
 ux: oui
 contenu: non
@@ -139,3 +139,14 @@ Remplace ci-dessus ce qui concerne la taille du bouton, le compteur, la phrase d
   b. « N annexes de Égypte antique » / « de Olmèques » / « de Califat islamique » : élision et article fautifs, déjà présents sur main (`Annexes de ${s.label}`), repris dans le nouveau nom accessible et dans celui de la liste. Piste : « 4 annexes, salle Égypte antique, … » et « Annexes, salle Égypte antique » (avec les tests).
   c. Restes hors du champ `fichiers` : variables `--carte-ilot`, `--carte-ilot-bord`, `--carte-bulle-fermee` inutilisées (`front/src/index.css`, garder `--carte-bulle-fermee-bord`, utilisée par `CollectionsPage`) ; commentaires « bulles » (`index.css` l. 259, `front/scripts/lib/parcours.mjs` l. 18). Aucun texte affiché périmé trouvé.
   d. `test-aventure.mjs` : `f.id === 'goryeo' ||` ajouté au test des îlots sans nécessité (sans effet sur sa force).
+
+### Verdict du 2026-12-25 (2e revue, commit db9bc43) : VALIDÉ
+- Tests : `verif.sh` (mêmes étapes que `npm test`, en parallèle) → code 0 en 30 s : ESLint 0 erreur / 21 alertes ; contenu et 214 chapitres valides ; 98 tests unitaires ; build ; 6 e2e passés.
+- Critères : les six ✅ (initiales et double toucher revus ; 163 annexes, nom accessible « 4 annexes, salle Égypte antique, … » et non-chevauchement couverts par la suite ; défilement × 4 : maximum 16,8 ms, 0 image > 50 ms). La preuve « sans place réservée » sur le bouton de 100 px est reprise des Notes du développeur, non refaite (elle l'avait été sur 90 px).
+- Correction bloquante levée ✅ : les deux textes sont vrais (avec cadenas / aucune fermée) ; panneaux : Maoris → « Lapita et premiers Polynésiens », Aksoum → « Royaume de Koush (Nubie) », Sultanat de Delhi → « Empire gupta », avec cadenas sur la ligne.
+- « s'ouvre après … » ✅ : seulement sur une suite fermée, avec l'annexe précédente ; disparaît pour Aksoum quand Koush est découverte.
+- Focus ✅ (croix, Échap, fond, « Retour ») : liste → bouton ; annexe → bouton d'origine, ou sa ligne après « Retour » ; salle du chemin → sa pastille ; liens directs `?salle=` et `?annexes=` → bouton ou pastille. Jamais `body`. `SalleSheet` n'est utilisée que par `AventurePage` : rien de perdu.
+- Remarques a, b, c, d ✅ traitées ; les trois variables CSS retirées n'ont plus aucun usage.
+- Tests adaptés, non affaiblis (attentes mises à jour, vérifications ajoutées sur les 163 annexes) ; aucune logique ne teste un libellé.
+- Diff : conforme, hors `front/src/components/aventure/SalleSheet.jsx`, `front/src/index.css` et `front/scripts/lib/parcours.mjs`, absents du champ `fichiers` mais demandés par l'étape 8 (le champ est à compléter par le chef de projet) ; aucun `.env`.
+- Relecture factuelle (contenu) : sans objet.

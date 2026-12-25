@@ -1,7 +1,7 @@
 ---
 id: 118
 titre: Aiguille à chas et propulseur mal datés dans la fiche Europe paléolithique (et finitions après le 108a)
-statut: review
+statut: done
 executant: redacteur
 complexite: standard
 ux: non
@@ -27,7 +27,7 @@ Repéré par le rédacteur et le testeur du ticket 108a (sprint 005, 25/12/2026)
 - [x] `npm run biais` : toujours 0 question signalée dans la Préhistoire.
 - [x] `id`, `cards` et `recap` identiques à `main` dans les 5 chapitres (script de comparaison cité).
 - [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
-- [ ] Relecture factuelle séparée du testeur (Opus) : 0 erreur.
+- [x] Relecture factuelle séparée du testeur (Opus) : 0 erreur.
 
 ## Journal de relais
 Dernier moteur : agy-neon | Heure : 19:23 | En cours : terminé
@@ -91,3 +91,19 @@ Dernier moteur : agy-neon | Heure : 19:23 | En cours : terminé
      - `sciences`, à partir de la troisième phrase (les deux premières inchangées) : « Bien après l'arrivée de Sapiens, deux outils marquants apparaissent en Europe de l'Ouest. L'aiguille à chas en os, il y a environ 20 000 ans, sert à coudre des vêtements ajustés en peau ; elle était déjà connue bien plus tôt en Sibérie. Le propulseur, dont les plus anciens exemplaires conservés ont eux aussi environ 20 000 ans, permet de lancer des sagaies plus loin ; il se répand ensuite au Magdalénien. »
      - `periodes[2].resume` : « Plusieurs cultures d’Homo sapiens se succèdent, de l’Aurignacien au Magdalénien, avec les parures et l’art des grottes. Il y a environ 20 000 ans, bien après l’arrivée de Sapiens, l’aiguille à chas (déjà connue en Sibérie) et les plus anciens propulseurs attestés apparaissent en Europe de l’Ouest. »
 - Remarques facultatives : `aborigenes-australie/uluru`, « Lequel de ces lieux est un lieu sacré » se répète ; « Lequel de ces lieux est sacré pour un peuple aborigène d’Australie ? » est plus léger. La fiche et le chapitre europe-paleo sont cohérents entre eux (aiguille : environ 20 000 ans des deux côtés ; carte `propulseur` sans date).
+
+### Verdict du 2026-12-25 (deuxième revue, commit 952300b) : VALIDÉ
+- Tests : `npm test` → code 0 en 49 s : lint 0 erreur (21 avertissements), `Contenu valide` (214 civs, 811 fiches), `Chapitres rédigés valides` (2978 cartes, 3672 questions, 0 hors cartes), 0 alerte, 98 tests unitaires réussis, build réussi, e2e `6 passed (21.1s)`. `npm --prefix front run biais` → code 0, aucune des 10 salles de la Préhistoire dans les questions signalées.
+- Critères :
+  - Les deux passages ne lient plus ces inventions à l'arrivée de Sapiens ✅ (« Bien après l'arrivée de Sapiens » dans les deux textes)
+  - `npm run biais` : 0 question signalée dans la Préhistoire ✅
+  - `id`, `cards`, `recap` identiques à `main` dans les 5 chapitres ✅ (script ; ordre des `id`, `carte`, `type` et `answer` identiques aussi ; 7 questions modifiées)
+  - `npm run data` 0 erreur, 0 alerte ; `npm test` vert ✅ (`npm run data` inclus dans `npm test`)
+  - Relecture factuelle : 0 erreur ✅
+- Diff : conforme. `838ed2e..HEAD` ne touche que `sahara-pasteurs/harpon`, `gobekli-tepe/debat`, `aborigenes-australie/uluru`, les deux passages de `europe-paleo.json` et le ticket ; aucun test ni validateur touché.
+- Relecture factuelle (contenu) : 5 passages corrigés relus (3 questions, 2 textes de fiche), 0 erreur.
+  - `harpon` : l'ivoire de morse est absent d'Afrique, une seule bonne réponse, lisible sur la carte `pecheurs`.
+  - `debat` : étables et champs irrigués faux d'après la carte `chasseurs` ; bonne réponse sur la carte `debat`, pas plus longue que les leurres.
+  - `uluru` : bonne réponse sur la carte `reve`, énoncé allégé.
+  - Fiche : phrases courtes, dates prudentes ; « environ 20 000 ans » pour le propulseur est un ordre de grandeur acceptable (pièce solutréenne de Combe-Saunière un peu plus ancienne, autres exemplaires vers 19 000 – 18 000 ans).
+- Corrections demandées : aucune.

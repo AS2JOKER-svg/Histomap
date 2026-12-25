@@ -41,3 +41,28 @@
 - `npm test` relancé par le chef de projet : vert (97 → **98** tests unitaires, dont un sur les 54 cartes du monde ; 6 e2e).
 - Fusion identique à la branche testée : `npm test` non relancé. Fusion : c87bec2.
 - Idées créées : **116** (Aztèques et Incas en 1492), **117** (mini-carte et onglets de la fiche).
+
+### 108a — Questions de la Préhistoire, 10 salles (relais : `agy-carbon`, puis `redacteur` sur Opus)
+- Relais : `agy-claude` sauté (0 %), `agy-carbon` lancé car la réserve Gemini était revenue ; 12 étapes en 17 min. L'agent `redacteur` (Claude Code, Opus) a fait les retouches du chef de projet et les corrections de la revue.
+- Fait : règle « qualité des questions » ajoutée au guide, mot pour mot ; 77 questions réécrites sur 176. Bonne réponse plus longue que tous les leurres : 56 QCM sur 133 → 10 ; questions signalées par `npm run biais` : 33 → 0 ; « vrai » : 20 sur 33 → 16. Aucun `id`, ordre, `carte` ni `type` changé.
+- 1re revue (Opus) : **renvoyé**, 3 erreurs factuelles (`woomera` : leurre vrai ; `mer` : 120 m donnés pour toute la glaciation ; `chauvet` : Altamira défendable) → correction. 2e revue : **renvoyé** pour une erreur ancienne dans une question non modifiée (`aiguille` : 20 000 ans, vrai seulement en Europe de l'Ouest) → arrêt ; l'utilisateur accorde une 2e correction et une exception : un libellé de la carte `outils` d'`europe-paleo` précise « (Europe de l'Ouest) ». 3e revue : **validé sans réserve**.
+- `npm test` relancé par le chef de projet après chaque étape : vert (98 tests unitaires, 6 e2e).
+- Fusion identique à la branche testée : `npm test` non relancé. Fusion : 42c679d.
+- Idée créée : **118** (aiguille et propulseur dans la fiche Europe paléolithique, finitions).
+
+## Bilan (25/12/2026)
+- **Tous les tickets du sprint sont faits** : 101, 111, 113 (ajouté en route) et 108a fusionnés sur `main`.
+- Pour le joueur :
+  - après une erreur, il peut revoir la carte où se lit la réponse ;
+  - à la fin de Découvrir, il ouvre la civilisation sur la carte du monde ou sur la frise ;
+  - la carte de 1492 est réparée ;
+  - les questions de la Préhistoire ne se devinent plus à la longueur de la réponse.
+- Bugs déjà en ligne corrigés : « À revoir » vide, croix de l'aperçu sans effet au toucher, carte de 1492 masquée.
+- Tests : 96 → **98** tests unitaires, 6 parcours e2e (vérifications ajoutées à des parcours existants).
+- Corrections au-delà de la boucle prévue, toutes accordées par l'utilisateur : une pour le 101, deux pour le 111, une pour le 108a.
+- À retenir :
+  - 111 : la spec du chef de projet n'avait pas été essayée à l'écran (aperçu qui cachait la carte) → regarder l'écran avant d'écrire la spec d'un ticket d'interface ;
+  - 108a : la première revue avait parcouru trop vite les questions non modifiées → le testeur relit toutes les questions du lot dès la première revue (noté dans le 108).
+- Non vérifié : vrai téléphone, Safari, lecteur d'écran.
+- Idées créées : 112, 114, 115, 116, 117, 118.
+- **Push** (accord de l'utilisateur, 25/12/2026) : `a2426be..698a031`, 35 commits, déploiement GitHub réussi. Le 108a, fusionné après, n'est **pas encore en ligne** : push à proposer.

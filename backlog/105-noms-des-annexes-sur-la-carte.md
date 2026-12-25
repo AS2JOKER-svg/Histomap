@@ -1,7 +1,7 @@
 ---
 id: 105
 titre: Annexes compréhensibles sur la carte du parcours
-statut: review
+statut: ready
 executant: dev-front
 ux: oui
 contenu: non
@@ -88,3 +88,25 @@ Dernier moteur : agy-carbon | Heure : 20:48 | En cours : étape 7
 - **Vérifié par le chef de projet** : étapes de `npm test` rejouées (code 0, 98 tests unitaires, 6 e2e) ; écran regardé à 390 × 844, 360 × 640 et 320 px (clair, et sombre à 390) ; premier toucher : liste avec les noms entiers, second : panneau de la salle.
 
 ## Notes du testeur
+
+### Verdict du 2026-12-25 : RENVOYÉ
+- Tests : `npm test` (branche ticket/105) → code 0 : eslint 0 erreur / 21 alertes ; contenu valide (214 chapitres) ; 98 tests unitaires réussis ; build OK ; 6 e2e passés. Lancé deux fois (la première sortie était trop tronquée), même résultat.
+- Critères :
+  - 1 plus d'initiales pour les annexes ✅ (43 boutons, 48 × 90 px, aucun texte coupé ni hors écran à 390 clair et sombre et 320 px ; captures Préhistoire, Antiquité, Moyen Âge : `/private/tmp/claude-501/s/559843344751/scratchpad/t105-{pre,ant,moy}-{390-light,390-dark,320-light}.png`, dossier temporaire).
+  - 2 premier toucher = liste, second = salle ✅ (vérifié au toucher sur l'app compilée).
+  - 3 163 annexes atteignables ✅ (test sur les données ; dans l'interface : 163 lignes distinctes via les 43 boutons sans fil et avec un fil ; boutons + chemin = 163 pour les 32 autres configurations).
+  - 4 non-chevauchement ✅ (preuve refaite : `const xIn = x` → « salle union-europeenne chevauche annexes union-europeenne », fil null, 320 px ; fichier rétabli, `git status` propre). Retirer la ligne de hauteur `haut = Math.max(haut, bas + hB)` ne fait rien échouer : elle est sans effet (48 px < diamètre de la pastille).
+  - 5 nom accessible ✅ (« 4 annexes de Égypte antique, 1 faite sur 4, 3 à faire, séance commencée »).
+  - 6 fluidité ✅ (processeur × 4, défilement de toute la carte dans les deux sens, 4 passes en alternance avec main : médiane 16,7 ms, maximum 16,8 ms, 0 image > 50 ms sur les deux).
+  - Liens et navigation ✅ (`?annexes=` et `?salle=` ouvrent et centrent ; identifiant inconnu sans erreur ; « Retour » : salle → liste → carte ; liste fermée par X, Échap ou Retour : focus rendu au bon bouton).
+  - Texte d'explication de la liste ❌ (faux pour une partie des annexes, voir correction 1).
+- Tests remplacés : non affaiblis (ordre des suites, présence du bouton, ≥ 44 px, marges, tige, route ; même balayage 33 × 5 × 6).
+- Diff : conforme au champ `fichiers` (+ ticket) ; aucun `.env`, aucun secret ; logique dans `src/lib/`.
+- Relecture factuelle (contenu) : sans objet.
+- Corrections demandées :
+  1. `front/src/components/aventure/AnnexesSheet.jsx`, phrase sous le titre — « elles s’ouvrent quand tu as découvert la salle à côté » contredit `docs/REGLES_DU_JEU.md` l. 8 et `ouverture()` (`src/lib/aventure.js`) : c'est la salle **parente** qui compte, souvent une autre que la voisine (annexes ancrées, suites). Avec tout le tronc découvert, 56 des 163 annexes restent fermées (ex. Maoris, Tu’i Tonga, Rapa Nui à côté de Khmer : parent Lapita ; Sultanat de Delhi à côté de Mongols : parent Gupta). — Attendu (proposition) : « Les annexes sont des salles bonus. Touche une annexe fermée pour savoir quelle salle découvrir. » Le panneau de la salle donne déjà la bonne réponse (« S’ouvre quand la salle « X » est découverte »). La phrase actuelle vient de la spec : le chef de projet valide le nouveau texte (et le reporte dans la spec).
+- Remarques non bloquantes (à traiter de préférence dans la même passe pour a et b) :
+  a. Focus : liste → salle → « Fermer » laisse le focus sur `BODY` (`SalleSheet` retient une ligne de la liste, démontée). Déjà le cas sur main par « +N », mais désormais pour toutes les annexes (sur main, une bulle directe retrouvait le focus). Piste : rendre le focus au bouton `[data-annexes="<salle>"]`.
+  b. « N annexes de Égypte antique » / « de Olmèques » / « de Califat islamique » : élision et article fautifs, déjà présents sur main (`Annexes de ${s.label}`), repris dans le nouveau nom accessible et dans celui de la liste. Piste : « 4 annexes, salle Égypte antique, … » et « Annexes, salle Égypte antique » (avec les tests).
+  c. Restes hors du champ `fichiers` : variables `--carte-ilot`, `--carte-ilot-bord`, `--carte-bulle-fermee` inutilisées (`front/src/index.css`, garder `--carte-bulle-fermee-bord`, utilisée par `CollectionsPage`) ; commentaires « bulles » (`index.css` l. 259, `front/scripts/lib/parcours.mjs` l. 18). Aucun texte affiché périmé trouvé.
+  d. `test-aventure.mjs` : `f.id === 'goryeo' ||` ajouté au test des îlots sans nécessité (sans effet sur sa force).

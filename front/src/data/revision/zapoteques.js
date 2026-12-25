@@ -145,7 +145,7 @@ export default {
   quiz: [
     { id: 'pays', carte: 'montealban', type: 'mcq', prompt: 'Dans quel pays actuel la civilisation zapotèque est-elle née ?', options: ['Le Mexique', 'Le Honduras', 'Le Guatemala', 'Le Pérou'], answer: 0 },
     { id: 'vallee', carte: 'montealban', type: 'mcq', prompt: 'Dans quelle vallée se trouve la grande ville des Zapotèques ?', options: ['La vallée de Oaxaca', 'La vallée de Cuzco', 'La vallée de Copán', 'La vallée de Moche'], answer: 0 },
-    { id: 'capitale', carte: 'montealban', type: 'mcq', prompt: 'Quelle ville les Zapotèques fondent-ils vers 500 av. J.-C. ?', options: ['Monte Albán', 'Chan Chan', 'Tenochtitlan', 'Tula'], answer: 0 },
+    { id: 'capitale', carte: 'montealban', type: 'mcq', prompt: 'Quelle ville les Zapotèques fondent-ils vers 500 av. J.-C. ?', options: ['Monte Albán', 'Chan Chan', 'Tenochtitlan', 'Monte Alto'], answer: 0 },
     { id: 'montagne', carte: 'montealban', type: 'tf', prompt: 'La grande ville des Zapotèques est bâtie au sommet d’une montagne aplanie.', answer: true },
     { id: 'ecriture', carte: 'ecriture', type: 'mcq', prompt: 'Quel type d’écriture les Zapotèques utilisent-ils ?', options: ['Des glyphes', 'Un alphabet', 'Des cunéiformes', 'Des runes'], answer: 0 },
     { id: 'calendrier', carte: 'ecriture', type: 'mcq', prompt: 'Combien de jours compte le calendrier rituel zapotèque ?', options: ['260', '365', '360', '280'], answer: 0 },

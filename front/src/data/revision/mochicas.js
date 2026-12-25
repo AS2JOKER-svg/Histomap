@@ -145,11 +145,11 @@ export default {
     { id: 'desert', carte: 'desert', type: 'mcq', prompt: 'Dans quel milieu vivent les Mochicas ?', options: ['Une côte désertique', 'Une forêt tropicale', 'Une haute montagne', 'Une plaine marécageuse'], answer: 0 },
     { id: 'canaux', carte: 'desert', type: 'mcq', prompt: 'Comment l’eau arrive-t-elle dans les champs des Mochicas ?', options: ['Par des canaux', 'Par des norias', 'Par des moulins', 'Par la pluie'], answer: 0 },
     { id: 'huacas', carte: 'huacas', type: 'mcq', prompt: 'En quoi sont construites les grandes pyramides mochicas ?', options: ['En briques crues', 'En pierre taillée', 'En blocs de granit', 'En marbre gris'], answer: 0 },
-    { id: 'vases', carte: 'vases', type: 'mcq', prompt: 'Qu’ont de remarquable certains vases mochicas ?', options: ['Ce sont de vrais portraits', 'Ils sont en verre soufflé', 'Ils sont couverts de jade', 'Ils sont en bois sculpté'], answer: 0 },
+    { id: 'vases', carte: 'vases', type: 'mcq', prompt: 'Qu’ont de remarquable certains vases mochicas ?', options: ['Ce sont de vrais portraits', 'Ils pèsent plus d’une tonne', 'Ils sont couverts de jade', 'Ils sont en bois sculpté'], answer: 0 },
     { id: 'pourquoi-vases', carte: 'vases', type: 'mcq', prompt: 'Pourquoi les vases mochicas sont-ils précieux pour les historiens ?', options: ['Ils montrent la vie de l’époque', 'Ils sont gravés de longs textes', 'Ils portent la liste des souverains', 'Ils indiquent l’année exacte'], answer: 0 },
     { id: 'sipan', carte: 'sipan', type: 'mcq', prompt: 'En 1987, de qui un archéologue découvre-t-il la tombe intacte et très riche ?', options: ['Du Seigneur de Sipán', 'De l’Inca Pachacutec', 'De l’empereur Atahualpa', 'De la Dame de Cao'], answer: 0 },
     { id: 'metaux', carte: 'metal', type: 'mcq', prompt: 'Quels métaux travaillent les orfèvres mochicas ?', options: ['L’or, l’argent et le cuivre', 'Le fer, l’acier et le plomb', 'L’or, le fer et le mercure', 'Le fer, le zinc et l’étain'], answer: 0 },
-    { id: 'cao', carte: 'cao', type: 'mcq', prompt: 'Qui est la Dame de Cao ?', options: ['Une dirigeante mochica', 'Une potière célèbre', 'Une riche marchande', 'Une impératrice inca'], answer: 0 },
+    { id: 'cao', carte: 'cao', type: 'mcq', prompt: 'Qui était sans doute la Dame de Cao ?', options: ['Une dirigeante mochica', 'Une potière célèbre', 'Une riche marchande', 'Une impératrice inca'], answer: 0 },
     { id: 'etat', carte: 'seigneuries', type: 'tf', prompt: 'Les Mochicas forment sans doute plusieurs seigneuries plutôt qu’un empire unique.', answer: true },
     { id: 'elnino', carte: 'declin', type: 'mcq', prompt: 'Quel phénomène climatique a frappé les Mochicas ?', options: ['El Niño', 'Le foehn', 'Le simoun', 'La mousson'], answer: 0 },
     { id: 'successeurs', carte: 'declin', type: 'mcq', prompt: 'Quel peuple succède aux Mochicas dans la région ?', options: ['Les Chimús', 'Les Nazcas', 'Les Muiscas', 'Les Mapuches'], answer: 0 },
@@ -157,7 +157,7 @@ export default {
     { id: 'totora', carte: 'totora', type: 'mcq', prompt: 'En quoi sont faites les embarcations des pêcheurs mochicas ?', options: ['En roseaux', 'En écorce', 'En bambou', 'En peaux'], answer: 0 },
     { id: 'moules', carte: 'moules', type: 'mcq', prompt: 'Comment les potiers mochicas fabriquent-ils de nombreux vases identiques ?', options: ['Avec des moules', 'Avec des cordes', 'Avec des pochoirs', 'Avec un tour'], answer: 0 },
     { id: 'pillage', carte: 'pillage', type: 'mcq', prompt: 'Au XVIIe siècle, comment des Espagnols abîment-ils la Huaca du Soleil ?', options: ['En détournant une rivière', 'En tirant au canon sur elle', 'En la frappant au bélier', 'En y mettant le feu'], answer: 0 },
-    { id: 'ordre', carte: 'chronologie', type: 'order', prompt: 'Remets dans l’ordre.', items: ['Début de la culture mochica', 'Tombe de la Dame de Cao', 'Catastrophes climatiques', 'Fin de la culture mochica'] },
+    { id: 'ordre', carte: 'chronologie', type: 'order', prompt: 'Remets dans l’ordre.', items: ['Début de la culture mochica', 'Enterrement de la Dame de Cao', 'Catastrophes climatiques', 'Fin de la culture mochica'] },
   ],
 
   recap: [

@@ -122,5 +122,56 @@ Pas d'ajout dans trois annexes : `chavin/role` et `nazca/conservation` existaien
 - `gojoseon`, carte `mythe-histoire` : le mythe « n'est connu que par » le Samguk yusa ; le Jewang ungi (1287) le raconte aussi.
 - `gojoseon` et `trois-royaumes-coree` : le même royaume s'écrit « Goguryeo » dans l'une et « Koguryo » dans l'autre.
 - `trois-royaumes-coree`, carte `seondeok` : la fonction d'observatoire de Cheomseongdae est encore discutée.
+- Fiche `olmeques` (`front/content/civs/olmeques.json`) : même erreur que la carte `caoutchouc`, « le latex de l'hévéa » (signalé par le testeur).
+
+### Correction après revue (2026-12-26)
+- **Points bloquants** (10 questions, textes du testeur repris) :
+  - `teotihuacan/consequence-arrivee` : sans « en 378 ». `teotihuacan/rois` : explication « … n'est connu avec certitude ».
+  - `mochicas/ordre` : « Enterrement de la Dame de Cao ». `mochicas/cao` : « Qui était sans doute la Dame de Cao ? »
+  - `japon-ancien/ordre` : « La flotte venue aider Paekche est détruite » ; ne dit ni qui la détruit (`baekgang`), ni la suite (`consequence-defaite`).
+  - `japon-ancien/consequence-defaite` : leurres « Il supprime les impôts », « Il ferme ses temples » ; « Il interdit la pêche » devient « Il interdit la pêche en mer » (longueur).
+  - `trois-royaumes-coree/consequence-echecs` : « À quelle conséquence… contribuent-ils en Chine ? » → « À la chute d'une dynastie », leurres accordés.
+  - `trois-royaumes-coree/cheomseongdae` : « À quoi servait sans doute la tour… ? » → « À observer le ciel ».
+  - `zapoteques/capitale` : « Tula » → « Monte Alto ».
+  - `olmeques/ordre` : « Abandon de la seconde capitale » ; la carte `centres` (« Deux grandes capitales ») cite San Lorenzo puis La Venta.
+- **Retouches facultatives faites** : `trois-royaumes-coree/allie` (Wei à la place de Sui), `lapita/ordre` (deux éléments devenus des événements), `mochicas/vases` (« Ils sont en verre soufflé » → « Ils pèsent plus d'une tonne »).
+- Les 7 chapitres touchés sont relus d'un bloc, réponses soufflées cherchées dans les deux sens : rien à signaler.
+- **Chiffres du lot** : 175 questions, 137 QCM ; 0 signalée ; la plus longue 32 / 137 (23,4 %), strictement 10,9 % ; strictement la plus courte 11,7 % ; stratégie 31 % ; 14 « vrai » sur 28 ; `trois-royaumes-coree` 2 « pourquoi » (`cheomseongdae` compte maintenant). `id`, `carte`, `cards` et `recap` : rien de changé depuis la revue.
+- **Commandes** : `biais`, `data` (0 erreur, 0 alerte, 3723 questions), `questions-cartes` et `eclairs` (0 salle sous le seuil, aucun total en baisse) → code 0 ; `npm test` → code 0 (lint 0 erreur et 21 avertissements, 98 tests unitaires, build, e2e 6 réussis en 13,9 s).
 
 ## Notes du testeur
+### Verdict du 2026-12-25 : RENVOYÉ
+Lot solide : critères chiffrés atteints, aucun fait faux relevé. Renvoi pour 10 retouches de texte (nuance, élément d'ordre ambigu, réponse soufflée). Aucune carte à changer.
+- Tests : `npm test` → code 0 (lint 0 erreur et 21 avertissements, 98 tests unitaires, build, e2e 6 réussis en 12,0 s). `npm run data` → code 0 (214 chapitres, 2978 cartes, 3723 questions). `biais`, `questions-cartes`, `eclairs` → code 0.
+- Critères :
+  - `biais` ✅ (10 salles : 0 signalée, 0 leurre suspect, 0 réponse dans l'énoncé ; total du site `reponseDansEnonce` = 24, code inchangé)
+  - Bonne réponse la plus longue ✅ (24,1 % ex æquo compris, 11,7 % strictement)
+  - Bonne réponse la plus courte ✅ (11,7 % ; au plus 21,4 % dans une salle)
+  - Indice de longueur ✅ (31 %, `visible.mjs`)
+  - Vrai / faux ✅ (14 « vrai » sur 28)
+  - « Pourquoi » ✅ (`olmeques` 3, les autres 1)
+  - `id`, `cards`, `recap` ✅ (`cmp.mjs` : 0 retiré, 7 ajoutés, 0 doublon, `cards` et `recap` identiques à `main`)
+  - `data` et `npm test` ✅
+  - `questions-cartes` et `eclairs` ✅ (0 salle sous le seuil ; Découvrir 3 / 3 partout ; aucun total de questions en baisse dans les 10 salles)
+  - Relecture factuelle ❌ (10 corrections ci-dessous)
+- Diff : conforme (10 chapitres et le ticket).
+- Relecture factuelle (contenu) : 175 questions relues face aux cartes, au chapitre et aux fiches ; 10 à corriger. Faits vérifiés de mémoire, sans source ouverte.
+- Champ `carte` : les 6 changements sont justifiés. Même `id`, énoncé tourné autrement : `olmeques/tetes`, `olmeques/la-venta`, `teotihuacan/serpent`, `lapita/triangle`, `lapita/poterie`, `chavin/mere` acceptés.
+- Corrections demandées :
+  1. `teotihuacan/consequence-arrivee` — « en 378 » porte sur la conséquence, alors que le nouveau roi est installé en 379 (carte `siyaj`, fiche) — retirer la date : « Quelle conséquence l’arrivée de Siyaj K’ak’ a-t-elle chez les Mayas ? »
+  2. `teotihuacan/rois` — explication trop absolue : des spécialistes voient dans le seigneur « Hibou lanceur de javelots » (carte `siyaj`) un souverain de la ville — « Aucun nom de souverain n’est connu avec certitude. »
+  3. `mochicas/ordre` — « Tombe de la Dame de Cao » peut désigner l'enterrement (vers 450) ou la découverte (2006, carte `cao`), ce qui change l'ordre — « Enterrement de la Dame de Cao ».
+  4. `mochicas/cao` — statut affirmé sans nuance, alors que la fiche dit « sans doute une dirigeante » — « Qui était sans doute la Dame de Cao ? » (options inchangées).
+  5. `japon-ancien/ordre` — « Une flotte japonaise est détruite près de la Corée » désigne aussi des batailles de 1592 – 1598 — « La flotte venue aider Paekche est détruite ».
+  6. `japon-ancien/consequence-defaite` — les leurres « Il paie tribut à Silla » et « Il envahit la Chine » nomment les deux vainqueurs demandés par `baekgang` — par exemple « Il supprime les impôts » et « Il ferme ses temples » (pas de changement de capitale : elle est déplacée en 667).
+  7. `trois-royaumes-coree/consequence-echecs` — la carte dit « contribuent à la chute » ; l'énoncé en fait la conséquence directe — « À quelle conséquence les échecs face à Koguryo contribuent-ils en Chine ? » → « À la chute d’une dynastie », leurres accordés (« À l’abandon du bouddhisme »…). Garder le mot « conséquence » : sans lui, `biais` ne compte plus la question comme « pourquoi ».
+  8. `trois-royaumes-coree/cheomseongdae` — fonction encore discutée, donnée comme sûre — « À quoi servait sans doute la tour de Cheomseongdae, à Silla ? » → « À observer le ciel » / « À défendre la ville » / « À guider les navires » / « À stocker le grain ».
+  9. `zapoteques/capitale` — `montagne` dit que la ville est au sommet d'une montagne, et Monte Albán est la seule option en « Monte » — remplacer « Tula » par « Monte Alto » (site du Guatemala, non zapotèque).
+  10. `olmeques/ordre` — « Abandon de la dernière capitale » : Tres Zapotes, encore occupé après La Venta, est souvent cité comme troisième grand centre — « Abandon de la seconde capitale » (la carte `centres` en compte deux).
+  - Après retouche : relancer `cmp.mjs`, `court.mjs`, `visible.mjs`, `npm run data` et `npm test`, et relire les questions voisines (réponses soufflées).
+- Points laissés à mon jugement, acceptés : `trois-royaumes-coree/trois` (les Trois Royaumes sont une appellation fixe, Gaya est une confédération) ; `gojoseon/lelang` (Xuantu et Liaodong n'étaient pas près de Pyongyang).
+- Remarques facultatives (non bloquantes) :
+  - `trois-royaumes-coree/allie` : Silla a aussi demandé l'aide des Sui contre Koguryo ; « La Chine des Wei » serait plus sûr.
+  - `lapita/ordre` : « Les Lapita dans l’archipel Bismarck » et « Cimetière de Teouma » ne sont pas des événements ; « Les Lapita apparaissent dans l’archipel Bismarck », « Des morts sont enterrés à Teouma ».
+  - `mochicas/vases` : la bonne réponse est la seule qui ne parle pas d'une matière.
+- Erreurs de cartes (hors périmètre) : la liste du développeur est fondée. À ajouter : la fiche `olmeques` parle aussi de « latex de l’hévéa ».

@@ -156,7 +156,7 @@ export default {
     { id: 'teouma', carte: 'chronologie', type: 'mcq', prompt: 'Dans quel pays se trouve le cimetière lapita de Teouma ?', options: ['Le Vanuatu', 'Les Palaos', 'Les Fidji', 'L’Indonésie'], answer: 0 },
     { id: 'obsidienne', carte: 'obsidienne', type: 'mcq', prompt: 'Qu’est-ce que l’obsidienne ?', options: ['Une pierre volcanique', 'Une plante médicinale', 'Une perle de nacre noire', 'Une résine parfumée'], answer: 0 },
     { id: 'hokulea', carte: 'hokulea', type: 'tf', prompt: 'En 1976, l’équipage de Hōkūleʻa échoue à rejoindre Tahiti depuis Hawaï.', answer: false, explanation: 'Il réussit le voyage, guidé par le navigateur Mau Piailug.' },
-    { id: 'ordre', carte: ['chronologie', 'pause'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Les Lapita dans l’archipel Bismarck', 'Cimetière de Teouma', 'Début de la longue pause dans les voyages', 'Départ vers la Polynésie orientale'] },
+    { id: 'ordre', carte: ['chronologie', 'pause'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Les Lapita apparaissent dans l’archipel Bismarck', 'Des morts sont enterrés à Teouma', 'Début de la longue pause dans les voyages', 'Départ vers la Polynésie orientale'] },
     { id: 'polynesiennes', carte: 'langues', type: 'mcq', prompt: 'Quelle langue actuelle descend de celles des Lapita ?', options: ['Le maori', 'Le coréen', 'Le tamoul', 'Le japonais'], answer: 0 },
   ],
 

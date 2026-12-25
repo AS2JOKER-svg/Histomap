@@ -157,11 +157,11 @@ export default {
     { id: 'plan', carte: 'nara', type: 'tf', prompt: 'Nara grandit peu à peu, sans plan d’ensemble.', answer: false, explanation: 'La ville est dessinée en damier dès le départ.' },
     { id: 'daibutsu', carte: 'nara', type: 'mcq', prompt: 'Quelle statue géante l’empereur Shōmu fait-il fondre ?', options: ['Un Bouddha de bronze', 'Un dragon de bronze', 'Un guerrier de bronze', 'Un cerf de bronze'], answer: 0 },
     { id: 'baekgang', carte: 'baekgang', type: 'mcq', prompt: 'Qui détruit la flotte japonaise venue aider Paekche en 663 ?', options: ['Silla et les Tang', 'Silla et Koguryo', 'Koguryo et les Sui', 'Koguryo et les Tang'], answer: 0 },
-    { id: 'consequence-defaite', carte: 'baekgang', type: 'mcq', prompt: 'Quelle est la conséquence de la défaite navale de 663 pour le Japon ?', options: ['Il fortifie ses côtes', 'Il paie tribut à Silla', 'Il envahit la Chine', 'Il interdit la pêche'], answer: 0 },
+    { id: 'consequence-defaite', carte: 'baekgang', type: 'mcq', prompt: 'Quelle est la conséquence de la défaite navale de 663 pour le Japon ?', options: ['Il fortifie ses côtes', 'Il supprime les impôts', 'Il ferme ses temples', 'Il interdit la pêche en mer'], answer: 0 },
     { id: 'kojiki', carte: 'kojiki', type: 'mcq', prompt: 'Qu’est-ce que le Kojiki ?', options: ['Un recueil de mythes', 'Un traité de médecine', 'Un calendrier sacré', 'Un code de lois'], answer: 0 },
     { id: 'soleil', carte: 'lettre', type: 'tf', prompt: 'En 607, une lettre japonaise présente le Japon comme le pays où le soleil se lève.', answer: true },
     { id: 'heian', carte: 'heian', type: 'mcq', prompt: 'Dans quelle ville actuelle la capitale du Japon s’installe-t-elle en 794 ?', options: ['Kyoto', 'Tokyo', 'Osaka', 'Nara'], answer: 0 },
-    { id: 'ordre', carte: ['himiko', 'chronologie', 'baekgang'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['La reine du pays de Wa envoie une ambassade en Chine', 'Arrivée du bouddhisme', 'Réforme de Taika', 'Une flotte japonaise est détruite près de la Corée'] },
+    { id: 'ordre', carte: ['himiko', 'chronologie', 'baekgang'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['La reine du pays de Wa envoie une ambassade en Chine', 'Arrivée du bouddhisme', 'Réforme de Taika', 'La flotte venue aider Paekche est détruite'] },
   ],
 
   recap: [

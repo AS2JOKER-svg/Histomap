@@ -1,7 +1,7 @@
 ---
 id: 108b1
 titre: Questions de l'Antiquité, lot 1 — Orient, Égypte et Afrique (10 salles)
-statut: review
+statut: done
 executant: redacteur
 complexite: haute
 ux: non
@@ -35,7 +35,7 @@ Salles du tronc : `mesopotamie`, `egypte`, `hebreux`, `carthage`. Les autres son
 - [x] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
 - [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
 - [x] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
-- [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
+- [x] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
 Dernier moteur : agy-carbon | Heure : 20:45 | En cours : terminé (étapes 1 à 12 ; étape 13 par l’agent `redacteur`)
@@ -169,3 +169,19 @@ Dernier moteur : agy-carbon | Heure : 20:45 | En cours : terminé (étapes 1 à 
   - `numidie/juba` : tournure ambiguë. Possible : `Qui Juba II, roi savant de Maurétanie, épouse-t-il ?`
   - `pheniciens/villes` : la réponse « Tyr » revient dans plusieurs énoncés. Possible : `Sidon`, avec `carte: 'cites'`.
 - **Cartes** (signalé, hors périmètre) : `egypte`, carte `amarna` : d'accord avec la note du développeur (tombe « intacte » : elle avait été visitée dans l'Antiquité ; un ou deux règnes brefs avant Toutânkhamon).
+
+### Verdict du 2026-12-25 (seconde revue, commit 28b2286) : VALIDÉ
+- **Tests** : `npm test` → code 0 (contenu valide, 214 chapitres, 2978 cartes, 3685 questions, 98 tests unitaires réussis, lint 0 erreur et 21 avertissements, build OK, e2e 6 réussis). `biais`, `questions-cartes` et `eclairs` → code 0.
+- **Critères** :
+  - Biais ✅ : 5 questions signalées, justifiées ; 0 leurre suspect ; 0 réponse dans l'énoncé.
+  - Bonne réponse la plus longue ✅ : 0,7 % des 147 QCM (3,4 % avec les ex æquo).
+  - Bonne réponse la plus courte ✅ : 17,7 %.
+  - Vrai / faux ✅ : 15 « vrai » sur 32 (46,9 %).
+  - « Pourquoi » ✅ : 2 par salle du tronc, au moins 1 par annexe.
+  - `id`, `cards` et `recap` ✅ : 0 `id` retiré, 13 ajoutés, cartes et bilans identiques à `main` (`cmp.mjs`).
+  - `npm run data` et `npm test` ✅ : 0 erreur, 0 alerte.
+  - Seuils et éclairs ✅ : 0 salle sous le seuil ; rapport `eclairs` identique à celui de la première revue.
+  - Relecture factuelle ✅ : 0 erreur restante, une seule bonne réponse par question.
+- **Diff** : conforme (les 10 chapitres et ce ticket).
+- **Relecture factuelle** : toutes les questions modifiées depuis `5d87dd2` relues face à leur carte, 0 erreur. Les 8 corrections et les 3 remarques sont appliquées. `pheniciens/villes` : « Sidon » se lit sur `cites` ; les leurres « Tyr » (`bible`) et « Arwad » (`carthage`) sont faux et plausibles. Le contrôle par script des mots partagés entre questions ne montre plus de réponse clairement donnée ; les recoupements laissés citent un nom sans donner le fait demandé.
+- **Remarque non bloquante** : `pount/temple` demande « Dans quel monument… » et propose « Au temple… » ; compréhensible, simple question de style.

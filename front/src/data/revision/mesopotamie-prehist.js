@@ -151,7 +151,7 @@ export default {
     { id: 'pluie', carte: 'irrigation', type: 'tf', prompt: 'Dans le sud de la Mésopotamie, les pluies suffisent pour cultiver sans irrigation.', answer: false, explanation: "Il ne pleut presque pas : il faut creuser des canaux pour amener l'eau des fleuves." },
     { id: 'tell', carte: 'tell', type: 'mcq', prompt: 'Comment appelle-t-on une colline formée par des villages reconstruits les uns sur les autres ?', options: ['Un tell', 'Un tumulus', 'Une ziggourat', 'Un menhir'], answer: 0 },
     { id: 'brique', carte: 'tell', type: 'mcq', prompt: 'Avec quel matériau construit-on surtout les maisons en Mésopotamie ?', options: ['La brique de terre crue', 'La pierre calcaire taillée', 'Les poutres en bois de cèdre', 'Les dalles de marbre blanc'], answer: 0 },
-    { id: 'halaf', carte: 'chronologie', type: 'mcq', prompt: 'Par quoi la culture de Halaf est-elle célèbre ?', options: ['Ses poteries finement peintes', 'Ses hautes pyramides en pierre', 'Ses tablettes d’argile écrites', 'Ses épées et outils en fer'], answer: 0 },
+    { id: 'halaf', carte: 'chronologie', type: 'mcq', prompt: 'Par quoi la culture de Halaf est-elle célèbre ?', options: ['Ses poteries finement peintes', 'Ses grands piliers sculptés', 'Ses villages bâtis sur pilotis', 'Ses cercles de pierres dressées'], answer: 0 },
     { id: 'obeid', carte: 'irrigation', type: 'tf', prompt: "Pendant la période d'Obeïd, des villages s'installent dans les plaines du sud de la Mésopotamie.", answer: true },
     { id: 'eridu', carte: 'eridu', type: 'mcq', prompt: 'Quelle ville les Sumériens considéraient-ils comme la plus ancienne du monde ?', options: ['Eridu', 'Babylone', 'Ninive', 'Jéricho'], answer: 0 },
     { id: 'enki', carte: 'eridu', type: 'mcq', prompt: "À quel dieu le temple d'Eridu est-il dédié ?", options: ['Enki', 'Zeus', 'Osiris', 'Baal'], answer: 0 },
@@ -160,7 +160,7 @@ export default {
     { id: 'sceau', carte: 'sceau', type: 'mcq', prompt: 'Comment utilise-t-on un sceau-cylindre ?', options: ['On le roule sur l’argile fraîche', 'On le porte comme une couronne', 'On le lance à la chasse au gibier', 'On le brûle en offrande aux dieux'], answer: 0 },
     { id: 'bols', carte: 'bols', type: 'tf', prompt: "Les bols fabriqués en série de la période d'Uruk servaient peut-être à distribuer des rations aux travailleurs.", answer: true },
     { id: 'manque', carte: 'expansion', type: 'mcq', prompt: 'Quelle ressource manque dans le sud de la Mésopotamie ?', options: ['La pierre et le bois', "L'argile à briques", "L'eau des deux fleuves", 'Les roseaux des marais'], answer: 0 },
-    { id: 'ordre', carte: ['chronologie', 'uruk'], type: 'order', prompt: "Remets dans l'ordre chronologique.", items: ['Débuts de l’agriculture', 'Village de Jarmo', 'Période d’Obeïd', 'Uruk, plus grande ville du monde'] },
+    { id: 'ordre', carte: ['chronologie', 'uruk'], type: 'order', prompt: "Remets dans l'ordre chronologique.", items: ['Débuts de l’agriculture', 'Jarmo', 'Période d’Obeïd', 'Uruk, plus grande ville du monde'] },
   ],
 
   recap: [

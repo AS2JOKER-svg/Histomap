@@ -1,7 +1,7 @@
 ---
 id: 118
 titre: Aiguille à chas et propulseur mal datés dans la fiche Europe paléolithique (et finitions après le 108a)
-statut: ready
+statut: review
 executant: redacteur
 complexite: standard
 ux: non
@@ -23,19 +23,39 @@ Repéré par le rédacteur et le testeur du ticket 108a (sprint 005, 25/12/2026)
 - Aucun `id` renommé, supprimé ni ajouté ; cartes inchangées. Hors périmètre : tout le reste.
 
 ## Critères d'acceptation
-- [ ] Les deux passages de la fiche ne lient plus ces inventions à l'arrivée de Sapiens en Europe.
+- [x] Les deux passages de la fiche ne lient plus ces inventions à l'arrivée de Sapiens en Europe.
 - [ ] `npm run biais` : toujours 0 question signalée dans la Préhistoire.
 - [ ] `id`, `cards` et `recap` identiques à `main` dans les 5 chapitres (script de comparaison cité).
-- [ ] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
+- [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
 - [ ] Relecture factuelle séparée du testeur (Opus) : 0 erreur.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 1
-- [ ] Étape 1 : fiche `europe-paleo.json`
-- [ ] Étape 2 : `aborigenes-australie.js`
-- [ ] Étape 3 : `mesopotamie-prehist.js`
-- [ ] Étape 4 : `sahara-pasteurs.js`, `gobekli-tepe.js`, `chine-neo.js`
-- [ ] Étape 5 : comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
+Dernier moteur : agy-neon | Heure : 19:23 | En cours : terminé
+- [x] Étape 1 : fiche `europe-paleo.json`
+- [x] Étape 2 : `aborigenes-australie.js`
+- [x] Étape 3 : `mesopotamie-prehist.js`
+- [x] Étape 4 : `sahara-pasteurs.js`, `gobekli-tepe.js`, `chine-neo.js`
+- [x] Étape 5 : comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
 
 ## Notes du développeur
+- **Relais** : `agy-neon` a réalisé les étapes 1 à 5.
+- **Fichiers touchés** :
+  - `front/content/civs/europe-paleo.json` : réécriture uniquement de `sciences` et de `periodes[2].resume` (Paléolithique supérieur) pour dissocier aiguille à chas et propulseur de l’arrivée d’Homo sapiens en Europe, indiquer leur apparition bien plus tardive en Europe de l’Ouest (environ 20 000 ans pour l’aiguille, connue plus tôt notamment en Sibérie ; environ 20 000 à 18 000 ans pour les plus anciens propulseurs conservés, avant leur large diffusion au Magdalénien).
+  - `front/src/data/revision/aborigenes-australie.js` : reformulation de `uluru` (suppression de « Anangu » et « rocher », sans mentionner « le Rêve » afin de ne pas souffler la question `reve` voisine) et de `cook` (suppression de « revendique » et « Grande-Bretagne » pour coller à la carte `chronologie` : « longe la côte est »).
+  - `front/src/data/revision/mesopotamie-prehist.js` : `ordre` remplace « Village de Jarmo » par « Jarmo » ; `halaf` remplace ses 3 leurres anachroniques par des productions néolithiques fausses sans ambiguïté (« Ses grands piliers sculptés », « Ses villages bâtis sur pilotis », « Ses cercles de pierres dressées »).
+  - `front/src/data/revision/sahara-pasteurs.js` : `harpon` remplace ses 3 leurres métalliques par des outils de pêche préhistoriques sans métal et absents du Sahara vert (« Des harpons en bois de renne », « Des hameçons en silex », « Des tridents en pierre »).
+  - `front/src/data/revision/gobekli-tepe.js` : `debat` remplace ses 3 leurres anachroniques par des structures néolithiques absentes du site précéramique (« Des fours de potiers et des bols d’argile peinte », « Des remparts en terre damée et de larges fossés », « Des canaux d’irrigation et des bassins fluviaux »).
+  - `front/src/data/revision/chine-neo.js` : `yangshao` remplace ses 3 leurres anachroniques par des traits d’autres cultures néolithiques chinoises (« Ses maisons sur pilotis », « Ses grands jades rituels », « Ses barrages en terre »).
+- **Avant / après chiffré** : 5 chapitres de révision (cartes et `recap` inchangés ; 0 `id` ajouté, supprimé ou renommé ; 7 questions modifiées : `uluru`, `cook`, `ordre`, `halaf`, `harpon`, `debat`, `yangshao`), 1 fiche civ (2 champs modifiés). Total validateur : 214 chapitres, 2978 cartes, 3672 questions (3672 reliées à une carte, 0 hors cartes).
+- **Commandes lancées et résultat exact** :
+  - `npm run data` → code 0 : `Contenu valide` (5 époques, 214 civs, 811 fiches liées, 5 dossiers de guerre), `Chapitres rédigés valides` (0 erreur, 0 alerte), `Aventure : 98 tests réussis`.
+  - `npm test` → code 0 : `eslint` 0 erreur (21 warnings préexistants dans des `.jsx` hors périmètre), `npm run data` vert, `vite build` réussi en 9,60 s, Playwright `6 passed (34.5s)`.
+- **Sources principales** : synthèses archéologiques sur le Solutréen et le Magdalénien (crochet de propulseur de Combe-Saunière, P. Cattelain ; aiguilles à chas solutréennes et grotte de Denisova en Sibérie), Sahara holocène / « aqualithique » (Gobero, Takarkori), Néolithique précéramique d’Anatolie (Göbekli Tepe) et Néolithique chinois (Yangshao, Hemudu, Liangzhu).
+- **Points d'attention / incertains** :
+  - Propulseur : formulation volontairement prudente (« plus anciens exemplaires conservés remontent à environ 20 000 à 18 000 ans ») car des propulseurs en bois antérieurs ont pu ne pas se conserver et la pièce de Combe-Saunière reste fragmentaire.
+  - `sahara-pasteurs/harpon` : hameçons en os et filets ont été écartés des leurres car ils sont attestés archéologiquement dans le Sahara vert (notamment à Gobero).
+- **Reste à vérifier par Claude Code / le testeur (commandes non autorisées en relais)** :
+  - `npm run biais` (critère « 0 question signalée dans la Préhistoire » laissé non coché).
+  - Script de comparaison `id` / `cards` / `recap` contre `main` et `git diff main` (critère laissé non coché ; vérification manuelle sur les 5 fichiers : seules les lignes des 7 questions citées ont été modifiées).
+  - Rapports éventuels (`npm --prefix front run questions-cartes`, `eclairs`, `links`) et relecture factuelle séparée du testeur (Opus).
 ## Notes du testeur

@@ -1,7 +1,7 @@
 ---
 id: 112
 titre: Correction d'une question — finitions après le 101 (quiz express, énoncé, titres longs)
-statut: ready
+statut: en-cours
 executant: dev-front
 complexite: standard
 ux: oui

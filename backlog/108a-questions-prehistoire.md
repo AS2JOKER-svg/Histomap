@@ -1,7 +1,7 @@
 ---
 id: 108a
 titre: Passe de qualité sur les questions rédigées — Préhistoire (10 salles)
-statut: ready
+statut: review
 executant: redacteur
 complexite: haute
 ux: non
@@ -20,7 +20,7 @@ Premier lot du ticket 108. État au 24/12/2026 (`npm run biais`) : 176 questions
 - Leurre suspect : leurre plausible, du même type, jamais vrai d'après une carte du chapitre.
 - Vrai / faux : réécrire quelques « vrai » en « faux » plausibles, avec une `explanation` qui rétablit le fait.
 - Les cas normaux (nom propre long) peuvent rester : les lister avec leur raison dans les notes.
-- **Aucun `id` renommé, supprimé ni ajouté** ; chaque question garde une `carte` où sa réponse se lit ; les cartes ne changent pas.
+- **Aucun `id` renommé, supprimé ni ajouté** ; chaque question garde une `carte` où sa réponse se lit ; les cartes ne changent pas. Exception accordée par l'utilisateur le 25/12/2026 : le libellé de l'aiguille à chas dans la carte `outils` de `europe-paleo.js`, qui précise « Europe de l'Ouest ».
 - Hors périmètre : questions « pourquoi » (109), autres époques, code et tests.
 
 ## Critères d'acceptation
@@ -65,6 +65,7 @@ Dernier moteur : agy-carbon | Heure : 00:18 | En cours : terminé (étapes 0 à 
   - `caral-supe/calebasses` : leurre « Des grands vases coulés en bronze » corrigé en « De grands vases coulés en bronze ».
   - `chine-neo/soie` : « La larve du scarabée » et « L’abeille domestique » remplacées par « Le mouton des steppes » et « Le yack des plateaux » (les larves d'abeilles et de certains coléoptères filent de la soie ; ces deux animaux d'élevage donnent de la laine ou du poil, jamais de soie).
 - **Corrections après revue du 25/12/2026** (agent `redacteur`, Claude Code) : `aborigenes-australie/woomera` (énoncé et leurres) et `feu` (leurre), `europe-paleo/mer` (explication), `chauvet` (« Altamira » et « Cosquer » remplacées par « Niaux » et « Rouffignac », attribuées au Magdalénien) et `tautavel` (« département »), `gobekli-tepe/debat` (bonne réponse plus prudente), `europe-neo/anatolie` (« basse vallée du Nil »), `chine-neo/nord` et `sud` (« Au Néolithique »). `id`, `carte`, `type`, `answer` et cartes identiques à `main` (comparés par script, hors `answer` des 4 vrai / faux réécrits).
+- **Dernières retouches du 25/12/2026** (agent `redacteur`, Claude Code) : `europe-paleo/aiguille` (explication limitée à l'Europe de l'Ouest) ; carte `outils` de `europe-paleo`, libellé « L'aiguille à chas pour coudre des vêtements » → « L'aiguille à chas pour coudre (Europe de l'Ouest) », seule carte modifiée du ticket (exception ci-dessus, `year` et ordre inchangés ; les 5 questions générées depuis cette carte ont été relues) ; `sahara-pasteurs/pluies`, leurre « Les orages venus d’Europe » → « Les typhons du Pacifique ».
 - **Reste à vérifier par Claude Code et le testeur** (commandes non autorisées dans le relais, cases laissées non cochées) :
   - Critère 2 : lancer `npm --prefix front run biais` (attendu : 0 question signalée sur les 10 salles, 0 leurre suspect, 0 réponse dans l'énoncé) ; rapports optionnels `npm --prefix front run questions-cartes` et `npm --prefix front run eclairs`.
   - Critère 4 (vérifié manuellement : 176/176 `id` identiques dans le même ordre) : lancer le script de comparaison avec `main` :

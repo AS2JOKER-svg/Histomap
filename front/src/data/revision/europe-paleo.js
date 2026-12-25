@@ -81,7 +81,7 @@ export default {
         { year: -500000, label: 'Le biface, outil à tout faire' },
         { year: -300000, label: 'Les éclats préparés des Néandertaliens' },
         { year: -40000, label: 'Lames, os et bois de renne travaillés par Sapiens' },
-        { year: -20000, label: "L'aiguille à chas pour coudre des vêtements" },
+        { year: -20000, label: "L'aiguille à chas pour coudre (Europe de l'Ouest)" },
       ],
     },
     {
@@ -158,7 +158,7 @@ export default {
     { id: 'mer', carte: 'glaciation', type: 'tf', prompt: "Pendant la dernière glaciation, le niveau de la mer était plus élevé qu'aujourd'hui.", answer: false, explanation: "Au plus froid, la mer était au contraire environ 120 m plus bas qu'aujourd'hui : on pouvait marcher de la France à l'Angleterre." },
     { id: 'animaux', carte: 'glaciation', type: 'mcq', prompt: 'Quel animal ne vit PAS dans les steppes glaciaires d’Europe ?', options: ['Le dromadaire', 'Le mammouth', 'Le renne', 'Le rhinocéros laineux'], answer: 0 },
     { id: 'propulseur', carte: 'propulseur', type: 'mcq', prompt: 'À quoi sert le propulseur ?', options: ['Lancer une sagaie plus loin', 'Allumer un feu rapidement', 'Coudre des peaux de bêtes', 'Peindre le fond des grottes'], answer: 0 },
-    { id: 'aiguille', carte: 'outils', type: 'tf', prompt: "L'aiguille à chas apparaît bien avant Néandertal.", answer: false, explanation: "Elle apparaît il y a environ 20 000 ans, chez Homo sapiens." },
+    { id: 'aiguille', carte: 'outils', type: 'tf', prompt: "L'aiguille à chas apparaît bien avant Néandertal.", answer: false, explanation: "En Europe de l'Ouest, elle apparaît il y a environ 20 000 ans, chez Homo sapiens, bien après les premiers Néandertaliens." },
     { id: 'nomades', carte: 'chasseurs', type: 'mcq', prompt: 'Comment vivent les hommes du Paléolithique ?', options: ['En chasseurs-cueilleurs nomades', 'En agriculteurs sédentaires', 'En habitants de cités fortifiées', 'En pasteurs de grands troupeaux'], answer: 0 },
     { id: 'neolithique', carte: 'fin', type: 'mcq', prompt: "Quelle période suit le Paléolithique, avec l'arrivée de l'agriculture ?", options: ['Le Néolithique', "L'Antiquité", "L'âge du fer", "L'âge du bronze"], answer: 0 },
   ],

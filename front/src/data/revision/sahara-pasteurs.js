@@ -133,7 +133,7 @@ export default {
 
   quiz: [
     { id: 'savane', carte: 'sahara-vert', type: 'mcq', prompt: 'À quoi ressemble le Sahara vers 7000 av. J.-C. ?', options: ['À une savane avec des lacs', 'À un désert de sable', 'À une forêt tropicale dense', 'À une toundra glacée'], answer: 0 },
-    { id: 'pluies', carte: 'sahara-vert', type: 'mcq', prompt: 'Quelles pluies arrosent alors le Sahara ?', options: ['La mousson africaine', 'La fonte des glaciers alpins', 'Les brumes de l’Atlantique', 'Les orages venus d’Europe'], answer: 0 },
+    { id: 'pluies', carte: 'sahara-vert', type: 'mcq', prompt: 'Quelles pluies arrosent alors le Sahara ?', options: ['La mousson africaine', 'La fonte des glaciers alpins', 'Les brumes de l’Atlantique', 'Les typhons du Pacifique'], answer: 0 },
     { id: 'animaux', carte: 'sahara-vert', type: 'mcq', prompt: 'Quel animal ne vit PAS dans le Sahara vert ?', options: ['Le mammouth', 'L’hippopotame', 'La girafe', 'Le crocodile'], answer: 0 },
     { id: 'poterie', carte: 'poterie', type: 'tf', prompt: 'Au Sahara, la poterie apparaît chez des chasseurs-cueilleurs, avant l’élevage.', answer: true },
     { id: 'ounjougou', carte: 'chronologie', type: 'mcq', prompt: 'Dans quel pays se trouve Ounjougou, où l’on a trouvé des poteries de plus de 11 000 ans ?', options: ['Au Mali', 'En Égypte', 'Au Maroc', 'En Afrique du Sud'], answer: 0 },

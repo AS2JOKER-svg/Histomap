@@ -1,7 +1,7 @@
 ---
 id: 108b4
 titre: Questions de l'Antiquité, lot 4 — Steppes, Inde et Chine (10 salles)
-statut: ready
+statut: en-cours
 executant: redacteur
 complexite: haute
 ux: non

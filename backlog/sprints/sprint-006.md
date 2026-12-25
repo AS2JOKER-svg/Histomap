@@ -41,3 +41,13 @@
 - Fusion identique à la branche testée : `npm test` non relancé. Fusion : 7241e0f.
 - Pour les lots 108b2 à 108b5 : les deux règles (longueur dans les deux sens, réponses soufflées entre questions) sont ajoutées aux specs.
 - Signalé, hors périmètre : carte `amarna` d'`egypte` (tombe de Toutânkhamon « intacte », règnes brefs omis avant lui).
+
+### 105 — Bouton « N annexes » sur la carte du parcours (relais : `agy-carbon`, puis `dev-front` sur Opus)
+- Relais : `agy-claude` sauté (0 %), `agy-carbon` du premier coup (7 étapes) ; corrections par l'agent `dev-front`.
+- Fait : les bulles à initiales disparaissent. Chaque salle qui a des annexes montre un bouton (« 5 annexes, fermées », « 2 / 4 faites », « faites ») qui ouvre la liste avec les noms entiers, les dates et l'état. Les 163 annexes sont atteignables avec les 33 fils ; les liens `?annexes=` et `?salle=` restent valides.
+- 1re revue (Sonnet) : **renvoyé**. La phrase « elles s'ouvrent quand tu as découvert la salle à côté », écrite dans la spec par le chef de projet, était fausse pour 56 annexes (elles s'ouvrent avec leur salle parente). Le test UX a été passé avant la correction pour tout regrouper : unités sur le bouton, « 1 à jouer », « s'ouvre après … », croix toujours visible, focus rendu au bon endroit, noms mieux lus.
+- 2e revue : **validé sans réserve** ; 2e passage UX : **OK**.
+- Tests : vert (98 tests unitaires, 6 e2e), rejoué par le chef de projet après chaque étape. Deux tests d'îlots remplacés par ceux du bouton, non affaiblis.
+- `front/GUIDE_EDITION.md` : seules les mentions des bulles et des îlots ont changé (accord au cadrage).
+- Fusion identique à la branche testée : `npm test` non relancé. Fusion : bebcea9.
+- Idée créée : **119** (focus dans les panneaux, finitions).

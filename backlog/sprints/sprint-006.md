@@ -51,3 +51,12 @@
 - `front/GUIDE_EDITION.md` : seules les mentions des bulles et des îlots ont changé (accord au cadrage).
 - Fusion identique à la branche testée : `npm test` non relancé. Fusion : bebcea9.
 - Idée créée : **119** (focus dans les panneaux, finitions).
+
+### 112 — Correction d'une question, finitions (relais : palier 3, Claude Code Sonnet)
+- Relais : `agy-claude` (0 %) et `agy-neon` (3 % sur 5 h) sautés → `CONFIRM_QUOTA_CLAUDE` (accord de l'utilisateur le 25/12/2026 pour passer à Claude Code quand Gemini est à sec) → agent `dev-front` sur Sonnet.
+- Fait : dans le quiz express, la page ne défile plus que du nécessaire après la réponse ; la bonne réponse reste visible (avant : jusqu'à 200 px au-dessus de l'écran à 360 × 640). Feuille « Revoir la carte » : poignée retirée, fondu quand il reste du texte. Test e2e : les deux apostrophes de « Valider l'ordre » sont acceptées.
+- Écrans du 101 (Découvrir, Épreuve, « À revoir », bienvenue, défis, quiz infini) : résultats identiques à `main`, mesurés par le testeur.
+- Revue (Sonnet) : **validé sans réserve** au 1er passage ; testeur UX : **OK**.
+- Tests : vert (98 tests unitaires, 6 e2e), rejoué par le chef de projet.
+- Fusion identique à la branche testée : `npm test` non relancé. Fusion : 66dbebc.
+- Idée créée : **120** (quiz express sur petit téléphone : énoncé suivant caché sous l'en-tête, présent avant le ticket).

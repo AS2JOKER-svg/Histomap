@@ -1,7 +1,7 @@
 ---
 id: 108b2
 titre: Questions de l'Antiquité, lot 2 — Grèce, Rome et Europe (10 salles)
-statut: en-cours
+statut: review
 executant: redacteur
 complexite: haute
 ux: non
@@ -29,31 +29,63 @@ Salles du tronc : `grece`, `rome`, `celtes`. Les autres sont des annexes.
 - Hors périmètre : cartes, fiches, autres salles, code (sauf mention ci-dessus).
 
 ## Critères d'acceptation
-- [ ] `npm run biais` : au plus 5 questions encore signalées sur les 10 salles, chacune justifiée dans les notes ; 0 leurre suspect ; 0 réponse dans l'énoncé.
-- [ ] Bonne réponse plus longue que tous les leurres : moins de 30 % des QCM du lot (avant : 48 %).
-- [ ] Bonne réponse plus courte que tous les leurres : au plus 30 % des QCM du lot, et pas plus de la moitié dans une salle.
-- [ ] Vrai / faux du lot : entre 40 % et 60 % de « vrai ».
-- [ ] « Pourquoi » : au moins 1 par annexe et 2 par salle du tronc.
-- [ ] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
-- [ ] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
-- [ ] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
+- [x] `npm run biais` : au plus 5 questions encore signalées sur les 10 salles, chacune justifiée dans les notes ; 0 leurre suspect ; 0 réponse dans l'énoncé.
+- [x] Bonne réponse plus longue que tous les leurres : moins de 30 % des QCM du lot (avant : 48 %).
+- [x] Bonne réponse plus courte que tous les leurres : au plus 30 % des QCM du lot, et pas plus de la moitié dans une salle.
+- [x] Vrai / faux du lot : entre 40 % et 60 % de « vrai ».
+- [x] « Pourquoi » : au moins 1 par annexe et 2 par salle du tronc.
+- [x] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
+- [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
+- [x] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
 - [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 1
-- [ ] Étape 1 : `minoen-mycenien.js`
-- [ ] Étape 2 : `grece.js`
-- [ ] Étape 3 : `etrusques.js`
-- [ ] Étape 4 : `rome.js`
-- [ ] Étape 5 : `celtes.js`
-- [ ] Étape 6 : `germains.js`
-- [ ] Étape 7 : `thraces.js`
-- [ ] Étape 8 : `daces.js`
-- [ ] Étape 9 : `iberes.js`
-- [ ] Étape 10 : `illyriens.js`
-- [ ] Étape 11 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte ; longueurs dans les deux sens et réponses soufflées
-- [ ] Étape 12 : comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
+Dernier moteur : agent `redacteur` | Heure : - | En cours : terminé (étapes 1 à 12)
+- [x] Étape 1 : `minoen-mycenien.js`
+- [x] Étape 2 : `grece.js`
+- [x] Étape 3 : `etrusques.js`
+- [x] Étape 4 : `rome.js`
+- [x] Étape 5 : `celtes.js`
+- [x] Étape 6 : `germains.js`
+- [x] Étape 7 : `thraces.js`
+- [x] Étape 8 : `daces.js`
+- [x] Étape 9 : `iberes.js`
+- [x] Étape 10 : `illyriens.js`
+- [x] Étape 11 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte ; longueurs dans les deux sens et réponses soufflées
+- [x] Étape 12 : comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
 
 ## Notes du développeur
+- **Agent** : `redacteur` (Opus), étapes 1 à 12. **Fichiers** : les 10 chapitres du champ `fichiers` et ce ticket. `cards` et `recap` identiques à `main`.
+- **Chiffres avant → après (lot)** :
+  - Questions : 175 → **187** (133 → 145 QCM, 32 vrai / faux, 10 questions d'ordre). 133 questions existantes modifiées. Total du site : 3685 → 3697.
+  - Bonne réponse la plus longue : 64 / 133 QCM (48,1 %, ex æquo compris) → **0 / 145**.
+  - Bonne réponse la plus courte (strictement) : 14 / 133 (10,5 %) → **0 / 145**, dans toutes les salles. Chaque QCM a au moins un leurre plus court ou égal et au moins un leurre plus long.
+  - Signalées par `biais` : 23 → **0** (0 leurre suspect, 0 réponse dans l'énoncé). Aucun cas normal à justifier.
+  - Vrai / faux : 18 → **15 « vrai » sur 32 (46,9 %)**. Passées de vrai à faux : `rome/zama`, `celtes/oral`, `germains/vandalisme`, `daces/or`. De faux à vrai : `rome/orient`.
+  - « Pourquoi » (compté par `biais.mjs`, tous sur une carte `tier: 1`, seule valeur prise par Découvrir dans `src/lib/revision.js`) : grece 2, rome 2, celtes 2 ; minoen-mycenien 2, illyriens 2, les autres annexes 1.
+- **12 `id` ajoutés** (QCM à 4 choix) : `minoen-mycenien/pourquoi-deesses` (carte `taureau`), `grece/pourquoi-treve` (`jeux`), `grece/pourquoi-declin` (`peloponnese`), `etrusques/pourquoi-chute` (`fin`), `rome/pourquoi-senat` (`republique`), `rome/pourquoi-mer` (`carte`), `celtes/pourquoi-rancon` (`brennus`), `celtes/pourquoi-reddition` (`alesia`), `thraces/pourquoi-mort` (`croyances`), `daces/pourquoi-piliers` (`sarmizegetusa`), `iberes/pourquoi-echanges` (`contacts`), `illyriens/pourquoi-navires` (`guerre`). `germains` : pas d'ajout ; `huns` demande maintenant la cause (« Qu'est-ce qui pousse les Goths… »).
+- **Champ `carte` changé sur 5 questions** : `grece/mediques-ordre` (la mort d'Alexandre se lit sur `alexandre`, pas sur `philosophes`), `iberes/celtiberes` (Numance n'est pas sur `peuples` mais sur `numance`), et `etrusques/ordre`, `celtes/ordre`, `daces/ordre` (éléments remplacés).
+- **Réponses soufflées corrigées** (principales) :
+  - `minoen-mycenien` : la Crète dans `nom` et `ordre`, Knossos dans `labyrinthe`, `knossos-myc` et `ordre`, Schliemann dans `masque`, « dieux grecs » dans `dieux` ;
+  - `etrusques` : Tarquin et Véies dans `ordre`, Rome partout pour `fin` (qui demande maintenant ce que deviennent les Étrusques) ;
+  - `rome` : Auguste dans l'explication de `ides`, Hannibal dans `zama` et dans des leurres ;
+  - `celtes` : César dans `oral`, `gergovie` et `alesia`, Hallstatt et Alésia dans `ordre` ;
+  - `germains` : fin de l'Empire dans `ordre` ;
+  - `thraces` : Philippe II dans `plovdiv` et `ordre`, Spartacus dans `ordre`, les Odryses dans `teres`, la Bulgarie dans `tresor`, Seuthès dans le nom Seuthopolis ;
+  - `daces` : Burebista et Décébale dans `ordre`, `cesar` et `domitien`, Trajan dans `decebale` et `colonne` ;
+  - `iberes` : les Grecs et Sagonte dans `ordre`, la côte dans `celtiberes` ;
+  - `illyriens` : Teuta dans `polybe` et `ordre`, Philippe II et Genthios dans `ordre`, l'Adriatique dans `premiere`.
+- **Leurres vrais ou défendables retirés** : `grece/alexandre-limite` (Danube, atteint par Alexandre), `grece/eratosthene` (distance Terre-Lune et durée de l'année, qui lui sont parfois attribuées), `rome/romulus` (Énée, fondateur chez certains auteurs grecs), `rome/rubicon` (Tibre), `illyriens/pays` (Hongrie), `celtes/vix` (char : la tombe en contenait un). Leurres absurdes ou d'une autre époque remplacés aussi (Versailles, porte de Brandebourg, katana, drakkar, boussole, papier, feuilles de thé, faux sens de SPQR).
+- **Recoupements laissés** (mot cité sans donner le fait demandé) : « spartiate » et « Sparte » dans `grece` ; Tarquin / Tarquinia dans `etrusques` (noms voisins) ; Teutobourg / Teutons dans `germains` ; `etrusques/empire` (« chaque cité a son propre chef ») prépare `pourquoi-chute` sans donner la division face à Rome.
+- **Commandes** : `npm run biais` → 0 question signalée sur le lot ; `npm run data` → 0 erreur, 0 alerte (214 chapitres, 2978 cartes, 3697 questions) ; `npm run questions-cartes` → 0 salle sous le seuil ; `npm run eclairs` → Découvrir 3 / 3 dans les 214 salles, Approfondir inchangé sauf une salle qui passe de 2 à 3 questions (comparé à une copie de `main`) ; `npm test` → code 0 (lint 0 erreur et 21 avertissements, 98 tests unitaires, build, e2e 6 réussis). Comparaison : `cmp.mjs` (scratchpad) → 0 `id` retiré, 12 ajoutés, aucun doublon.
+- **Sources** : les cartes des chapitres ; les leurres sont vérifiés de mémoire, sans source ouverte.
+- **À regarder de près par le testeur** :
+  - `rome/pourquoi-senat` : le leurre « Élire les consuls » est faux (ce sont les assemblées du peuple), mais la carte ne dit pas qui les élit ;
+  - `rome/pourquoi-mer` : la cause se déduit de la légende et des cartes de `carte`, elle n'est pas écrite mot pour mot ;
+  - `daces/colonne` : l'arc de Constantin réemploie des reliefs de Trajan, donc « un arc » a été évité comme leurre ;
+  - `illyriens/polybe` (Arrien), `iberes/hamilcar` (Hannon le Grand, Maharbal, Magon Barca), `thraces/tresor` (Nagyszentmiklós, Boscoreale), `thraces/seuthopolis` (Lysimaque).
+- **Cartes à revoir** (signalé, non corrigé) :
+  - `celtes`, carte `carte` : « avant d'être soumis par Rome au Ier siècle av. J.-C. » est trop général (la Bretagne est conquise au Ier siècle apr. J.-C. et la carte `heritage` dit que l'Irlande ne l'a jamais été) ;
+  - `germains`, carte `origines` : Goths, Francs et Saxons sont cités pour « vers −500 », alors que ces noms ne sont attestés que bien plus tard.
 
 ## Notes du testeur

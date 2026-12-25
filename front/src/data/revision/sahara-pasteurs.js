@@ -137,7 +137,7 @@ export default {
     { id: 'animaux', carte: 'sahara-vert', type: 'mcq', prompt: 'Quel animal ne vit PAS dans le Sahara vert ?', options: ['Le mammouth', 'L’hippopotame', 'La girafe', 'Le crocodile'], answer: 0 },
     { id: 'poterie', carte: 'poterie', type: 'tf', prompt: 'Au Sahara, la poterie apparaît chez des chasseurs-cueilleurs, avant l’élevage.', answer: true },
     { id: 'ounjougou', carte: 'chronologie', type: 'mcq', prompt: 'Dans quel pays se trouve Ounjougou, où l’on a trouvé des poteries de plus de 11 000 ans ?', options: ['Au Mali', 'En Égypte', 'Au Maroc', 'En Afrique du Sud'], answer: 0 },
-    { id: 'harpon', carte: 'pecheurs', type: 'mcq', prompt: 'Avec quel outil les habitants du Sahara vert pêchent-ils ?', options: ['Des harpons en os', 'Des harpons en bronze', 'Des hameçons en fer', 'Des tridents en cuivre'], answer: 0 },
+    { id: 'harpon', carte: 'pecheurs', type: 'mcq', prompt: 'Avec quel outil les habitants du Sahara vert pêchent-ils ?', options: ['Des harpons en os', 'Des harpons en bois de renne', 'Des hameçons en ivoire de morse', 'Des tridents en pierre'], answer: 0 },
     { id: 'betail', carte: 'bovins', type: 'mcq', prompt: 'Quel animal est au cœur de la vie des pasteurs sahariens ?', options: ['Le bœuf', 'Le dromadaire', 'Le cheval', 'Le lama'], answer: 0 },
     { id: 'moutons', carte: 'bovins', type: 'mcq', prompt: 'D’où viennent les moutons et les chèvres élevés au Sahara ?', options: ['Du Proche-Orient', "D'Amérique", "D'Australie", 'Ils sont domestiqués sur place'], answer: 0 },
     { id: 'lait', carte: 'lait', type: 'tf', prompt: 'Des analyses chimiques de poteries montrent que des pasteurs du Sahara trayaient leurs vaches vers 5200 av. J.-C.', answer: true },

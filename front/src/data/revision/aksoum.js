@@ -139,14 +139,14 @@ export default {
   ],
 
   quiz: [
-    { id: 'pays', carte: 'origines', type: 'mcq', prompt: "Dans quels pays actuels se trouvait le royaume d'Aksoum ?", options: ["L'Éthiopie et l'Érythrée", 'Le Kenya et la Tanzanie', "L'Algérie et la Mauritanie", 'Le Sénégal et la Mauritanie'], answer: 0 },
+    { id: 'pays', carte: 'origines', type: 'mcq', prompt: "Dans quels pays actuels se trouvait le royaume d'Aksoum ?", options: ["L'Éthiopie et l'Érythrée", 'Le Kenya et la Tanzanie', "L'Égypte et la Libye", 'Le Sénégal et la Mauritanie'], answer: 0 },
     { id: 'mer', carte: 'carte', type: 'mcq', prompt: "Sur quelle mer s'ouvre la côte contrôlée par le royaume d'Aksoum ?", options: ['La mer Rouge', 'La mer Méditerranée', 'La mer Noire', 'La mer Caspienne'], answer: 0 },
-    { id: 'port', carte: 'carte', type: 'mcq', prompt: "Comment s'appelle le grand port d'Aksoum ?", options: ['Adoulis', 'Alexandrie', 'Bérénice', 'Carthage'], answer: 0 },
+    { id: 'port', carte: 'carte', type: 'mcq', prompt: "Comment s'appelle le grand port d'Aksoum ?", options: ['Adoulis', 'Alexandrie', 'Bérénice', 'Ostie'], answer: 0 },
     { id: 'mousson', carte: 'commerce', type: 'tf', prompt: "Les navires de l'océan Indien profitent des vents de la mousson.", answer: true },
-    { id: 'mani', carte: 'mani', type: 'mcq', prompt: 'Selon Mani, lequel de ces États fait partie des quatre grands royaumes du monde avec Aksoum ?', options: ['La Chine', 'Le royaume de Koush', "Le royaume d'Arménie", 'La Maurétanie'], answer: 0 },
+    { id: 'mani', carte: 'mani', type: 'mcq', prompt: 'Selon Mani, lequel de ces États fait partie des quatre grands royaumes du monde avec Aksoum ?', options: ['La Chine', 'Le royaume de Koush', 'Palmyre', 'La Maurétanie'], answer: 0 },
     { id: 'monnaie', carte: 'monnaie', type: 'tf', prompt: "Aksoum frappe ses propres pièces d'or.", answer: true },
     { id: 'grec', carte: 'monnaie', type: 'mcq', prompt: "Quelle langue du commerce apparaît souvent sur les pièces d'Aksoum ?", options: ['Le grec', 'Le latin', 'Le persan', 'Le sanskrit'], answer: 0 },
-    { id: 'steles', carte: 'steles', type: 'mcq', prompt: 'Que marquent les grandes stèles de granit d’Aksoum ?', options: ['Des tombes royales', 'Des bornes frontières', 'Des places de marché', 'Des phares maritimes'], answer: 0 },
+    { id: 'steles', carte: 'steles', type: 'mcq', prompt: 'Que marquent les grandes stèles de granit d’Aksoum ?', options: ['Des tombes royales', 'Des frontières', 'Des places de marché', 'Des sources sacrées'], answer: 0 },
     { id: 'monolithe', carte: 'steles', type: 'tf', prompt: "Les grandes stèles d'Aksoum sont faites de plusieurs blocs empilés.", answer: false, explanation: "Elles sont taillées d'un seul bloc de granit (monolithes)." },
     { id: 'ezana', carte: 'ezana', type: 'mcq', prompt: 'Quel roi d’Aksoum se convertit au christianisme au IVe siècle ?', options: ['Ézana', 'Kaleb', 'Zoskalès', 'Taharqa'], answer: 0 },
     { id: 'croix', carte: 'christianisme', type: 'mcq', prompt: "Quel symbole remplace le croissant sur les pièces d'Aksoum après l'adoption du christianisme ?", options: ['La croix', "L'aigle", 'Le glaive', 'La couronne'], answer: 0 },

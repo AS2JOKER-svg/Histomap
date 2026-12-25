@@ -1,7 +1,7 @@
 ---
 id: 108b1
 titre: Questions de l'Antiquité, lot 1 — Orient, Égypte et Afrique (10 salles)
-statut: en-cours
+statut: review
 executant: redacteur
 complexite: haute
 ux: non
@@ -27,18 +27,18 @@ Salles du tronc : `mesopotamie`, `egypte`, `hebreux`, `carthage`. Les autres son
 - Hors périmètre : cartes, fiches, autres salles, code (sauf mention ci-dessus).
 
 ## Critères d'acceptation
-- [ ] `npm run biais` : au plus 5 questions encore signalées sur les 10 salles, chacune justifiée dans les notes ; 0 leurre suspect ; 0 réponse dans l'énoncé.
+- [x] `npm run biais` : au plus 5 questions encore signalées sur les 10 salles, chacune justifiée dans les notes ; 0 leurre suspect ; 0 réponse dans l'énoncé.
 - [x] Bonne réponse plus longue que tous les leurres : moins de 30 % des QCM du lot (avant : 42 %).
-- [ ] **Ajouté le 25/12/2026 par le chef de projet** : bonne réponse plus courte que tous les leurres dans au plus 30 % des QCM du lot (18 % sur l'Antiquité avant ; 48 % après la première passe : la longueur trahissait la réponse dans l'autre sens).
+- [x] **Ajouté le 25/12/2026 par le chef de projet** : bonne réponse plus courte que tous les leurres dans au plus 30 % des QCM du lot (18 % sur l'Antiquité avant ; 48 % après la première passe : la longueur trahissait la réponse dans l'autre sens).
 - [x] Vrai / faux du lot : entre 40 % et 60 % de « vrai ».
 - [x] « Pourquoi » : au moins 1 par annexe et 2 par salle du tronc.
-- [ ] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
+- [x] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
 - [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
-- [ ] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
+- [x] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
 - [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
-Dernier moteur : agy-carbon | Heure : 20:45 | En cours : terminé (étapes 1 à 12)
+Dernier moteur : agy-carbon | Heure : 20:45 | En cours : terminé (étapes 1 à 12 ; étape 13 par l’agent `redacteur`)
 - [x] Étape 1 : `mesopotamie.js`
 - [x] Étape 2 : `egypte.js`
 - [x] Étape 3 : `hebreux.js`
@@ -52,7 +52,7 @@ Dernier moteur : agy-carbon | Heure : 20:45 | En cours : terminé (étapes 1 à 
 - [x] Étape 11 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte
 - [x] Étape 12 : comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
 
-- [ ] Étape 13 : rééquilibrer les longueurs (bonne réponse la plus courte : au plus 30 % des QCM)
+- [x] Étape 13 : rééquilibrer les longueurs (bonne réponse la plus courte : au plus 30 % des QCM)
 
 ## Notes du développeur
 - **Moteur et étapes** : `agy-carbon` (`gemini-4-carbon-high`) a réalisé les étapes 1 à 12 en intégralité.
@@ -94,5 +94,25 @@ Dernier moteur : agy-carbon | Heure : 20:45 | En cours : terminé (étapes 1 à 
     `node --input-type=module -e 'import {execSync} from "node:child_process"; import {pathToFileURL} from "node:url"; import assert from "node:assert"; const salles=["mesopotamie","egypte","hebreux","pheniciens","carthage","numidie","koush","aksoum","nok","pount"]; for(const s of salles){ const p="front/src/data/revision/"+s+".js"; const cur=(await import(pathToFileURL(p).href)).default; const srcMain=execSync("git show main:"+p,{encoding:"utf8"}); const old=(await import("data:text/javascript;base64,"+Buffer.from(srcMain).toString("base64"))).default; assert.deepStrictEqual(cur.cards,old.cards,s+" cards"); assert.deepStrictEqual(cur.recap,old.recap,s+" recap"); assert.strictEqual(cur.readingTime,old.readingTime,s+" readingTime"); const oldIds=old.quiz.map(q=>q.id), curIds=cur.quiz.map(q=>q.id); for(const id of oldIds) if(!curIds.includes(id)) throw new Error(s+" missing id: "+id); const added=curIds.filter(id=>!oldIds.includes(id)); console.log(s,"OK —",oldIds.length,"->",curIds.length,"ajoutés:",added.join(",")||"(aucun)"); }'`
   - Critère 7 : lancer `npm --prefix front run questions-cartes` et `npm --prefix front run eclairs` (les seuils ≥ 15 tronc / ≥ 10 annexe sont déjà validés par `npm run data`).
   - Critère 8 : relecture factuelle séparée par le testeur (Opus).
+
+### Étape 13 : rééquilibrage des longueurs (agent `redacteur`, Opus ; remplace les chiffres de longueur ci-dessus)
+- **Bonne réponse la plus courte** : 70 / 147 QCM (47,6 %) → **25 / 147 (17,0 %)**. Par salle : mesopotamie 1/17, egypte 3/15, hebreux 5/16, pheniciens 4/14, carthage 1/17, numidie 0/14, koush 5/15, aksoum 2/13, nok 3/12, pount 1/14 (maximum 33 %). Dans la plupart des 25 cas, l'écart avec le leurre le plus court est de 1 ou 2 caractères.
+- **Bonne réponse la plus longue** : 2 → **1 / 147 (0,7 %)** en strict ; 5 (3,4 %) avec les ex æquo.
+- **Biais** (`npm --prefix front run biais`, fonctions de `scripts/lib/biais.mjs`) : 0 leurre suspect, 0 réponse dans l'énoncé, 0 `nettementPlusLongue`. Restent 5 `plusLongue` : `carthage/fondateurs` (« Des Phéniciens de Tyr », 21 caractères contre 19 ; question lue par un test unitaire, laissée telle quelle) et 4 ex æquo de longueur : `egypte/pyramide-hauteur`, `numidie/regne`, `carthage/destruction` (nombres ou dates de même format) et `hebreux/monotheisme`. `carthage/caton` n'est plus signalée (« Scipion » → « Scipion l’Africain »).
+- **Vrai / faux** (16 vrai sur 32) et **« pourquoi »** (15) inchangés.
+- **50 questions touchées** (49 QCM, 1 vrai / faux ; aucun `id`, `carte` ni `type` modifié à cette étape) :
+  - `mesopotamie` : ecriture-ville, sargon, gilgamesh, ishtar, assurbanipal, pourquoi-irrigation, pourquoi-peines ;
+  - `egypte` : champollion, pesee, abou-simbel, actium, pourquoi-crue, toutankhamon ;
+  - `hebreux` : nabuchodonosor, cyrus, hanoukka, mur, pourquoi-carrefour ;
+  - `pheniciens` : villes, cedre, gadir ;
+  - `carthage` : didon, pere, caton, salammbo, pourquoi-hannibal ;
+  - `numidie` : peuple, capitale, allie, regne, thapsus, cavalerie, tifinagh, juba, pourquoi-jugurtha ;
+  - `koush` : piankhy, candace, pourquoi-independance ;
+  - `aksoum` : pays, port, mani, steles ;
+  - `nok` : yeux, fosses ;
+  - `pount` : source, usage, animaux, sahoure, ati, pourquoi-mystere.
+- **Corrections de fond ou de langue** : `egypte/toutankhamon` ne dit plus que la tombe est « intacte » (elle avait été visitée dans l'Antiquité) ; `koush/candace` : « Les pharaonnes » et « Les basilissas » → « Les vestales » et « Les amazones » ; `mesopotamie/ishtar` : leurres = autres portes réelles de Babylone (Adad, Shamash, Mardouk) ; `mesopotamie/pourquoi-peines`, `mesopotamie/pourquoi-irrigation`, `egypte/pourquoi-crue` : leurres absurdes ou hors sujet réécrits ; `numidie/regne` : 120 ans, impossible, → 40 ans ; `carthage/pere` : « Magon l’Agronome » → « Magon Barca » ; `pount/usage` : « nourrir le bétail » → « éclairer les maisons ».
+- **À regarder de près par le testeur** (vérifiés de mémoire, pas dans une source ouverte) : `mesopotamie/ishtar` (seule la porte d'Ishtar est connue pour ses briques bleues à glaçure) ; `aksoum/mani` (Palmyre, absente de la liste de Mani) ; `carthage/salammbo` (*Hérodias* est un conte de Flaubert, pas un roman, et ne parle pas des Mercenaires) ; `pount/ati` (Tiyi, reine d'Égypte).
+- **Commandes** : `verif.sh` (étapes de `npm test` lancées en parallèle) → code 0 en 33 s : contenu valide, 214 chapitres, 2978 cartes, 3685 questions, 98 tests unitaires réussis, lint 0 erreur (21 avertissements déjà présents), build, e2e 6 réussis. Comparaison avec `main` (`cmp.mjs`) : `cards` et `recap` identiques, 0 `id` retiré, 13 ajoutés. `questions-cartes` : 0 salle sous le seuil. `eclairs` : comparé à `main`, mêmes séances (Découvrir 3 / 3 partout, Approfondir inchangé).
 
 ## Notes du testeur

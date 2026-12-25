@@ -109,7 +109,7 @@ export default {
     { id: 'fagg', carte: 'decouverte', type: 'mcq', prompt: 'Quel archéologue identifie la culture Nok en 1943 ?', options: ['Bernard Fagg', 'Howard Carter', 'Heinrich Schliemann', 'Louis Leakey'], answer: 0 },
     { id: 'mine', carte: 'decouverte', type: 'mcq', prompt: 'Qui découvre par hasard les premières têtes sculptées Nok au XXe siècle ?', options: ["Des mineurs d'étain", 'Des pêcheurs fluviaux', 'Des soldats coloniaux', 'Des marchands de sel'], answer: 0 },
     { id: 'materiau', carte: 'terres-cuites', type: 'mcq', prompt: 'En quel matériau sont faites les célèbres statues Nok ?', options: ['En terre cuite', 'En bronze coulé', 'En marbre blanc', 'En bois d’ébène'], answer: 0 },
-    { id: 'yeux', carte: 'terres-cuites', type: 'mcq', prompt: 'Quelle est une caractéristique des visages Nok ?', options: ['De grands yeux en triangle ou en amande', 'Des yeux incrustés de pierres précieuses', 'Des paupières closes comme dans le sommeil', 'Des orbites garnies de coquillages blancs'], answer: 0 },
+    { id: 'yeux', carte: 'terres-cuites', type: 'mcq', prompt: 'Quelle est une caractéristique des visages Nok ?', options: ['De grands yeux en triangle ou en amande', 'Des yeux incrustés de pierres précieuses', 'Des paupières closes', 'Des orbites garnies de coquillages blancs'], answer: 0 },
     { id: 'capitale', carte: 'territoire', type: 'tf', prompt: 'Les archéologues ont retrouvé le palais royal de la capitale Nok.', answer: false, explanation: "On ne connaît ni ville ni palais : les Nok vivaient dans des villages." },
     { id: 'metal', carte: 'fer', type: 'mcq', prompt: 'Quel métal les Nok savent-ils fondre dans leurs fourneaux ?', options: ['Le fer', 'Le plomb', "L'argent", 'Le mercure'], answer: 0 },
     { id: 'bronze', carte: 'fer', type: 'tf', prompt: 'Dans la culture Nok, la métallurgie apparaît sans passer par un âge du bronze.', answer: true },
@@ -119,7 +119,7 @@ export default {
     { id: 'c14', carte: 'datation', type: 'mcq', prompt: 'Quelle méthode permet de dater des graines ou du bois brûlés ?', options: ['Le carbone 14', "L'épigraphie", 'La photographie aérienne', 'La prospection magnétique'], answer: 0 },
     { id: 'thermo', carte: 'datation', type: 'mcq', prompt: 'Quelle méthode indique quand une poterie a été cuite ?', options: ['La thermoluminescence', 'La dendrochronologie', 'La stratigraphie', 'La photographie aérienne'], answer: 0 },
     { id: 'pillage', carte: 'pillage', type: 'tf', prompt: 'Beaucoup de sites Nok ont été pillés pour le marché de l’art.', answer: true },
-    { id: 'fosses', carte: 'croyances', type: 'mcq', prompt: 'Où retrouve-t-on souvent les statues Nok ?', options: ['Cassées, dans des fosses', 'Intactes, dans des grottes', 'Debout, dans des sanctuaires', 'Rangées, dans des tombeaux'], answer: 0 },
+    { id: 'fosses', carte: 'croyances', type: 'mcq', prompt: 'Où retrouve-t-on souvent les statues Nok ?', options: ['Cassées, dans des fosses', 'Intactes, dans des grottes', 'Debout, sur des autels', 'Rangées, dans des tombeaux'], answer: 0 },
     { id: 'ordre', carte: ['decouverte', 'duree', 'mysteres'], type: 'order', prompt: "Remets dans l'ordre.", items: ['Premiers villages Nok', 'Début des grandes sculptures Nok', 'Disparition de la culture Nok', 'Identification scientifique de la culture Nok'] },
   ],
 

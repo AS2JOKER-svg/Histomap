@@ -12,6 +12,8 @@ fichiers: [front/src/data/revision/<chapitres du lot>.js]
 ## Contexte
 ≈ 1 % des questions rédigées portent sur une cause, une conséquence ou un rôle (33 « pourquoi » sur 3 672) : le quiz vérifie des détails plutôt que la compréhension (`docs/ETAT_DES_LIEUX.md` §5.3). Les cartes contiennent souvent la cause (« Cette querelle de succession mène à la guerre de Cent Ans »). À faire après : 108 de la même époque (même découpage 109a à 109e, ou fusionné avec 108 au cadrage).
 
+Antiquité : fait dans les lots 108b1 à 108b5 (sprint 006). Restent la Préhistoire, le Moyen Âge, les Temps modernes et le Contemporain.
+
 ## Spec
 - Pour chaque salle qui n'en a pas : 1 question (tronc : 2) de cause, de conséquence ou de rôle, dont la réponse se lit sur une carte de **Découvrir** (champ `carte`), au format des questions existantes (QCM à 4 choix, leurres plausibles qui sont de vraies causes **d'autre chose** ou des causes inexactes mais crédibles).
 - Nouveaux `id` uniques ; énoncé qui ne donne la réponse d'aucune autre question du chapitre.

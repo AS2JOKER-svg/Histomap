@@ -15,6 +15,8 @@ Corriger ce que signale le rapport du ticket 107 (`front/reports/biais-questions
 
 **108a fait** (sprint 005, 25/12/2026, `agy-carbon` puis 3 passes de l'agent `redacteur`). À reprendre pour 108b à 108e : le testeur relit **toutes** les questions des salles du lot dès la première revue, pas seulement les questions modifiées (deux des quatre erreurs bloquantes étaient dans des questions non modifiées) ; pour un outil ou une invention, vérifier que le leurre n'est pas un second usage réel et que la date vaut pour le lieu indiqué. Finitions de la Préhistoire : 118.
 
+**108b découpé au sprint 006** (25/12/2026) en 5 lots de 10 salles, 108b1 à 108b5, avec les questions « pourquoi » du 109 dans les mêmes lots. La règle « un sous-ticket par sprint au plus » est levée par l'utilisateur pour ce sprint.
+
 ## Spec
 Pour chaque question signalée des chapitres de l'époque :
 - bonne réponse nettement la plus longue → raccourcir la bonne réponse ou allonger les leurres, à sens égal ;

@@ -41,7 +41,8 @@ async function repondre(page, numero) {
   const question = page.getByRole('group', { name: `Question ${numero}`, exact: true })
   await expect(question).toBeVisible()
   const suivant = page.getByRole('button', { name: /^(Question suivante|Voir mon résultat)/ })
-  const valider = question.getByRole('button', { name: 'Valider l’ordre' })
+  // apostrophe droite ou typographique, selon le texte du bouton
+  const valider = question.getByRole('button', { name: /^Valider l['’]ordre$/ })
   await expect(async () => {
     if (await valider.isVisible()) {
       // Remettre dans l'ordre : toucher chaque élément une fois, puis valider

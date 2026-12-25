@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useRef, useState } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { isCorrect } from '../../lib/questions'
 import { haptic } from '../../lib/haptics'
@@ -70,6 +70,19 @@ export default function QuestionView({ question: q, index, total, civ, answered,
     veille.observe(z)
     return () => veille.disconnect()
   }, [done, q.type, reduit])
+
+  // « Question suivante » prend le focus dès qu'il apparaît. Plein écran (Découvrir, Épreuve, « À revoir »,
+  // bienvenue) : comportement du 101. Quiz express, posé dans la page : sans défilement natif, qui pouvait
+  // sortir la bonne réponse par le haut (ticket 112).
+  const focaliser = useCallback(
+    (bouton) => {
+      if (!bouton) return
+      if (dansUnPleinEcran(bouton)) return bouton.focus()
+      bouton.focus({ preventScroll: true })
+      ajusterPage(bouton, reduit)
+    },
+    [reduit]
+  )
 
   // Raccourcis : 1-4 / A-D pour répondre, V/F, Entrée pour continuer.
   // Entrée sur un bouton (ou un lien) n'active que lui : « Question suivante » l'est par son propre clic.
@@ -171,7 +184,7 @@ export default function QuestionView({ question: q, index, total, civ, answered,
                 </p>
               )
             )}
-            <button onClick={suivant} className="btn-primary w-full h-12 mt-3" autoFocus>
+            <button ref={focaliser} onClick={suivant} className="btn-primary w-full h-12 mt-3">
               {isLast ? 'Voir mon résultat' : 'Question suivante'} <Icon name="arrowRight" size={18} />
             </button>
           </motion.div>
@@ -179,6 +192,51 @@ export default function QuestionView({ question: q, index, total, civ, answered,
       </AnimatePresence>
     </motion.div>
   )
+}
+
+/** L'écran est-il fixe (la page derrière ne doit pas bouger) ? */
+function dansUnPleinEcran(el) {
+  for (let n = el; n; n = n.parentElement) if (getComputedStyle(n).position === 'fixed') return true
+  return false
+}
+
+/** Partie de la fenêtre que ne couvrent ni les barres fixes ni les éléments collés (en-tête, onglets, bouton). */
+function fenetreLibre() {
+  let haut = 0
+  let bas = window.innerHeight
+  document.querySelectorAll('.sticky, .fixed').forEach((el) => {
+    const style = getComputedStyle(el)
+    const r = el.getBoundingClientRect()
+    if (!r.height || r.height > window.innerHeight / 2 || style.pointerEvents === 'none') return
+    if (style.position === 'fixed') {
+      if (r.top < window.innerHeight / 2) haut = Math.max(haut, r.bottom)
+      else bas = Math.min(bas, r.top)
+    } else if (style.position === 'sticky') {
+      // collé en haut ou en bas : sa place une fois collé, qu'il le soit déjà ou non
+      if (style.top !== 'auto') haut = Math.max(haut, parseFloat(style.top) + r.height)
+      else if (style.bottom !== 'auto') bas = Math.min(bas, window.innerHeight - parseFloat(style.bottom) - r.height)
+    }
+  })
+  return { haut, bas }
+}
+
+/**
+ * Fait défiler la page du seul nécessaire après une réponse : la bonne réponse et le bouton visibles quand la
+ * hauteur le permet, sinon la bonne réponse d'abord. Les positions verticales viennent du bloc de la question,
+ * pas du bloc de correction, encore décalé par son animation d'arrivée.
+ */
+function ajusterPage(bouton, reduit) {
+  const bloc = bouton.parentElement
+  const racine = bloc.parentElement
+  const fin = racine.getBoundingClientRect().bottom
+  // « Remettre dans l'ordre » : le bon ordre est dans le bloc de correction
+  const bonne = racine.querySelector('[data-etat="right"]')
+  const debut = bonne ? bonne.getBoundingClientRect().top : fin - bloc.offsetHeight
+  const finBouton = fin - (bloc.getBoundingClientRect().bottom - bouton.getBoundingClientRect().bottom)
+  const { haut, bas } = fenetreLibre()
+  const marge = 8
+  const ecart = Math.min(Math.max(0, finBouton + marge - bas), debut - haut - marge)
+  if (ecart) window.scrollBy({ top: ecart, behavior: reduit ? 'instant' : 'smooth' })
 }
 
 function OptionButton({ state, letter, big, children, ...props }) {

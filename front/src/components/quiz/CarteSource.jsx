@@ -78,6 +78,20 @@ function Feuille({ cartes, civ, titre, opener, onClose }) {
   const conteneur = useRef(null)
   const fermer = useRef(null)
   const idTitre = useId()
+  const contenu = useRef(null)
+  const [reste, setReste] = useState(false) // du contenu reste à lire sous la zone : fondu au-dessus de « Fermer »
+  const mesurer = () => {
+    const z = contenu.current
+    if (z) setReste(z.scrollHeight - z.scrollTop - z.clientHeight > 1)
+  }
+
+  // au premier affichage, puis quand la zone ou une carte change de taille (image, carte chargée après coup)
+  useEffect(() => {
+    const z = contenu.current
+    const veille = new ResizeObserver(mesurer)
+    ;[z, ...z.children].forEach((el) => veille.observe(el))
+    return () => veille.disconnect()
+  }, [])
 
   useEffect(() => {
     const retour = opener.current
@@ -115,17 +129,17 @@ function Feuille({ cartes, civ, titre, opener, onClose }) {
         transition={{ type: 'spring', damping: 30, stiffness: 340 }}
         className="relative w-full sm:w-[480px] max-h-[88vh] supports-[height:100dvh]:max-h-[88dvh] flex flex-col bg-bg text-ink text-left rounded-t-4xl sm:rounded-4xl sm:border sm:border-line shadow-lift"
       >
-        <span aria-hidden="true" className="sm:hidden block mx-auto mt-2.5 w-11 h-[5px] shrink-0 rounded-full bg-line" />
-        <h2 id={idTitre} className="shrink-0 px-5 pt-3 pb-3 font-display text-[26px] font-bold leading-tight">{titre}</h2>
+        <h2 id={idTitre} className="shrink-0 px-5 pt-5 pb-3 font-display text-[26px] font-bold leading-tight">{titre}</h2>
         {/* une seule zone qui défile, atteignable au clavier */}
-        <div tabIndex={0} role="group" aria-label="Contenu" className="min-h-0 overflow-y-auto overscroll-contain px-4 pb-1 space-y-3">
+        <div ref={contenu} onScroll={mesurer} tabIndex={0} role="group" aria-label="Contenu" className="min-h-0 overflow-y-auto overscroll-contain px-4 pb-1 space-y-3">
           {cartes.map((c) => (
             <div key={c.id} className="bg-surface border border-line rounded-2xl shadow-soft overflow-hidden">
               <RevisionCard card={c} civ={civ} />
             </div>
           ))}
         </div>
-        <div className="shrink-0 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+        <div className="relative shrink-0 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+          {reste && <span aria-hidden="true" data-fondu className="pointer-events-none absolute inset-x-0 bottom-full h-8 bg-gradient-to-t from-bg to-transparent" />}
           <button ref={fermer} type="button" onClick={onClose} className="btn-primary w-full h-12 font-semibold">Fermer</button>
         </div>
       </motion.section>

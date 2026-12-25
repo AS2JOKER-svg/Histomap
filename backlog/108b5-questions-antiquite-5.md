@@ -1,7 +1,7 @@
 ---
 id: 108b5
 titre: Questions de l'Antiquité, lot 5 — Corée, Japon, Amériques et Océanie (10 salles)
-statut: review
+statut: done
 executant: redacteur
 complexite: haute
 ux: non
@@ -40,7 +40,7 @@ Salles du tronc : `olmeques`. Les autres sont des annexes.
 - [x] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
 - [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
 - [x] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
-- [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
+- [x] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
 Dernier moteur : agent `redacteur` (Opus) | En cours : terminé, en revue
@@ -175,3 +175,21 @@ Lot solide : critères chiffrés atteints, aucun fait faux relevé. Renvoi pour 
   - `lapita/ordre` : « Les Lapita dans l’archipel Bismarck » et « Cimetière de Teouma » ne sont pas des événements ; « Les Lapita apparaissent dans l’archipel Bismarck », « Des morts sont enterrés à Teouma ».
   - `mochicas/vases` : la bonne réponse est la seule qui ne parle pas d'une matière.
 - Erreurs de cartes (hors périmètre) : la liste du développeur est fondée. À ajouter : la fiche `olmeques` parle aussi de « latex de l’hévéa ».
+
+### Verdict du 2026-12-26 (seconde revue, commit 3b24cd6) : VALIDÉ
+- Tests : `npm test` → code 0 (lint 0 erreur et 21 avertissements, 98 tests unitaires, build, e2e 6 réussis en 17,1 s). `npm run data` → code 0 (214 chapitres, 2978 cartes, 3723 questions, 0 erreur, 0 alerte). `biais`, `questions-cartes`, `eclairs` → code 0.
+- Changements depuis la première revue (a4a395d) : 13 questions dans 7 chapitres, plus le ticket ; `gojoseon`, `chavin` et `nazca` inchangés.
+- Critères :
+  - `biais` ✅ (10 salles : 0 signalée, 0 leurre suspect, 0 réponse dans l'énoncé ; total du site `reponseDansEnonce` = 24, code inchangé)
+  - Bonne réponse la plus longue ✅ (23,4 % ex æquo compris, 10,9 % strictement)
+  - Bonne réponse la plus courte ✅ (11,7 % ; au plus 21,4 % dans une salle)
+  - Indice de longueur ✅ (31 %, `visible.mjs`)
+  - Vrai / faux ✅ (14 « vrai » sur 28)
+  - « Pourquoi » ✅ (`olmeques` 3, `trois-royaumes-coree` 2, les autres 1)
+  - `id`, `cards`, `recap` ✅ (`cmp.mjs` : 0 retiré, 7 ajoutés, 0 doublon, `cards` et `recap` identiques à `main`)
+  - `data` et `npm test` ✅
+  - `questions-cartes` et `eclairs` ✅ (0 salle sous le seuil ; Découvrir 3 / 3 partout ; aucun total de questions en baisse dans les 10 salles)
+  - Relecture factuelle ✅ (0 erreur, une seule bonne réponse par question)
+- Diff : conforme (10 chapitres et le ticket).
+- Relecture factuelle (contenu) : les 10 points bloquants sont corrigés, les 3 remarques facultatives aussi. Les 13 questions changées et les 7 chapitres touchés sont relus : réponses lisibles sur leur carte, aucun leurre défendable, aucune réponse soufflée. Leurres nouveaux du rédacteur (« Il interdit la pêche en mer », « Ils pèsent plus d’une tonne ») : faux sans ambiguïté. Faits vérifiés de mémoire, sans source ouverte.
+- Corrections demandées : aucune.

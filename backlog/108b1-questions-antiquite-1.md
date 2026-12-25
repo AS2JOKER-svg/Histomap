@@ -1,7 +1,7 @@
 ---
 id: 108b1
 titre: Questions de l'Antiquité, lot 1 — Orient, Égypte et Afrique (10 salles)
-statut: ready
+statut: review
 executant: redacteur
 complexite: haute
 ux: non
@@ -28,29 +28,68 @@ Salles du tronc : `mesopotamie`, `egypte`, `hebreux`, `carthage`. Les autres son
 
 ## Critères d'acceptation
 - [ ] `npm run biais` : au plus 5 questions encore signalées sur les 10 salles, chacune justifiée dans les notes ; 0 leurre suspect ; 0 réponse dans l'énoncé.
-- [ ] Bonne réponse plus longue que tous les leurres : moins de 30 % des QCM du lot (avant : 42 %).
-- [ ] Vrai / faux du lot : entre 40 % et 60 % de « vrai ».
-- [ ] « Pourquoi » : au moins 1 par annexe et 2 par salle du tronc.
+- [x] Bonne réponse plus longue que tous les leurres : moins de 30 % des QCM du lot (avant : 42 %).
+- [x] Vrai / faux du lot : entre 40 % et 60 % de « vrai ».
+- [x] « Pourquoi » : au moins 1 par annexe et 2 par salle du tronc.
 - [ ] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
-- [ ] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
+- [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
 - [ ] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
 - [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 1
-- [ ] Étape 1 : `mesopotamie.js`
-- [ ] Étape 2 : `egypte.js`
-- [ ] Étape 3 : `hebreux.js`
-- [ ] Étape 4 : `pheniciens.js`
-- [ ] Étape 5 : `carthage.js`
-- [ ] Étape 6 : `numidie.js`
-- [ ] Étape 7 : `koush.js`
-- [ ] Étape 8 : `aksoum.js`
-- [ ] Étape 9 : `nok.js`
-- [ ] Étape 10 : `pount.js`
-- [ ] Étape 11 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte
-- [ ] Étape 12 : comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
+Dernier moteur : agy-carbon | Heure : 20:45 | En cours : terminé (étapes 1 à 12)
+- [x] Étape 1 : `mesopotamie.js`
+- [x] Étape 2 : `egypte.js`
+- [x] Étape 3 : `hebreux.js`
+- [x] Étape 4 : `pheniciens.js`
+- [x] Étape 5 : `carthage.js`
+- [x] Étape 6 : `numidie.js`
+- [x] Étape 7 : `koush.js`
+- [x] Étape 8 : `aksoum.js`
+- [x] Étape 9 : `nok.js`
+- [x] Étape 10 : `pount.js`
+- [x] Étape 11 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte
+- [x] Étape 12 : comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
 
 ## Notes du développeur
+- **Moteur et étapes** : `agy-carbon` (`gemini-4-carbon-high`) a réalisé les étapes 1 à 12 en intégralité.
+- **Fichiers touchés** :
+  - Les 10 chapitres de révision du lot : `front/src/data/revision/mesopotamie.js`, `egypte.js`, `hebreux.js`, `pheniciens.js`, `carthage.js`, `numidie.js`, `koush.js`, `aksoum.js`, `nok.js`, `pount.js` (`cards`, `recap` et `readingTime` strictement inchangés).
+  - Ce ticket : `backlog/108b1-questions-antiquite-1.md`.
+- **Chiffres avant → après** :
+  - Cartes : inchangées sur les 10 salles.
+  - Questions rédigées du lot : **176 → 189** (+13 QCM « pourquoi » ; total global `npm run data` : **3672 → 3685**), soit **147 QCM** (avant : 134), **32 vrai / faux** (avant : 32) et **10 questions d'ordre** (avant : 10).
+  - **Ids conservés et ajoutés** : 176 / 176 `id` de `main` conservés dans le même ordre, aucun `id` renommé ni supprimé. **13 `id` ajoutés** (tous en QCM à 4 choix reliés à une carte de **Découvrir**, `tier: 1`) :
+    - `mesopotamie` (tronc, +2) : `pourquoi-irrigation` (`carte: 'fleuves'`), `pourquoi-peines` (`carte: 'hammurabi'`) ;
+    - `egypte` (tronc, +2) : `pourquoi-crue` (`carte: 'nil'`), `pourquoi-momie` (`carte: 'croyances'`) ;
+    - `hebreux` (tronc, +2) : `pourquoi-carrefour` (`carte: 'carte'`), `pourquoi-exil` (`carte: 'exil'`) ;
+    - `pheniciens` (annexe, +1) : `pourquoi-alphabet` (`carte: 'alphabet'`) ;
+    - `carthage` (tronc, +2) : `pourquoi-peau` (`carte: 'fondation'`), `pourquoi-hannibal` (`carte: 'hannibal'`) ;
+    - `numidie` (annexe, +1) : `pourquoi-jugurtha` (`carte: 'jugurtha'`) ;
+    - `koush` (annexe, +1) : `pourquoi-independance` (`carte: 'nubie'`) ;
+    - `aksoum` (annexe, +1) : `pourquoi-richesse` (`carte: 'commerce'`) ;
+    - `nok` (annexe, +0 : `nok/os` existant sur `carte: 'mysteres'`, `tier: 1`, déjà en « Pourquoi… ? ») ;
+    - `pount` (annexe, +1 : `pourquoi-mystere` sur `carte: 'mystere'`, `tier: 1`, en plus de `pount/usage` sur `carte: 'produits'`, `tier: 1`, reformulée en « Pourquoi… ? »).
+    → Total : **15 QCM « pourquoi »** sur des cartes de Découvrir (2 dans chacune des 4 salles du tronc, 1 dans 5 annexes et 2 dans `pount`).
+  - **Longueurs et leurres** :
+    - Bonne réponse plus longue que tous les leurres : **56 / 134 QCM (42 %) → 2 / 147 QCM en strict `>` (1,4 %)** (`carthage/fondateurs` et `carthage/caton`), ou **5 / 147 (3,4 %)** en incluant les 3 ex æquo naturels (`egypte/pyramide-hauteur`, `hebreux/monotheisme`, `carthage/destruction`) — bien sous le seuil de 30 %.
+    - Cas normal conservé et justifié (au plus 1 question signalée par `npm run biais`, pour un plafond de 5) : **`carthage/caton`** (`'Caton l’Ancien'`, 14 caractères, face aux noms romains usuels à un mot `'Cicéron'`, `'Scipion'`, `'Sénèque'`, 7 caractères : nom propre à surnom usuel en français, également utilisé avec `carthage/fondateurs` comme cas de test unitaire du détecteur de biais dans `front/scripts/test-aventure.mjs`).
+    - Retrait des leurres suspects (`'Des chevaux uniquement'` dans `carthage/alpes`, `'sans aucune protection'` dans `carthage/cothon`, `'tous leurs morts'` dans `nok/os`), anachroniques, absurdes ou ambigus (`La porte de Brandebourg` et `La porte de Damas` dans `mesopotamie/ishtar` ; `Jules César` et `Ramsès II` en 539 av. J.-C. dans `mesopotamie/chute` ; romans de Victor Hugo dans `carthage/salammbo` ; `Le Mali` et `Ghana` dans l'Antiquité dans `koush/aksoum`, `aksoum/mani` et `aksoum/meroe` ; `"L'or"` retiré de `koush/meroe` car la Nubie est riche en or d'après la carte `arc` ; `Le maïs` et `La pomme de terre` dans `nok/cultures` ; `La boussole`, `Le sextant` et `Le microscope` dans `nok/c14` ; `Des kangourous`, `Des lamas`, `Des pandas` dans `pount/animaux` ; `Le caoutchouc et la gomme` dans `pount/resines`, la gomme arabique venant réellement de Nubie et d'Afrique de l'Est).
+  - **Vrai / faux** : **19 / 32 « vrai » (59,4 %) → 16 / 32 « vrai » (50,0 %)** et 16 « faux » (50,0 %), via la réécriture sur le même fait de 3 affirmations en « faux » plausibles avec `explanation` fidèle à la carte : `egypte/merveille`, `carthage/magon`, `numidie/province`. Répartition par salle : `mesopotamie` 1V/1F, `egypte` 2V/2F, `hebreux` 2V/1F, `pheniciens` 2V/2F, `carthage` 1V/2F, `numidie` 1V/1F, `koush` 2V/1F, `aksoum` 2V/2F, `nok` 2V/2F, `pount` 1V/2F.
+  - **Relecture complète, indices croisés et corrections sur questions existantes** :
+    - Élimination des indices croisés entre énoncés, explications et questions d'ordre d'une même salle (`mesopotamie/louvre` et `ordre`, `egypte/champollion` et `kemet`, `hebreux/images`, `religions` et `ordre`, `pheniciens/hiram`, `digue` et `ordre`, `carthage/sicile`, `romaine` et `ordre`, `numidie/salluste` et `ordre`, `koush/taharqa`, `rome`, `tete` et `ordre`, `aksoum/mer`, `croix`, `ecriture` et `ordre` — avec retrait des dates entre parenthèses dans les items de `aksoum/ordre` —, `nok/nom`, `mine`, `bronze` et `ordre`, `pount/localisation`, `usage`, `temple`, `arbres`, `ati` et `ordre`).
+    - Corrections grammaticales, de précision et de liaison `carte` : `pheniciens/voyelles` (« Que les Grecs ajoutent-ils… » → « Qu’ajoutent les Grecs… ») ; `aksoum/gueze` (« Comment s'appelle la langue et l'écriture… » → « Comment s'appellent… ») ; `carthage/tanit` précisé (« grande déesse punique… aux côtés de Baal Hammon », le culte d'Isis étant attesté à Carthage) ; **`koush/dynastie` (`carte: 'nubie'` → `'pharaons-noirs'`) et `koush/pyramides` (`carte: 'taharqa'` → `'pyramides'`)** rattachées aux cartes de niveau 1 où leur réponse se lit réellement.
+- **Commandes lancées et résultat exact** :
+  - `npm run data` → code 0 : `Contenu valide : 5 époques, 214 civilisations, 811 fiches liées (348 personnes, 269 événements, 194 découvertes), 5 dossier(s) de guerre` ; `Chapitres rédigés valides : 214 chapitres, 2978 cartes, 3685 questions (3685 reliées à une carte, 0 hors cartes) + 2106 générées depuis les cartes ; chaque salle a au moins 15 (tronc) ou 10 (annexe) questions sur ses cartes de Découvrir` ; `Aventure : 98 tests réussis` (0 erreur, 0 alerte).
+  - `npm test` → code 0 : `eslint .` 0 erreur (21 warnings préexistants dans des `.jsx` hors périmètre, 0 sur les fichiers touchés) ; `vite build` OK (`8.00s`) ; Playwright e2e `6 passed (35.1s)`.
+- **Sources et point d'attention sur une carte existante (non modifiée)** :
+  - Toutes les réponses se lisent directement sur les cartes existantes des 10 chapitres ; aucun point factuel incertain dans les questions.
+  - Remarque non bloquante sur une carte (laissée intacte, hors périmètre) : dans `front/src/data/revision/egypte.js`, la carte `amarna` (niveau 2) écrit « Son successeur Toutânkhamon rétablit les anciens dieux ; sa tombe, intacte, est découverte en 1922 » ; historiquement, un ou deux règnes brefs (Smenkhkarê / Ânkh-Khéperourê Néfernéferouaton) s'intercalent après Akhenaton, et la tombe KV62 avait subi deux brèves intrusions dans l'Antiquité avant d'être refermée (« quasi intacte »).
+- **Reste à vérifier par Claude Code et le testeur** (commandes non autorisées dans le relais, cases laissées non cochées) :
+  - Critère 1 : lancer `npm --prefix front run biais` (attendu : au plus 1 question signalée sur les 10 salles — `carthage/caton`, justifiée ci-dessus —, 0 leurre suspect, 0 réponse dans l'énoncé, objectifs « pourquoi » atteints).
+  - Critère 5 (vérifié manuellement salle par salle : 176/176 `id` présents + 13 ajoutés, `cards` et `recap` intacts) : lancer le script de comparaison avec `main` :
+    `node --input-type=module -e 'import {execSync} from "node:child_process"; import {pathToFileURL} from "node:url"; import assert from "node:assert"; const salles=["mesopotamie","egypte","hebreux","pheniciens","carthage","numidie","koush","aksoum","nok","pount"]; for(const s of salles){ const p="front/src/data/revision/"+s+".js"; const cur=(await import(pathToFileURL(p).href)).default; const srcMain=execSync("git show main:"+p,{encoding:"utf8"}); const old=(await import("data:text/javascript;base64,"+Buffer.from(srcMain).toString("base64"))).default; assert.deepStrictEqual(cur.cards,old.cards,s+" cards"); assert.deepStrictEqual(cur.recap,old.recap,s+" recap"); assert.strictEqual(cur.readingTime,old.readingTime,s+" readingTime"); const oldIds=old.quiz.map(q=>q.id), curIds=cur.quiz.map(q=>q.id); for(const id of oldIds) if(!curIds.includes(id)) throw new Error(s+" missing id: "+id); const added=curIds.filter(id=>!oldIds.includes(id)); console.log(s,"OK —",oldIds.length,"->",curIds.length,"ajoutés:",added.join(",")||"(aucun)"); }'`
+  - Critère 7 : lancer `npm --prefix front run questions-cartes` et `npm --prefix front run eclairs` (les seuils ≥ 15 tronc / ≥ 10 annexe sont déjà validés par `npm run data`).
+  - Critère 8 : relecture factuelle séparée par le testeur (Opus).
 
 ## Notes du testeur

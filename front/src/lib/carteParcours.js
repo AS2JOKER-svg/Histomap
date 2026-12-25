@@ -10,7 +10,7 @@
  *   - une carte verticale, de bas (Préhistoire) en haut (arrivée), chemin en serpentin ;
  *   - une porte par monde, en bas de son monde ; l'arrivée tout en haut ;
  *   - pastilles rondes (salle en cours plus grosse, avec « Jouer » sous son nom), nom court et étoiles dessous ;
- *   - bouton « N annexes » (≥ 44 px, compteur « faites / total ») à côté de chaque salle qui en a, du côté opposé
+ *   - bouton « N annexes » (≥ 44 px, « 2 / 4 faites ») à côté de chaque salle qui en a, du côté opposé
  *     à la route, ouvrant la liste complète (AnnexesSheet) ;
  *   - bulle « À revoir » de l'autre côté de la salle en cours.
  *
@@ -18,14 +18,14 @@
  * converti en y de haut en bas (repère du DOM) : y = hauteur totale − h.
  */
 
-import { aRattraper, cheminDe, estOuvert, estTronc, ilots, nomCourt, salleDe, salleEnCours } from './aventure.js'
+import { aRattraper, cheminDe, estOuvert, estTronc, ilots, nomCourt, ouverture, salleDe, salleEnCours } from './aventure.js'
 
 export const GEO = {
   marge: 8, // bord de l'écran
   amplitude: 46, // écart du serpentin de part et d'autre du centre
   r: 30, // rayon d'une pastille
   rCours: 42, // rayon de la salle en cours
-  annexes: { l: 90, h: 48 }, // bouton « N annexes » (zone de toucher ≥ 44 px)
+  annexes: { l: 100, h: 48 }, // bouton « N annexes » (« 10 / 11 faites » tient en entier ; zone de toucher ≥ 44 px)
   ecart: 18, // espace vertical minimal entre deux éléments
   porte: 104, // hauteur d'une porte de monde
   arrivee: 236, // hauteur du bloc d'arrivée
@@ -48,24 +48,29 @@ function hauteurEtiquette(s) {
 
 /**
  * Résumé des annexes d'une salle pour son bouton sur la carte.
- * → null s'il n'y en a aucune, sinon { total, faites, ouvertes, etat: 'fermee' | 'ouverte' | 'faite', reprendre, titre, compteur }
+ * → null s'il n'y en a aucune, sinon { total, faites, ouvertes, fermees, etat: 'fermee' | 'ouverte' | 'faite', reprendre,
+ *   titre (« 4 annexes »), compteur (2e ligne : « fermées », « 2 / 4 faites » ou « faites »), avancement (« 2 sur 4 faites ») }
+ * « faite(s) » et « fermée(s) » s'accordent avec le total.
  */
 export function resumeAnnexes(annexes = []) {
   const total = annexes.length
   if (!total) return null
   const faites = annexes.filter((b) => b.etat === 'faite').length
   const ouvertes = annexes.filter((b) => b.etat === 'ouverte').length
-  const toutFerme = annexes.every((b) => b.etat === 'fermee')
-  const etat = faites === total ? 'faite' : toutFerme ? 'fermee' : 'ouverte'
+  const fermees = total - faites - ouvertes
+  const etat = faites === total ? 'faite' : fermees === total ? 'fermee' : 'ouverte'
+  const s = total > 1 ? 's' : ''
   const reprendre = annexes.some((b) => b.reprendre)
   return {
     total,
     faites,
     ouvertes,
+    fermees,
     etat,
     reprendre,
-    titre: `${total} annexe${total > 1 ? 's' : ''}`,
-    compteur: `${faites} / ${total}`,
+    titre: `${total} annexe${s}`,
+    compteur: { fermee: `fermée${s}`, ouverte: `${faites} / ${total} faite${s}`, faite: `faite${s}` }[etat],
+    avancement: `${faites} sur ${total} faite${s}`,
   }
 }
 
@@ -90,7 +95,7 @@ export function labelBoutonAnnexes(labelSalle, annexes = []) {
           : r.total - r.faites > 1
             ? 'les autres fermées'
             : 'l’autre fermée'
-  return `${r.titre} de ${labelSalle}, ${faites}, ${etat}${r.reprendre ? ', séance commencée' : ''}`
+  return `${r.titre}, salle ${labelSalle}, ${faites}, ${etat}${r.reprendre ? ', séance commencée' : ''}`
 }
 
 /**
@@ -253,15 +258,24 @@ export function disposerCarte(salles, { largeur, mondes = 5 }) {
  * @param {string|null} revoir          salle en cours à côté de laquelle mettre la bulle « À revoir » (ou null)
  * → [{ id, w, nom, label, etat: 'faite' | 'cours' | 'rattraper' | 'ouverte' | 'fermee', ouvert, decouverte, nbEtoiles,
  *      etoiles (ligne d'étoiles), cours, rattraper, fil, reprendre, revoir,
- *      annexes: [{ id, suite, etat, nbEtoiles, reprendre }], boutonAnnexes }]
+ *      annexes: [{ id, suite, apres, etat, nbEtoiles, reprendre }], boutonAnnexes }]
+ * `apres` : pour une suite encore fermée, l'annexe qui la précède et qui l'ouvre ; sinon null.
  */
 export function modeleCarte(P, av, { nom = (id) => id, revoir = false } = {}) {
   const enCours = salleEnCours(P, av)
   const rattraper = aRattraper(P, av)
   const tousIlots = ilots(P, av)
-  const etatAnnexe = (id) => {
+  const annexe = ({ id, suite }) => {
     const s = salleDe(av, id)
-    return { etat: s.decouverte ? 'faite' : estOuvert(P, av, id) ? 'ouverte' : 'fermee', nbEtoiles: s.etoiles, reprendre: !!s.enCours }
+    const { ouvert, raison } = ouverture(P, av, id)
+    return {
+      id,
+      suite,
+      apres: suite && raison?.type === 'parent' ? raison.id : null,
+      etat: s.decouverte ? 'faite' : ouvert ? 'ouverte' : 'fermee',
+      nbEtoiles: s.etoiles,
+      reprendre: !!s.enCours,
+    }
   }
   const ch = cheminDe(P, av)
   const revoirSur = revoir ? enCours ?? ch.at(-1) : null // chemin fini : à côté de la dernière salle
@@ -270,7 +284,7 @@ export function modeleCarte(P, av, { nom = (id) => id, revoir = false } = {}) {
     const ouvert = estOuvert(P, av, id)
     const cours = id === enCours
     const etat = s.decouverte ? 'faite' : cours ? 'cours' : rattraper.has(id) ? 'rattraper' : ouvert ? 'ouverte' : 'fermee'
-    const annexes = (tousIlots.get(id) ?? []).flatMap((g) => g.map((b) => ({ ...b, ...etatAnnexe(b.id) })))
+    const annexes = (tousIlots.get(id) ?? []).flatMap((g) => g.map(annexe))
     return {
       id,
       w: P.monde.get(id),
@@ -290,6 +304,23 @@ export function modeleCarte(P, av, { nom = (id) => id, revoir = false } = {}) {
       boutonAnnexes: resumeAnnexes(annexes),
     }
   })
+}
+
+/**
+ * Où remettre le focus quand le panneau ouvert sur la carte change (croix, Échap, fond ou « Retour »).
+ * @param {object[]} salles         modeleCarte(…)
+ * @param {{ salle, annexes }} avant  ids du panneau de salle et de la liste d'annexes qui étaient ouverts (ou null)
+ * @param {{ salle, annexes }} apres  ceux qui le sont maintenant
+ * → { type: 'annexe', id } : ligne de la liste, quand on y revient depuis le panneau d'une annexe ;
+ *   { type: 'salle' | 'annexes', id } : pastille ou bouton « N annexes » de la carte, quand plus rien n'est ouvert ;
+ *   null : le panneau qui s'ouvre prend lui-même le focus.
+ */
+export function focusApres(salles, avant, apres) {
+  if (apres.salle) return null
+  const porteuse = salles.find((s) => s.annexes.some((b) => b.id === avant.salle))
+  if (apres.annexes) return porteuse?.id === apres.annexes ? { type: 'annexe', id: avant.salle } : null
+  if (avant.salle) return porteuse ? { type: 'annexes', id: porteuse.id } : { type: 'salle', id: avant.salle }
+  return avant.annexes ? { type: 'annexes', id: avant.annexes } : null
 }
 
 // ── Route : courbe de Catmull-Rom (serpentin), en courbes de Bézier ─────────

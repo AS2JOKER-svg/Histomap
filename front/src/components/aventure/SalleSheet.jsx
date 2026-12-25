@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { findCivilization } from '../../lib/data'
@@ -35,19 +35,16 @@ const ETAT_LU = { fait: 'faite', actif: 'à faire', 'a-venir': 'plus tard' }
  * nom, dates, étoiles ; une ligne d'étapes (« Découvrir ✓ · Épreuve ★★☆ ») ; un seul gros bouton (étape suivante) ;
  * « Approfondir (bonus) » (grisé avant Découvrir, « Revoir les cartes » une fois fait) ; « Lire la fiche ».
  * Plus de détail d'XP, de seuils, de liste d'annexes ni de « Défier un ami ».
+ * Prend le focus à l'ouverture ; à la fermeture, c'est la page qui le rend (focusApres, lib/carteParcours.js).
  */
 export default function SalleSheet({ civId, av, onClose, onPlay }) {
   const closeRef = useRef(null)
-  const [opener] = useState(() => document.activeElement)
+  useEffect(() => closeRef.current?.focus({ preventScroll: true }), [])
   useEffect(() => {
-    closeRef.current?.focus({ preventScroll: true })
     const onKey = (e) => e.key === 'Escape' && onClose()
     window.addEventListener('keydown', onKey)
-    return () => {
-      window.removeEventListener('keydown', onKey)
-      if (opener instanceof HTMLElement && document.contains(opener)) opener.focus({ preventScroll: true })
-    }
-  }, [onClose, opener])
+    return () => window.removeEventListener('keydown', onKey)
+  }, [onClose])
 
   const ref = findCivilization(civId)
   if (!ref) return null

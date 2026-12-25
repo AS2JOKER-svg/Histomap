@@ -5,7 +5,7 @@ import { findCivilization } from '../lib/data'
 import { haptic } from '../lib/haptics'
 import useDocumentTitle from '../lib/useDocumentTitle'
 import { REVISION, avancementMonde, cheminDe, etapeSuivante, listeARevoir, nomCourt, porteMonde, revisionDue, salleDe, salleEnCours, titresObtenus } from '../lib/aventure'
-import { GEO, disposerCarte, modeleCarte } from '../lib/carteParcours'
+import { GEO, disposerCarte, focusApres, modeleCarte } from '../lib/carteParcours'
 import { PARCOURS_AVENTURE as P, useProgress } from '../store/progress'
 import { useAmbiance } from '../lib/musique'
 import Icon from '../components/ui/Icon'
@@ -171,11 +171,21 @@ export default function AventurePage() {
   const jouer = enCours ? { to: lienEtape(enCours, etape), onClick: () => (haptic('tap'), jouerEtape(enCours, etape)) } : null
   const revoir = due ? { to: lienEtape(due.civId, 'a-revoir'), nb: Math.min(due.nb, 2 * REVISION.parSeance), label: nomDe(due.civId) } : null
 
+  const salleOuverte = P.monde.has(params.get('salle')) ? params.get('salle') : null
+  const annexesOuvertes = salleOuverte ? null : salles.find((s) => s.id === params.get('annexes') && s.annexes.length)
+
+  // Focus rendu à la fermeture d'un panneau : le bouton de la carte, ou la ligne de la liste où l'on revient
+  const annexesId = annexesOuvertes?.id ?? null
+  const panneaux = useRef({ salle: null, annexes: null })
+  useEffect(() => {
+    const avant = panneaux.current
+    panneaux.current = { salle: salleOuverte, annexes: annexesId }
+    const cible = focusApres(salles, avant, panneaux.current)
+    if (cible) document.querySelector(`[data-${cible.type}="${cible.id}"]`)?.focus({ preventScroll: cible.type !== 'annexe' })
+  }, [salleOuverte, annexesId]) // eslint-disable-line react-hooks/exhaustive-deps
+
   // Premier lancement : la bienvenue d'abord
   if (!av.onboarding) return <Navigate to="/bienvenue" replace />
-
-  const salleOuverte = params.get('salle')
-  const annexesOuvertes = salles.find((s) => s.id === params.get('annexes') && s.annexes.length)
 
   return (
     <section>
@@ -223,8 +233,8 @@ export default function AventurePage() {
       )}
 
       <AnimatePresence>
-        {salleOuverte && P.monde.has(salleOuverte) && <SalleSheet key={salleOuverte} civId={salleOuverte} av={av} onClose={fermer} onPlay={jouerEtape} />}
-        {!salleOuverte && annexesOuvertes && <AnnexesSheet key={`annexes-${annexesOuvertes.id}`} salle={annexesOuvertes} onClose={fermer} onOuvrir={ouvrir} />}
+        {salleOuverte && <SalleSheet key={salleOuverte} civId={salleOuverte} av={av} onClose={fermer} onPlay={jouerEtape} />}
+        {annexesOuvertes && <AnnexesSheet key={`annexes-${annexesOuvertes.id}`} salle={annexesOuvertes} onClose={fermer} onOuvrir={ouvrir} />}
       </AnimatePresence>
     </section>
   )

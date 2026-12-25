@@ -245,7 +245,7 @@ function BoutonAnnexes({ rect, s, theme, onAnnexes }) {
       data-annexes={s.id}
       onClick={() => onAnnexes(s.id)}
       aria-label={labelBoutonAnnexes(s.label, s.annexes)}
-      className={`absolute rounded-2xl px-2 flex flex-col items-center justify-center gap-0.5 transition-transform active:scale-95 ${apparence.classe}`}
+      className={`absolute rounded-2xl px-1 flex flex-col items-center justify-center gap-0.5 transition-transform active:scale-95 ${apparence.classe}`}
       style={{ left: rect.x, top: rect.y, width: rect.l, height: rect.h, ...apparence.style }}
     >
       <span aria-hidden="true" className="text-[13px] font-bold leading-[1.1] whitespace-nowrap">

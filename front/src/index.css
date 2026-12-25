@@ -256,7 +256,7 @@
 /* ─────────────────────────────────────────────────────────────────────────────
    Carte du parcours (V3.1, sprint 30) : couleurs des cinq mondes et de la carte.
    Mondes : --m-<thème>-fond (canaux RGB, pour le voile des étiquettes), -acc (pastilles faites et
-   portes, sous texte blanc ou crème : AA vérifié), -trait (liseré des bulles ouvertes, visible sur le fond).
+   portes, sous texte blanc ou crème : AA vérifié), -trait (bord des boutons d'annexes ouverts, visible sur le fond).
    « Musée de nuit » : fonds sombres teintés, mêmes pastilles, liserés éclaircis.
    ───────────────────────────────────────────────────────────────────────────── */
 :root {
@@ -270,14 +270,11 @@
   --carte-fait: #a8791c;
   --carte-futur: #9c8a69;
   --carte-tige: #a08a62;
-  --carte-ilot: rgba(251, 247, 239, .72);
-  --carte-ilot-bord: #c9b48c;
   --carte-bord: #c9b48c;
   --carte-ferme: #e2d6bf;
   --carte-ferme-texte: #6e5a3c;
   --carte-etiquette-fermee: #5b4c3a;
   --carte-etoiles: #7a5512;
-  --carte-bulle-fermee: rgba(251, 247, 239, .5);
   --carte-bulle-fermee-bord: #a08a62;
 }
 :root[data-theme='dark'] {
@@ -291,14 +288,11 @@
   --carte-fait: #e0c27a;
   --carte-futur: #8a7658;
   --carte-tige: #7a6a50;
-  --carte-ilot: rgba(42, 33, 24, .72);
-  --carte-ilot-bord: #5a4a36;
   --carte-bord: #7a6a50;
   --carte-ferme: #3a2f22;
   --carte-ferme-texte: #c9b48c;
   --carte-etiquette-fermee: #c9b48c;
   --carte-etoiles: #e0c27a;
-  --carte-bulle-fermee: rgba(42, 33, 24, .5);
   --carte-bulle-fermee-bord: #7a6a50;
 }
 

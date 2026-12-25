@@ -1,7 +1,7 @@
 ---
 id: 105
 titre: Annexes compréhensibles sur la carte du parcours
-statut: en-cours
+statut: review
 executant: dev-front
 ux: oui
 contenu: non
@@ -27,15 +27,15 @@ Détail :
 - Hors périmètre : route, pastilles et initiales des salles du chemin, règles d'ouverture des annexes.
 
 ## Critères d'acceptation
-- [ ] À 390 × 844 et 320 px, plus aucune annexe réduite à des initiales ; captures dans les notes (Préhistoire, Antiquité, Moyen Âge).
-- [ ] Un toucher sur le bouton ouvre la liste avec le nom entier de chaque annexe ; un second ouvre la salle.
+- [x] À 390 × 844 et 320 px, plus aucune annexe réduite à des initiales ; captures dans les notes (Préhistoire, Antiquité, Moyen Âge).
+- [x] Un toucher sur le bouton ouvre la liste avec le nom entier de chaque annexe ; un second ouvre la salle.
 - [x] Les 163 annexes sont toutes atteignables depuis la carte (test sur les données).
 - [x] `npm test` vert, dont le non-chevauchement sur les 990 cartes (le test échoue si l'on retire la place réservée : à montrer dans les notes).
 - [x] Nom accessible du bouton : salle, nombre d'annexes, nombre faites, état.
-- [ ] Défilement fluide (processeur ralenti × 4 : aucune image > 50 ms, mesure dans les notes).
+- [x] Défilement fluide (processeur ralenti × 4 : aucune image > 50 ms, mesure dans les notes).
 
 ## Journal de relais
-Dernier moteur : agy-carbon | Heure : 20:48 | En cours : étape 7
+Dernier moteur : dev-front (Claude Code, Opus) | En cours : terminé (étapes 8 et 9)
 - [x] Étape 1 : `carteParcours.js` : modèle et place du bouton
 - [x] Étape 2 : `test-aventure.mjs` : tests adaptés
 - [x] Étape 3 : `CarteParcours.jsx` : bouton à la place des bulles
@@ -43,7 +43,7 @@ Dernier moteur : agy-carbon | Heure : 20:48 | En cours : étape 7
 - [x] Étape 5 : `AventurePage.jsx` et `aventure.js` : raccords, code inutile retiré
 - [x] Étape 6 : `GUIDE_EDITION.md` : mentions des bulles
 - [x] Étape 7 : captures et mesures, Notes du développeur, `npm test`, statut `review`
-- [ ] Étape 8 : corrections groupées après la revue et le test UX (25/12/2026) :
+- [x] Étape 8 : corrections groupées après la revue et le test UX (25/12/2026) :
   - **Phrase de la liste** (l'ancienne était fausse : une annexe s'ouvre avec sa salle parente, pas avec la voisine). Au moins une annexe fermée : « Des salles bonus. Touche une annexe avec un cadenas pour savoir quelle salle découvrir d'abord. » Aucune fermée : « Des salles bonus, en plus du chemin. Choisis celle que tu veux. »
   - **Deuxième ligne du bouton**, avec une unité : cadenas + « fermées » / « fermée » ; « 2 / 4 faites » (« faite » si 0 ou 1 faite sur 1) ; coche + « faites » / « faite ». Rien ne doit être coupé à 320 px, « 0 / 11 faites » compris ; élargir le bouton un peu si la mise en page le permet.
   - **En-tête de la liste** : « 0 sur 11 faites », accord sur le total, et « · 1 à jouer » s'il y en a ; en-tête et croix restent visibles au défilement (Califat, 360 × 640).
@@ -51,7 +51,7 @@ Dernier moteur : agy-carbon | Heure : 20:48 | En cours : étape 7
   - **Focus** : après liste → salle → « Fermer », le focus revient au bouton d'annexes de la salle d'origine, ou à la ligne si la liste reste ouverte ; jamais sur `body`.
   - **Noms lus par le lecteur d'écran** : « 4 annexes, salle Égypte antique, … » et « Annexes, salle Égypte antique » (plus de « de Olmèques »).
   - **Restes** : variables CSS `--carte-ilot`, `--carte-ilot-bord`, `--carte-bulle-fermee` retirées si elles ne servent plus (`--carte-bulle-fermee-bord` sert encore à `CollectionsPage.jsx`), commentaires sur les bulles mis à jour, `f.id === 'goryeo' ||` retiré du test.
-- [ ] Étape 9 : Notes du développeur, tests, statut `review`
+- [x] Étape 9 : Notes du développeur, tests, statut `review`
 
 ## Notes du développeur
 - **Relais** : étapes 1 à 7 réalisées intégralement par `agy-carbon` (Gemini Carbon High).
@@ -95,6 +95,26 @@ Dernier moteur : agy-carbon | Heure : 20:48 | En cours : étape 7
   - **Critère 2 (double toucher)** : vérifier dans le navigateur qu'un 1er toucher sur `[data-annexes="<id>"]` ouvre `AnnexesSheet` avec le nom entier de chaque annexe, la phrase d'explication et le badge « à reprendre » le cas échéant, et qu'un 2e toucher sur une ligne ouvre `SalleSheet`.
   - **Critère 6 (fluidité)** : mesurer le défilement de la carte sous processeur ralenti × 4 (aucune image > 50 ms ; le DOM et le SVG ont été allégés par la suppression des bulles multiples, des fonds d'îlots et des chevrons).
 - **Vérifié par le chef de projet** : étapes de `npm test` rejouées (code 0, 98 tests unitaires, 6 e2e) ; écran regardé à 390 × 844, 360 × 640 et 320 px (clair, et sombre à 390) ; premier toucher : liste avec les noms entiers, second : panneau de la salle.
+
+### Corrections (étape 8, après la revue et le test UX du 25/12/2026)
+Remplace ci-dessus ce qui concerne la taille du bouton, le compteur, la phrase de la liste et les noms accessibles.
+- **Phrase de la liste** : les deux textes de l'étape 8, choisis d'après le nombre d'annexes fermées (`resumeAnnexes().fermees`). Le panneau de chaque annexe fermée nomme bien la salle à découvrir : 163 / 163 sans rien de découvert, 56 / 56 avec tout le tronc découvert. Annexe ancrée : Maoris (à côté de Khmer) → « Lapita et premiers Polynésiens ». Suites : Aksoum → « Royaume de Koush (Nubie) », Confédération iroquoise → « Nouvelle-France ».
+- **Bouton** : 100 × 48 px (90 avant). 2e ligne : cadenas + « fermées », « 1 / 4 faites », coche + « faites », accord sur le total. La limite de la mise en page est entre 104 et 108 px (à 108, le test des 990 cartes échoue à 320 px).
+- **En-tête de la liste** : « 0 sur 10 faites · 5 à jouer » sous le nom de la salle, hors du petit texte en capitales. Seule la liste défile : en-tête et croix (44 × 44) restent en place tout en bas de Califat à 360 × 640.
+- **Suites** : nouveau champ `apres` de `modeleCarte`, rempli seulement si la suite est fermée et si c'est l'annexe juste avant elle qui l'ouvre (raison donnée par `ouverture`).
+- **Focus** : règle pure `focusApres` (`carteParcours.js`), appliquée par `AventurePage`. Les panneaux ne retiennent plus l'élément qui les a ouverts : cet élément pouvait avoir disparu, et la liste en train de se fermer rendait le focus à la carte derrière le panneau de la salle.
+- **Noms lus** : « 4 annexes, salle Égypte antique, … » et « Annexes, salle Égypte antique ».
+- **Restes** : trois variables CSS retirées dans les deux thèmes, commentaires mis à jour (`index.css`, `parcours.mjs`), `f.id === 'goryeo' ||` retiré.
+- **Fichiers** : `carteParcours.js`, `CarteParcours.jsx`, `AnnexesSheet.jsx`, `SalleSheet.jsx`, `AventurePage.jsx`, `index.css`, `test-aventure.mjs`, `scripts/lib/parcours.mjs`.
+- **Tests** : aucun test ajouté ni retiré (98). Les attentes suivent les nouveaux textes ; le test des 163 annexes vérifie en plus, pour chacune, la salle nommée, `apres` et le retour du focus. Preuve refaite sur le bouton de 100 px (`const xIn = x`) : « fil null, état 0, largeur 320 : salle union-europeenne chevauche annexes union-europeenne », puis code rétabli.
+- **Résultats** : `verif.sh` (mêmes étapes que `npm test`) → code 0 en 19 s : ESLint 0 erreur, 21 alertes ; contenu et 214 chapitres valides ; 98 tests unitaires ; build ; 6 e2e. `npm test` lui-même n'a pas été relancé.
+- **Mesures dans Chrome (app compilée, port 4207, serveur arrêté)** :
+  - 43 boutons à 320, 360 et 390 px, clair et sombre, 5 états du joueur dont « toutes faites sauf une par salle » : aucun texte coupé, au moins 18 px libres dans le bouton, 48 px de haut, texte ≥ 12 px, contraste ≥ 5,76:1, aucun débordement de la page.
+  - Lignes des 43 listes à 320 px : aucune coupée, toutes ≥ 44 px.
+  - Focus, avec et sans « réduire les animations » : liste fermée par Échap ou « Retour » → bouton d'annexes ; liste → salle fermée par la croix, Échap ou le fond → bouton d'annexes d'origine ; liste → salle → « Retour » → ligne de l'annexe ; salle du chemin → sa pastille. Jamais `body`. Anneau de focus visible sur la ligne et le bouton.
+  - Défilement, processeur × 4, toute la carte aller et retour, 2 passes : médiane 16,7 ms, maximum 16,8 ms, 0 image > 50 ms.
+- **Captures** (dossier temporaire) : `/private/tmp/claude-501/s/559843344751/scratchpad/c105-{pre,ant,moy,liste,listebas,listeegypte}-{390-light,390-dark,360-light,360-dark,320-light}.png`.
+- **Points d'attention** : la touche Tab peut sortir d'un panneau ouvert vers la page derrière (déjà le cas avant le ticket, non traité). `--carte-bulle-fermee-bord` garde son nom, car `CollectionsPage.jsx` l'utilise et n'est pas dans `fichiers`.
 
 ## Notes du testeur
 

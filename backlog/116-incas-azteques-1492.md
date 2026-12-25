@@ -1,7 +1,7 @@
 ---
 id: 116
 titre: Aztèques absents de la carte de 1492
-statut: ready
+statut: review
 executant: redacteur
 complexite: standard
 ux: non
@@ -24,13 +24,24 @@ Peut se faire avec 115. Relecture factuelle par le testeur sur Opus.
 ## Critères d'acceptation
 - [ ] Sur la carte du monde de 1492, le centre du Mexique est coloré et s'appelle « Empire aztèque » (ou le nom de la fiche) ; toucher ouvre sa fiche.
 - [ ] La carte de 1500 est inchangée.
-- [ ] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
+- [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
 - [ ] Relecture factuelle du testeur (Opus) : ce territoire est bien celui de la Triple Alliance.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 1
-- [ ] Étape 1 : `azteque.json`
-- [ ] Étape 2 : Notes du développeur, `npm run data`, `npm test`, statut `review`
+Dernier moteur : agy-neon | Heure : 19:35 | En cours : terminé
+- [x] Étape 1 : `azteque.json`
+- [x] Étape 2 : Notes du développeur, `npm run data`, `npm test`, statut `review`
 
 ## Notes du développeur
+- **Moteur / étapes** : `agy-neon` a réalisé les étapes 1 et 2.
+- **Fichiers touchés** : `front/content/civs/azteque.json` (+ fichiers générés dans `front/src/data/` par `npm run data`), `backlog/116-incas-azteques-1492.md`. Aucun fichier de carte, autre fiche ou code modifié ; rien n'a été relié pour les Incas conformément à la spec.
+- **Avant / après** : champ `territories` de la fiche `azteque` passé de 1 à 2 entrées (`["Aztec Empire"]` → `["Aztec Empire", "Mexihcah (Triple Alliance)"]`). Aucun `id` renommé ni supprimé ; 214 civilisations, 2978 cartes et 3672 questions inchangés.
+- **Commandes lancées et résultats exacts** :
+  - `npm run data` → succès (code 0), 0 erreur, 0 alerte : 5 époques, 214 civilisations, 811 fiches liées (348 personnes, 269 événements, 194 découvertes), 5 dossiers de guerre ; 214 chapitres, 2978 cartes, 3672 questions (3672 reliées à une carte, 0 hors cartes) + 2106 générées ; 98 tests Aventure réussis.
+  - `npm test` → succès (code 0) : `eslint .` 0 erreur (21 warnings préexistants hors périmètre), `npm run data` 0 erreur / 0 alerte, `vite build` OK (7,73 s), Playwright e2e 6/6 réussis (25,3 s).
+- **Sources principales** : spec du ticket (`world_1492.json`, tracés historical-basemaps GPL-3.0) et sources de la fiche `front/content/civs/azteque.json` (Wikipédia *Aztèques*, *Tenochtitlan*, Encyclopædia Britannica *Aztec*) — les Mexicas (*Mexihcah* en nahuatl) fondent la Triple Alliance en 1428 (Tenochtitlan, Texcoco, Tlacopan), qui domine le centre du Mexique jusqu'en 1521.
+- **Points d'attention / vérifications restantes** :
+  - **Testeur (navigateur)** : vérifier visuellement la carte de 1492 (centre du Mexique coloré et nommé « Empire aztèque », ouverture de la fiche au clic/toucher) et vérifier que la carte de 1500 reste inchangée (`"Aztec Empire"` a été conservé tel quel).
+  - **Testeur (Opus, relecture factuelle)** : vérifier que le polygone « Mexihcah (Triple Alliance) » de `world_1492.json` correspond bien à l'étendue de la Triple Alliance en 1492 (les commandes `npm run territoires` / `npm run zone` ne sont pas autorisées en relais, ce point n'a donc pas été vérifié géographiquement ici).
+  - **Claude Code** : vérifier le diff git (aucun `id` disparu) et lancer les rapports éventuels (`questions-cartes`, `eclairs`, `links`) si souhaité.
 ## Notes du testeur

@@ -11,7 +11,7 @@
   "isRiver": false,
   "capitale": "Tenochtitlan (Mexico)",
   "description": "Les Mexicas, installés sur une île du lac Texcoco, bâtissent en moins d’un siècle l’empire le plus puissant de Mésoamérique, avant de tomber face aux Espagnols et à leurs alliés autochtones en 1521.",
-  "territories": ["Aztec Empire"],
+  "territories": ["Aztec Empire", "Mexihcah (Triple Alliance)"],
   "datesCles": [
     {
       "annee": 1428,

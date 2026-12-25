@@ -17,6 +17,8 @@ Corriger ce que signale le rapport du ticket 107 (`front/reports/biais-questions
 
 **108b découpé au sprint 006** (25/12/2026) en 5 lots de 10 salles, 108b1 à 108b5, avec les questions « pourquoi » du 109 dans les mêmes lots. La règle « un sous-ticket par sprint au plus » est levée par l'utilisateur pour ce sprint.
 
+**108b fait** (sprint 006, 26/12/2026) : 50 salles, 0 question injustifiée au rapport. Leçons pour 108c à 108e : bilan de `backlog/sprints/sprint-006.md` ; specs des 108b4 et 108b5 à reprendre comme modèle.
+
 ## Spec
 Pour chaque question signalée des chapitres de l'époque :
 - bonne réponse nettement la plus longue → raccourcir la bonne réponse ou allonger les leurres, à sens égal ;

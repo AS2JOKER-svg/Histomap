@@ -86,3 +86,30 @@
 - Cartes à revoir (hors périmètre) : `chine-imperiale`, cartes `han` (« les Chinois s'appellent encore Han » : l'ethnie majoritaire) et `armee` (« chaque visage est différent ») ; `xiongnu`, cartes `vie` (« n'écrivent pas ») et `lettre` (Modu écrit à l'impératrice Lü) ; `gupta`, carte `chandragupta` (« commercent avec le monde entier ») ; `maurya`, carte `carte` (étendue dans le Deccan discutée) ; `huns`, carte `legende` (trop affirmatif).
 - Tests : vert (98 tests unitaires, 6 e2e), rejoué par le chef de projet.
 - Fusion identique à la branche testée : `npm test` non relancé. Fusion : 22c6a19.
+
+### 108b5 — Questions de l'Antiquité, lot 5 : Corée, Japon, Amériques et Océanie (relais : palier 3, Claude Code Opus)
+- Relais : `agy-claude` (0 %) et `agy-carbon` (3 % sur 5 h) sautés → `CONFIRM_QUOTA_CLAUDE` → agent `redacteur` sur Opus.
+- 10 salles, 168 → 175 questions (7 `id` ajoutés, 0 retiré, cartes identiques). Signalées par `biais` : 33 → 0. Bonne réponse la plus longue : 51 % → 23 % (égalités comprises) ; strictement la plus courte : 9 % → 12 % ; « vrai » : 18 → 14 sur 28.
+- Revue (Opus), relecture factuelle des 175 questions : **renvoyé une fois** (10 formulations trop affirmatives, ambiguës ou soufflées ; aucun fait faux), puis **validé sans réserve**.
+- Cartes à revoir : reprises dans le ticket 121.
+- Tests : vert (98 tests unitaires, 6 e2e), rejoué par le chef de projet.
+- Fusion identique à la branche testée ; `npm test` relancé quand même sur `main` avant le push : vert. Fusion : 60e7cd6.
+
+## Bilan (26/12/2026)
+- **Les 9 tickets du sprint sont faits** et fusionnés sur `main` : 118, 116, 108b1, 105, 112, 108b2, 108b3, 108b4, 108b5.
+- Pour le joueur :
+  - les questions des 50 salles de l'Antiquité ne se devinent plus à la longueur de la réponse, et chaque salle a au moins une question « pourquoi » (859 → 910 questions) ;
+  - sur le parcours, un bouton « N annexes » par salle ouvre la liste des annexes ;
+  - après une erreur dans le quiz express, la bonne réponse reste visible sur petit écran ;
+  - l'Empire aztèque apparaît sur la carte de 1492.
+- Chiffres : QCM de l'Antiquité, bonne réponse strictement la plus longue 11 %, strictement la plus courte 14 % (autres époques non traitées : 30 à 37 % de plus longues). 98 tests unitaires, 6 parcours e2e, inchangés en nombre.
+- Revues : 116 et 112 validés du premier coup ; les 7 autres renvoyés une fois, puis validés. Aucun deuxième renvoi.
+- À retenir pour 108c à 108e :
+  - viser un équilibre de longueur (10 à 20 % de plus longues, 10 à 20 % de plus courtes), pas un maximum ;
+  - lister les pièges dans la spec : leurre défendable, réponse soufflée dans les deux sens, « seul » et « premier », élément d'ordre ambigu ;
+  - une question citée par un test unitaire peut bloquer une correction : vérifier `questionRedigee(…)` dans `test-aventure.mjs` au cadrage ;
+  - 105 : une phrase fausse venait de la spec du chef de projet → vérifier dans les données toute règle annoncée au joueur.
+- Moteurs : `agy-neon` et `agy-carbon` sur les premiers tickets, puis Claude Code (Gemini à 3 % sur 5 h). Aucun moteur en pause.
+- Non vérifié : faits relus surtout de mémoire et face aux cartes (sources ouvertes pour quelques points seulement) ; vrai téléphone, Safari, lecteur d'écran.
+- Idées créées : **119** (panneaux, focus au clavier), **120** (quiz express sur petit téléphone, un défaut majeur antérieur au sprint), **121** (cartes et fiches de l'Antiquité à corriger).
+- Push de `main` : accordé par l'utilisateur au cadrage (« push à la fin »).

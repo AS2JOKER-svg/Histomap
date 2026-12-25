@@ -1,7 +1,7 @@
 ---
 id: 118
 titre: Aiguille à chas et propulseur mal datés dans la fiche Europe paléolithique (et finitions après le 108a)
-statut: ready
+statut: review
 executant: redacteur
 complexite: standard
 ux: non
@@ -59,6 +59,18 @@ Dernier moteur : agy-neon | Heure : 19:23 | En cours : terminé
   - Script de comparaison `id` / `cards` / `recap` contre `main` et `git diff main` (critère laissé non coché ; vérification manuelle sur les 5 fichiers : seules les lignes des 7 questions citées ont été modifiées).
   - Rapports éventuels (`npm --prefix front run questions-cartes`, `eclairs`, `links`) et relecture factuelle séparée du testeur (Opus).
 - **Vérifié par le chef de projet** : `npm test` code 0 (98 tests unitaires, 6 e2e) ; `npm run biais` : 0 question signalée dans la Préhistoire ; script de comparaison avec `main` sur les 10 salles : `id`, `carte`, `type`, `cards` et `recap` identiques.
+
+### Corrections (après la revue du 2026-12-25)
+- Corrections 1, 2 et 3 du testeur appliquées avec ses textes, sans changement :
+  1. `sahara-pasteurs/harpon` : « Des hameçons en silex » → « Des hameçons en ivoire de morse ».
+  2. `gobekli-tepe/debat` : « Des canaux d’irrigation et des bassins fluviaux » → « Des étables à moutons et des champs de blé irrigués ».
+  3. `europe-paleo.json` : `sciences` (à partir de la troisième phrase) et `periodes[2].resume` allégés.
+- Remarque facultative appliquée : `aborigenes-australie/uluru` → « Lequel de ces lieux est sacré pour un peuple aborigène d’Australie ? ».
+- Vérifications :
+  - Script `verif.sh` du chef de projet (mêmes étapes que `npm test`, en parallèle) → code 0 en 49 s : lint 0 erreur (21 avertissements), `Contenu valide` (214 civs, 811 fiches), `Chapitres rédigés valides` (2978 cartes, 3672 questions, 0 hors cartes), 0 alerte, 98 tests unitaires réussis, build réussi, e2e `6 passed (28.8s)`. `npm test` lui-même n'a pas été relancé.
+  - `npm --prefix front run biais` : aucune des 10 salles de la Préhistoire n'a de question signalée.
+  - Comparaison avec `main` par script (5 chapitres) : `cards`, `recap`, et `id`, `carte`, `type`, `answer` des questions identiques ; toujours 7 questions modifiées au total.
+- Point incertain : la date du propulseur (« environ 20 000 ans ») reste un ordre de grandeur, qui repose surtout sur la pièce fragmentaire de Combe-Saunière.
 
 ## Notes du testeur
 

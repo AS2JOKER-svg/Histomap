@@ -77,7 +77,7 @@
     }
   ],
   "guerres": [],
-  "sciences": "L'adaptation au froid glaciaire force l'innovation. Néandertal utilise la méthode Levallois pour produire des éclats de silex d'une grande précision. En Europe de l'Ouest, deux outils marquants n'apparaissent que bien après l'arrivée de Sapiens : l'aiguille à chas en os (il y a environ 20 000 ans dans la région, alors qu'elle est déjà connue plus tôt ailleurs, notamment en Sibérie), qui permet de coudre des vêtements ajustés en peau, et le propulseur (dont les plus anciens exemplaires conservés remontent à environ 20 000 à 18 000 ans, avant sa large diffusion au Magdalénien), qui permet de projeter des sagaies plus loin et en sécurité.",
+  "sciences": "L'adaptation au froid glaciaire force l'innovation. Néandertal utilise la méthode Levallois pour produire des éclats de silex d'une grande précision. Bien après l'arrivée de Sapiens, deux outils marquants apparaissent en Europe de l'Ouest. L'aiguille à chas en os, il y a environ 20 000 ans, sert à coudre des vêtements ajustés en peau ; elle était déjà connue bien plus tôt en Sibérie. Le propulseur, dont les plus anciens exemplaires conservés ont eux aussi environ 20 000 ans, permet de lancer des sagaies plus loin ; il se répand ensuite au Magdalénien.",
   "croyancesText": "L'art pariétal (peintures au fond des grottes) est la manifestation la plus éclatante d'une spiritualité complexe. Ces sanctuaires obscurs (Chauvet, Lascaux, Altamira) ne sont pas des lieux d'habitation, mais probablement des lieux de rites initiatiques ou chamaniques. Les animaux dessinés (mammouths, rhinocéros, lions des cavernes) ne correspondent pas toujours au gibier consommé, ce qui suggère qu’ils avaient une valeur symbolique.",
   "diplomatie": "Il existe des réseaux d'échanges à longue distance sur tout le continent. On retrouve des coquillages marins au centre des terres, et du silex de grande qualité transporté sur des centaines de kilomètres. La génétique prouve également qu'il y a eu des métissages (hybridations) entre Néandertal et Sapiens.",
   "documentaires": [],
@@ -129,7 +129,7 @@
       "nom": "Le Paléolithique supérieur",
       "debut": -45000,
       "fin": -12000,
-      "resume": "Plusieurs cultures d’Homo sapiens se succèdent, de l’Aurignacien au Magdalénien, avec les parures et l’art des grottes. Bien après son arrivée, il y a environ 20 000 ans, apparaissent en Europe de l’Ouest l’aiguille à chas (connue plus tôt en Sibérie) et les plus anciens propulseurs attestés.",
+      "resume": "Plusieurs cultures d’Homo sapiens se succèdent, de l’Aurignacien au Magdalénien, avec les parures et l’art des grottes. Il y a environ 20 000 ans, bien après l’arrivée de Sapiens, l’aiguille à chas (déjà connue en Sibérie) et les plus anciens propulseurs attestés apparaissent en Europe de l’Ouest.",
       "evenements": [
         { "annee": -36000, "evenement": "Peintures de la grotte Chauvet" },
         { "annee": -17000, "evenement": "Peintures de Lascaux" }

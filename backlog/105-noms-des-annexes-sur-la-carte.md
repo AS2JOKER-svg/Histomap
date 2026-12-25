@@ -1,14 +1,14 @@
 ---
 id: 105
 titre: Annexes compréhensibles sur la carte du parcours
-statut: ready
+statut: en-cours
 executant: dev-front
 ux: oui
 contenu: non
 complexite: haute
 taille: M
 phase: 1
-fichiers: [front/src/components/aventure/CarteParcours.jsx, front/src/components/aventure/AnnexesSheet.jsx, front/src/lib/carteParcours.js, front/src/lib/aventure.js, front/src/pages/AventurePage.jsx, front/scripts/test-aventure.mjs, front/GUIDE_EDITION.md]
+fichiers: [front/src/components/aventure/CarteParcours.jsx, front/src/components/aventure/AnnexesSheet.jsx, front/src/lib/carteParcours.js, front/src/lib/aventure.js, front/src/pages/AventurePage.jsx, front/scripts/test-aventure.mjs, front/GUIDE_EDITION.md, front/src/components/aventure/SalleSheet.jsx, front/src/index.css, front/scripts/lib/parcours.mjs]
 ---
 ## Contexte
 Les bulles d'annexes n'affichent que des initiales (`front/src/components/aventure/CarteParcours.jsx:270` : « PS », « CN », « EN », « Mé ») : un débutant ne sait pas ce que c'est avant de toucher. La mise en page (`front/src/lib/carteParcours.js`, `disposerCarte`) est testée sur 990 cartes (aucun chevauchement, rien hors de l'écran). Voir `docs/ETAT_DES_LIEUX.md` §5.8.
@@ -20,7 +20,7 @@ Audit UX complet du 18/12/2026 (`docs/audit/ux-2026-12-18.md`, M3) : confirmé ;
 Détail :
 - Toute salle qui a au moins une annexe a un bouton (≥ 44 px de haut, texte ≥ 12 px, contraste AA dans les deux thèmes), relié à sa salle par le pointillé actuel, du côté opposé à la route. « 1 annexe » au singulier.
 - États visibles sans ouvrir : toutes fermées (cadenas, bord pointillé), au moins une à faire (bord plein), toutes faites (doré) ; pastille quand une annexe est commencée.
-- `AnnexesSheet` : la liste montre aussi les annexes commencées (« à reprendre ») ; une phrase explique le mot : « Les annexes sont des salles bonus : elles s'ouvrent quand tu as découvert la salle à côté. » (conforme à `docs/REGLES_DU_JEU.md`, l. 8).
+- `AnnexesSheet` : la liste montre aussi les annexes commencées (« à reprendre ») ; une phrase explique le mot (texte corrigé après la revue, voir l'étape 8).
 - Les liens `?annexes=<id>` et `?salle=<id>` restent valides.
 - Mise en page : `disposerCarte` place le bouton ; les tests de non-chevauchement (33 fils × 5 états × 6 largeurs) restent, adaptés au bouton. Les tests propres aux bulles repliées et à `grilleIlot` sont remplacés par ceux de la nouvelle règle, la correspondance étant donnée dans les notes. Le code devenu inutile est retiré.
 - `front/GUIDE_EDITION.md` (l. 311-318) : remplacer seulement les mentions des bulles à initiales et des îlots repliés par le bouton (accord de l'utilisateur au cadrage).
@@ -43,6 +43,15 @@ Dernier moteur : agy-carbon | Heure : 20:48 | En cours : étape 7
 - [x] Étape 5 : `AventurePage.jsx` et `aventure.js` : raccords, code inutile retiré
 - [x] Étape 6 : `GUIDE_EDITION.md` : mentions des bulles
 - [x] Étape 7 : captures et mesures, Notes du développeur, `npm test`, statut `review`
+- [ ] Étape 8 : corrections groupées après la revue et le test UX (25/12/2026) :
+  - **Phrase de la liste** (l'ancienne était fausse : une annexe s'ouvre avec sa salle parente, pas avec la voisine). Au moins une annexe fermée : « Des salles bonus. Touche une annexe avec un cadenas pour savoir quelle salle découvrir d'abord. » Aucune fermée : « Des salles bonus, en plus du chemin. Choisis celle que tu veux. »
+  - **Deuxième ligne du bouton**, avec une unité : cadenas + « fermées » / « fermée » ; « 2 / 4 faites » (« faite » si 0 ou 1 faite sur 1) ; coche + « faites » / « faite ». Rien ne doit être coupé à 320 px, « 0 / 11 faites » compris ; élargir le bouton un peu si la mise en page le permet.
+  - **En-tête de la liste** : « 0 sur 11 faites », accord sur le total, et « · 1 à jouer » s'il y en a ; en-tête et croix restent visibles au défilement (Califat, 360 × 640).
+  - **Suites** : « s'ouvre après <nom de l'annexe précédente> », seulement tant que la suite est fermée, à la place de « après la précédente ».
+  - **Focus** : après liste → salle → « Fermer », le focus revient au bouton d'annexes de la salle d'origine, ou à la ligne si la liste reste ouverte ; jamais sur `body`.
+  - **Noms lus par le lecteur d'écran** : « 4 annexes, salle Égypte antique, … » et « Annexes, salle Égypte antique » (plus de « de Olmèques »).
+  - **Restes** : variables CSS `--carte-ilot`, `--carte-ilot-bord`, `--carte-bulle-fermee` retirées si elles ne servent plus (`--carte-bulle-fermee-bord` sert encore à `CollectionsPage.jsx`), commentaires sur les bulles mis à jour, `f.id === 'goryeo' ||` retiré du test.
+- [ ] Étape 9 : Notes du développeur, tests, statut `review`
 
 ## Notes du développeur
 - **Relais** : étapes 1 à 7 réalisées intégralement par `agy-carbon` (Gemini Carbon High).

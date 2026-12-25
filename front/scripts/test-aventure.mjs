@@ -1786,7 +1786,7 @@ test('biais : totaux sur tous les chapitres (garde-fou reponseDansEnonce)', () =
       if (signauxBiais(q).reponseDansEnonce) totalReponseDansEnonce++
     }
   }
-  assert.equal(totalReponseDansEnonce, 26)
+  assert.equal(totalReponseDansEnonce, 24)
 })
 
 test('contraste : le texte blanc de la carte de salle (opacité la plus faible comprise) atteint 4,5:1 sur les 214 salles', () => {

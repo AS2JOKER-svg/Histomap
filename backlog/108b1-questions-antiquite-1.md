@@ -1,7 +1,7 @@
 ---
 id: 108b1
 titre: Questions de l'Antiquité, lot 1 — Orient, Égypte et Afrique (10 salles)
-statut: review
+statut: en-cours
 executant: redacteur
 complexite: haute
 ux: non
@@ -29,6 +29,7 @@ Salles du tronc : `mesopotamie`, `egypte`, `hebreux`, `carthage`. Les autres son
 ## Critères d'acceptation
 - [ ] `npm run biais` : au plus 5 questions encore signalées sur les 10 salles, chacune justifiée dans les notes ; 0 leurre suspect ; 0 réponse dans l'énoncé.
 - [x] Bonne réponse plus longue que tous les leurres : moins de 30 % des QCM du lot (avant : 42 %).
+- [ ] **Ajouté le 25/12/2026 par le chef de projet** : bonne réponse plus courte que tous les leurres dans au plus 30 % des QCM du lot (18 % sur l'Antiquité avant ; 48 % après la première passe : la longueur trahissait la réponse dans l'autre sens).
 - [x] Vrai / faux du lot : entre 40 % et 60 % de « vrai ».
 - [x] « Pourquoi » : au moins 1 par annexe et 2 par salle du tronc.
 - [ ] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
@@ -50,6 +51,8 @@ Dernier moteur : agy-carbon | Heure : 20:45 | En cours : terminé (étapes 1 à 
 - [x] Étape 10 : `pount.js`
 - [x] Étape 11 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte
 - [x] Étape 12 : comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
+
+- [ ] Étape 13 : rééquilibrer les longueurs (bonne réponse la plus courte : au plus 30 % des QCM)
 
 ## Notes du développeur
 - **Moteur et étapes** : `agy-carbon` (`gemini-4-carbon-high`) a réalisé les étapes 1 à 12 en intégralité.

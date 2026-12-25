@@ -31,32 +31,97 @@ Salles du tronc : `perse`. Les autres sont des annexes.
 
 ## Critères d'acceptation
 - [ ] `npm run biais` : au plus 5 questions encore signalées sur les 10 salles, chacune justifiée dans les notes ; 0 leurre suspect ; 0 réponse dans l'énoncé.
-- [ ] Bonne réponse plus longue que tous les leurres : moins de 30 % des QCM du lot (avant : 48 %).
-- [ ] Bonne réponse plus courte que tous les leurres : au plus 30 % des QCM du lot, et pas plus de la moitié dans une salle.
-- [ ] Pas d'indice de longueur : écarter l'option la plus longue et la plus courte, puis tirer au sort, donne au plus 35 % de bonnes réponses sur les QCM du lot (chiffre et méthode dans les notes).
-- [ ] Vrai / faux du lot : entre 40 % et 60 % de « vrai ».
-- [ ] « Pourquoi » : au moins 1 par annexe et 2 par salle du tronc.
-- [ ] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
-- [ ] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
-- [ ] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
+- [x] Bonne réponse plus longue que tous les leurres : moins de 30 % des QCM du lot (avant : 48 %).
+- [x] Bonne réponse plus courte que tous les leurres : au plus 30 % des QCM du lot, et pas plus de la moitié dans une salle.
+- [x] Pas d'indice de longueur : écarter l'option la plus longue et la plus courte, puis tirer au sort, donne au plus 35 % de bonnes réponses sur les QCM du lot (chiffre et méthode dans les notes).
+- [x] Vrai / faux du lot : entre 40 % et 60 % de « vrai ».
+- [x] « Pourquoi » : au moins 1 par annexe et 2 par salle du tronc.
+- [x] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
+- [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
+- [x] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
 - [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 1
-- [ ] Étape 1 : `perse.js`
-- [ ] Étape 2 : `seleucides.js`
-- [ ] Étape 3 : `parthes.js`
-- [ ] Étape 4 : `greco-bactriens.js`
-- [ ] Étape 5 : `sassanides.js`
-- [ ] Étape 6 : `hittites.js`
-- [ ] Étape 7 : `ourartou.js`
-- [ ] Étape 8 : `armenie-antique.js`
-- [ ] Étape 9 : `saba-himyar.js`
-- [ ] Étape 10 : `nabateens.js`
-- [ ] Étape 11 : garde-fou de `test-aventure.mjs`
-- [ ] Étape 12 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte ; longueurs dans les deux sens et réponses soufflées
+Dernier moteur : agent `redacteur` | Heure : - | En cours : étape 13, en attente d’une décision sur `nabateens/richesse` (voir les notes)
+- [x] Étape 1 : `perse.js`
+- [x] Étape 2 : `seleucides.js`
+- [x] Étape 3 : `parthes.js`
+- [x] Étape 4 : `greco-bactriens.js`
+- [x] Étape 5 : `sassanides.js`
+- [x] Étape 6 : `hittites.js`
+- [x] Étape 7 : `ourartou.js`
+- [x] Étape 8 : `armenie-antique.js`
+- [x] Étape 9 : `saba-himyar.js`
+- [x] Étape 10 : `nabateens.js`
+- [x] Étape 11 : garde-fou de `test-aventure.mjs`
+- [x] Étape 12 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte ; longueurs dans les deux sens et réponses soufflées
 - [ ] Étape 13 : comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
 
 ## Notes du développeur
+- **Agent** : `redacteur` (Opus). **Fichiers** : les 10 chapitres, le nombre attendu du garde-fou dans `front/scripts/test-aventure.mjs` (27 → 26, le total réel) et ce ticket. `cards` et `recap` identiques à `main`.
+
+### À décider : `nabateens/richesse` (seul critère non tenu, statut laissé à `en-cours`)
+- Le leurre « Du pétrole » est anachronique et compte comme leurre suspect. Je l'avais remplacé, mais le test unitaire « biais : leurres suspects » lit cette question en direct et exige ce leurre : `npm run data` passait au rouge.
+- La spec n'autorise qu'une ligne de code, le nombre du garde-fou. J'ai donc remis « Du pétrole » : tests verts, mais 1 leurre suspect au lieu de 0.
+- Solution proposée, si elle est autorisée (essayée dans une copie hors du dépôt : `npm run data` vert, 98 tests, 0 question signalée sur le lot) :
+  - dans `nabateens.js`, `'Du pétrole'` → `'La pêche en mer Rouge'` ;
+  - dans `test-aventure.mjs`, `const richesse = questionRedigee('nabateens', 'richesse')` → `const richesse = { type: 'mcq', prompt: 'Qu’est-ce qui enrichit les Nabatéens ?', options: ['Des taxes sur les caravanes', 'Du pétrole'], answer: 0 }`. Les vérifications du test ne changent pas.
+
+### Chiffres avant → après (lot)
+- Questions : 166 → **176** (135 → 145 QCM, 21 vrai / faux, 10 questions d'ordre). 133 questions existantes modifiées. Total du site : 3697 → 3707.
+- Signalées par `biais` : 32 → **1** (`nabateens/richesse`, ci-dessus) ; leurres suspects : 5 → **1** ; réponse dans l'énoncé : 1 → **0** (`greco-bactriens/menandre`).
+- Bonne réponse la plus longue, ex æquo compris : 65 / 135 (48 %) → **29 / 145 (20,0 %)** ; strictement : 37,8 % → **15,9 %**.
+- Bonne réponse strictement la plus courte : 11,1 % → **13,8 %** ; au plus 28,6 % dans une salle (`armenie-antique`).
+- Stratégie « écarter la plus longue et la plus courte, puis tirer au sort » (`visible.mjs`, scratchpad ; 25 % compté quand il ne reste aucune option) : **33 %**. Avant le ticket, 20 %, parce que la bonne réponse était très souvent la plus longue.
+- Écart visible (au moins 4 caractères et 15 %) : 1 % pour la plus longue, 0 % pour la plus courte.
+- Vrai / faux : 16 → **10 « vrai » sur 21 (47,6 %)**. Passées à « faux » : `seleucides/villes`, `parthes/auguste`, `greco-bactriens/issue`, `sassanides/jerusalem`, `ourartou/oubli`, `armenie-antique/toujours`.
+- « Pourquoi » : 0 → **12** ; `perse` 2, `nabateens` 2, les autres 1. Toutes se lisent sur une carte `tier: 1`.
+
+### `id` ajoutés (10 QCM), aucun retiré
+`perse/pourquoi-messagers` (carte `route`), `perse/pourquoi-delegations` (`persepolis`), `seleucides/pourquoi-revolte` (`maccabees`), `parthes/pourquoi-chute` (`fin`), `sassanides/pourquoi-epuises` (`byzance`), `hittites/pourquoi-chute` (`fin`), `ourartou/pourquoi-canal` (`canal`), `armenie-antique/pourquoi-identite` (`fin`), `saba-himyar/pourquoi-fertile` (`arabie-heureuse`), `nabateens/pourquoi-soif` (`eau`). `greco-bactriens` : pas d'ajout, `origine` demande maintenant la cause (« Pourquoi des Grecs vivent-ils en Bactriane… »).
+
+### Champ `carte` changé (10 questions)
+- `seleucides/babylone` : `chronologie` → `heritiers` (la prise de la ville y fonde le royaume).
+- `ordre`, dans toutes les salles sauf `hittites` : éléments remplacés, chaque date se lit sur les cartes citées.
+
+### Réponses soufflées corrigées (principales)
+- `perse` : Cyrus dans `cresus`, `juifs` et `ordre`, Darius dans `darique`, les batailles dans `ordre`.
+- `seleucides` : Séleucos et « 312 » dans `babylone`, `elephants` et `ordre`, les Maccabées dans `hanoucca`.
+- `parthes` : Arsace et les Arsacides dans `ordre`, Ctésiphon dans `trajan`.
+- `greco-bactriens` : Bactres dans `siege`, `issue` et `ordre`, Diodote, l'Inde et Aï Khanoum dans `ordre`, Aï Khanoum dans `delphes`, les Yuezhi dans `kouchans`.
+- `sassanides` : Valérien dans `valerien-seul` et `ordre`, sa capture dans `valerien`, les Parthes et Ardachir dans `ordre`, « échec et mat » dans `shah-mat`.
+- `hittites` : Babylone dans `babylone-garde` et `ordre`, Ramsès II dans `traite` et `ordre`, Hattusa dans `qadesh-issue` et `ordre`, l'Anatolie dans une explication.
+- `ourartou` : l'Assyrie dans `musasir` et `sargon`, Menua et Sargon II dans `ordre`.
+- `armenie-antique` : Tigrane dans `titre`, `lucullus`, `pompee`, `independance` et `ordre`, Mesrop Machtots dans `toujours`, « Rome et la Perse » réponse à la fois de `rivaux` et de `partage`.
+- `saba-himyar` : Marib dans `barrage` et `gallus-echec`, l'encens dans `transport`, Himyar et Aksoum dans `ordre`, `monotheisme` et `aksoum`, le Yémen dans `shibam`.
+- `nabateens` : Pétra dans cinq énoncés, Arétas IV dans `titre` et `ordre`, Antigone dans `ordre`.
+- Laissés : Bactriane / Bactres, Séleucos / séleucide, Arsace / Arsacides, Hattusa / Hattusili (noms liés, impossibles à éviter).
+
+### Leurres vrais ou défendables retirés
+- `perse/behistun` (Persépolis : ses inscriptions ont aussi servi à déchiffrer le cunéiforme) ; `perse/dieu` (Zeus : Hérodote donne ce nom au grand dieu des Perses).
+- `seleucides/capitale` (Damas, résidence de rois rivaux à la fin) ; `seleucides/hanoucca` (Kippour, lié à la purification du sanctuaire).
+- `parthes/surena` (Arsace, nom de règne de tous les rois parthes) ; `sassanides/byzance` (Constantin, nom du fils et co-empereur d'Héraclius).
+- `ourartou/canal` (Argishti Ier et Rusa Ier ont aussi fait de grands travaux d'eau ; énoncé daté « vers 800 av. J.-C. ») ; `ourartou/ecriture` (hiéroglyphes ourartéens).
+- Leurres absurdes ou d'une autre époque remplacés aussi (canons, cipayes, Gengis Khan, pape, marchands vénitiens, Vikings, impressionnisme, football, plastique, aluminium, avion, chemin de fer, électricité).
+
+### Commandes
+- `npm run data` → code 0, aucune erreur ni alerte (214 chapitres, 2978 cartes, 3707 questions). `npm run biais` → code 0.
+- `npm run questions-cartes` → code 0, 0 salle sous le seuil. `npm run eclairs` → code 0, Découvrir 3 / 3 partout. Comparés à une copie de `main` : aucun total en baisse.
+- `npm test` → code 0 (lint 0 erreur et 21 avertissements, 98 tests unitaires, build, e2e 6 réussis en 23,8 s).
+- Comparaison des `id`, `cards` et `recap` : `cmp.mjs` (scratchpad), aucun doublon.
+- **Sources** : les cartes des chapitres ; leurres vérifiés de mémoire, sans source ouverte.
+
+### À regarder de près par le testeur
+- `nabateens/pourquoi-soif` : la carte dit que les citernes sont secrètes et que les ennemis meurent de soif ; le lien de cause est clair, mais pas écrit mot pour mot.
+- `nabateens/aretas` : les trois leurres sont de vrais rois nabatéens (Rabbel II, Obodas III, Malichos Ier) ; Hégra dans l'énoncé doit suffire à les écarter.
+- `parthes/pourquoi-chute` : la carte donne deux causes, les guerres contre Rome et les querelles ; seule la seconde est proposée.
+- `hittites/pourquoi-chute` : les attaques des Peuples de la mer ne figurent pas dans les options.
+- `saba-himyar/nom` : « L'Arabie déserte » est un vrai nom romain, mais pour une autre région.
+- `sassanides/talmud` : le Talmud de Jérusalem est rédigé en Palestine romaine, hors de l'Empire sassanide.
+- `perse/salamine` : explication corrigée (« la flotte des cités grecques » au lieu de « menée par Athènes », car le commandant en chef était un Spartiate).
+
+### Cartes à revoir (signalé, non corrigé)
+- `perse`, carte `religion` : elle laisse entendre que les rois achéménides suivent la religion de Zarathoustra ; les historiens en débattent.
+- `greco-bactriens`, carte `monnaies` : « la plus grosse pièce d'or de l'Antiquité » ; plus prudent : « la plus grosse connue ».
 
 ## Notes du testeur

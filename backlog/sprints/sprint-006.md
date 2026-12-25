@@ -16,3 +16,10 @@
 - Antigravity : Gemini 91 % sur la semaine, 100 % sur 5 h ; Claude/GPT 0 % jusqu'au 29/12 ; aucun moteur en pause.
 
 ## Comptes rendus des tickets
+
+### 118 — Préhistoire, finitions (relais : `agy-neon`, puis `redacteur` sur Opus)
+- Relais : `agy-claude` sauté (0 %), `agy-neon` du premier coup (5 étapes) ; corrections de la revue par l'agent `redacteur`.
+- Fait : la fiche Europe paléolithique ne lie plus l'aiguille à chas et le propulseur à l'arrivée de Sapiens (environ 20 000 ans en Europe de l'Ouest, aiguille connue bien plus tôt en Sibérie) ; 7 questions retouchées. Aucun `id` ni carte changé.
+- 1re revue (Opus) : **renvoyé**, deux leurres (`harpon` : hameçons de pierre attestés au Sahara ; `debat` : mal formulé) → correction. 2e revue : **validé sans réserve**.
+- Tests : `npm test` vert (98 tests unitaires, 6 e2e), relancé par le chef de projet avant la revue ; `npm run biais` : 0 question signalée en Préhistoire.
+- Fusion identique à la branche testée : `npm test` non relancé. Fusion : 8a16184.

@@ -151,7 +151,7 @@ export default {
     { id: 'capitale', carte: 'mithridate', type: 'mcq', prompt: 'Quelle est la capitale des Parthes, sur le Tigre ?', options: ['Ctésiphon', 'Palmyre', 'Babylone', 'Ninive'], answer: 0 },
     { id: 'seleucides', carte: 'mithridate', type: 'mcq', prompt: 'En 141 av. J.-C., à qui les Parthes prennent-ils la Mésopotamie ?', options: ['Au royaume séleucide', 'Au royaume d’Égypte', 'Au royaume de Pergame', 'Au royaume de Macédoine'], answer: 0 },
     { id: 'soie', carte: 'soie', type: 'tf', prompt: 'Les Parthes sont des intermédiaires du commerce entre la Chine et Rome.', answer: true },
-    { id: 'carrhes', carte: 'carrhes', type: 'mcq', prompt: 'Quel Romain est vaincu et tué à Carrhes en 53 av. J.-C. ?', options: ['Crassus', 'Jules César', 'Pompée', 'Marc Antoine'], answer: 0 },
+    { id: 'carrhes', carte: 'carrhes', type: 'mcq', prompt: 'Quel Romain est vaincu à Carrhes en 53 av. J.-C. ?', options: ['Crassus', 'Jules César', 'Pompée', 'Marc Antoine'], answer: 0 },
     { id: 'surena', carte: 'carrhes', type: 'mcq', prompt: 'Quel général parthe remporte la bataille de Carrhes ?', options: ['Suréna', 'Pacorus', 'Phraatès', 'Mithridate'], answer: 0 },
     { id: 'tir', carte: 'tir', type: 'mcq', prompt: 'En quoi consiste le « tir parthe » ?', options: ['Se retourner à cheval pour tirer', 'Tirer des flèches enflammées de nuit', 'Tirer à pied derrière un bouclier', 'Tirer depuis une tour mobile'], answer: 0 },
     { id: 'expression', carte: 'tir', type: 'mcq', prompt: 'Que désigne l’expression « flèche du Parthe » ?', options: ['Une remarque blessante en partant', 'Un compliment qui cache un reproche', 'Une promesse jamais tenue', 'Une attaque qui manque sa cible'], answer: 0 },
@@ -161,7 +161,7 @@ export default {
     { id: 'fin', carte: 'fin', type: 'mcq', prompt: 'Qui renverse le dernier roi parthe en 224 ?', options: ['Ardachir', 'Cyrus le Grand', 'Caracalla', 'Darius'], answer: 0 },
     { id: 'pourquoi-chute', carte: 'fin', type: 'mcq', prompt: 'Qu’est-ce qui affaiblit les rois parthes avant leur chute ?', options: ['Des querelles de succession', 'Une révolte d’esclaves', 'Une conquête par l’Égypte', 'Une défaite contre les Chinois'], answer: 0 },
     { id: 'apres', carte: 'fin', type: 'mcq', prompt: 'Quelle dynastie succède aux Parthes ?', options: ['Les Sassanides', 'Les Achéménides', 'Les Séleucides', 'Les Lagides'], answer: 0 },
-    { id: 'ordre', carte: ['chronologie', 'soie'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Conquête de la Parthie par les Parnes', 'Ambassade chinoise chez les Parthes', 'Bataille de Carrhes', 'Chute de la dynastie parthe'] },
+    { id: 'ordre', carte: ['origines', 'chronologie', 'soie'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Conquête de la Parthie par les Parnes', 'Ambassade chinoise chez les Parthes', 'Bataille de Carrhes', 'Chute de la dynastie parthe'] },
   ],
 
   recap: [

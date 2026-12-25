@@ -152,7 +152,7 @@ export default {
     { id: 'fondateur', carte: 'heritiers', type: 'mcq', prompt: 'Quel général se taille un vaste royaume, de la Méditerranée à l’Inde ?', options: ['Séleucos', 'Ptolémée', 'Cassandre', 'Lysimaque'], answer: 0 },
     { id: 'alexandre', carte: 'heritiers', type: 'mcq', prompt: 'De quel empire le royaume séleucide est-il issu ?', options: ['Celui d’Alexandre', 'Celui de Carthage', 'Celui des Hittites', 'Celui d’Assyrie'], answer: 0 },
     { id: 'babylone', carte: 'heritiers', type: 'mcq', prompt: 'Le royaume séleucide naît après la prise d’une grande ville. Laquelle ?', options: ['Babylone', 'Athènes', 'Memphis', 'Éphèse'], answer: 0 },
-    { id: 'capitale', carte: 'villes', type: 'mcq', prompt: 'Quelle ville de Syrie devient la grande capitale séleucide ?', options: ['Antioche', 'Alep', 'Palmyre', 'Émèse'], answer: 0 },
+    { id: 'capitale', carte: 'carte', type: 'mcq', prompt: 'Vers 100 av. J.-C., autour de quelle ville de Syrie s’étend ce qui reste du royaume séleucide ?', options: ['Antioche', 'Alep', 'Palmyre', 'Émèse'], answer: 0 },
     { id: 'elephants', carte: 'seleucos', type: 'mcq', prompt: 'Que donne le roi indien Chandragupta au premier roi séleucide, en échange de territoires ?', options: ['Des éléphants de guerre', 'Des navires de guerre', 'Des archers à cheval', 'Des cargaisons de soie'], answer: 0 },
     { id: 'langue', carte: 'villes', type: 'mcq', prompt: 'Quelle est la langue du pouvoir séleucide ?', options: ['Le grec', 'Le latin', 'L’égyptien', 'Le phénicien'], answer: 0 },
     { id: 'rivaux', carte: 'syrie', type: 'mcq', prompt: 'Avec quel royaume les Séleucides se disputent-ils sans cesse la Syrie ?', options: ['L’Égypte', 'Carthage', 'L’Épire', 'L’Inde des Maurya'], answer: 0 },

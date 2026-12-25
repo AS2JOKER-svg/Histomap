@@ -1,7 +1,7 @@
 ---
 id: 108b4
 titre: Questions de l'Antiquité, lot 4 — Steppes, Inde et Chine (10 salles)
-statut: review
+statut: done
 executant: redacteur
 complexite: haute
 ux: non
@@ -40,7 +40,7 @@ Salles du tronc : `maurya`, `chine-imperiale`. Les autres sont des annexes.
 - [x] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
 - [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
 - [x] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
-- [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
+- [x] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
 Dernier moteur : redacteur (Opus) | Heure : - | En cours : terminé
@@ -176,3 +176,35 @@ Pas d'ajout dans trois annexes : `kouchans/chasses` et `gupta/huns` demandent ma
 - **Champ `carte`** : 9 changements sur 10 justifiés, les éléments se lisent sur les cartes citées. `maurya/premier` → `carte` était juste pour le nouvel énoncé, mais revient à `fondation` avec la correction 4.
 - **Hors périmètre (cartes)** : d'accord avec les cinq cartes signalées par le développeur. S'y ajoute `chine-imperiale`, carte `armee` : « chaque visage est différent » est à nuancer (visages faits à partir de quelques moules, puis retouchés à la main) ; `visages` reste juste.
 - **Limites** : faits vérifiés face aux cartes, aux fiches et de mémoire, sans source ouverte. L'effet du changement d'énoncé sur une partie en cours n'a pas été essayé dans l'application.
+
+### Verdict du 2026-12-25 (seconde revue, commit 7ddeab1) : VALIDÉ
+- **Tests** : `npm test` → code 0 (lint 0 erreur et 21 avertissements, 98 tests unitaires, build, e2e 6 réussis en 26,6 s). `npm run data` → code 0, 0 erreur, 0 alerte (214 chapitres, 2978 cartes, 3716 questions). `biais`, `questions-cartes`, `eclairs` → code 0.
+- **Critères** :
+  - Questions signalées ✅ (0 sur le lot ; 0 leurre suspect ; 0 réponse dans l'énoncé ; total du site 24, comme le garde-fou)
+  - Réponse la plus longue ✅ (35 / 146, 24,0 %)
+  - Réponse la plus courte ✅ (15,1 % ; au plus 21,4 %, `huns`)
+  - Indice de longueur ✅ (33 %)
+  - Vrai / faux ✅ (13 « vrai » sur 27, 48,1 %)
+  - « Pourquoi » ✅ (`maurya` 3, `chine-imperiale` 2, les autres 1)
+  - `id`, `cards`, `recap` ✅ (aucun `id` de `main` retiré, 9 ajoutés et listés, aucun doublon, cartes et récapitulatifs identiques à `main`)
+  - Données et tests ✅
+  - Seuils ✅ (0 salle sous le seuil ; aucun total de salle en baisse face à une copie de `main`)
+  - Relecture factuelle ✅ (0 erreur restante, une seule bonne réponse par question)
+- **Diff depuis 23cf2ce** : 11 questions dans 5 chapitres, et ce ticket. Aucun fichier hors liste.
+- **Relecture factuelle (contenu)** : les 11 questions changées, puis `xiongnu`, `maurya`, `huns`, `six-dynasties` et `anuradhapura` relus d'un bloc. Les 5 autres chapitres n'ont pas changé depuis la première relecture. 0 erreur.
+  - `xiongnu/ordre` : 209, 200, 133 et 51 av. J.-C., lisibles sur les deux cartes citées ; une seule rupture par un empereur han dans le chapitre, l'ordre est sûr.
+  - `xiongnu/zhaojun` : exacte, ne donne plus la réponse de `heqin`.
+  - `maurya/pourquoi-paix` : la cause est écrite sur `kalinga` ; les trois leurres sont faux. `kalinga` nomme une guerre, pas la raison.
+  - `maurya/premier` : faux sans ambiguïté ; aucune autre question ne cite plus Alexandre.
+  - `maurya/fondateur` : changement justifié, `premier` écartait Alexandre ; « Darius le Grand » est faux.
+  - `maurya/pourquoi-declin` : Séleucos meurt vers 281 av. J.-C., avant Ashoka ; leurre faux.
+  - `six-dynasties/ordre` : l'élément désigne clairement 383 et se lit sur `fei`, sans nommer la bataille.
+  - `anuradhapura/chola` : Gupta, Pallava et Rashtrakuta ont perdu leur empire avant 993.
+  - `huns/pape` : Jules Ier est pape au IVe siècle. `huns/hongrie`, `xiongnu/heqin-respect` : explications exactes.
+- **Aides légères signalées, acceptées** :
+  - `xiongnu/ordre` et `wudi` avec `heqin-respect` : une rupture en 133 ne dit pas que les traités sont « souvent » rompus.
+  - `maurya/seleucos` avec `pourquoi-declin` : un seul leurre est affaibli, il en reste deux, et la réponse n'est pas donnée.
+- **`huns/arrivee` laissée** : raison fondée. Sans la date dans `goths`, « Les Vandales » deviendrait défendable.
+- **Champ `carte`** : 9 changements, tous justifiés (6 questions d'ordre, `maurya/tolerance`, `gupta/region`, `six-dynasties/jin`).
+- **Hors périmètre** : les cartes signalées plus haut restent à traiter dans un autre ticket.
+- **Limites** : faits vérifiés face aux cartes, aux fiches et de mémoire, sans source ouverte.

@@ -1,7 +1,7 @@
 ---
 id: 108b5
 titre: Questions de l'Antiquité, lot 5 — Corée, Japon, Amériques et Océanie (10 salles)
-statut: ready
+statut: en-cours
 executant: redacteur
 complexite: haute
 ux: non

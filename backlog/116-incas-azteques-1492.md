@@ -1,7 +1,7 @@
 ---
 id: 116
 titre: Aztèques absents de la carte de 1492
-statut: review
+statut: done
 executant: redacteur
 complexite: standard
 ux: non
@@ -46,3 +46,17 @@ Dernier moteur : agy-neon | Heure : 19:35 | En cours : terminé
   - **Claude Code** : vérifier le diff git (aucun `id` disparu) et lancer les rapports éventuels (`questions-cartes`, `eclairs`, `links`) si souhaité.- **Vérifié par le chef de projet** : toutes les étapes de `npm test` rejouées (code 0, 98 tests unitaires, 6 e2e) ; sur l'app compilée, « Empire aztèque » est nommé sur les cartes de 1492 et de 1500.
 
 ## Notes du testeur
+
+### Verdict du 2026-12-25 : VALIDÉ
+- Tests : `npm test` → code 0 : lint 0 erreur, contenu et chapitres valides (214 chapitres, 2978 cartes, 3672 questions + 2106 générées), 98 tests unitaires réussis, build OK, 6 e2e réussis (24,7 s). `npm run data` est inclus dans cette commande.
+- Critères :
+  - Carte de 1492 ✅ : app compilée dans Chrome, un seul territoire change par rapport à `main` (neutre → couleur de la fiche), 41 civilisations au lieu de 40 ; nom « Empire aztèque » affiché une fois la carte centrée sur la salle ; un clic (1100 px) ou un toucher (390 px) ouvre l'aperçu, puis la fiche `/frise/moderne/azteque`. Aucune erreur de console.
+  - Carte de 1500 inchangée ✅ : 142 tracés identiques à ceux de `main` (forme, couleur, opacité), même liste de 34 civilisations.
+  - `npm run data` et `npm test` ✅ : voir Tests.
+  - Relecture factuelle ✅ : voir plus bas.
+- Diff : conforme (une ligne dans `front/content/civs/azteque.json`, plus le ticket). Données générées comparées à celles de `main` : seuls `territories.json` et `map-presence.json` changent, pour `azteque` uniquement (`[1500]` → `[1492, 1500]`).
+- Effets de bord : « Voir sur la carte du monde » de la salle et mini-carte du résumé restent sur 1500 ; carte du chapitre fixée à 1500, donc questions de la salle inchangées ; l'onglet Carte de la fiche propose maintenant 1492 et 1500, et s'ouvre sur 1492.
+- Relecture factuelle (contenu) : 1 élément relu, 0 erreur.
+  - Aztèques : le polygone (101,6° à 94,8° O, 16,4° à 21,9° N, environ 198 000 km²) contient Tenochtitlan, Texcoco, Tlacopan, Cuauhnahuac, Toluca, Tuxpan, Tochtepec et Oaxaca ; il laisse dehors Tzintzuntzan (Purépechas), Tututepec (Mixtèques) et Acapulco. C'est cohérent avec l'empire sous Ahuitzotl (1486-1502).
+  - Incas : ne rien relier est justifié. « Quechua » contient Cuzco et Cajamarca, mais ni Quito, ni la côte (Lima et Chan Chan sont dans un autre territoire), ni le Chili central, alors que l'empire de Tupac Yupanqui les englobait en grande partie vers 1492.
+- Remarque non bloquante : le tracé englobe Tlaxcala et Metztitlan, restées indépendantes. C'est une simplification de la source, déjà présente sur la carte de 1500.

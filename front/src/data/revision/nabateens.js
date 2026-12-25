@@ -152,7 +152,7 @@ export default {
     { id: 'pays', carte: 'petra', type: 'mcq', prompt: 'Dans quel pays actuel se trouve la capitale des Nabatéens ?', options: ['La Jordanie', 'La Tunisie', 'Le Liban', 'L’Iran'], answer: 0 },
     { id: 'roche', carte: 'petra', type: 'mcq', prompt: 'Dans quelle roche la capitale des Nabatéens est-elle taillée ?', options: ['Le grès rose', 'Le marbre blanc', 'Le granit noir', 'La craie'], answer: 0 },
     { id: 'siq', carte: 'petra', type: 'mcq', prompt: 'Comment s’appelle l’étroit défilé qui mène à la capitale des Nabatéens ?', options: ['Le Siq', 'Le Khazneh', 'Le Jourdain', 'Le Sinaï'], answer: 0 },
-    { id: 'richesse', carte: 'caravaniers', type: 'mcq', prompt: 'Qu’est-ce qui enrichit les Nabatéens ?', options: ['Des taxes sur les caravanes', 'Des mines d’or cachées', 'Du pétrole', 'La vente de chevaux à Rome'], answer: 0 },
+    { id: 'richesse', carte: 'caravaniers', type: 'mcq', prompt: 'Qu’est-ce qui enrichit les Nabatéens ?', options: ['Des taxes sur les caravanes', 'Des mines d’or cachées', 'La culture du riz', 'La vente de chevaux à Rome'], answer: 0 },
     { id: 'eau', carte: 'eau', type: 'tf', prompt: 'Dans la capitale des Nabatéens, l’eau des sources arrive par des canalisations.', answer: true },
     { id: 'pourquoi-soif', carte: 'eau', type: 'mcq', prompt: 'Pourquoi les ennemis des Nabatéens meurent-ils de soif dans le désert ?', options: ['Les citernes sont secrètes', 'Les puits sont empoisonnés', 'Les rivières sont détournées', 'Les sources sont salées'], answer: 0 },
     { id: 'antigone', carte: 'antigone', type: 'mcq', prompt: 'Quel successeur d’Alexandre attaque en vain les Nabatéens en 312 av. J.-C. ?', options: ['Antigone', 'Ptolémée', 'Séleucos', 'Cassandre'], answer: 0 },

@@ -154,7 +154,7 @@ export default {
     { id: 'capitale', carte: 'ctesiphon', type: 'mcq', prompt: 'Quelle est la capitale des Sassanides ?', options: ['Ctésiphon', 'Babylone', 'Bagdad', 'Ispahan'], answer: 0 },
     { id: 'religion', carte: 'zoroastrisme', type: 'mcq', prompt: 'Quelle religion est officielle dans l’Empire sassanide ?', options: ['Le zoroastrisme', 'Le judaïsme', 'Le christianisme', 'Le bouddhisme'], answer: 0 },
     { id: 'valerien', carte: 'valerien', type: 'mcq', prompt: 'Quel empereur romain Shapur Ier bat-il en 260 ?', options: ['Valérien', 'Aurélien', 'Dioclétien', 'Trajan'], answer: 0 },
-    { id: 'valerien-seul', carte: 'valerien', type: 'tf', prompt: 'L’empereur romain battu à Édesse est le seul à avoir été capturé par un ennemi étranger.', answer: true },
+    { id: 'valerien-seul', carte: 'valerien', type: 'tf', prompt: 'En 260, un empereur romain est fait prisonnier par les Perses.', answer: true },
     { id: 'khosro', carte: 'khosro', type: 'mcq', prompt: 'Quel roi sassanide est considéré comme le modèle du roi juste ?', options: ['Khosro Ier', 'Yazdegerd III', 'Bahram Ier', 'Shapur II'], answer: 0 },
     { id: 'echecs', carte: 'echecs', type: 'mcq', prompt: 'Quel jeu arrive d’Inde à la cour sassanide ?', options: ['Les échecs', 'Le jeu de go', 'Les dames', 'Les osselets'], answer: 0 },
     { id: 'shah-mat', carte: 'echecs', type: 'mcq', prompt: 'Que veut sans doute dire l’expression persane « shah mat » ?', options: ['Le roi est impuissant', 'Longue vie au roi des rois', 'L’ennemi est en fuite', 'La reine a gagné'], answer: 0 },

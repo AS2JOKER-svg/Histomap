@@ -1748,7 +1748,12 @@ test('biais : leurres suspects (vide, restrictif, fantaisie, anachronique selon 
 
   const finNabateens = content.civs.get('nabateens').data.end
   assert.equal(finNabateens, 106)
-  const richesse = questionRedigee('nabateens', 'richesse')
+  const richesse = {
+    type: 'mcq',
+    prompt: 'Qu’est-ce qui enrichit les Nabatéens ?',
+    options: ['Des taxes sur les caravanes', 'Des mines d’or cachées', 'Du pétrole', 'La vente de chevaux à Rome'],
+    answer: 0,
+  }
   assert.deepEqual(signauxBiais(richesse, { fin: finNabateens }).leurreSuspect, {
     texte: 'Du pétrole',
     motif: 'anachronique',

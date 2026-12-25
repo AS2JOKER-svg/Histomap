@@ -1,7 +1,7 @@
 ---
 id: 108b3
 titre: Questions de l'Antiquité, lot 3 — Perse, Anatolie et Arabie (10 salles)
-statut: en-cours
+statut: review
 executant: redacteur
 complexite: haute
 ux: non
@@ -26,11 +26,11 @@ Salles du tronc : `perse`. Les autres sont des annexes.
 - **Relecture complète** : relire toutes les questions des 10 salles, y compris celles qui ne sont pas modifiées, et corriger toute erreur trouvée dans une question. Une erreur dans une **carte** est signalée dans les notes, pas corrigée.
 - Cas normaux (nom propre long) : ils peuvent rester, listés avec leur raison dans les notes.
 - **Aucun `id` renommé ni supprimé** ; chaque question garde une `carte` où sa réponse se lit ; les cartes ne changent pas.
-- Garde-fou `reponseDansEnonce` de `front/scripts/test-aventure.mjs` (test « biais : totaux sur tous les chapitres ») : abaisser le nombre attendu à **26**, le total réel après ce lot. C'est la seule ligne de code modifiable.
+- Garde-fou `reponseDansEnonce` de `front/scripts/test-aventure.mjs` (test « biais : totaux sur tous les chapitres ») : abaisser le nombre attendu à **26**, le total réel après ce lot. C'est la seule ligne de code modifiable, avec l'exemple `richesse` du test « biais : leurres suspects », vérifications inchangées (décision du chef de projet, 25/12/2026).
 - Hors périmètre : cartes, fiches, autres salles, code (sauf mention ci-dessus).
 
 ## Critères d'acceptation
-- [ ] `npm run biais` : au plus 5 questions encore signalées sur les 10 salles, chacune justifiée dans les notes ; 0 leurre suspect ; 0 réponse dans l'énoncé.
+- [x] `npm run biais` : au plus 5 questions encore signalées sur les 10 salles, chacune justifiée dans les notes ; 0 leurre suspect ; 0 réponse dans l'énoncé.
 - [x] Bonne réponse plus longue que tous les leurres : moins de 30 % des QCM du lot (avant : 48 %).
 - [x] Bonne réponse plus courte que tous les leurres : au plus 30 % des QCM du lot, et pas plus de la moitié dans une salle.
 - [x] Pas d'indice de longueur : écarter l'option la plus longue et la plus courte, puis tirer au sort, donne au plus 35 % de bonnes réponses sur les QCM du lot (chiffre et méthode dans les notes).
@@ -42,7 +42,7 @@ Salles du tronc : `perse`. Les autres sont des annexes.
 - [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
-Dernier moteur : agent `redacteur` | Heure : - | En cours : étape 13, en attente d’une décision sur `nabateens/richesse` (voir les notes)
+Dernier moteur : agent `redacteur` | Heure : - | En cours : terminé (étapes 1 à 13)
 - [x] Étape 1 : `perse.js`
 - [x] Étape 2 : `seleucides.js`
 - [x] Étape 3 : `parthes.js`
@@ -55,21 +55,18 @@ Dernier moteur : agent `redacteur` | Heure : - | En cours : étape 13, en attent
 - [x] Étape 10 : `nabateens.js`
 - [x] Étape 11 : garde-fou de `test-aventure.mjs`
 - [x] Étape 12 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte ; longueurs dans les deux sens et réponses soufflées
-- [ ] Étape 13 : comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
+- [x] Étape 13 : comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
 
 ## Notes du développeur
-- **Agent** : `redacteur` (Opus). **Fichiers** : les 10 chapitres, le nombre attendu du garde-fou dans `front/scripts/test-aventure.mjs` (27 → 26, le total réel) et ce ticket. `cards` et `recap` identiques à `main`.
+- **Agent** : `redacteur` (Opus). **Fichiers** : les 10 chapitres, `front/scripts/test-aventure.mjs` (garde-fou 27 → 26, le total réel ; exemple `richesse`, voir ci-dessous) et ce ticket. `cards` et `recap` identiques à `main`.
 
-### À décider : `nabateens/richesse` (seul critère non tenu, statut laissé à `en-cours`)
-- Le leurre « Du pétrole » est anachronique et compte comme leurre suspect. Je l'avais remplacé, mais le test unitaire « biais : leurres suspects » lit cette question en direct et exige ce leurre : `npm run data` passait au rouge.
-- La spec n'autorise qu'une ligne de code, le nombre du garde-fou. J'ai donc remis « Du pétrole » : tests verts, mais 1 leurre suspect au lieu de 0.
-- Solution proposée, si elle est autorisée (essayée dans une copie hors du dépôt : `npm run data` vert, 98 tests, 0 question signalée sur le lot) :
-  - dans `nabateens.js`, `'Du pétrole'` → `'La pêche en mer Rouge'` ;
-  - dans `test-aventure.mjs`, `const richesse = questionRedigee('nabateens', 'richesse')` → `const richesse = { type: 'mcq', prompt: 'Qu’est-ce qui enrichit les Nabatéens ?', options: ['Des taxes sur les caravanes', 'Du pétrole'], answer: 0 }`. Les vérifications du test ne changent pas.
+### Décisions du chef de projet avant la revue (25/12/2026)
+- `nabateens/richesse` : le leurre anachronique « Du pétrole » devient « La culture du riz ». Le test « biais : leurres suspects » lisait cette question en direct ; il utilise maintenant une question écrite en dur, ses vérifications ne changent pas.
+- `sassanides/valerien-seul` : « le seul à avoir été capturé par un ennemi étranger » était contestable (Romain IV, empereur romain d'Orient, est capturé à Manzikert en 1071). Nouvel énoncé, toujours « vrai », même carte : « En 260, un empereur romain est fait prisonnier par les Perses. » Il ne donne aucune autre réponse du chapitre (`valerien` demande le nom, `ordre` cite Édesse sans date).
 
 ### Chiffres avant → après (lot)
 - Questions : 166 → **176** (135 → 145 QCM, 21 vrai / faux, 10 questions d'ordre). 133 questions existantes modifiées. Total du site : 3697 → 3707.
-- Signalées par `biais` : 32 → **1** (`nabateens/richesse`, ci-dessus) ; leurres suspects : 5 → **1** ; réponse dans l'énoncé : 1 → **0** (`greco-bactriens/menandre`).
+- Signalées par `biais` : 32 → **0** ; leurres suspects : 5 → **0** ; réponse dans l'énoncé : 1 → **0** (`greco-bactriens/menandre`).
 - Bonne réponse la plus longue, ex æquo compris : 65 / 135 (48 %) → **29 / 145 (20,0 %)** ; strictement : 37,8 % → **15,9 %**.
 - Bonne réponse strictement la plus courte : 11,1 % → **13,8 %** ; au plus 28,6 % dans une salle (`armenie-antique`).
 - Stratégie « écarter la plus longue et la plus courte, puis tirer au sort » (`visible.mjs`, scratchpad ; 25 % compté quand il ne reste aucune option) : **33 %**. Avant le ticket, 20 %, parce que la bonne réponse était très souvent la plus longue.
@@ -102,12 +99,12 @@ Dernier moteur : agent `redacteur` | Heure : - | En cours : étape 13, en attent
 - `seleucides/capitale` (Damas, résidence de rois rivaux à la fin) ; `seleucides/hanoucca` (Kippour, lié à la purification du sanctuaire).
 - `parthes/surena` (Arsace, nom de règne de tous les rois parthes) ; `sassanides/byzance` (Constantin, nom du fils et co-empereur d'Héraclius).
 - `ourartou/canal` (Argishti Ier et Rusa Ier ont aussi fait de grands travaux d'eau ; énoncé daté « vers 800 av. J.-C. ») ; `ourartou/ecriture` (hiéroglyphes ourartéens).
-- Leurres absurdes ou d'une autre époque remplacés aussi (canons, cipayes, Gengis Khan, pape, marchands vénitiens, Vikings, impressionnisme, football, plastique, aluminium, avion, chemin de fer, électricité).
+- Leurres absurdes ou d'une autre époque remplacés aussi (canons, cipayes, Gengis Khan, pape, marchands vénitiens, Vikings, impressionnisme, football, pétrole, plastique, aluminium, avion, chemin de fer, électricité).
 
 ### Commandes
 - `npm run data` → code 0, aucune erreur ni alerte (214 chapitres, 2978 cartes, 3707 questions). `npm run biais` → code 0.
 - `npm run questions-cartes` → code 0, 0 salle sous le seuil. `npm run eclairs` → code 0, Découvrir 3 / 3 partout. Comparés à une copie de `main` : aucun total en baisse.
-- `npm test` → code 0 (lint 0 erreur et 21 avertissements, 98 tests unitaires, build, e2e 6 réussis en 23,8 s).
+- `npm test` → code 0 (lint 0 erreur et 21 avertissements, 98 tests unitaires, build, e2e 6 réussis en 24,7 s).
 - Comparaison des `id`, `cards` et `recap` : `cmp.mjs` (scratchpad), aucun doublon.
 - **Sources** : les cartes des chapitres ; leurres vérifiés de mémoire, sans source ouverte.
 
@@ -123,5 +120,6 @@ Dernier moteur : agent `redacteur` | Heure : - | En cours : étape 13, en attent
 ### Cartes à revoir (signalé, non corrigé)
 - `perse`, carte `religion` : elle laisse entendre que les rois achéménides suivent la religion de Zarathoustra ; les historiens en débattent.
 - `greco-bactriens`, carte `monnaies` : « la plus grosse pièce d'or de l'Antiquité » ; plus prudent : « la plus grosse connue ».
+- `sassanides`, carte `valerien` : « le seul empereur romain fait prisonnier par un ennemi étranger » ; à préciser, car Romain IV, empereur romain d'Orient, est capturé en 1071 (salles `byzance` et `seldjoukides`).
 
 ## Notes du testeur

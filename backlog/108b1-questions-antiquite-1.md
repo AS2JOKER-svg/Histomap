@@ -1,7 +1,7 @@
 ---
 id: 108b1
 titre: Questions de l'Antiquité, lot 1 — Orient, Égypte et Afrique (10 salles)
-statut: review
+statut: ready
 executant: redacteur
 complexite: haute
 ux: non
@@ -116,3 +116,39 @@ Dernier moteur : agy-carbon | Heure : 20:45 | En cours : terminé (étapes 1 à 
 - **Commandes** : `verif.sh` (étapes de `npm test` lancées en parallèle) → code 0 en 33 s : contenu valide, 214 chapitres, 2978 cartes, 3685 questions, 98 tests unitaires réussis, lint 0 erreur (21 avertissements déjà présents), build, e2e 6 réussis. Comparaison avec `main` (`cmp.mjs`) : `cards` et `recap` identiques, 0 `id` retiré, 13 ajoutés. `questions-cartes` : 0 salle sous le seuil. `eclairs` : comparé à `main`, mêmes séances (Découvrir 3 / 3 partout, Approfondir inchangé).
 
 ## Notes du testeur
+
+### Verdict du 2026-12-25 : RENVOYÉ
+- **Tests** : `npm test` → code 0 (contenu valide, 214 chapitres, 2978 cartes, 3685 questions, 98 tests unitaires réussis, lint 0 erreur et 21 avertissements, build OK, e2e 6 réussis). `biais` → code 0. `questions-cartes` → code 0, 0 salle sous le seuil. `eclairs` → code 0.
+- **Critères** :
+  - Biais ✅ : 5 questions signalées (`carthage/fondateurs`, `carthage/destruction`, `egypte/pyramide-hauteur`, `hebreux/monotheisme`, `numidie/regne`), justifiées dans les notes ; 0 leurre suspect ; 0 réponse dans l'énoncé d'après l'outil.
+  - Bonne réponse la plus longue ✅ : 0,7 % des 147 QCM (3,4 % avec les ex æquo).
+  - Bonne réponse la plus courte ✅ : 17,0 %.
+  - Vrai / faux ✅ : 16 « vrai » sur 32 (50 %).
+  - « Pourquoi » ✅ : 2 par salle du tronc, 1 par annexe (2 pour `pount`).
+  - `id`, `cards` et `recap` ✅ : `cmp.mjs` → 0 `id` retiré, 13 ajoutés, cartes et bilans identiques à `main`.
+  - `npm run data` et `npm test` ✅ : 0 erreur, 0 alerte.
+  - Seuils et éclairs ✅ : comparés à une copie de `main` compilée à part ; Découvrir 3 / 3 partout, Approfondir inchangé, marges égales ou en hausse.
+  - Relecture factuelle ❌ : aucune erreur de fait, mais 7 questions trahies par un énoncé, un leurre ou une explication, et 1 leurre douteux.
+- **Diff** : conforme (les 10 chapitres et ce ticket). Aucun test ni validateur touché.
+- **Relecture factuelle** : 189 questions relues face à leur carte. 0 bonne réponse fausse, 0 réponse introuvable, 0 explication fausse.
+- **Points signalés par le rédacteur** :
+  - `mesopotamie/ishtar` ✅ : les portes d'Adad, de Shamash et de Mardouk ont existé (Wikipédia fr, « Babylone », d'après George 1992, Margueron 2000, André-Salvini 2009) ; les briques bleues décrivent celle d'Ishtar.
+  - `aksoum/mani` ✅ : Perse, Rome, Aksoum, Chine (Wikipédia en, « Kingdom of Aksum », d'après Munro-Hay 1991). Palmyre n'y est pas.
+  - `carthage/salammbo` ✅ : *Hérodias* fait partie de *Trois Contes* (1877), donc leurre faux ; il n'est pas un roman, simple remarque.
+  - `pount/ati` ✅ : Tiyi est une reine d'Égypte.
+  - `koush/pyramides` ✅ et `koush/dynastie` ✅ : la réponse se lit bien sur la nouvelle carte.
+  - Les 13 « pourquoi » ajoutés ✅ : la cause se lit sur la carte citée.
+- **Corrections demandées** (aucun `id`, `type` ni `carte` à changer ; ce qui n'est pas cité reste tel quel) :
+  1. `aksoum.js`, `meroe` — « à l'époque d'Ézana » (vers 350) donne la réponse de `ezana` (roi du IVe siècle) — `prompt` : `Quel royaume du Nil, déjà très affaibli, disparaît vers 350 apr. J.-C. ?`
+  2. `aksoum.js`, `ecriture` — l'explication, allongée par ce ticket, donne la réponse de `pays` — `explanation` : `Adaptée, elle sert encore à écrire l'amharique et le tigrigna.`
+  3. `numidie.js`, `jugurtha` — `trahison` (« Jugurtha est livré aux Romains ») et `ordre` (« guerre de Jugurtha ») donnent la réponse — `prompt` : `Selon un historien romain, quel roi numide aurait dit de Rome : « Ville à vendre » ?` (se lit sur la carte `guerre`).
+  4. `koush.js`, `dynastie` — `piankhy` (« Quel roi de Koush conquiert l'Égypte… ») et `assyriens` donnent la réponse — `prompt` : `Les rois de Koush règnent sur l'Égypte pendant plus de mille ans.` ; `answer: false` ; `explanation` : `Leur règne dure moins d'un siècle : vers 663 av. J.-C., les rois koushites se replient en Nubie.` (se lit sur `pharaons-noirs` ; le lot passe à 15 « vrai » sur 32, 47 %).
+  5. `egypte.js`, `alexandrie-fondateur` — le nom « Alexandrie » donne « Alexandre » — `prompt` : `Qui fonde, en 331 av. J.-C., la grande ville égyptienne célèbre pour son phare et sa Bibliothèque ?`
+  6. `mesopotamie.js`, `chute` — le leurre « Assurbanipal de Ninive », ajouté par ce ticket, donne la réponse de `assurbanipal` — remplacer ce leurre par `Séleucos Ier Nicator`.
+  7. `mesopotamie.js`, `ordre` — « Fondation de l'empire d'Akkad » donne la réponse de `sargon` (« Sargon d'Akkad ») — remplacer cet élément par `Fondation du premier empire de l'histoire`.
+  8. `pount.js`, `hathor` — doute : Isis a repris beaucoup d'épithètes d'Hathor aux époques tardives ; je n'ai pas trouvé de source qui exclue « dame de Pount » pour elle — remplacer le leurre `Isis` par `Taouret`.
+- **Remarques non bloquantes** (à appliquer si l'on veut, en même temps) :
+  - `carthage/ordre` : « Bataille de Cannes », placée après « Traversée des Alpes par Hannibal », aide pour `cannes`. Possible : `Défaite d'Hannibal à Zama`, au même rang.
+  - `numidie/juba` : tournure ambiguë. Possible : `Qui Juba II, roi savant de Maurétanie, épouse-t-il ?`
+  - `pheniciens/villes` : la réponse « Tyr » revient dans plusieurs énoncés. Possible : `Sidon`, avec `carte: 'cites'`.
+- **Cartes** (signalé, hors périmètre) : `egypte`, carte `amarna` : d'accord avec la note du développeur (tombe « intacte » : elle avait été visitée dans l'Antiquité ; un ou deux règnes brefs avant Toutânkhamon).

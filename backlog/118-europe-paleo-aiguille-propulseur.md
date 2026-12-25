@@ -1,7 +1,7 @@
 ---
 id: 118
 titre: Aiguille à chas et propulseur mal datés dans la fiche Europe paléolithique (et finitions après le 108a)
-statut: review
+statut: ready
 executant: redacteur
 complexite: standard
 ux: non
@@ -61,3 +61,21 @@ Dernier moteur : agy-neon | Heure : 19:23 | En cours : terminé
 - **Vérifié par le chef de projet** : `npm test` code 0 (98 tests unitaires, 6 e2e) ; `npm run biais` : 0 question signalée dans la Préhistoire ; script de comparaison avec `main` sur les 10 salles : `id`, `carte`, `type`, `cards` et `recap` identiques.
 
 ## Notes du testeur
+
+### Verdict du 2026-12-25 : RENVOYÉ
+- Tests : `npm test` → code 0 en 56 s : lint 0 erreur (21 avertissements), `Contenu valide` (214 civs, 811 fiches), `Chapitres rédigés valides` (2978 cartes, 3672 questions, 0 hors cartes), 98 tests unitaires réussis, build réussi, e2e `6 passed (27.5s)`. `npm --prefix front run biais` → aucune des 10 salles de la Préhistoire n'a de question signalée.
+- Critères :
+  - Les deux passages ne lient plus ces inventions à l'arrivée de Sapiens ✅ (diff lu : « bien après l'arrivée »)
+  - `npm run biais` : 0 question signalée dans la Préhistoire ✅ (rapport et contrôle des 10 salles par script)
+  - `id`, `cards`, `recap` identiques à `main` dans les 5 chapitres ✅ (script : 0 `id` ajouté ou retiré, `carte` et `type` inchangés, 7 questions modifiées)
+  - `npm run data` 0 erreur, 0 alerte ; `npm test` vert ✅ (`npm run data` inclus dans `npm test`)
+  - Relecture factuelle : 0 erreur ❌ (1 leurre défendable, 1 leurre mal formulé)
+- Diff : conforme (6 fichiers du champ `fichiers` et le ticket ; aucun test ni validateur touché).
+- Relecture factuelle (contenu) : 9 éléments relus (7 questions, 2 passages de fiche) ; 2 erreurs (corrections 1 et 2), 1 texte à alléger (correction 3). `uluru`, `cook`, `ordre`, `halaf` et `yangshao` : bonne réponse lisible sur la carte citée, leurres faux.
+- Corrections demandées :
+  1. **Bloquant** : `front/src/data/revision/sahara-pasteurs.js`, `harpon` — le leurre « Des hameçons en silex » est défendable : Théodore Monod décrit au Sahara occidental une pêche « avec des harpons en os et des hameçons de pierre ou d'os » (*La Terre et la Vie*, 1935, 5-11, p. 183-187 ; passage repris par Vaufrey, *BSPF*, 1936, 33-11). Attendu : le remplacer par « Des hameçons en ivoire de morse » (animal arctique, absent d'Afrique). Ne pas mettre d'hameçon en os ni en pierre, ni de filet.
+  2. **Bloquant** : `front/src/data/revision/gobekli-tepe.js`, `debat` — « Des canaux d’irrigation et des bassins fluviaux » : un bassin fluvial est la région drainée par un fleuve, pas un vestige que des fouilles révèlent ; et canaux plus bassins ressemblent trop aux citernes d'eau de pluie de la bonne réponse. Attendu : « Des étables à moutons et des champs de blé irrigués » (faux d'après la carte `chasseurs` : ni plantes cultivées ni animaux domestiques).
+  3. Non bloquant seul, à faire dans la même passe : `front/content/civs/europe-paleo.json` — dates correctes et prudentes, mais la troisième phrase de `sciences` est trop chargée pour un joueur de 13 ans (deux longues parenthèses), et dans le `resume` « son arrivée » n'a pas d'antécédent clair. Attendu :
+     - `sciences`, à partir de la troisième phrase (les deux premières inchangées) : « Bien après l'arrivée de Sapiens, deux outils marquants apparaissent en Europe de l'Ouest. L'aiguille à chas en os, il y a environ 20 000 ans, sert à coudre des vêtements ajustés en peau ; elle était déjà connue bien plus tôt en Sibérie. Le propulseur, dont les plus anciens exemplaires conservés ont eux aussi environ 20 000 ans, permet de lancer des sagaies plus loin ; il se répand ensuite au Magdalénien. »
+     - `periodes[2].resume` : « Plusieurs cultures d’Homo sapiens se succèdent, de l’Aurignacien au Magdalénien, avec les parures et l’art des grottes. Il y a environ 20 000 ans, bien après l’arrivée de Sapiens, l’aiguille à chas (déjà connue en Sibérie) et les plus anciens propulseurs attestés apparaissent en Europe de l’Ouest. »
+- Remarques facultatives : `aborigenes-australie/uluru`, « Lequel de ces lieux est un lieu sacré » se répète ; « Lequel de ces lieux est sacré pour un peuple aborigène d’Australie ? » est plus léger. La fiche et le chapitre europe-paleo sont cohérents entre eux (aiguille : environ 20 000 ans des deux côtés ; carte `propulseur` sans date).

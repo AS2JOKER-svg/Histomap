@@ -43,5 +43,6 @@ Dernier moteur : agy-neon | Heure : 19:35 | En cours : terminé
 - **Points d'attention / vérifications restantes** :
   - **Testeur (navigateur)** : vérifier visuellement la carte de 1492 (centre du Mexique coloré et nommé « Empire aztèque », ouverture de la fiche au clic/toucher) et vérifier que la carte de 1500 reste inchangée (`"Aztec Empire"` a été conservé tel quel).
   - **Testeur (Opus, relecture factuelle)** : vérifier que le polygone « Mexihcah (Triple Alliance) » de `world_1492.json` correspond bien à l'étendue de la Triple Alliance en 1492 (les commandes `npm run territoires` / `npm run zone` ne sont pas autorisées en relais, ce point n'a donc pas été vérifié géographiquement ici).
-  - **Claude Code** : vérifier le diff git (aucun `id` disparu) et lancer les rapports éventuels (`questions-cartes`, `eclairs`, `links`) si souhaité.
+  - **Claude Code** : vérifier le diff git (aucun `id` disparu) et lancer les rapports éventuels (`questions-cartes`, `eclairs`, `links`) si souhaité.- **Vérifié par le chef de projet** : toutes les étapes de `npm test` rejouées (code 0, 98 tests unitaires, 6 e2e) ; sur l'app compilée, « Empire aztèque » est nommé sur les cartes de 1492 et de 1500.
+
 ## Notes du testeur

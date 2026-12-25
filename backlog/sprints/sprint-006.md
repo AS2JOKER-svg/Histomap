@@ -78,3 +78,11 @@
 - Cartes et fiches à revoir (hors périmètre) : `sassanides`, carte `valerien`, avec `civs/sassanides.json` et `events/bataille-d-edesse.json` (« seul empereur romain fait prisonnier » : Romain IV l'est en 1071) ; `perse`, carte `religion` (zoroastrisme des Achéménides débattu) et route royale (2 700 km sur la carte, 2 500 km dans la fiche) ; `greco-bactriens`, carte `monnaies` (« connue ») ; `people/aretas-iv.json` (« étend son royaume jusqu'à Hégra ») ; `discoveries/petra.json` (« révélée » en 1812, récit publié en 1822).
 - Tests : vert (98 tests unitaires, 6 e2e), rejoué par le chef de projet.
 - Fusion identique à la branche testée : `npm test` non relancé. Fusion : 1111d9b.
+
+### 108b4 — Questions de l'Antiquité, lot 4 : steppes, Inde et Chine (relais : palier 3, Claude Code Opus)
+- Relais : `agy-claude` (0 %) et `agy-carbon` (3 % sur 5 h) sautés → `CONFIRM_QUOTA_CLAUDE` → agent `redacteur` sur Opus.
+- 10 salles, 174 → 183 questions (9 `id` ajoutés, 0 retiré, cartes identiques). Signalées par `biais` : 30 → 0. Bonne réponse la plus longue : 50 % → 24 % (égalités comprises) ; strictement la plus courte : 10 % → 15 % ; « vrai » : 17 → 13 sur 27. Garde-fou `reponseDansEnonce` : 26 → 24.
+- Revue (Opus), relecture factuelle des 183 questions : **renvoyé une fois** (`xiongnu/ordre` ambigu ; réponses soufflées pour `xiongnu/heqin`, `maurya/role-edits`, `maurya/premier`), aucun fait faux ; puis **validé sans réserve**.
+- Cartes à revoir (hors périmètre) : `chine-imperiale`, cartes `han` (« les Chinois s'appellent encore Han » : l'ethnie majoritaire) et `armee` (« chaque visage est différent ») ; `xiongnu`, cartes `vie` (« n'écrivent pas ») et `lettre` (Modu écrit à l'impératrice Lü) ; `gupta`, carte `chandragupta` (« commercent avec le monde entier ») ; `maurya`, carte `carte` (étendue dans le Deccan discutée) ; `huns`, carte `legende` (trop affirmatif).
+- Tests : vert (98 tests unitaires, 6 e2e), rejoué par le chef de projet.
+- Fusion identique à la branche testée : `npm test` non relancé. Fusion : 22c6a19.

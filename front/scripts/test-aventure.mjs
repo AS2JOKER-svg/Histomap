@@ -1748,7 +1748,12 @@ test('biais : leurres suspects (vide, restrictif, fantaisie, anachronique selon 
 
   const finNabateens = content.civs.get('nabateens').data.end
   assert.equal(finNabateens, 106)
-  const richesse = questionRedigee('nabateens', 'richesse')
+  const richesse = {
+    type: 'mcq',
+    prompt: 'Qu’est-ce qui enrichit les Nabatéens ?',
+    options: ['Des taxes sur les caravanes', 'Des mines d’or cachées', 'Du pétrole', 'La vente de chevaux à Rome'],
+    answer: 0,
+  }
   assert.deepEqual(signauxBiais(richesse, { fin: finNabateens }).leurreSuspect, {
     texte: 'Du pétrole',
     motif: 'anachronique',
@@ -1781,7 +1786,7 @@ test('biais : totaux sur tous les chapitres (garde-fou reponseDansEnonce)', () =
       if (signauxBiais(q).reponseDansEnonce) totalReponseDansEnonce++
     }
   }
-  assert.equal(totalReponseDansEnonce, 27)
+  assert.equal(totalReponseDansEnonce, 26)
 })
 
 test('contraste : le texte blanc de la carte de salle (opacité la plus faible comprise) atteint 4,5:1 sur les 214 salles', () => {

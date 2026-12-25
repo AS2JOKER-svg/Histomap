@@ -2,32 +2,30 @@
  * carteParcours.js — Mise en page de la carte du parcours (V3.1, sprint 30)
  * ===========================================================================
  * Fonctions pures, sans React : elles reçoivent la liste des salles du chemin déjà décrites (nom affiché,
- * salle en cours, îlot d'annexes…) et rendent la géométrie de la carte. Testées par scripts/test-aventure.mjs :
- * aucun chevauchement, rien hors de l'écran, la route ne traverse aucun îlot, à toutes les largeurs et pour tous
- * les fils rouges.
+ * salle en cours, annexes…) et rendent la géométrie de la carte. Testées par scripts/test-aventure.mjs :
+ * aucun chevauchement, rien hors de l'écran, la route ne traverse aucun bouton d'annexes, à toutes les largeurs et
+ * pour tous les fils rouges.
  *
- * Décisions (CLAUDE.md § V3.1, maquettes du sprint 27, points tranchés le 17/11/2026) :
+ * Décisions (CLAUDE.md § V3.1, maquettes du sprint 27, points tranchés le 17/11/2026 et ticket 105 du 25/12/2026) :
  *   - une carte verticale, de bas (Préhistoire) en haut (arrivée), chemin en serpentin ;
  *   - une porte par monde, en bas de son monde ; l'arrivée tout en haut ;
  *   - pastilles rondes (salle en cours plus grosse, avec « Jouer » sous son nom), nom court et étoiles dessous ;
- *   - annexes en bulles, en îlot de 2 colonnes à côté de leur salle, du côté opposé à la route ; au-delà de 6,
- *     2 bulles et « +N » (îlot replié) ; une annexe qui dépend de la précédente est collée à elle (chevron) ;
+ *   - bouton « N annexes » (≥ 44 px, « 2 / 4 faites ») à côté de chaque salle qui en a, du côté opposé
+ *     à la route, ouvrant la liste complète (AnnexesSheet) ;
  *   - bulle « À revoir » de l'autre côté de la salle en cours.
  *
  * Repère : x de gauche à droite ; on empile de bas en haut en « hauteur depuis le bas » (h), puis tout est
  * converti en y de haut en bas (repère du DOM) : y = hauteur totale − h.
  */
 
-import { aRattraper, cheminDe, estOuvert, estTronc, ilots, nomCourt, salleDe, salleEnCours } from './aventure.js'
+import { aRattraper, cheminDe, estOuvert, estTronc, ilots, nomCourt, ouverture, salleDe, salleEnCours } from './aventure.js'
 
 export const GEO = {
   marge: 8, // bord de l'écran
   amplitude: 46, // écart du serpentin de part et d'autre du centre
   r: 30, // rayon d'une pastille
   rCours: 42, // rayon de la salle en cours
-  bulle: 38, // bulle d'annexe
-  pas: 46, // pas des bulles (zone de toucher ≥ 44 px)
-  pad: 5, // marge intérieure d'un îlot
+  annexes: { l: 100, h: 48 }, // bouton « N annexes » (« 10 / 11 faites » tient en entier ; zone de toucher ≥ 44 px)
   ecart: 18, // espace vertical minimal entre deux éléments
   porte: 104, // hauteur d'une porte de monde
   arrivee: 236, // hauteur du bloc d'arrivée
@@ -35,8 +33,7 @@ export const GEO = {
   bas: 16, // marge sous la première porte
   etiquette: { l: 132, ligne: 18, ligneCours: 22, etoiles: 17, rattraper: 24, haut: 5 },
   jouer: { l: 112, h: 44, ecart: 8 },
-  revoir: { d: 56, etiquette: 18 },
-  repli: 6, // au-delà de 6 annexes : îlot replié
+  revoir: { d: 56, pas: 46, etiquette: 18 },
   filigrane: 120, // pictogrammes du décor
 }
 
@@ -50,51 +47,61 @@ function hauteurEtiquette(s) {
 }
 
 /**
- * Cellules d'un îlot dans une grille de `cols` colonnes, rangées de bas en haut (rangée 0 = au niveau de la salle),
- * colonne 0 = la plus proche de la salle. Une annexe seule prend la première case libre ; un groupe (annexe et
- * ses suites) commence sur une rangée vide et serpente (→ puis ↑ puis ←…), pour que chaque suite touche la précédente.
- * → { cellules: [{ ...item, rang, col, lien: null | 'h' | 'v' }], rangs, colonnes (colonnes occupées) }
+ * Résumé des annexes d'une salle pour son bouton sur la carte.
+ * → null s'il n'y en a aucune, sinon { total, faites, ouvertes, fermees, etat: 'fermee' | 'ouverte' | 'faite', reprendre,
+ *   titre (« 4 annexes »), compteur (2e ligne : « fermées », « 2 / 4 faites » ou « faites »), avancement (« 2 sur 4 faites ») }
+ * « faite(s) » et « fermée(s) » s'accordent avec le total.
  */
-export function grilleIlot(groupes, cols) {
-  const occ = new Set()
-  const libre = (r, c) => !occ.has(`${r},${c}`)
-  const cellules = []
-  let rangs = 0
-  const poser = (item, r, c, lien) => {
-    occ.add(`${r},${c}`)
-    cellules.push({ ...item, rang: r, col: c, lien })
-    rangs = Math.max(rangs, r + 1)
+export function resumeAnnexes(annexes = []) {
+  const total = annexes.length
+  if (!total) return null
+  const faites = annexes.filter((b) => b.etat === 'faite').length
+  const ouvertes = annexes.filter((b) => b.etat === 'ouverte').length
+  const fermees = total - faites - ouvertes
+  const etat = faites === total ? 'faite' : fermees === total ? 'fermee' : 'ouverte'
+  const s = total > 1 ? 's' : ''
+  const reprendre = annexes.some((b) => b.reprendre)
+  return {
+    total,
+    faites,
+    ouvertes,
+    fermees,
+    etat,
+    reprendre,
+    titre: `${total} annexe${s}`,
+    compteur: { fermee: `fermée${s}`, ouverte: `${faites} / ${total} faite${s}`, faite: `faite${s}` }[etat],
+    avancement: `${faites} sur ${total} faite${s}`,
   }
-  for (const g of groupes) {
-    if (g.length === 1) {
-      let r = 0
-      let c = 0
-      while (!libre(r, c)) if (++c >= cols) (c = 0), r++
-      poser(g[0], r, c, null)
-      continue
-    }
-    let r = 0
-    while ([...Array(cols).keys()].some((c) => !libre(r, c))) r++
-    let c = 0
-    let sens = 1
-    g.forEach((item, k) => {
-      const lien = k > 0 && item.suite ? (cellules.at(-1).rang === r ? 'h' : 'v') : null
-      poser(item, r, c, lien)
-      if (c + sens >= 0 && c + sens < cols) c += sens
-      else (r += 1), (sens = -sens)
-    })
-  }
-  return { cellules, rangs, colonnes: Math.max(1, ...cellules.map((c) => c.col + 1)) }
 }
 
-/** Largeur et hauteur d'un îlot. */
-const tailleIlot = (cols, rangs) => [cols * GEO.pas - (GEO.pas - GEO.bulle) + 2 * GEO.pad, rangs * GEO.pas - (GEO.pas - GEO.bulle) + 2 * GEO.pad]
+/** Nom accessible du bouton d'annexes : salle, nombre d'annexes, nombre faites, état. */
+export function labelBoutonAnnexes(labelSalle, annexes = []) {
+  const r = resumeAnnexes(annexes)
+  if (!r) return ''
+  const faites = `${r.faites} ${r.faites > 1 ? 'faites' : 'faite'} sur ${r.total}`
+  const etat =
+    r.etat === 'fermee'
+      ? r.total > 1
+        ? 'toutes fermées'
+        : 'fermée'
+      : r.etat === 'faite'
+        ? r.total > 1
+          ? 'toutes faites'
+          : 'terminée'
+        : r.ouvertes > 0
+          ? r.total > 1
+            ? `${r.ouvertes} à faire`
+            : 'à faire'
+          : r.total - r.faites > 1
+            ? 'les autres fermées'
+            : 'l’autre fermée'
+  return `${r.titre}, salle ${labelSalle}, ${faites}, ${etat}${r.reprendre ? ', séance commencée' : ''}`
+}
 
 /**
  * Mise en page de la carte.
  * @param {object[]} salles  salles du chemin, dans l'ordre : { id, w (monde), nom (nom affiché), cours, etoiles
- *                           (ligne d'étoiles), rattraper, revoir (bulle « À revoir » à côté), ilot: groupes [[{ id, suite }]]
- *                           déjà repliés au besoin (une cellule { plus: N } pour « +N ») }
+ *                           (ligne d'étoiles), rattraper, revoir (bulle « À revoir » à côté), annexes }
  * @param {object} options   { largeur, mondes (nombre de mondes) }
  * @returns {{ largeur, hauteur, salles, portes, arrivee, bandes, route, rangRoute, longueurs, filigranes }}
  */
@@ -135,54 +142,42 @@ export function disposerCarte(salles, { largeur, mondes = 5 }) {
     if (s.cours) p.jouer = { x: x - G.jouer.l / 2, l: G.jouer.l, haut: p.etiquette.bas - G.jouer.ecart, bas: p.etiquette.bas - G.jouer.ecart - G.jouer.h }
     let haut = h + r
 
-    // Îlot d'annexes : du côté opposé à la route qui monte, collé à la salle, sinon repoussé au-delà de la route
-    const groupes = s.ilot ?? []
-    if (groupes.length) {
+    // Bouton « N annexes » : du côté opposé à la route qui monte, collé à la salle, sinon repoussé au-delà de la route
+    if (s.annexes?.length) {
+      const { l, h: hB } = G.annexes
       const xN = xSuivant(i)
       const dx = xN - x
       const pref = Math.abs(dx) > 12 ? -Math.sign(dx) : x > cx ? -1 : 1
       const route0 = Math.min(x, xN) - 30 // la route (et son dépassement de courbe) reste entre route0 et route1
       const route1 = Math.max(x, xN) + 30
       let choix = null
-      for (const [cote, cols] of [[pref, 2], [-pref, 2], [pref, 1], [-pref, 1]]) {
-        const g = grilleIlot(groupes, cols)
-        const [l, hI] = tailleIlot(g.colonnes, g.rangs)
+      for (const cote of [pref, -pref]) {
         const xIn = cote > 0 ? Math.max(x + r + 8, route1) : Math.min(x - r - 8, route0)
         const x0 = cote > 0 ? xIn : xIn - l
         if (x0 >= G.marge && x0 + l <= W - G.marge) {
-          choix = { cote, cols, l, hI, x0, ...g }
+          choix = { cote, x0 }
           break
         }
       }
-      if (!choix) {
-        // écran trop étroit : une colonne au bord, du côté préféré
-        const g = grilleIlot(groupes, 1)
-        const [l, hI] = tailleIlot(1, g.rangs)
-        choix = { cote: pref, cols: 1, l, hI, x0: pref > 0 ? W - G.marge - l : G.marge, ...g }
-      }
-      const { cote, l, hI, x0, cellules } = choix
-      const bas = h - r
-      p.ilot = {
+      if (!choix) choix = { cote: pref, x0: pref > 0 ? W - G.marge - l : G.marge }
+      const { cote, x0 } = choix
+      const bas = h - hB / 2
+      p.annexes = {
         x: x0,
         l,
         bas,
-        haut: bas + hI,
+        haut: bas + hB,
         cote,
         tige: cote > 0 ? [x + r, x0] : [x0 + l, x - r],
-        cellules: cellules.map((c) => ({
-          ...c,
-          x: cote > 0 ? x0 + G.pad + c.col * G.pas : x0 + l - G.pad - G.bulle - c.col * G.pas,
-          haut: bas + G.pad + G.bulle + c.rang * G.pas,
-        })),
       }
-      haut = Math.max(haut, bas + hI)
+      haut = Math.max(haut, bas + hB)
     }
 
     // Bulle « À revoir » : de l'autre côté de la salle (côté de la route), à hauteur de la pastille
     if (s.revoir) {
-      const cote = p.ilot ? -p.ilot.cote : x > cx ? -1 : 1
+      const cote = p.annexes ? -p.annexes.cote : x > cx ? -1 : 1
       const d = G.revoir.d
-      let bx = x + cote * (r + G.pas) - d / 2
+      let bx = x + cote * (r + G.revoir.pas) - d / 2
       bx = Math.min(W - G.marge - d, Math.max(G.marge, bx))
       // son étiquette (dessous) reste au-dessus de celle de la salle
       const bas = h - r - G.etiquette.haut + G.revoir.etiquette + 3
@@ -215,11 +210,10 @@ export function disposerCarte(salles, { largeur, mondes = 5 }) {
     etiquette: rect(p.etiquette),
     jouer: p.jouer && rect(p.jouer),
     revoir: p.revoir && { ...rect(p.revoir), etiquette: rect(p.revoir.etiquette) },
-    ilot: p.ilot && {
-      ...rect(p.ilot),
-      cote: p.ilot.cote,
-      tige: { x1: p.ilot.tige[0], x2: p.ilot.tige[1], y: Y(p.h) },
-      cellules: p.ilot.cellules.map((c) => ({ ...c, y: Y(c.haut), haut: undefined })),
+    annexes: p.annexes && {
+      ...rect(p.annexes),
+      cote: p.annexes.cote,
+      tige: { x1: p.annexes.tige[0], x2: p.annexes.tige[1], y: Y(p.h) },
     },
   }))
   const portesY = portes.map((g) => ({ w: g.w, y: Y(g.haut), h: G.porte }))
@@ -264,17 +258,25 @@ export function disposerCarte(salles, { largeur, mondes = 5 }) {
  * @param {string|null} revoir          salle en cours à côté de laquelle mettre la bulle « À revoir » (ou null)
  * → [{ id, w, nom, label, etat: 'faite' | 'cours' | 'rattraper' | 'ouverte' | 'fermee', ouvert, decouverte, nbEtoiles,
  *      etoiles (ligne d'étoiles), cours, rattraper, fil, reprendre, revoir,
- *      annexes: [{ id, suite, etat, nbEtoiles, reprendre }] (tout l'îlot), ilot: groupes affichés (repliés au besoin) }]
+ *      annexes: [{ id, suite, apres, etat, nbEtoiles, reprendre }], boutonAnnexes }]
+ * `apres` : pour une suite encore fermée, l'annexe qui la précède et qui l'ouvre ; sinon null.
  */
 export function modeleCarte(P, av, { nom = (id) => id, revoir = false } = {}) {
   const enCours = salleEnCours(P, av)
   const rattraper = aRattraper(P, av)
   const tousIlots = ilots(P, av)
-  const etatBulle = (id) => {
+  const annexe = ({ id, suite }) => {
     const s = salleDe(av, id)
-    return { etat: s.decouverte ? 'faite' : estOuvert(P, av, id) ? 'ouverte' : 'fermee', nbEtoiles: s.etoiles, reprendre: !!s.enCours }
+    const { ouvert, raison } = ouverture(P, av, id)
+    return {
+      id,
+      suite,
+      apres: suite && raison?.type === 'parent' ? raison.id : null,
+      etat: s.decouverte ? 'faite' : ouvert ? 'ouverte' : 'fermee',
+      nbEtoiles: s.etoiles,
+      reprendre: !!s.enCours,
+    }
   }
-  const PRIORITE = { ouverte: 0, faite: 1, fermee: 2 }
   const ch = cheminDe(P, av)
   const revoirSur = revoir ? enCours ?? ch.at(-1) : null // chemin fini : à côté de la dernière salle
   return ch.map((id) => {
@@ -282,19 +284,7 @@ export function modeleCarte(P, av, { nom = (id) => id, revoir = false } = {}) {
     const ouvert = estOuvert(P, av, id)
     const cours = id === enCours
     const etat = s.decouverte ? 'faite' : cours ? 'cours' : rattraper.has(id) ? 'rattraper' : ouvert ? 'ouverte' : 'fermee'
-    const groupes = (tousIlots.get(id) ?? []).map((g) => g.map((b) => ({ ...b, ...etatBulle(b.id) })))
-    const annexes = groupes.flat()
-    // Îlot replié au-delà de 6 annexes : les 2 plus utiles (ouvertes à faire, puis faites, puis fermées) et « +N »
-    const ilot =
-      annexes.length > GEO.repli
-        ? [
-            ...[...annexes]
-              .sort((a, b) => PRIORITE[a.etat] - PRIORITE[b.etat])
-              .slice(0, 2)
-              .map((b) => [{ ...b, suite: false }]),
-            [{ id: `plus:${id}`, plus: annexes.length - 2, suite: false }],
-          ]
-        : groupes
+    const annexes = (tousIlots.get(id) ?? []).flatMap((g) => g.map(annexe))
     return {
       id,
       w: P.monde.get(id),
@@ -311,9 +301,26 @@ export function modeleCarte(P, av, { nom = (id) => id, revoir = false } = {}) {
       reprendre: !!s.enCours && !cours,
       revoir: id === revoirSur,
       annexes,
-      ilot,
+      boutonAnnexes: resumeAnnexes(annexes),
     }
   })
+}
+
+/**
+ * Où remettre le focus quand le panneau ouvert sur la carte change (croix, Échap, fond ou « Retour »).
+ * @param {object[]} salles         modeleCarte(…)
+ * @param {{ salle, annexes }} avant  ids du panneau de salle et de la liste d'annexes qui étaient ouverts (ou null)
+ * @param {{ salle, annexes }} apres  ceux qui le sont maintenant
+ * → { type: 'annexe', id } : ligne de la liste, quand on y revient depuis le panneau d'une annexe ;
+ *   { type: 'salle' | 'annexes', id } : pastille ou bouton « N annexes » de la carte, quand plus rien n'est ouvert ;
+ *   null : le panneau qui s'ouvre prend lui-même le focus.
+ */
+export function focusApres(salles, avant, apres) {
+  if (apres.salle) return null
+  const porteuse = salles.find((s) => s.annexes.some((b) => b.id === avant.salle))
+  if (apres.annexes) return porteuse?.id === apres.annexes ? { type: 'annexe', id: avant.salle } : null
+  if (avant.salle) return porteuse ? { type: 'annexes', id: porteuse.id } : { type: 'salle', id: avant.salle }
+  return avant.annexes ? { type: 'annexes', id: avant.annexes } : null
 }
 
 // ── Route : courbe de Catmull-Rom (serpentin), en courbes de Bézier ─────────
@@ -365,8 +372,8 @@ function longueursRoute(pts) {
 }
 
 /**
- * Rectangles occupés (pour les tests et le défilement) : pastilles, étiquettes, « Jouer », îlots, « À revoir », portes,
- * arrivée. → [{ type, id, x, y, l, h }]
+ * Rectangles occupés (pour les tests et le défilement) : pastilles, étiquettes, « Jouer », boutons d'annexes,
+ * « À revoir », portes, arrivée. → [{ type, id, x, y, l, h }]
  */
 export function rectangles(carte) {
   const out = []
@@ -374,7 +381,7 @@ export function rectangles(carte) {
     out.push({ type: 'salle', id: s.id, x: s.x - s.r, y: s.y - s.r, l: 2 * s.r, h: 2 * s.r })
     out.push({ type: 'etiquette', id: s.id, ...s.etiquette })
     if (s.jouer) out.push({ type: 'jouer', id: s.id, ...s.jouer })
-    if (s.ilot) out.push({ type: 'ilot', id: s.id, x: s.ilot.x, y: s.ilot.y, l: s.ilot.l, h: s.ilot.h })
+    if (s.annexes) out.push({ type: 'annexes', id: s.id, x: s.annexes.x, y: s.annexes.y, l: s.annexes.l, h: s.annexes.h })
     if (s.revoir) {
       out.push({ type: 'revoir', id: s.id, x: s.revoir.x, y: s.revoir.y, l: s.revoir.l, h: s.revoir.h })
       out.push({ type: 'revoir-etiquette', id: s.id, ...s.revoir.etiquette })

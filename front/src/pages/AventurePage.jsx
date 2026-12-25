@@ -5,7 +5,7 @@ import { findCivilization } from '../lib/data'
 import { haptic } from '../lib/haptics'
 import useDocumentTitle from '../lib/useDocumentTitle'
 import { REVISION, avancementMonde, cheminDe, etapeSuivante, listeARevoir, nomCourt, porteMonde, revisionDue, salleDe, salleEnCours, titresObtenus } from '../lib/aventure'
-import { GEO, disposerCarte, modeleCarte } from '../lib/carteParcours'
+import { GEO, disposerCarte, focusApres, modeleCarte } from '../lib/carteParcours'
 import { PARCOURS_AVENTURE as P, useProgress } from '../store/progress'
 import { useAmbiance } from '../lib/musique'
 import Icon from '../components/ui/Icon'
@@ -20,7 +20,7 @@ import { lienEtape } from '../components/aventure/liens'
  * y ramène quand on s'en éloigne. Quand une salle vient de s'ouvrir, la carte part de la précédente et le tracé
  * doré avance jusqu'à la nouvelle.
  *   ?salle=<id>      ouvre le panneau d'une salle (et centre la carte dessus)
- *   ?annexes=<id>    liste des annexes d'un îlot replié (« +N »)
+ *   ?annexes=<id>    liste des annexes d'une salle (« N annexes »)
  *   ?monde=<époque>  centre la carte sur la porte d'un monde (anciens liens #/reviser/<époque> compris)
  */
 const ROMAIN = ['I', 'II', 'III', 'IV', 'V']
@@ -89,7 +89,7 @@ export default function AventurePage() {
   }, [enCours])
   const iDepart = depart && depart !== enCours ? ch.indexOf(depart) : -1
   const iCours = enCours ? ch.indexOf(enCours) : ch.length
-  const traceDe = carte && iDepart >= 0 && iDepart < iCours && !params.get('salle') ? carte.rangRoute[iDepart] : null
+  const traceDe = carte && iDepart >= 0 && iDepart < iCours && !params.get('salle') && !params.get('annexes') ? carte.rangRoute[iDepart] : null
 
   // Centrage : sur la salle demandée, la porte d'un monde, sinon la salle en cours (en partant de l'ancienne)
   const refCours = useRef(null)
@@ -116,7 +116,8 @@ export default function AventurePage() {
     const raf = requestAnimationFrame(() => {
       centre.current = true
       const w = P.mondes.findIndex((m) => m.epoque === params.get('monde'))
-      const cible = params.get('salle') ? yDe(params.get('salle')) : w >= 0 ? carte.portes[w].y : enCours ? yDe(enCours) : GEO.arriveeCentre
+      const yDemande = yDe(params.get('salle') || params.get('annexes'))
+      const cible = yDemande ?? (w >= 0 ? carte.portes[w].y : enCours ? yDe(enCours) : GEO.arriveeCentre)
       if (traceDe !== null && !mouvementReduit()) {
         centrer(yDe(depart))
         attente = setTimeout(() => centrer(cible, 'smooth'), 450)
@@ -170,11 +171,21 @@ export default function AventurePage() {
   const jouer = enCours ? { to: lienEtape(enCours, etape), onClick: () => (haptic('tap'), jouerEtape(enCours, etape)) } : null
   const revoir = due ? { to: lienEtape(due.civId, 'a-revoir'), nb: Math.min(due.nb, 2 * REVISION.parSeance), label: nomDe(due.civId) } : null
 
+  const salleOuverte = P.monde.has(params.get('salle')) ? params.get('salle') : null
+  const annexesOuvertes = salleOuverte ? null : salles.find((s) => s.id === params.get('annexes') && s.annexes.length)
+
+  // Focus rendu à la fermeture d'un panneau : le bouton de la carte, ou la ligne de la liste où l'on revient
+  const annexesId = annexesOuvertes?.id ?? null
+  const panneaux = useRef({ salle: null, annexes: null })
+  useEffect(() => {
+    const avant = panneaux.current
+    panneaux.current = { salle: salleOuverte, annexes: annexesId }
+    const cible = focusApres(salles, avant, panneaux.current)
+    if (cible) document.querySelector(`[data-${cible.type}="${cible.id}"]`)?.focus({ preventScroll: cible.type !== 'annexe' })
+  }, [salleOuverte, annexesId]) // eslint-disable-line react-hooks/exhaustive-deps
+
   // Premier lancement : la bienvenue d'abord
   if (!av.onboarding) return <Navigate to="/bienvenue" replace />
-
-  const salleOuverte = params.get('salle')
-  const ilotOuvert = salles.find((s) => s.id === params.get('annexes') && s.annexes.length)
 
   return (
     <section>
@@ -195,7 +206,6 @@ export default function AventurePage() {
               revoir={revoir}
               onOuvrir={ouvrir}
               onAnnexes={ouvrirAnnexes}
-              labels={nomDe}
             />
           )}
         </div>
@@ -223,8 +233,8 @@ export default function AventurePage() {
       )}
 
       <AnimatePresence>
-        {salleOuverte && P.monde.has(salleOuverte) && <SalleSheet key={salleOuverte} civId={salleOuverte} av={av} onClose={fermer} onPlay={jouerEtape} />}
-        {!salleOuverte && ilotOuvert && <AnnexesSheet key={`ilot-${ilotOuvert.id}`} salle={ilotOuvert} onClose={fermer} onOuvrir={ouvrir} />}
+        {salleOuverte && <SalleSheet key={salleOuverte} civId={salleOuverte} av={av} onClose={fermer} onPlay={jouerEtape} />}
+        {annexesOuvertes && <AnnexesSheet key={`annexes-${annexesOuvertes.id}`} salle={annexesOuvertes} onClose={fermer} onOuvrir={ouvrir} />}
       </AnimatePresence>
     </section>
   )

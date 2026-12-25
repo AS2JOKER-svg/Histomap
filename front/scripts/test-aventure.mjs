@@ -41,7 +41,7 @@ import { formatYear } from '../src/lib/time.js'
 import { indexer, memeMot, mots, proposer } from './lib/rapprochement.mjs'
 import { noteQuiz, premiereSansReponse } from '../src/lib/questions.js'
 import { HANDWRITTEN } from '../src/data/revision/index.js'
-import { GEO, disposerCarte, grilleIlot, modeleCarte, pointRoute, rectangles } from '../src/lib/carteParcours.js'
+import { GEO, disposerCarte, focusApres, labelBoutonAnnexes, modeleCarte, pointRoute, rectangles, resumeAnnexes } from '../src/lib/carteParcours.js'
 import { ceQuiSouvre, choixFils, dureeSeance, panneauSalle } from '../src/lib/ecransSalle.js'
 import { aRevoirParSalle, chiffresProfil, filsCollection, mondesCollection, texteARevoir, texteSerie, titreUltime } from '../src/lib/profil.js'
 import { NUIT, ajouterJours, choisirRappel, derniereChance, etatRappels, fautInscrire, jourLocal, noterEnvoi, texteRappel } from '../src/lib/rappels.js'
@@ -794,18 +794,41 @@ test('îlots : chaque annexe hors du chemin est dans un seul îlot, de son monde
   assert.ok(ids('chine-imperiale').includes('lapita'), 'Lapita ancrée à Qin et Han')
   assert.ok(ids('chine-tang-song').includes('goryeo'), 'Goryeo ancrée aux Tang-Song')
   assert.deepEqual(sans.get('egypte').find((g) => g[0].id === 'koush').map((b) => [b.id, b.suite]), [['koush', false], ['aksoum', true]])
-  // fil Corée : Goryeo est une salle du chemin, plus une bulle
+  // fil Corée : Goryeo est une salle du chemin, plus une annexe hors du chemin
   const coree = P.filsRouges.find((f) => f.membres.includes('goryeo')).id
   assert.ok(!ilots(P, { ...aventureVide(), filRouge: coree }).get('chine-tang-song').flat().some((b) => b.id === 'goryeo'))
 })
 
-test('îlots : une suite touche toujours l’annexe dont elle dépend (2 colonnes ou 1)', () => {
-  const g = [[{ id: 'a' }], [{ id: 'b' }, { id: 'c', suite: true }, { id: 'd', suite: true }], [{ id: 'e' }]]
-  for (const cols of [1, 2]) {
-    const { cellules } = grilleIlot(g, cols)
-    const pos = new Map(cellules.map((c) => [c.id, c]))
-    for (const [p, e] of [['b', 'c'], ['c', 'd']]) assert.equal(Math.abs(pos.get(p).rang - pos.get(e).rang) + Math.abs(pos.get(p).col - pos.get(e).col), 1)
-    assert.equal(new Set(cellules.map((c) => `${c.rang},${c.col}`)).size, 5)
+test('carte : les 163 annexes sont toutes atteignables depuis la carte, avec leur nom entier et dans l’ordre des suites', () => {
+  const toutesAnnexes = P.ordre.filter((id) => !P.position.has(id))
+  assert.equal(toutesAnnexes.length, 163)
+  const sansFil = modeleCarte(P, aventureVide(), { nom: nomDe })
+  assert.equal(sansFil.flatMap((s) => s.annexes).length, 163)
+  for (const fil of FILS) {
+    const av = { ...aventureVide(), filRouge: fil }
+    const salles = modeleCarte(P, av, { nom: nomDe })
+    const carte = disposerCarte(salles, { largeur: 390, mondes: P.mondes.length })
+    const surChemin = new Set(salles.map((s) => s.id))
+    const parBouton = []
+    salles.forEach((s, i) => {
+      const p = carte.salles[i]
+      assert.equal(Boolean(p.annexes), s.annexes.length > 0, `${s.id} : présence du bouton`)
+      assert.equal(Boolean(s.boutonAnnexes), s.annexes.length > 0, `${s.id} : résumé du bouton`)
+      s.annexes.forEach((b, k) => {
+        assert.ok((LABELS.get(b.id) ?? '').length > 2, `${b.id} : nom entier manquant`)
+        if (b.suite) assert.ok(k > 0 && P.parent.get(b.id) === s.annexes[k - 1].id, `${b.id} : suite mal placée`)
+        // une annexe fermée nomme la salle à découvrir d'abord (son panneau) ; une suite cite l'annexe juste avant elle
+        const { ouvert, raison } = ouverture(P, av, b.id)
+        assert.ok(ouvert || LABELS.has(raison?.id), `${b.id} : salle à découvrir non nommée`)
+        assert.equal(b.apres, b.suite ? s.annexes[k - 1].id : null, `${b.id} : « s'ouvre après »`)
+        // panneau d'une annexe fermé : le focus revient au bouton qui la contient, ou à sa ligne si la liste est rouverte
+        assert.deepEqual(focusApres(salles, { salle: b.id }, {}), { type: 'annexes', id: s.id })
+        assert.deepEqual(focusApres(salles, { salle: b.id }, { annexes: s.id }), { type: 'annexe', id: b.id })
+        parBouton.push(b.id)
+      })
+    })
+    assert.equal(new Set(parBouton).size, parBouton.length, `fil ${fil} : annexe en double`)
+    for (const id of toutesAnnexes) assert.ok(surChemin.has(id) !== parBouton.includes(id), `fil ${fil} : ${id} non atteignable`)
   }
 })
 
@@ -813,7 +836,7 @@ test('îlots : une suite touche toujours l’annexe dont elle dépend (2 colonne
 const distRect = ([px, py], r) => Math.hypot(Math.max(r.x - px, 0, px - (r.x + r.l)), Math.max(r.y - py, 0, py - (r.y + r.h)))
 const chevauche = (a, b) => a.x < b.x + b.l && b.x < a.x + a.l && a.y < b.y + b.h && b.y < a.y + a.h
 
-test('carte : rien ne se chevauche, rien ne sort de l’écran, la route évite les îlots (6 largeurs × 33 fils × 5 états)', () => {
+test('carte : rien ne se chevauche, rien ne sort de l’écran, la route évite les boutons d’annexes (6 largeurs × 33 fils × 5 états)', () => {
   let cartes = 0
   for (const fil of FILS) {
     const ch = chemin(P, fil)
@@ -831,33 +854,36 @@ test('carte : rien ne se chevauche, rien ne sort de l’écran, la route évite 
       // une salle de fil suivie (plus loin sur le chemin) d'une salle découverte est « à rattraper »
       if (k === 2 && fil && P.filsRouges.find((f) => f.id === fil).membres.some((id) => !P.position.has(id) && ch.indexOf(id) < ch.indexOf(tr[Math.floor(tr.length / 2) - 1])))
         assert.ok(salles.some((s) => s.etat === 'rattraper'), `fil ${fil} : salle à rattraper attendue`)
+      const nbBoutons = salles.filter((s) => s.annexes.length > 0).length
       for (const largeur of [320, 360, 375, 390, 430, 480]) {
         const carte = disposerCarte(salles, { largeur, mondes: P.mondes.length })
         const W = carte.largeur
         cartes++
         const ctx = `fil ${fil}, état ${k}, largeur ${largeur}`
         const rects = rectangles(carte).sort((a, b) => a.y - b.y)
+        assert.equal(rects.filter((r) => r.type === 'annexes').length, nbBoutons, `${ctx} : boutons réservés`)
         for (const r of rects) assert.ok(r.x >= 0 && r.x + r.l <= W + 0.01 && r.y >= 0 && r.y + r.h <= carte.hauteur, `${ctx} : ${r.type} ${r.id} hors de la carte`)
         for (let i = 0; i < rects.length; i++)
           for (let j = i + 1; j < rects.length && rects[j].y < rects[i].y + rects[i].h; j++)
             assert.ok(!chevauche(rects[i], rects[j]), `${ctx} : ${rects[i].type} ${rects[i].id} chevauche ${rects[j].type} ${rects[j].id}`)
-        // bulles : dans leur îlot, dans l'écran, à 46 px les unes des autres
+        // boutons d'annexes : ≥ 44 px de haut, dans les marges, reliés à leur salle par la tige horizontale
         for (const s of carte.salles) {
-          if (!s.ilot) continue
-          for (const c of s.ilot.cellules) {
-            assert.ok(c.x >= s.ilot.x && c.x + GEO.bulle <= s.ilot.x + s.ilot.l && c.y >= s.ilot.y && c.y + GEO.bulle <= s.ilot.y + s.ilot.h, `${ctx} : bulle ${c.id} hors de son îlot`)
-            assert.ok(c.x >= GEO.marge && c.x + GEO.bulle <= W - GEO.marge, `${ctx} : bulle ${c.id} hors de l'écran`)
-          }
+          if (!s.annexes) continue
+          assert.ok(s.annexes.h >= 44, `${ctx} : bouton ${s.id} < 44 px`)
+          assert.ok(s.annexes.x >= GEO.marge && s.annexes.x + s.annexes.l <= W - GEO.marge, `${ctx} : bouton ${s.id} hors des marges`)
+          const [attenduX1, attenduX2] = s.annexes.cote > 0 ? [s.x + s.r, s.annexes.x] : [s.annexes.x + s.annexes.l, s.x - s.r]
+          assert.deepEqual(s.annexes.tige, { x1: attenduX1, x2: attenduX2, y: s.y }, `${ctx} : tige ${s.id}`)
+          assert.ok(s.annexes.tige.x1 < s.annexes.tige.x2, `${ctx} : tige ${s.id} inversée`)
         }
-        // route : monte toujours, et passe à plus de 12 px des îlots et des bulles « À revoir »
+        // route : monte toujours, et passe à plus de 12 px des boutons d'annexes et des bulles « À revoir »
         carte.route.forEach((p, i) => i && assert.ok(p[1] < carte.route[i - 1][1], `${ctx} : la route redescend`))
-        const obstacles = carte.salles.flatMap((s) => [s.ilot, s.revoir].filter(Boolean))
+        const obstacles = carte.salles.flatMap((s) => [s.annexes, s.revoir].filter(Boolean))
         for (let kk = 0; kk < carte.route.length - 1; kk++) {
           const [y1, y0] = [carte.route[kk][1], carte.route[kk + 1][1]]
           const proches = obstacles.filter((o) => o.y < y1 + 40 && o.y + o.h > y0 - 40)
           for (let t = 0; t <= 24; t++) {
             const p = pointRoute(carte.route, kk, t / 24)
-            for (const o of proches) assert.ok(distRect(p, o) > 12, `${ctx} : la route traverse l'îlot ou la bulle près de (${Math.round(p[0])}, ${Math.round(p[1])})`)
+            for (const o of proches) assert.ok(distRect(p, o) > 12, `${ctx} : la route traverse le bouton ou la bulle près de (${Math.round(p[0])}, ${Math.round(p[1])})`)
           }
         }
         // une seule salle en cours, son « Jouer » ; « À revoir » une seule fois si due
@@ -869,18 +895,58 @@ test('carte : rien ne se chevauche, rien ne sort de l’écran, la route évite 
   assert.equal(cartes, FILS.length * 5 * 6)
 })
 
-test('carte : îlots repliés au-delà de 6 annexes (2 bulles utiles + « +N »), sinon toutes', () => {
+test('carte : bouton « N annexes » (singulier, compteur, états, annexe commencée, nom accessible)', () => {
   const salles = modeleCarte(P, aventureVide(), { nom: nomDe })
+  assert.equal(salles.find((s) => !s.annexes.length).boutonAnnexes, null)
+  const unique = salles.find((s) => s.annexes.length === 1)
+  assert.ok(unique, 'une salle avec 1 annexe')
+  assert.deepEqual(unique.boutonAnnexes, { total: 1, faites: 0, ouvertes: 0, fermees: 1, etat: 'fermee', reprendre: false, titre: '1 annexe', compteur: 'fermée', avancement: '0 sur 1 faite' })
+  assert.equal(labelBoutonAnnexes(unique.label, unique.annexes), `1 annexe, salle ${unique.label}, 0 faite sur 1, fermée`)
+
   const califat = salles.find((s) => s.id === 'califat')
   assert.ok(califat.annexes.length > 6)
-  assert.equal(califat.ilot.flat().length, 3)
-  assert.equal(califat.ilot.at(-1)[0].plus, califat.annexes.length - 2)
-  const egypte = salles.find((s) => s.id === 'egypte')
-  assert.equal(egypte.ilot.flat().length, egypte.annexes.length)
-  // une annexe ouverte passe devant les fermées dans un îlot replié
-  const av = avec([...tronc(0), ...tronc(1), ...tronc(2).slice(0, 5)].map((id) => [id, D]))
-  const ouverte = modeleCarte(P, av, { nom: nomDe }).find((s) => s.id === 'califat').ilot.flat()[0]
-  assert.equal(ouverte.etat, 'ouverte')
+  assert.equal(califat.boutonAnnexes.total, califat.annexes.length)
+  assert.equal(califat.boutonAnnexes.titre, `${califat.annexes.length} annexes`)
+  assert.equal(califat.boutonAnnexes.compteur, 'fermées')
+  assert.equal(califat.boutonAnnexes.avancement, `0 sur ${califat.annexes.length} faites`)
+  assert.equal(califat.boutonAnnexes.etat, 'fermee')
+  assert.equal(labelBoutonAnnexes(califat.label, califat.annexes), `${califat.annexes.length} annexes, salle ${califat.label}, 0 faite sur ${califat.annexes.length}, toutes fermées`)
+
+  // Égypte ouverte puis découverte : ses annexes directes s'ouvrent, puis une faite et une commencée, puis toutes faites
+  let av = avec([...tronc(0), 'mesopotamie', 'egypte'].map((id) => [id, D]))
+  let egypte = modeleCarte(P, av, { nom: nomDe }).find((s) => s.id === 'egypte')
+  assert.equal(egypte.boutonAnnexes.etat, 'ouverte')
+  assert.ok(egypte.boutonAnnexes.ouvertes >= 1)
+  av = commencerEtape(decouvrir(av, 'koush'), 'aksoum', 'decouvrir')
+  egypte = modeleCarte(P, av, { nom: nomDe }).find((s) => s.id === 'egypte')
+  assert.equal(egypte.boutonAnnexes.faites, 1)
+  assert.equal(egypte.boutonAnnexes.compteur, `1 / ${egypte.annexes.length} faites`)
+  assert.equal(egypte.boutonAnnexes.reprendre, true)
+  assert.equal(egypte.annexes.find((b) => b.id === 'aksoum').reprendre, true)
+  assert.equal(egypte.annexes.find((b) => b.id === 'aksoum').apres, null) // suite ouverte : plus de « s'ouvre après »
+  assert.equal(
+    labelBoutonAnnexes(egypte.label, egypte.annexes),
+    `${egypte.annexes.length} annexes, salle ${egypte.label}, 1 faite sur ${egypte.annexes.length}, ${egypte.boutonAnnexes.ouvertes} à faire, séance commencée`,
+  )
+
+  for (const b of egypte.annexes) av = terminerEtape(av, P, b.id, 'decouvrir').av
+  egypte = modeleCarte(P, av, { nom: nomDe }).find((s) => s.id === 'egypte')
+  assert.deepEqual([egypte.boutonAnnexes.etat, egypte.boutonAnnexes.compteur], ['faite', 'faites'])
+  assert.equal(
+    labelBoutonAnnexes(egypte.label, egypte.annexes),
+    `${egypte.annexes.length} annexes, salle ${egypte.label}, ${egypte.annexes.length} faites sur ${egypte.annexes.length}, toutes faites`,
+  )
+
+  // Cas unitaire : 1 annexe ouverte puis terminée, et cas d'une ancre encore fermée quand les autres sont faites
+  assert.equal(resumeAnnexes([]), null)
+  assert.deepEqual(['ouverte', 'faite'].map((etat) => resumeAnnexes([{ id: 'a', etat }]).compteur), ['0 / 1 faite', 'faite'])
+  assert.equal(labelBoutonAnnexes('Salle', []), '')
+  assert.equal(labelBoutonAnnexes('Salle', [{ id: 'a', etat: 'ouverte', reprendre: true }]), '1 annexe, salle Salle, 0 faite sur 1, à faire, séance commencée')
+  assert.equal(labelBoutonAnnexes('Salle', [{ id: 'a', etat: 'faite', reprendre: false }]), '1 annexe, salle Salle, 1 faite sur 1, terminée')
+  assert.equal(
+    labelBoutonAnnexes('Salle', [{ id: 'a', etat: 'faite' }, { id: 'b', etat: 'fermee' }]),
+    '2 annexes, salle Salle, 1 faite sur 2, l’autre fermée',
+  )
 })
 
 // ── Validateur du parcours : il doit bloquer les erreurs ──────────────────────

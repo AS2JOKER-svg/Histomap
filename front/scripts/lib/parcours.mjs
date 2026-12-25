@@ -15,7 +15,7 @@
 //     sur le chemin d'un joueur (tronc ou membre d'un fil rouge) dont le nom dépasse 16 caractères ;
 //     les noms affichés sur le chemin (nom court, sinon nom) sont tous différents ;
 //   - V3.1 (sprint 30) : chaque branche dont le parent est dans un monde précédent a une ancre (`ancres`) :
-//     la salle du tronc de son propre monde à côté de laquelle sa bulle est dessinée sur la carte du parcours
+//     la salle du tronc de son propre monde dont le bouton « N annexes » la contient sur la carte du parcours
 //     (la plus proche par la géographie, puis par l'histoire) ; l'ouverture ne change pas (parent découvert).
 import { existsSync, readFileSync } from 'fs'
 import { join } from 'path'

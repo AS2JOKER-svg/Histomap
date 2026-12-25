@@ -57,7 +57,7 @@ export function createParcours(data) {
     ordre.push(...m.tronc)
     for (const id of parent.keys()) if (monde.get(id) === w) ordre.push(id)
   })
-  const ancrees = new Map() // salle du tronc → annexes dont la bulle y est accrochée (parent dans un monde précédent)
+  const ancrees = new Map() // salle du tronc → annexes qui y sont rattachées sur la carte (parent dans un monde précédent)
   for (const [id, a] of Object.entries(data.ancres ?? {})) ancrees.set(a, [...(ancrees.get(a) ?? []), id])
   const filsRouges = data.filsRouges ?? []
   const filRougeDe = new Map(filsRouges.flatMap((f) => f.membres.map((id) => [id, f.id])))
@@ -112,10 +112,10 @@ export const cheminDe = (P, av) => chemin(P, av?.filRouge ?? null)
 export const cheminMonde = (P, av, w) => cheminDe(P, av).filter((id) => P.monde.get(id) === w)
 
 /**
- * Îlots de la carte du parcours (sprint 30) : pour chaque salle du chemin, les annexes de son monde hors du chemin
- * qui en dépendent (directement ou par d'autres annexes), plus, pour une salle du tronc, les annexes qui y sont
- * ancrées (parent dans un monde précédent : content/parcours.json → ancres). Chaque annexe hors du chemin est dans
- * un seul îlot. → Map(salle → groupes), un groupe = [{ id, suite }] : une annexe directe puis ses suites dans l'ordre
+ * Annexes rattachées à chaque salle du chemin sur la carte du parcours (sprint 30) : les annexes de son monde hors du
+ * chemin qui en dépendent (directement ou par d'autres annexes), plus, pour une salle du tronc, les annexes qui y sont
+ * ancrées (parent dans un monde précédent : content/parcours.json → ancres). Chaque annexe hors du chemin est rattachée
+ * à une seule salle. → Map(salle → groupes), un groupe = [{ id, suite }] : une annexe directe puis ses suites dans l'ordre
  * (`suite` : dépend de l'annexe qui la précède dans le groupe).
  */
 export function ilots(P, av) {
@@ -322,7 +322,7 @@ const MOTS_GENERIQUES = new Set(['royaume', 'royaumes', 'empire', 'civilisation'
 const sansAccent = (m) => m.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 
 /**
- * Initiales d'une pastille ou d'une bulle : deux mots → leurs premières lettres (« Qin et Han » → « QH »,
+ * Initiales d'une pastille de salle du chemin : deux mots → leurs premières lettres (« Qin et Han » → « QH »,
  * « Saint-Empire » → « SE ») ; un seul mot → ses deux premières lettres (« Égypte » → « Ég »).
  * Le texte entre parenthèses, les petits mots et les mots génériques seuls (« Empire », « Royaume »…) sont ignorés.
  */

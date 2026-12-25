@@ -69,3 +69,12 @@
 - Cartes à revoir (hors périmètre) : `celtes`, carte `carte` (« soumis par Rome au Ier siècle av. J.-C. » : trop général, la Bretagne est conquise plus tard, l'Irlande jamais) ; `germains`, carte `origines` (Goths, Francs et Saxons cités pour « vers −500 »).
 - Tests : vert (98 tests unitaires, 6 e2e), rejoué par le chef de projet.
 - Fusion identique à la branche testée : `npm test` non relancé. Fusion : c3037d4.
+
+### 108b3 — Questions de l'Antiquité, lot 3 : Perse, Anatolie et Arabie (relais : palier 3, Claude Code Opus)
+- Relais : `agy-claude` (0 %) et `agy-carbon` (3 % sur 5 h) sautés → `CONFIRM_QUOTA_CLAUDE` → agent `redacteur` sur Opus.
+- 10 salles, 166 → 176 questions (10 `id` ajoutés, 0 retiré, cartes identiques). Signalées par `biais` : 32 → 0. Bonne réponse strictement la plus longue : 38 % → 16 % ; la plus courte : 11 % → 14 % ; « vrai » : 16 → 10 sur 21 ; « pourquoi » : 0 → 12.
+- Décision en route (chef de projet) : dans `test-aventure.mjs`, l'exemple du test « biais : leurres suspects » est écrit en dur (« Du pétrole » devait partir de `nabateens/richesse`), vérifications inchangées ; test non affaibli d'après le testeur. Garde-fou `reponseDansEnonce` : 27 → 26.
+- Revue (Opus), relecture factuelle des 176 questions : **renvoyé une fois** (3 énoncés de `nabateens` : `aretas`, `titre`, `burckhardt`), puis **validé sans réserve**.
+- Cartes et fiches à revoir (hors périmètre) : `sassanides`, carte `valerien`, avec `civs/sassanides.json` et `events/bataille-d-edesse.json` (« seul empereur romain fait prisonnier » : Romain IV l'est en 1071) ; `perse`, carte `religion` (zoroastrisme des Achéménides débattu) et route royale (2 700 km sur la carte, 2 500 km dans la fiche) ; `greco-bactriens`, carte `monnaies` (« connue ») ; `people/aretas-iv.json` (« étend son royaume jusqu'à Hégra ») ; `discoveries/petra.json` (« révélée » en 1812, récit publié en 1822).
+- Tests : vert (98 tests unitaires, 6 e2e), rejoué par le chef de projet.
+- Fusion identique à la branche testée : `npm test` non relancé. Fusion : 1111d9b.

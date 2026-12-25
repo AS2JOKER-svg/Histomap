@@ -1,7 +1,7 @@
 ---
 id: 108b2
 titre: Questions de l'Antiquité, lot 2 — Grèce, Rome et Europe (10 salles)
-statut: ready
+statut: en-cours
 executant: redacteur
 complexite: haute
 ux: non

@@ -24,8 +24,8 @@ Repéré par le rédacteur et le testeur du ticket 108a (sprint 005, 25/12/2026)
 
 ## Critères d'acceptation
 - [x] Les deux passages de la fiche ne lient plus ces inventions à l'arrivée de Sapiens en Europe.
-- [ ] `npm run biais` : toujours 0 question signalée dans la Préhistoire.
-- [ ] `id`, `cards` et `recap` identiques à `main` dans les 5 chapitres (script de comparaison cité).
+- [x] `npm run biais` : toujours 0 question signalée dans la Préhistoire.
+- [x] `id`, `cards` et `recap` identiques à `main` dans les 5 chapitres (script de comparaison cité).
 - [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
 - [ ] Relecture factuelle séparée du testeur (Opus) : 0 erreur.
 
@@ -58,4 +58,6 @@ Dernier moteur : agy-neon | Heure : 19:23 | En cours : terminé
   - `npm run biais` (critère « 0 question signalée dans la Préhistoire » laissé non coché).
   - Script de comparaison `id` / `cards` / `recap` contre `main` et `git diff main` (critère laissé non coché ; vérification manuelle sur les 5 fichiers : seules les lignes des 7 questions citées ont été modifiées).
   - Rapports éventuels (`npm --prefix front run questions-cartes`, `eclairs`, `links`) et relecture factuelle séparée du testeur (Opus).
+- **Vérifié par le chef de projet** : `npm test` code 0 (98 tests unitaires, 6 e2e) ; `npm run biais` : 0 question signalée dans la Préhistoire ; script de comparaison avec `main` sur les 10 salles : `id`, `carte`, `type`, `cards` et `recap` identiques.
+
 ## Notes du testeur

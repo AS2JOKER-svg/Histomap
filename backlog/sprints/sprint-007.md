@@ -16,3 +16,11 @@
 - Antigravity : Gemini 67 % sur la semaine, 100 % sur 5 h ; Claude/GPT 0 % jusqu'au 29/12 ; aucun moteur en pause.
 
 ## Comptes rendus des tickets
+
+### 027 — Tests des biais sur des exemples fixes (relais : `agy-neon`)
+- Relais : `agy-claude` sauté (0 %), `agy-neon` du premier coup (4 étapes).
+- Fait : les tests des biais ne dépendent plus de vraies questions du jeu ; le garde-fou des réponses dans l'énoncé devient un plafond (24) qui ne peut que baisser. 27 assertions avant et après.
+- Revue (Sonnet) : **validé sans réserve** au 1er passage ; les quatre signaux neutralisés un par un font échouer les tests.
+- Tests : vert (98 tests unitaires, 6 e2e). Un e2e (`parcours.spec.js:149`) a expiré une fois pendant le relais, non reproduit ensuite.
+- Pour tout le sprint : les étapes de `npm test` sont lancées en parallèle (lint, validateurs, tests unitaires, build), puis les e2e seuls : mêmes vérifications, environ 25 s.
+- Fusion identique à la branche testée : tests non relancés. Fusion : 754cc7c.

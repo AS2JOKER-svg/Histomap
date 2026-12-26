@@ -165,12 +165,12 @@ Dernier moteur : agent redacteur (Opus) | Heure : - | En cours : terminé
     - `khmer/plus-grand`, explication : « est considéré comme le plus grand monument religieux du monde ».
     - `pagan/ordre` : « Construction des remparts de la ville » au lieu des « premiers remparts ».
   - Laissés, conformes à la carte et à l'opinion courante : `chine-tang-song/wu` (« seule femme »), `sutra` (« plus ancien livre imprimé daté connu »), `goryeo/bnf` (« seul volume »), `ayutthaya/colonise` (« seul pays »), `pagan/temples` (« plus de 10 000 »), `dai-viet/mongols` (trois invasions). `dai-viet/ordre` garde « Première bataille du fleuve Bạch Đằng » : 938 précède 981 et 1288.
-- **Vus à la relecture, non corrigés (hors des défauts demandés), à trancher**
-  - `chine-tang-song/li-bai` : leurre « Un moine » ; Li Bai a reçu une initiation taoïste. Proposition : « Un médecin ».
-  - `pagan/nats` : leurre « Des rois » ; selon la tradition, plusieurs nats sont d'anciens rois ou princes. Proposition : « Des poètes ».
+- **Deux leurres défendables vus à la relecture, corrigés avec l'accord du chef de projet**
+  - `chine-tang-song/li-bai` : « Un moine » → « Un médecin » ; Li Bai a reçu une initiation taoïste.
+  - `pagan/nats` : « Des rois » → « Des poètes » ; selon la tradition, plusieurs nats sont d'anciens rois ou princes.
 - **Relecture** : les 7 chapitres modifiés relus en entier, dans les deux sens ; `champa` contrôlé, inchangé. Aucun `id` changé ; seul champ `carte` changé : `japon-feodal/yoritomo`. Leurres nouveaux écartés de mémoire, sans source ouverte.
-- **Chiffres du lot** : 144 questions, 117 QCM, 0 signalée ; la plus longue 21,4 % (strictement 15,4 %) ; strictement la plus courte 17,9 %, au plus 4 sur 16 ; stratégie 31,0 % ; écart visible 0 ; 9 « vrai » sur 19. Ces chiffres et les textes ci-dessus remplacent ceux des sections précédentes.
-- **Commandes** : `lot.mjs` → « structure : OK » ; `verif.sh` → code 0 (lint 0 erreur et 19 avertissements, validateurs, 99 tests unitaires, build, e2e 6 réussis en 15,2 s) ; `npm run biais` → code 0 ; `npm run questions-cartes` → code 0, 0 salle sous le seuil.
+- **Chiffres du lot** : 144 questions, 117 QCM, 0 signalée ; la plus longue 21,4 % (strictement 15,4 %) ; strictement la plus courte 18,8 %, au plus 4 sur 16 ; stratégie 31,2 % ; écart visible 0 ; 9 « vrai » sur 19. Ces chiffres et les textes ci-dessus remplacent ceux des sections précédentes.
+- **Commandes** : `lot.mjs` → « structure : OK » ; `verif.sh` → code 0 (lint 0 erreur et 19 avertissements, validateurs, 99 tests unitaires, build, e2e 6 réussis en 19,1 s, relancé après les deux derniers leurres) ; `npm run biais` → code 0 ; `npm run questions-cartes` → code 0, 0 salle sous le seuil.
 
 ## Notes du testeur
 

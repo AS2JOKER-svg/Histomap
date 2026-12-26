@@ -1,7 +1,7 @@
 ---
 id: 027
 titre: Tests des biais — exemples écrits dans le test, garde-fou qui ne bloque plus une baisse
-statut: review
+statut: done
 executant: dev-moteur
 complexite: standard
 ux: non
@@ -57,3 +57,17 @@ Dernier moteur : agy-neon | Heure : 11:35 | En cours : terminé (review)
 - **À vérifier par Claude Code** :
   - Critère 1 laissé non coché car `grep` est une commande non autorisée en relais : lancer `grep -c "questionRedigee" front/scripts/test-aventure.mjs` (attendu `0`, vérifié visuellement par lecture des lignes 1690–1870 et du fait que la déclaration `const questionRedigee` était en bas du fichier).
 ## Notes du testeur
+
+### Verdict du 2026-12-26 : VALIDÉ
+- Tests : `verif.sh` (mêmes étapes que `npm test`, lint / validateurs / unitaires / build en parallèle, puis e2e) → code 0, 30 s : lint 0 erreur (21 warnings), validateurs code 0, « Aventure : 98 tests réussis », build réussi (5,59 s), e2e « 6 passed (20.1s) ».
+- Critères :
+  - `grep -c "questionRedigee"` → 0 (11 sur main) ✅ (case laissée non cochée par le développeur, vérifiée ici)
+  - Assertions des quatre tests « biais » : 7 / 9 / 10 / 1 = 27 sur main comme sur la branche (compte par script) ; 98 tests unitaires ✅
+  - Neutralisations dans `biais.mjs`, refaites une par une (`node scripts/test-aventure.mjs`) : `plusLongue` → code 1 (test « longueur ») ; `reponseDansEnonce` → code 1 (test « longueur ») ; `leurreSuspect` → code 1 (test « leurres suspects », `null` au lieu du motif « vide ») ; `pourquoi` → code 1 (test « pourquoi »). En plus, `reponseDansEnonce` toujours vrai → code 1. Fichier rétabli à chaque fois, `git status` propre ✅
+  - Suite verte ; seuls `front/scripts/test-aventure.mjs` et le ticket changent ✅
+- Copies : les 10 objets `mcq` sont identiques (type, énoncé, options, réponse) aux questions de `main`, comparés par script ; seuls `id` et `carte`, que `signauxBiais` ne lit pas, sont omis. Le vrai / faux est identique à `carthage:thalassocratie`.
+- `assert.ok(qVraiFaux)` → `assert.equal(sVf.pourquoi, false)` : pas d'affaiblissement. L'ancienne assertion ne vérifiait que l'existence du résultat d'un `.find()`, sans objet avec un objet fixe ; la nouvelle contrôle une sortie de plus de `signauxBiais`.
+- Garde-fou : `<= 24` conforme à la spec (validé au cadrage), total actuel 24, message avec le total.
+- Diff : conforme ; aucun `.env`, aucun test ajouté, supprimé ou désactivé.
+- Relecture factuelle (contenu) : sans objet (`contenu: non`).
+- Remarque non bloquante : le développeur a vu un échec e2e passager (`tests/e2e/parcours.spec.js:149`, `revoirLaCarteAuClavier`) à son premier `npm test` ; non reproduit ici, sans lien avec le diff.

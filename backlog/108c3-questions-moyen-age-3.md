@@ -47,10 +47,10 @@ Salles du tronc : `califat`. Les autres sont des annexes.
 - [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 3
+Dernier moteur : - | Heure : - | En cours : étape 4
 - [x] Étape 1 : `califat.js`
 - [x] Étape 2 : `seldjoukides.js`
-- [ ] Étape 3 : `al-andalus.js`
+- [x] Étape 3 : `al-andalus.js`
 - [ ] Étape 4 : `reconquista-royaumes.js`
 - [ ] Étape 5 : `italie-maritime.js`
 - [ ] Étape 6 : `etats-pontificaux.js`

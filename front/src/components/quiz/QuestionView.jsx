@@ -1,6 +1,7 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { isCorrect } from '../../lib/questions'
+import { defilerPourVoir } from '../../lib/defilement'
 import { haptic } from '../../lib/haptics'
 import useDelai from '../../lib/useDelai'
 import Icon from '../ui/Icon'
@@ -21,11 +22,12 @@ const TYPE_LABEL = { mcq: 'QCM', tf: 'Vrai ou faux', order: 'Remettre dans l’o
  *   source                      : titre(s) de la carte où se lit la réponse (Aventure, V3.1), affiché à la correction
  *   cartes                      : ces cartes ; après une réponse fausse, un bouton « Revoir… » les rouvre et remplace
  *                                 la ligne des titres (ticket 101)
+ *   onAffichage(zone)           : appelé une fois la question montée dans le DOM (ex. après AnimatePresence mode="wait")
  * Verrou anti double toucher (sprint 26) : une seule réponse et un seul « suivant » par question, et
  * aucune réponse dans les 300 premières ms (le 2e toucher d'un double toucher sur « Question suivante »
  * ne répond pas à la question qui arrive).
  */
-export default function QuestionView({ question: q, index, total, civ, answered, onAnswer, onNext, isLast, source, cartes }) {
+export default function QuestionView({ question: q, index, total, civ, answered, onAnswer, onNext, isLast, source, cartes, onAffichage }) {
   const [response, setResponse] = useState(answered?.response ?? null)
   const [order, setOrder] = useState([]) // sélection en cours (type « order »)
   const done = response !== null
@@ -35,6 +37,10 @@ export default function QuestionView({ question: q, index, total, civ, answered,
   const parti = useRef(false)
   const zone = useRef(null)
   const reduit = useReducedMotion()
+
+  useEffect(() => {
+    onAffichage?.(zone.current)
+  }, [q.id, onAffichage])
 
   const submit = (r) => {
     if (done || repondu.current || !pret()) return
@@ -200,26 +206,6 @@ function dansUnPleinEcran(el) {
   return false
 }
 
-/** Partie de la fenêtre que ne couvrent ni les barres fixes ni les éléments collés (en-tête, onglets, bouton). */
-function fenetreLibre() {
-  let haut = 0
-  let bas = window.innerHeight
-  document.querySelectorAll('.sticky, .fixed').forEach((el) => {
-    const style = getComputedStyle(el)
-    const r = el.getBoundingClientRect()
-    if (!r.height || r.height > window.innerHeight / 2 || style.pointerEvents === 'none') return
-    if (style.position === 'fixed') {
-      if (r.top < window.innerHeight / 2) haut = Math.max(haut, r.bottom)
-      else bas = Math.min(bas, r.top)
-    } else if (style.position === 'sticky') {
-      // collé en haut ou en bas : sa place une fois collé, qu'il le soit déjà ou non
-      if (style.top !== 'auto') haut = Math.max(haut, parseFloat(style.top) + r.height)
-      else if (style.bottom !== 'auto') bas = Math.min(bas, window.innerHeight - parseFloat(style.bottom) - r.height)
-    }
-  })
-  return { haut, bas }
-}
-
 /**
  * Fait défiler la page du seul nécessaire après une réponse : la bonne réponse et le bouton visibles quand la
  * hauteur le permet, sinon la bonne réponse d'abord. Les positions verticales viennent du bloc de la question,
@@ -233,10 +219,7 @@ function ajusterPage(bouton, reduit) {
   const bonne = racine.querySelector('[data-etat="right"]')
   const debut = bonne ? bonne.getBoundingClientRect().top : fin - bloc.offsetHeight
   const finBouton = fin - (bloc.getBoundingClientRect().bottom - bouton.getBoundingClientRect().bottom)
-  const { haut, bas } = fenetreLibre()
-  const marge = 8
-  const ecart = Math.min(Math.max(0, finBouton + marge - bas), debut - haut - marge)
-  if (ecart) window.scrollBy({ top: ecart, behavior: reduit ? 'instant' : 'smooth' })
+  defilerPourVoir(debut, finBouton, { reduit })
 }
 
 function OptionButton({ state, letter, big, children, ...props }) {

@@ -1,6 +1,7 @@
-import { useMemo, useRef, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { prepareQuestion } from '../../lib/questions'
+import { defilerPourVoir } from '../../lib/defilement'
 import { haptic } from '../../lib/haptics'
 import { useProgress } from '../../store/progress'
 import Icon from '../ui/Icon'
@@ -11,12 +12,14 @@ import QuestionView from './QuestionView'
  * (scripts/lib/express.mjs), jouées sur place, sans quitter la fiche.
  * Seul le meilleur score est gardé (store/progress → express).
  */
-export default function ExpressQuiz({ fiche, color }) {
+export default function ExpressQuiz({ fiche, color, onEnCours }) {
   const record = useProgress((s) => s.express[fiche.id])
   const finishExpress = useProgress((s) => s.finishExpress)
   const [run, setRun] = useState(null) // { attempt, index, answers: [{ id, response, correct }] } | null
   const [result, setResult] = useState(null) // { correct, total }
   const top = useRef(null)
+  const aRecadrer = useRef(false)
+  const reduit = useReducedMotion()
 
   const pool = fiche.express
   const total = pool.length
@@ -28,24 +31,49 @@ export default function ExpressQuiz({ fiche, color }) {
   )
 
   const start = () => {
+    aRecadrer.current = false
     setResult(null)
     setRun({ attempt: record?.attempts ?? 0, index: 0, answers: [] })
+    onEnCours?.(true)
     haptic('tap')
   }
   const answer = (q, response, correct) =>
     setRun((r) => (r.answers.some((a) => a.id === q.id) ? r : { ...r, answers: [...r.answers, { id: q.id, response, correct }] }))
   const next = () => {
     if (run.index < total - 1) {
+      aRecadrer.current = true
       setRun((r) => ({ ...r, index: r.index + 1 }))
-      top.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
       return
     }
     const correct = run.answers.filter((a) => a.correct).length
     finishExpress(fiche.id, correct, total)
     haptic(correct === total ? 'complete' : 'tap')
+    aRecadrer.current = false
     setResult({ correct, total })
     setRun(null)
+    onEnCours?.(false)
   }
+
+  // Recadre une fois la nouvelle question montée (après la sortie AnimatePresence mode="wait"),
+  // pour que « Question N / 3 » et l'énoncé soient dans la fenêtre libre.
+  const recadrer = useCallback(
+    (zone) => {
+      if (!aRecadrer.current || !top.current) return
+      aRecadrer.current = false
+      const debut = top.current.getBoundingClientRect().top
+      const fin = (zone?.querySelector('h2') ?? top.current).getBoundingClientRect().bottom
+      defilerPourVoir(debut, fin, { reduit })
+    },
+    [reduit]
+  )
+
+  // Fin de partie : si la carte résultat est rognée (en-tête ou bouton « Voir sur la frise » redevenu collé),
+  // défile du seul nécessaire ; rien ne bouge si elle est déjà dans la fenêtre libre.
+  useEffect(() => {
+    if (!result || !top.current) return
+    const r = top.current.getBoundingClientRect()
+    defilerPourVoir(r.top, r.bottom, { reduit })
+  }, [result, reduit])
 
   const q = run && questions[run.index]
 
@@ -69,6 +97,7 @@ export default function ExpressQuiz({ fiche, color }) {
               answered={run.answers.find((a) => a.id === q.id)}
               onAnswer={(response, correct) => answer(q, response, correct)}
               onNext={next}
+              onAffichage={recadrer}
               isLast={run.index === total - 1}
             />
           </AnimatePresence>

@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { findCivilization, getCivilization } from '../lib/data'
 import { ENTITY_TYPES, entityEpoch, useEntity } from '../lib/entities'
@@ -57,6 +58,7 @@ export default function EntityPage() {
 
 function Entity({ e }) {
   const openSheet = useUI((s) => s.openSheet)
+  const [quizEnCours, setQuizEnCours] = useState(false)
   const type = ENTITY_TYPES[e.type] ? e.type : 'personne'
   const labels = LABELS[type]
   // Couleur : celle de la première civilisation qui cite la fiche
@@ -172,7 +174,7 @@ function Entity({ e }) {
 
       {e.express?.length > 0 && (
         <Section icon="star" title="Quiz express" id="quiz">
-          <ExpressQuiz fiche={e} color={color} />
+          <ExpressQuiz fiche={e} color={color} onEnCours={setQuizEnCours} />
         </Section>
       )}
 
@@ -199,9 +201,9 @@ function Entity({ e }) {
         </Section>
       )}
 
-      {/* Action principale : situer la fiche dans son époque */}
+      {/* Action principale : situer la fiche dans son époque (non collée pendant un quiz express) */}
       {epoch && (
-        <div className="sticky z-10 bottom-[calc(theme(spacing.tabbar)+0.75rem)] md:bottom-6 mt-8">
+        <div className={quizEnCours ? 'mt-8' : 'sticky z-10 bottom-[calc(theme(spacing.tabbar)+0.75rem)] md:bottom-6 mt-8'}>
           <Link to={`/frise/${epoch.id}${focus}`} className="btn-accent w-full h-12 text-[15px] shadow-lift">
             <Icon name="timeline" size={18} /> Voir sur la frise · {epoch.label}
           </Link>

@@ -73,3 +73,10 @@
 - 10 questions gardent leur `id` mais demandent un autre fait de la même salle (liste dans le ticket).
 - Tests : vert (99 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : b4a170c.
 - 10 points de cartes et de fiches ajoutés à l'idée 125.
+
+### 108c3 — Questions du Moyen Âge, lot 3 : monde musulman, Italie, papauté, Nubie (`redacteur` sur Opus, sans relais)
+- 9 salles, 154 → 164 questions (10 « pourquoi / conséquence / rôle » ajoutés). Questions signalées : 17 → 0 ; bonne réponse la plus longue : 39 % → 22 % ; « vrai » : 16 → 10 sur 21. Aucun `id` perdu, cartes inchangées.
+- 1re revue (Opus, 164 questions relues) : **renvoyé**, 3 corrections (réponse soufflée par un leurre, ordre à deux sens, leurre défendable) et 4 retouches. Le rédacteur a étendu le contrôle aux 9 salles : 23 questions touchées. 2e revue : **validé sans réserve**.
+- Une vingtaine de questions gardent leur `id` mais demandent un autre fait de la même salle (liste dans le ticket) : comparées à `main` par le testeur, justifiées.
+- Tests : vert (99 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : 8da7a7f.
+- 7 points de cartes et de fiches ajoutés à l'idée 125.

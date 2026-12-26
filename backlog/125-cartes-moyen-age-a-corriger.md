@@ -33,6 +33,15 @@ Erreurs et formulations trop affirmatives vues par les rédacteurs et les testeu
 - `etat-bourguignon`, carte `philippe` : « Allié aux Anglais, ses troupes capturent… », tournure fautive.
 - `hongrie-medievale`, carte `mohacs` : le partage en trois se fixe après la prise de Buda (1541).
 - `etats-pontificaux`, carte `empereurs` : « l'empereur Henri IV » en 1077, couronné empereur en 1084 (question `canossa` : voir 108c3).
+
+**Lot 108c3**
+- `etats-pontificaux`, fiche (`datesCles` 1077, note de Grégoire VII) : « l'empereur Henri IV », comme la carte `empereurs`. La question `canossa` est corrigée (108c3).
+- `etats-pontificaux`, carte `pape` : « élu par les cardinaux », vrai seulement à partir de 1059.
+- `almoravides-almohades`, carte `youssef` : fondation de Marrakech, ajouter « selon la tradition ».
+- `mamelouks`, carte `ain-jalut` et fiche : « première grande défaite des Mongols » → « l'une des premières ».
+- `mamelouks`, carte `mamelouks` : « steppes d'Asie » ; beaucoup des premiers viennent du nord de la mer Noire.
+- `califat`, carte `papier` : diffusion du papier « après la bataille de Talas », récit discuté.
+- `italie-maritime`, carte `chioggia` : la paix de Turin coûte la Dalmatie à Venise, non dit.
 ## Spec (à compléter au cadrage)
 ## Critères d'acceptation
 ## Notes du développeur

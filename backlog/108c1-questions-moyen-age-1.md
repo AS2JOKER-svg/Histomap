@@ -1,7 +1,7 @@
 ---
 id: 108c1
 titre: Questions du Moyen Âge, lot 1 — Byzance, Francs et Europe du haut Moyen Âge (10 salles)
-statut: ready
+statut: en-cours
 executant: redacteur
 complexite: haute
 ux: non

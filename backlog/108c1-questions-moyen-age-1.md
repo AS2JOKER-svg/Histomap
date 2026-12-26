@@ -1,7 +1,7 @@
 ---
 id: 108c1
 titre: Questions du Moyen Âge, lot 1 — Byzance, Francs et Europe du haut Moyen Âge (10 salles)
-statut: en-cours
+statut: review
 executant: redacteur
 complexite: haute
 ux: non
@@ -127,10 +127,29 @@ Dernier moteur : agent `redacteur` (Opus) | Terminé
 - `byzance`, carte `slaves` : « créent un alphabet pour leur langue, ancêtre de l'alphabet cyrillique ». Cet alphabet est le glagolitique ; le cyrillique vient surtout de l'alphabet grec, avec quelques lettres du glagolitique. Même idée dans la fiche `byzance` (« l'alphabet glagolitique, ancêtre du cyrillique »).
 - `byzance`, carte `slaves` : « la Russie devient orthodoxe » (988) est un anachronisme ; il s'agit de la Rus' de Kiev, dont se réclament aussi l'Ukraine et la Biélorussie.
 - `serbie-medievale`, carte `monasteres` : « Les rois serbes bâtissent de grands monastères, comme Studenica ». Studenica est fondé par Stefan Nemanja, grand joupan, avant le royaume (1217) ; « Les souverains serbes » serait exact.
+- Points relevés par le testeur (aucune question n'en devient fausse) :
+  - `byzance`, carte `schisme` : « le pape de Rome et le patriarche de Constantinople s'excommunient mutuellement ». C'est le légat du pape qui agit, comme le dit la fiche ; le pape Léon IX était déjà mort.
+  - `byzance`, carte `heritage` : « Moscou se proclame « troisième Rome » ». Ce sont des moines russes qui la présentent ainsi (carte `troisieme-rome` de `moscovie`).
+  - `lombards`, carte `chronologie` et fiche : « 572 : Pavie capitale ». 572 est la date traditionnelle de la prise de la ville ; elle ne devient la capitale fixe qu'au VIIe siècle.
+  - `wisigoths`, carte `asturies` et fiche : le petit royaume chrétien « survit ». Il naît après la conquête, vers 718-722.
+  - `rus-kiev`, cartes `mongols` (« Les principautés russes ») et `kalka` (« Premier contact des Russes ») : « de la Rus' » serait plus juste.
+  - `francs`, carte `bapteme` : « les autres rois germaniques sont ariens ». La fiche dit mieux « d'autres rois germaniques » ; certains sont encore païens.
 
 ### Vérifications du chef de projet (26/12/2026)
 - `lot.mjs` et `verif.sh` rejoués : chiffres du rédacteur confirmés (183 questions, 148 QCM, 0 signalée, stratégie 29,4 %, « vrai » 11 sur 25), structure identique à `main`, code 0 (99 tests unitaires, 6 e2e).
 - Lecture des 183 questions sans les cartes : aucune erreur nette. La relecture factuelle revient au testeur.
+
+### Corrections après le premier verdict (2026-12-26)
+- **Point bloquant** : `khazars/religion`, leurre « Les habitants des steppes » → « Les éleveurs des steppes ».
+- **Retouches conseillées, toutes faites** :
+  - `rus-kiev/kalka` : « les princes de la Rus' ». `byzance/troisieme-rome` : « est présentée comme la « troisième Rome » ».
+  - `francs/pourquoi-sacre` : « Il fait du roi le chef de l'Église ».
+  - `lombards/consequence-arrivee` : « Elle passe tout entière aux Lombards » et « Elle est abandonnée par le pape » remplacent les leurres « unifiée » et « province grecque ».
+  - `serbie-medievale/monasteres` : « Qu'est-ce qui rend célèbres les monastères serbes ? »
+- **Écart avec les textes attendus** : aucun. Ni `id`, ni `carte`, ni bonne réponse changés.
+- **Relecture** : les 6 chapitres relus en entier, dans les deux sens ; aucune réponse soufflée, aucune contradiction nouvelle. `lombards/ravenne` (une ville encore à prendre en 751) affaiblit un peu le leurre « tout entière aux Lombards », sans donner la réponse.
+- **Chiffres du lot** : 183 questions, 148 QCM ; 0 signalée ; la plus longue 20,3 %, strictement 14,9 % ; strictement la plus courte 14,9 % ; stratégie 29,2 % ; écart visible 0 ; 11 « vrai » sur 25. `serbie-medievale` passe à 2 « pourquoi » : `biais` compte la tournure « Qu'est-ce qui » de `monasteres`, qui reste une question de fait.
+- **Commandes** : `lot.mjs` → « structure : OK » ; `verif.sh` → code 0 (lint 0 erreur et 19 avertissements, validateurs, 99 tests unitaires, build, e2e 6 réussis en 22,6 s) ; `npm run biais` → code 0.
 
 ## Notes du testeur
 ### Verdict du 2026-12-26 : RENVOYÉ (une seule correction bloquante, une ligne)

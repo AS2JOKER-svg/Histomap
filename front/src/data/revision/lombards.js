@@ -148,7 +148,7 @@ export default {
     { id: 'peuple', carte: 'arrivee', type: 'mcq', prompt: 'Les Lombards sont un peuple…', options: ['Germanique', 'Celtique', 'Slave', 'Iranien'], answer: 0 },
     { id: 'alboin', carte: 'arrivee', type: 'mcq', prompt: 'Quel roi conduit les Lombards en Italie ?', options: ['Alboin', 'Authari', 'Agilulf', 'Didier'], answer: 0 },
     { id: 'capitale', carte: 'partage', type: 'mcq', prompt: 'Quelle est la capitale des Lombards ?', options: ['Pavie', 'Rome', 'Ravenne', 'Naples'], answer: 0 },
-    { id: 'consequence-arrivee', carte: 'partage', type: 'mcq', prompt: 'Quelle conséquence l’arrivée des Lombards a-t-elle pour l’Italie ?', options: ['Elle reste divisée plus de mille ans', 'Elle est unifiée pour plus de mille ans', 'Elle redevient une province grecque', 'Elle est vidée de ses habitants'], answer: 0 },
+    { id: 'consequence-arrivee', carte: 'partage', type: 'mcq', prompt: 'Quelle conséquence l’arrivée des Lombards a-t-elle pour l’Italie ?', options: ['Elle reste divisée plus de mille ans', 'Elle passe tout entière aux Lombards', 'Elle est abandonnée par le pape', 'Elle est vidée de ses habitants'], answer: 0 },
     { id: 'byzantins', carte: 'carte', type: 'mcq', prompt: 'À qui les Lombards disputent-ils l’Italie ?', options: ['Aux Byzantins', 'Aux Wisigoths', 'Aux Vandales', 'Aux Arabes'], answer: 0 },
     { id: 'theodelinde', carte: 'theodelinde', type: 'mcq', prompt: 'Quelle reine favorise la conversion des Lombards au catholicisme ?', options: ['Théodelinde', 'Amalasonte', 'Rosemonde', 'Brunehaut'], answer: 0 },
     { id: 'rothari', carte: 'rothari', type: 'mcq', prompt: 'En quelle langue l’édit du roi Rothari est-il écrit en 643 ?', options: ['En latin', 'En lombard', 'En gotique', 'En francique'], answer: 0 },

@@ -161,7 +161,7 @@ export default {
     { id: 'cyrillique', carte: 'slaves', type: 'mcq', prompt: "Quels missionnaires sont à l'origine de l'alphabet des Slaves ?", options: ['Cyrille et Méthode', 'Pierre et Paul', 'Basile et Grégoire', 'Benoît et Scholastique'], answer: 0 },
     { id: 'manzikert', carte: 'manzikert', type: 'mcq', prompt: 'Contre qui les Byzantins perdent-ils à Manzikert en 1071 ?', options: ['Les Seldjoukides', 'Les Fatimides d’Égypte', 'Les Petchénègues', 'Les Normands'], answer: 0 },
     { id: 'ordre', carte: ['origine', 'sainte-sophie', 'schisme', 'sac-1204', 'chute'], type: 'order', prompt: 'Remets dans l’ordre ces moments de l’Empire byzantin.', items: ['Fondation d’une nouvelle capitale', 'Inauguration de Sainte-Sophie', 'Grande rupture entre chrétiens', 'Pillage de la capitale', 'Fin de l’Empire'] },
-    { id: 'troisieme-rome', carte: 'heritage', type: 'mcq', prompt: 'Quelle ville se proclame « troisième Rome » après 1453 ?', options: ['Moscou', 'Florence', 'Cracovie', 'Vilnius'], answer: 0 },
+    { id: 'troisieme-rome', carte: 'heritage', type: 'mcq', prompt: 'Quelle ville est présentée comme la « troisième Rome » après 1453 ?', options: ['Moscou', 'Florence', 'Cracovie', 'Vilnius'], answer: 0 },
   ],
 
   recap: [

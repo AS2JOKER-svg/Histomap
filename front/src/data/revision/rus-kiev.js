@@ -156,7 +156,7 @@ export default {
     { id: 'pravda', carte: 'iaroslav', type: 'mcq', prompt: 'Comment s’appelle le premier recueil de lois de la Rus’ ?', options: ['La Rousskaïa Pravda', 'La Chronique des temps passés', 'La Magna Carta', 'La Bulle d’or'], answer: 0 },
     { id: 'anne', carte: 'anne', type: 'mcq', prompt: 'Anne de Kiev, fille de Iaroslav, devient reine de quel pays ?', options: ['La France', 'L’Angleterre', 'La Norvège', 'La Hongrie'], answer: 0 },
     { id: 'cyrillique', carte: 'cyrillique', type: 'mcq', prompt: 'Quel alphabet se diffuse dans la Rus’ avec le christianisme ?', options: ['Le cyrillique', 'Le gothique', 'L’arménien', 'Le latin'], answer: 0 },
-    { id: 'kalka', carte: 'kalka', type: 'mcq', prompt: 'Contre qui les princes russes perdent-ils la bataille de la Kalka en 1223 ?', options: ['Les Mongols', 'Les Hongrois', 'Les Polonais', 'Les Suédois'], answer: 0 },
+    { id: 'kalka', carte: 'kalka', type: 'mcq', prompt: 'Contre qui les princes de la Rus’ perdent-ils la bataille de la Kalka en 1223 ?', options: ['Les Mongols', 'Les Hongrois', 'Les Polonais', 'Les Suédois'], answer: 0 },
     { id: 'kiev-1240', carte: 'mongols', type: 'tf', prompt: 'En 1240, Kiev résiste à un siège et échappe à la destruction.', answer: false, explanation: 'En décembre 1240, la ville est prise et dévastée.' },
     { id: 'ordre', carte: ['riourik', 'olga', 'bapteme', 'anne'], type: 'order', prompt: 'Remets dans l’ordre ces moments de l’histoire de la Rus’.', items: ['Arrivée d’un chef varègue à Novgorod', 'Meurtre du prince Igor', 'Baptême des habitants de Kiev', 'Mariage d’Anne de Kiev avec un roi'] },
   ],

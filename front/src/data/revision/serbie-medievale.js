@@ -152,7 +152,7 @@ export default {
     { id: 'premier', carte: 'royaume', type: 'mcq', prompt: 'Quel surnom porte Étienne, roi de Serbie à partir de 1217 ?', options: ['Le Premier Couronné', 'Le Père du Peuple', 'Le Moine Guerrier', 'Le Lion de Serbie'], answer: 0 },
     { id: 'dusan', carte: 'dusan', type: 'mcq', prompt: 'Quel souverain se fait couronner empereur en 1346 ?', options: ['Étienne Dušan', 'Stefan Nemanja', 'Lazar', 'Milutin'], answer: 0 },
     { id: 'code', carte: 'dusan', type: 'tf', prompt: 'Au XIVe siècle, l’Empire serbe n’a pas encore de lois écrites.', answer: false, explanation: 'L’empereur couronné en 1346 lui donne un code de lois.' },
-    { id: 'monasteres', carte: 'monasteres', type: 'mcq', prompt: 'Pour quoi les monastères serbes sont-ils célèbres ?', options: ['Leurs fresques', 'Leurs bronzes', 'Leurs vitraux', 'Leurs statues'], answer: 0 },
+    { id: 'monasteres', carte: 'monasteres', type: 'mcq', prompt: 'Qu’est-ce qui rend célèbres les monastères serbes ?', options: ['Leurs fresques', 'Leurs bronzes', 'Leurs vitraux', 'Leurs statues'], answer: 0 },
     { id: 'hilandar', carte: 'hilandar', type: 'mcq', prompt: 'Où se trouve le monastère de Hilandar ?', options: ['Au mont Athos', 'Au mont Sinaï', 'À Constantinople', 'À Belgrade'], answer: 0 },
     { id: 'argent', carte: 'argent', type: 'mcq', prompt: 'Quel métal fait la richesse de la Serbie médiévale ?', options: ['L’argent', 'Le mercure', 'L’étain', 'Le fer'], answer: 0 },
     { id: 'kosovo', carte: 'kosovo', type: 'mcq', prompt: 'Contre qui les Serbes combattent-ils à Kosovo en 1389 ?', options: ['Les Ottomans', 'Les Hongrois', 'Les Byzantins', 'Les Mongols'], answer: 0 },

@@ -19,6 +19,8 @@ Corriger ce que signale le rapport du ticket 107 (`front/reports/biais-questions
 
 **108b fait** (sprint 006, 26/12/2026) : 50 salles, 0 question injustifiée au rapport. Leçons pour 108c à 108e : bilan de `backlog/sprints/sprint-006.md` ; specs des 108b4 et 108b5 à reprendre comme modèle.
 
+**108c découpé au sprint 007** (26/12/2026) en 8 lots, 108c1 à 108c8 (74 salles), avec les questions « pourquoi » du 109.
+
 ## Spec
 Pour chaque question signalée des chapitres de l'époque :
 - bonne réponse nettement la plus longue → raccourcir la bonne réponse ou allonger les leurres, à sens égal ;

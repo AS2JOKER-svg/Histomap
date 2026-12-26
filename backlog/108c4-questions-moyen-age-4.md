@@ -1,7 +1,7 @@
 ---
 id: 108c4
 titre: Questions du Moyen Âge, lot 4 — Steppes et Asie centrale (10 salles)
-statut: ready
+statut: en-cours
 executant: redacteur
 complexite: haute
 ux: non

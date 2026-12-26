@@ -1,14 +1,14 @@
 ---
 id: 121
 titre: Cartes et fiches de l'Antiquité à corriger (signalées pendant le 108b)
-statut: review
+statut: en-cours
 executant: redacteur
 complexite: standard
 ux: non
 contenu: oui
 taille: M
 phase: 1
-fichiers: [front/src/data/revision/olmeques.js, front/src/data/revision/sassanides.js, front/src/data/revision/celtes.js, front/src/data/revision/germains.js, front/src/data/revision/xiongnu.js, front/src/data/revision/chavin.js, front/src/data/revision/perse.js, front/src/data/revision/gojoseon.js, front/src/data/revision/goryeo.js, front/src/data/revision/trois-royaumes-coree.js, front/src/data/revision/egypte.js, front/src/data/revision/greco-bactriens.js, front/src/data/revision/chine-imperiale.js, front/src/data/revision/gupta.js, front/src/data/revision/maurya.js, front/src/data/revision/huns.js, front/src/data/revision/japon-ancien.js, front/content/civs/olmeques.json, front/content/civs/sassanides.json, front/content/civs/perse.json, front/content/civs/trois-royaumes-coree.json, front/content/events/bataille-d-edesse.json, front/content/people/aretas-iv.json, front/content/discoveries/petra.json]
+fichiers: [front/src/data/revision/olmeques.js, front/src/data/revision/sassanides.js, front/src/data/revision/celtes.js, front/src/data/revision/germains.js, front/src/data/revision/xiongnu.js, front/src/data/revision/chavin.js, front/content/civs/chavin.json, front/src/data/revision/perse.js, front/src/data/revision/gojoseon.js, front/src/data/revision/goryeo.js, front/src/data/revision/trois-royaumes-coree.js, front/src/data/revision/egypte.js, front/src/data/revision/greco-bactriens.js, front/src/data/revision/chine-imperiale.js, front/src/data/revision/gupta.js, front/src/data/revision/maurya.js, front/src/data/revision/huns.js, front/src/data/revision/japon-ancien.js, front/content/civs/olmeques.json, front/content/civs/sassanides.json, front/content/civs/perse.json, front/content/civs/trois-royaumes-coree.json, front/content/events/bataille-d-edesse.json, front/content/people/aretas-iv.json, front/content/discoveries/petra.json]
 ---
 ## Contexte
 Formulations inexactes ou trop affirmatives vues par les rédacteurs et les testeurs des lots 108b1 à 108b5 (sprint 006, 25-26/12/2026), non corrigées car les cartes étaient hors périmètre. Signalées de mémoire : à vérifier avec des sources avant de corriger.
@@ -204,3 +204,41 @@ Dernier moteur : agy-neon | Heure : 13:34 | En cours : terminé (review)
 - Développement : `agy-neon`, étapes 1 à 7.
 
 ## Notes du testeur
+### Verdict du 2026-12-26 : RENVOYÉ
+- Tests : `verif.sh` (mêmes étapes que `npm test` et `npm run data`) → code 0 en 34 s : lint 0 erreur (19 avertissements), validateurs code 0, 99 tests unitaires réussis, build OK, e2e 6 passed. `npm run biais` → 3 723 questions ; énoncés et options des QCM et vrai / faux inchangés dans le diff, donc aucun signalement en plus.
+- Critères :
+  - 20 salles et fiches traitées dans les notes ✅ (avant, après, raison)
+  - `grep` ✅ (« hévéa » 0 dans les fichiers olmèques, les 2 restants sont au Viêt Nam, à raison ; « Goguryeo » 1 ligne, une adresse web ; « seul empereur romain » 0)
+  - `id` identiques à `main` ✅ (script : 550 cartes et questions, 17 chapitres, 0 écart)
+  - données, biais et tests ✅
+  - relecture factuelle ❌ (1 erreur, 1 contradiction carte / fiche, 1 libellé qui supprime des questions, 5 formulations trompeuses)
+- Diff : conforme (23 fichiers de contenu de la liste et le ticket ; ni code, ni `.env`, ni test touché).
+- Relecture factuelle (contenu) : 31 textes modifiés relus, avec toutes les questions des 8 chapitres signalés, les questions rattachées des 9 autres et les fiches liées ; 8 points à corriger, 4 retouches de style.
+- Conformes : `olmeques` (carte et fiche), Valérien (3 textes), `germains`, `huns`, `xiongnu`, `goryeo`, `greco-bactriens`, `perse` (2 500 km), `petra`, `aretas-iv`, fiche `trois-royaumes-coree`, question `visages`.
+
+- Corrections demandées :
+  1. `chavin.js`, carte `chronologie` — le libellé « jusque vers −200 » contient sa propre date et −500 n'est plus signalé approximatif. Effet mesuré : les questions générées depuis les cartes passent de 5 à 2 (plus de question d'ordre, ni sur −200), et l'une demande « En quelle année » pour une date discutée. — Attendu : `-500` : « Nouveau Temple et apogée de l'influence de Chavín (date approximative) » ; `-200` : « Fin du déclin du centre religieux (date approximative) » (essayé : 4 questions, « vers 500 av. J.-C. »).
+  2. `front/content/civs/chavin.json` (**à ajouter à `fichiers`** ; la spec demande d'adapter toute fiche qui cite « vers 400 ») — la fiche contredit la carte : « Apogée du culte » en −400, apogée « Vers −500 à −250 », période « L'apogée » de −500 à −200. — Attendu : retirer la date clé −400 ; date clé −500 : « Nouveau Temple et apogée », info « Le temple est agrandi, sa porte ornée de colonnes et de rapaces sculptés ; le style de Chavín se diffuse dans une grande partie du Pérou. » ; `reperes.apogee` : valeur « Vers −500 », précision « date discutée » ; période −500 → −200 : nom « Le Nouveau Temple et le déclin », résumé « Le temple s'agrandit ; ses images et son culte se diffusent de la côte aux hautes terres, puis le centre décline peu à peu. »
+  3. `japon-ancien.js`, carte `nara` — « première **grande** capitale » est faux : Fujiwara-kyō (694-710), déjà bâtie en damier, était au moins aussi étendue que Nara d'après les fouilles. « Après Fujiwara-kyō » n'est pas expliqué. — Attendu : titre « Nara, première capitale durable » ; début du texte « En 710, la cour quitte Fujiwara-kyō, sa capitale depuis seulement seize ans, pour Nara, dessinée en damier sur le modèle de Chang'an, la capitale chinoise. » (suite inchangée).
+  4. `celtes.js`, carte `carte` — « la Bretagne » sera lue comme la région française (c'est son sens partout ailleurs dans le jeu), et les deux-points n'introduisent pas une explication. — Attendu : « De l'Atlantique au Danube, les peuples celtes occupent une grande partie de l'Europe. Rome soumet la Gaule au Ier siècle av. J.-C., puis une grande partie de l'île de Bretagne (l'actuelle Grande-Bretagne) à partir de 43 apr. J.-C., mais jamais l'Irlande. »
+  5. `chine-imperiale.js`, carte `armee` — « des chevaux et des chars, aux visages très variés » donne un visage aux chars. — Attendu : « …cette armée grandeur nature compte des fantassins et des archers aux visages très variés, des chevaux et des chars. »
+  6. `egypte.js`, carte `amarna` — « Après de brefs règnes, Toutânkhamon… » se lit comme si ces règnes étaient les siens. — Attendu : « Après lui, un ou deux souverains règnent peu de temps, puis Toutânkhamon rétablit les anciens dieux ; sa tombe, presque intacte, est découverte en 1922. »
+  7. `gojoseon.js`, carte `mythe-histoire` — « la date qu'il donne » et « le considèrent » ne renvoient plus clairement au mythe, « soit » n'enchaîne pas, et « 1281 » a perdu « apr. J.-C. » dans une salle datée av. J.-C. — Attendu : « Le plus ancien livre conservé qui raconte le mythe de Dangun, le Samguk yusa du moine Iryeon, date d'environ 1281 apr. J.-C. : plus de 3 500 ans après la fondation qu'il raconte. Un autre livre, le Jewang ungi, le reprend en 1287. Les historiens voient dans ce mythe un récit fondateur, pas un fait prouvé. » (fin inchangée).
+  8. `perse.js`, carte `religion` — « leur lien » renvoie aux historiens, et le zoroastrisme n'est plus présenté comme une religion alors que la question `zarathoustra` porte dessus. — Attendu : « Les rois honorent Ahura Mazda, dieu de la lumière et de la vérité, en lutte contre le mal. Il est aussi le dieu du zoroastrisme, la religion attribuée au prophète Zarathoustra ; les historiens débattent encore du lien exact entre les rois et cette religion. Les cultes locaux restent tolérés. »
+- Retouches de style (même passage, non bloquantes) :
+  - `chine-imperiale.js`, `han` : « La plupart des Chinois se disent encore aujourd'hui « Han ». » (sans la parenthèse).
+  - `trois-royaumes-coree.js`, `seondeok` : sortir la parenthèse : « Première femme à régner sur un royaume coréen, elle prépare l'alliance avec la Chine qui permettra l'unification. Elle fait construire la tour de Cheomseongdae, qui servait sans doute à observer le ciel, même si son usage exact reste discuté. Deux autres reines… »
+  - `maurya.js`, `carte` : « même s'il contrôle moins bien cette région que la vallée du Gange » plutôt que « contrôle plus lâche ».
+  - `gupta.js`, `chandragupta` : « ses ports commercent avec des pays lointains, de la Méditerranée à l'Asie du Sud-Est ».
+- Même fait ailleurs, hors des fichiers du ticket (au chef de projet de décider) :
+  - `discoveries/armee-de-terre-cuite.json` : « les visages sont tous différents » → « les visages sont très variés » (contredit la carte `armee` corrigée ; à ajouter de préférence à ce ticket).
+  - `people/seondeok-de-silla.json` : « l'observatoire de Cheomseongdae » → « la tour de Cheomseongdae, sans doute un observatoire ».
+  - `civs/xiongnu.json`, `reperes.langues` : « pas d'écriture » → « presque aucun texte conservé ».
+  - `civs/egypte.json` : Toutânkhamon règne dès −1336, année de la mort d'Akhénaton : aucun règne bref entre les deux.
+  - `celtes` : moissonneuse « tirée » (carte `artisans`) ou « poussée » (fiche) par un animal ; Pline la décrit poussée.
+  - Sans contradiction : Pétra et Burckhardt, Hégra, route royale, Dangun, fléau de Dieu, Romain IV.
+
+### Décision du chef de projet (26/12/2026)
+- Corrections 1 à 8 et les 4 retouches de style : à faire, en une seule passe (`redacteur`, Opus).
+- `front/content/civs/chavin.json` ajouté à `fichiers` : la spec validée demandait déjà d'adapter toute fiche qui cite « vers 400 », le fichier manquait à la liste.
+- Les 5 points « hors des fichiers du ticket » restent hors périmètre : ils vont dans un ticket `idee` séparé.

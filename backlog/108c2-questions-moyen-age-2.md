@@ -55,7 +55,7 @@ Dernier moteur : - | Heure : - | En cours : étape 1
 - [x] Étape 5 : `ecosse.js`
 - [x] Étape 6 : `boheme.js`
 - [x] Étape 7 : `pologne-piast.js`
-- [ ] Étape 8 : `hongrie-medievale.js`
+- [x] Étape 8 : `hongrie-medievale.js`
 - [ ] Étape 9 : `moscovie.js`
 - [ ] Étape 10 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte ; longueurs dans les deux sens et réponses soufflées
 - [ ] Étape 11 : comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`

@@ -1,7 +1,7 @@
 ---
 id: 028
 titre: Les serveurs de test n'ouvrent plus d'onglet dans le navigateur
-statut: review
+statut: done
 executant: dev-moteur
 complexite: standard
 ux: non
@@ -46,3 +46,13 @@ Dernier moteur : agy-neon | Heure : 12:36 | En cours : terminé
 - Commandes `osascript` et `open` factices en tête du `PATH`, sans `BROWSER` : `vite preview` avec la configuration de `main` → 1 appel (`osascript openChrome.applescript http://localhost:4841/Histomap/`) ; suite complète sur la branche, 6 e2e compris → 0 appel, tout vert (31 s).
 
 ## Notes du testeur
+
+### Verdict du 2026-12-26 : VALIDÉ
+- Tests : `verif-sans-browser.sh` (mêmes étapes que `npm test`), `BROWSER` non défini, `osascript` et `open` factices en tête du `PATH` → code 0 en 28 s : lint 0 erreur (19 warnings), validateurs code 0, 99 tests unitaires réussis, build OK (5,96 s), e2e `6 passed (17.4s)` ; 0 appel. `npm run data` non lancé à part (aucun contenu changé ; contenu compilé et validé par le script).
+- Critères :
+  - `resolveConfig` ✅ (`{ previewOpen: false, serverOpen: true }`)
+  - Suite complète sans `BROWSER=none`, aucun onglet ✅ (0 appel sur la branche ; témoin `vite preview` avec la configuration de `main` : 1 appel `osascript openChrome.applescript` ; même `vite preview` sur la branche : 0 appel ; `reuseExistingServer: false`, les e2e ont donc bien lancé leur serveur)
+  - Seul `front/vite.config.js` change hors ticket ✅ (`git diff main...ticket/028 --stat`, 4 lignes ajoutées)
+  - Spec, `npm run dev` ouvre toujours le site ✅ (serveur de dev lancé avec les commandes factices : 1 appel)
+- Diff : conforme (aucun `.env`, aucun secret, aucun test touché).
+- Relecture factuelle (contenu) : sans objet.

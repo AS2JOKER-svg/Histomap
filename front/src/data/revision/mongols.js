@@ -153,7 +153,7 @@ export default {
     { id: 'pekin', carte: 'conquetes', type: 'mcq', prompt: 'Quelle grande ville chinoise les Mongols prennent-ils en 1215 ?', options: ['Pékin', 'Nankin', 'Canton', 'Xi’an'], answer: 0 },
     { id: 'mort', carte: 'conquetes', type: 'mcq', prompt: 'Quand meurt Gengis Khan ?', options: ['1227', '1212', '1219', '1238'], answer: 0 },
     { id: 'demi-tour', carte: 'europe', type: 'mcq', prompt: 'Pourquoi les Mongols quittent-ils l’Europe centrale en 1241-1242 ?', options: ['Leur Grand Khan Ögödei est mort', 'Les Allemands les ont battus', 'Le pape leur a versé un tribut', 'Une révolte éclate en Chine'], answer: 0, explanation: 'C’est l’explication la plus connue ; les historiens en discutent encore.' },
-    { id: 'pourquoi-routes', carte: 'pax', type: 'mcq', prompt: 'Pourquoi marchands et idées circulent-ils mieux entre la Chine et l’Europe au temps de l’Empire mongol ?', options: ['Les Mongols rendent les routes sûres', 'Un long canal relie la Chine à l’Europe', 'Le khan et le pape signent une alliance', 'La Chine cesse de taxer les marchands'], answer: 0 },
+    { id: 'pourquoi-routes', carte: 'pax', type: 'mcq', prompt: 'Pourquoi marchands et idées circulent-ils mieux entre la Chine et l’Europe au temps de l’Empire mongol ?', options: ['Les Mongols rendent les routes sûres', 'Un long canal relie la Chine à l’Europe', 'Le khan et le pape signent une alliance', 'Les Européens ont conquis l’Asie centrale'], answer: 0 },
     { id: 'ordre', carte: ['temujin', 'conquetes', 'fin'], type: 'order', prompt: 'Remets dans l’ordre ces moments de l’histoire de l’Empire mongol.', items: ['Proclamation de Gengis Khan', 'Mort de Gengis Khan', 'Victoires en Pologne et en Hongrie', 'Sac de Bagdad par les Mongols', 'Mongols chassés de Chine'] },
     { id: 'kubilai', carte: 'kubilai', type: 'mcq', prompt: 'Quelle dynastie Kubilaï fonde-t-il en Chine ?', options: ['Les Yuan', 'Les Ming', 'Les Song', 'Les Tang'], answer: 0 },
     { id: 'kamikaze', carte: 'japon', type: 'mcq', prompt: 'Que signifie « kamikaze », nom que les Japonais donnent aux typhons de 1274 et 1281 ?', options: ['Vents divins', 'Dragons des mers', 'Colère du ciel', 'Eaux sacrées'], answer: 0 },
@@ -162,7 +162,7 @@ export default {
     { id: 'ilkhanat', carte: 'khanats', type: 'mcq', prompt: 'Où se trouve l’Ilkhanat ?', options: ['En Perse', 'En Inde', 'En Corée', 'En Égypte'], answer: 0 },
     { id: 'tolerance', carte: 'yassa', type: 'tf', prompt: 'Les Mongols imposent une religion unique aux peuples conquis.', answer: false, explanation: 'Ils tolèrent bouddhistes, musulmans, chrétiens et taoïstes.' },
     { id: 'subotai', carte: 'subotai', type: 'mcq', prompt: 'Quel général mongol mène des campagnes de la Chine à la Hongrie ?', options: ['Subötaï', 'Hulagu', 'Tamerlan', 'Kubilaï'], answer: 0 },
-    { id: 'caffa', carte: 'peste', type: 'mcq', prompt: 'Selon un chroniqueur, le siège de quelle ville propage la peste noire en 1346 ?', options: ['Caffa', 'Tabriz', 'Kiev', 'Samarcande'], answer: 0 },
+    { id: 'caffa', carte: 'peste', type: 'mcq', prompt: 'Selon un chroniqueur, la peste noire se propage en 1346 pendant le siège de quelle ville ?', options: ['Caffa', 'Tabriz', 'Kiev', 'Samarcande'], answer: 0 },
     { id: 'fin', carte: 'fin', type: 'mcq', prompt: 'En quelle année une révolte chasse-t-elle les Mongols de Chine ?', options: ['1368', '1307', '1402', '1453'], answer: 0 },
   ],
 

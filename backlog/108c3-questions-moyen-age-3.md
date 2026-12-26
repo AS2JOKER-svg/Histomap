@@ -130,4 +130,8 @@ Dernier moteur : - | Heure : - | En cours : terminé
 - `mamelouks`, carte `ain-jalut` et fiche : « première grande défaite des Mongols dans une bataille rangée » ; discutable (Parwan, 1221). « L'une des premières » suffirait.
 - `califat`, carte `papier` : la diffusion du papier « après la bataille de Talas » est un récit traditionnel, discuté par les historiens.
 
+### Vérifications du chef de projet (26/12/2026)
+- `lot.mjs` et `verif.sh` rejoués : chiffres du rédacteur confirmés (164 questions, 134 QCM, 0 signalée, stratégie 31,3 %, « vrai » 10 sur 21), structure identique à `main`, code 0 (99 tests unitaires, 6 e2e).
+- Lecture des 164 questions sans les cartes : aucune erreur nette ; la liste des questions au même `id` qui demandent un autre fait est à contrôler une par une par le testeur.
+
 ## Notes du testeur

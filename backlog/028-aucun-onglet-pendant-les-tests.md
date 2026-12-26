@@ -1,7 +1,7 @@
 ---
 id: 028
 titre: Les serveurs de test n'ouvrent plus d'onglet dans le navigateur
-statut: ready
+statut: en-cours
 executant: dev-moteur
 complexite: standard
 ux: non

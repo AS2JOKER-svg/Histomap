@@ -31,7 +31,17 @@ Formulations inexactes ou trop affirmatives vues par les rédacteurs et les test
 
 ## Spec
 Corriger les formulations du contexte dans les fichiers listés. Aucun `id` renommé, aucune carte ajoutée ni retirée, longueur des textes à peu près égale, joueur tutoyé.
-- **Sources** : le chef de projet vérifie les points « inexacts » avec des sources ouvertes avant le lancement et ajoute ici la formulation retenue pour chacun. Reformuler, ne rien copier. Un point non confirmé n'est pas corrigé, il est noté.
+- **Formulations retenues** (vérifiées par le chef de projet le 26/12/2026 ; reformuler avec tes mots, sans rien copier) :
+  - `olmeques` : le latex vient d'un arbre de la région, le *Castilla elastica*, mélangé au jus d'une liane (Tarkanian et Hosler, *Latin American Antiquity*) ; écrire « le latex d'un arbre de la région » ; plus aucune mention de l'hévéa.
+  - `sassanides`, bataille d'Édesse : « le **premier** empereur romain fait prisonnier par un ennemi étranger » (Romain IV l'est en 1071 à Manzikert ; World History Encyclopedia).
+  - `perse` : « environ 2 500 km » partout (Livius, d'après Hérodote ; 2 700 km vient d'une autre estimation).
+  - `chavin` : les sources placent l'apogée avant 500 et le début du déclin vers 500 – 400 av. J.-C. (datations de Burger ; chronologie encore discutée). Carte `chronologie` : l'apogée passe vers −500, au moment du Nouveau Temple, le déclin va « jusque vers −200 » ; carte `fin` : garder « selon les estimations ». Adapter aussi toute question ou fiche qui cite « vers 400 ».
+  - `petra` : visite de Burckhardt en août 1812, récit publié en 1822, après sa mort en 1817 (Cambridge University Library).
+  - `gojoseon` : le *Samguk yusa* est la plus ancienne source conservée ; le *Jewang ungi* (1287) raconte aussi le mythe. Écrire « Le plus ancien livre conservé qui raconte le mythe… », sans « n'est connu que par ».
+  - `xiongnu` : l'absence d'écriture est discutée, et des lettres sont échangées avec la cour des Han. Écrire « Ils n'ont laissé presque aucun texte », ce qui s'accorde avec la carte `lettre`.
+  - `germains` : vers −500, ne citer aucun peuple attesté plus tard. Les Cimbres sont connus à la fin du IIe siècle av. J.-C., les Francs et les Saxons à partir du IIIe siècle apr. J.-C. (de mémoire, non confirmé par une source ouverte). Exemple : « des dizaines de peuples souvent rivaux ; plus tard apparaîtront les Goths, les Francs, les Saxons… ».
+  - `celtes` : Gaule soumise au Ier siècle av. J.-C., une grande partie de la Bretagne à partir de 43 apr. J.-C., l'Irlande jamais.
+  - Pour les points « à nuancer », pas de source ouverte par le chef de projet : rester prudent. Un point douteux n'est pas corrigé, il est noté.
 - **Orthographe du royaume coréen** : « Koguryo » partout (53 occurrences, contre 4 « Goguryeo » dans `gojoseon`, `goryeo` et la fiche `trois-royaumes-coree`). La fiche peut garder une fois « Koguryo (ou Goguryeo) ».
 - **Dates et chiffres** : `chavin` (déclin et apogée compatibles entre les deux cartes) et `perse` (une seule longueur de route royale, avec « environ »).
 - **À nuancer** : ajouter la nuance en quelques mots, sans alourdir (« presque intacte », « des visages très variés », « la plupart des Chinois »…).

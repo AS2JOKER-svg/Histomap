@@ -42,3 +42,11 @@
 - Preuve : avec des commandes d'ouverture factices, 1 appel avec la configuration de `main`, 0 pendant toute la suite sur la branche.
 - Revue (Sonnet) : **validé** au 1er passage, aucune réserve exprimée. Tests : vert (99 tests unitaires, 6 e2e).
 - Fusion identique à la branche testée : tests non relancés. Fusion : 9911fbd.
+
+### 120 — Quiz express sur petit téléphone (relais : `agy-neon`, puis `dev-front` sur Sonnet)
+- Relais : `agy-claude` sauté (0 %), `agy-neon` du premier coup (4 étapes) ; vérification e2e ajoutée par l'agent `dev-front` (fichier oublié dans la spec du chef de projet).
+- Fait : après « Question suivante », « Question N / 3 » et l'énoncé sont visibles (à 360 × 640 : 2 fois sur 10 avant, toujours maintenant). « Voir sur la frise » n'est plus collé pendant une partie et ne cache plus « Question suivante ».
+- Revue (Sonnet) : **validé sans réserve** au 1er passage ; testeur UX : **OK**. Découvrir et Épreuve : positions identiques à `main`.
+- Tests : vert (99 tests unitaires, 6 e2e), rejoué par le chef de projet.
+- Fusion identique à la branche testée : tests non relancés. Fusion : 31c638b.
+- Idée créée : **122** (finitions, défauts antérieurs).

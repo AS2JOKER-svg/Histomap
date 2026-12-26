@@ -1,7 +1,7 @@
 ---
 id: 108c3
 titre: Questions du Moyen Âge, lot 3 — Méditerranée et monde musulman (9 salles)
-statut: review
+statut: done
 executant: redacteur
 complexite: haute
 ux: non
@@ -44,7 +44,7 @@ Salles du tronc : `califat`. Les autres sont des annexes.
 - [x] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
 - [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
 - [x] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
-- [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
+- [x] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
 Dernier moteur : - | Heure : - | En cours : terminé
@@ -192,3 +192,20 @@ Dernier moteur : - | Heure : - | En cours : terminé
   3. `nubie-chretienne/role-traite` — l'Égypte de 652 est une province du califat, pas un royaume — leurre « Il unit les deux pays ».
   4. `almoravides-almohades/navas` — le leurre « Une révolte de tribus berbères » rappelle la réponse de `peuple` — « Une révolte de tribus du Sahara ».
 - Cartes et fiches à corriger : les 5 signalements du rédacteur sont fondés. À ajouter, sans bloquer : `mamelouks`, carte `mamelouks`, « steppes d'Asie » (préciser « du nord de la mer Noire à l'Asie centrale ») ; `italie-maritime`, carte `chioggia`, qui ne dit pas que la paix de Turin coûte la Dalmatie à Venise.
+
+### Verdict du 2026-12-26 (seconde revue) : VALIDÉ
+- Tests : `verif.sh` (mêmes étapes que `npm test`, qui n'a pas été lancé lui-même) → code 0 : lint 0 erreur et 19 avertissements, validateurs, 99 tests unitaires, build, 6 e2e réussis en 22,9 s. `npm run data` → code 0, 0 erreur, 0 alerte (3758 questions).
+- Critères, tous ✅ :
+  - `biais` : 0 question signalée, 0 leurre suspect, 0 réponse dans l'énoncé.
+  - Longueurs : la plus longue 21,6 % (strictement 10,4 %) ; strictement la plus courte 13,4 %, au plus 4 sur 14 ; stratégie 31,3 %.
+  - « Vrai » 10 sur 21 ; « pourquoi » 2 dans `califat`, 1 par annexe.
+  - `id`, `cards`, `recap` : `lot.mjs`, structure OK.
+  - `questions-cartes` et `eclairs` : code 0, résumés identiques à ceux de la première revue malgré le champ `carte` changé.
+- Diff : conforme, les 9 chapitres et le ticket.
+- Relecture factuelle : les questions changées relues comme neuves, puis les 9 chapitres dans les deux sens ; 0 erreur. Les 3 points bloquants et les 4 retouches sont corrigés.
+  - `califat/consequence-1258` : écart accepté. « Il chasse les musulmans de l'Irak » est faux, neutre et naturel, et ne souffle rien.
+  - `al-andalus/ordre` : écart accepté, un seul ordre possible.
+  - `nubie-chretienne/ordre` : IVe siècle (carte `royaumes`), 543 (`chronologie`), 652 (`dongola`), vers 1504 (`chronologie`) ; ordre sans ambiguïté, les trois cartes en `tier: 1`.
+  - `reconquista-royaumes/uni` : faux d'après la carte `royaumes`, et l'explication reprend la carte.
+- Limite de méthode : relecture faite avec les cartes, les autres salles et de mémoire, sans source externe ouverte. Aucun doute sur une question.
+- Aucune réserve.

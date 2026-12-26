@@ -20,7 +20,7 @@ Les tests « biais » de `front/scripts/test-aventure.mjs` (l. 1695 à 1791) s'a
 - Hors périmètre : `scripts/lib/biais.mjs`, les chapitres, les autres tests.
 
 ## Critères d'acceptation
-- [ ] `grep -c "questionRedigee" front/scripts/test-aventure.mjs` → 0.
+- [x] `grep -c "questionRedigee" front/scripts/test-aventure.mjs` → 0.
 - [x] Nombre d'assertions des quatre tests « biais » inchangé (compte avant / après dans les notes) ; 98 tests unitaires.
 - [x] Preuve que les tests protègent encore : dans une copie de travail non commitée, neutraliser tour à tour `plusLongue`, `reponseDansEnonce`, `leurreSuspect` et `pourquoi` dans `biais.mjs` fait échouer au moins un test (résultats dans les notes, fichier rétabli).
 - [x] `npm test` vert ; seul `front/scripts/test-aventure.mjs` change (hors ticket).

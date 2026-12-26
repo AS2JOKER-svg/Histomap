@@ -50,3 +50,12 @@
 - Tests : vert (99 tests unitaires, 6 e2e), rejoué par le chef de projet.
 - Fusion identique à la branche testée : tests non relancés. Fusion : 31c638b.
 - Idée créée : **122** (finitions, défauts antérieurs).
+
+### 121 — Erreurs des cartes et fiches de l'Antiquité (relais : `agy-neon`, puis `redacteur` sur Opus)
+- Relais : `agy-neon` du premier coup (7 étapes) ; corrections par l'agent `redacteur`.
+- Fait : 24 fichiers corrigés (hévéa, Valérien, route royale, « Koguryo », Pétra, Celtes, Germains, Chavín, Amarna, Nara…). Identifiants des cartes et des questions rédigées identiques à `main`.
+- 1re revue (Opus) : **renvoyé**, 8 corrections (« première grande capitale » à Nara, carte et fiche Chavín en désaccord, phrases ambiguës). 2e revue : **validé sans réserve**.
+- `front/content/civs/chavin.json` ajouté à `fichiers` en route : la spec le couvrait, la liste l'avait oublié.
+- Une question générée disparaît avec la date retirée (Chavín, « vers 400 ») : voir l'idée 124.
+- Tests : vert (99 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : 393f9fb.
+- Idées créées : **123** (fiches à accorder, moissonneuse des Celtes), **124** (séance « À revoir » vide).

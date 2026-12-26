@@ -47,14 +47,14 @@ Salles du tronc : `mongols`. Les autres sont des annexes.
 - [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 7
+Dernier moteur : - | Heure : - | En cours : étape 8
 - [x] Étape 1 : `mongols.js`
 - [x] Étape 2 : `gokturks.js`
 - [x] Étape 3 : `ouighours.js`
 - [x] Étape 4 : `samanides.js`
 - [x] Étape 5 : `khwarezm.js`
 - [x] Étape 6 : `georgie-medievale.js`
-- [ ] Étape 7 : `timourides.js`
+- [x] Étape 7 : `timourides.js`
 - [ ] Étape 8 : `tibet-empire.js`
 - [ ] Étape 9 : `horde-d-or.js`
 - [ ] Étape 10 : `khanat-de-crimee.js`

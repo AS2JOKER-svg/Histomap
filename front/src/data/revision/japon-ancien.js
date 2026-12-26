@@ -79,9 +79,9 @@ export default {
       tier: 1,
       type: 'text',
       kicker: 'Ville',
-      title: 'Nara, première capitale fixe',
+      title: 'Nara, première grande capitale durable',
       body:
-        "En 710, la capitale s'installe à Nara, dessinée en damier sur le modèle de Chang'an, la capitale chinoise. L'empereur Shōmu y fait fondre un Bouddha de bronze d'environ 15 mètres, inauguré en 752.",
+        "En 710, après Fujiwara-kyō, la capitale s'installe durablement à Nara, dessinée en damier sur le modèle de Chang'an, la capitale chinoise. L'empereur Shōmu y fait fondre un Bouddha de bronze d'environ 15 mètres, inauguré en 752.",
     },
     {
       id: 'baekgang',

@@ -113,7 +113,7 @@ export default {
       kicker: 'Crise',
       title: 'La révolution d’Akhenaton',
       body:
-        "Vers 1353 av. J.-C., Aménophis IV impose le culte d'un dieu unique, le disque solaire Aton, prend le nom d'Akhenaton et fonde une nouvelle capitale, Amarna. Son successeur Toutânkhamon rétablit les anciens dieux ; sa tombe, intacte, est découverte en 1922.",
+        "Vers 1353 av. J.-C., Aménophis IV impose le culte d'un dieu unique, le disque solaire Aton, prend le nom d'Akhenaton et fonde une nouvelle capitale, Amarna. Après de brefs règnes, Toutânkhamon rétablit les anciens dieux ; sa tombe, presque intacte, est découverte en 1922.",
     },
     {
       id: 'qadesh',

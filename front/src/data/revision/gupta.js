@@ -39,7 +39,7 @@ export default {
       kicker: 'Apogée',
       title: 'Chandragupta II',
       body:
-        "Vers 400, Chandragupta II, surnommé Vikramaditya, « soleil de la vaillance », conquiert l'ouest de l'Inde. L'empire va alors de la mer d'Arabie au golfe du Bengale, et ses ports commercent avec le monde entier.",
+        "Vers 400, Chandragupta II, surnommé Vikramaditya, « soleil de la vaillance », conquiert l'ouest de l'Inde. L'empire va alors de la mer d'Arabie au golfe du Bengale, et ses ports commercent de la Méditerranée à l'Asie du Sud-Est.",
     },
     {
       id: 'aryabhata',

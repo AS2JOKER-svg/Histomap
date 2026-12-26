@@ -10,7 +10,7 @@ export default {
       kicker: 'Création',
       title: 'Wang Geon réunifie la Corée',
       body:
-        "À la fin du IXe siècle, le royaume de Silla éclate en trois États rivaux. En 918, le général Wang Geon fonde un nouveau royaume, Goryeo, en référence à l'ancien royaume de Goguryeo. En 935-936, il obtient la soumission de Silla puis vainc le dernier rival : la péninsule est réunifiée.",
+        "À la fin du IXe siècle, le royaume de Silla éclate en trois États rivaux. En 918, le général Wang Geon fonde un nouveau royaume, Goryeo, en référence à l'ancien royaume de Koguryo. En 935-936, il obtient la soumission de Silla puis vainc le dernier rival : la péninsule est réunifiée.",
       highlight: { value: '918', label: 'fondation de Goryeo' },
     },
     {

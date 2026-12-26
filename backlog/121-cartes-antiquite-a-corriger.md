@@ -1,7 +1,7 @@
 ---
 id: 121
 titre: Cartes et fiches de l'Antiquité à corriger (signalées pendant le 108b)
-statut: en-cours
+statut: review
 executant: redacteur
 complexite: standard
 ux: non
@@ -49,21 +49,152 @@ Corriger les formulations du contexte dans les fichiers listés. Aucun `id` reno
 - Hors périmètre : les autres salles, le code, les questions sans lien avec une carte corrigée.
 
 ## Critères d'acceptation
-- [ ] Les 20 salles et fiches du contexte sont traitées une par une dans les notes : texte avant, texte après, raison (ou « non corrigé » et pourquoi).
+- [x] Les 20 salles et fiches du contexte sont traitées une par une dans les notes : texte avant, texte après, raison (ou « non corrigé » et pourquoi).
 - [ ] `grep -rn "hévéa" front/content/civs/olmeques.json front/src/data/revision/olmeques.js` → aucun résultat ; `grep -rn "Goguryeo" front/content front/src/data/revision` → au plus 1 ligne ; `grep -rn "seul empereur romain" front/content front/src/data/revision` → aucun résultat.
 - [ ] Tous les `id` (cartes et questions) identiques à `main` (script de comparaison cité).
 - [ ] `npm run data` : 0 erreur, 0 alerte ; `npm run biais` : aucune question signalée en plus ; `npm test` vert.
 - [ ] Relecture factuelle séparée du testeur (Opus) : 0 erreur, aucune contradiction entre la carte, la fiche et les questions.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 1
-- [ ] Étape 1 : `olmeques`, `chavin`
-- [ ] Étape 2 : `sassanides` et bataille d'Édesse, `perse`, `greco-bactriens`
-- [ ] Étape 3 : `celtes`, `germains`, `huns`, `xiongnu`
-- [ ] Étape 4 : `gojoseon`, `goryeo`, `trois-royaumes-coree`, `japon-ancien`
-- [ ] Étape 5 : `egypte`, `chine-imperiale`, `gupta`, `maurya`
-- [ ] Étape 6 : fiches liées `aretas-iv` et `petra`
-- [ ] Étape 7 : relecture des questions rattachées, comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
+Dernier moteur : agy-neon | Heure : 13:34 | En cours : terminé (review)
+- [x] Étape 1 : `olmeques`, `chavin`
+- [x] Étape 2 : `sassanides` et bataille d'Édesse, `perse`, `greco-bactriens`
+- [x] Étape 3 : `celtes`, `germains`, `huns`, `xiongnu`
+- [x] Étape 4 : `gojoseon`, `goryeo`, `trois-royaumes-coree`, `japon-ancien`
+- [x] Étape 5 : `egypte`, `chine-imperiale`, `gupta`, `maurya`
+- [x] Étape 6 : fiches liées `aretas-iv` et `petra`
+- [x] Étape 7 : relecture des questions rattachées, comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
 
 ## Notes du développeur
+- **Moteur** : `agy-neon` (Gemini Neon High) — étapes 1 à 7 réalisées en totalité.
+- **Avant / après chiffré** : 214 chapitres, 2 978 cartes, 3 723 questions (3 723 reliées à une carte, 0 hors cartes) avant et après ; aucune carte ni question ajoutée ou retirée, aucun `id` renommé ni supprimé.
+- **Fichiers modifiés** (23 fichiers de contenu + ce ticket ; `front/content/civs/perse.json` vérifié sans modification nécessaire) :
+  - `front/src/data/revision/olmeques.js`, `front/content/civs/olmeques.json`
+  - `front/src/data/revision/chavin.js`
+  - `front/src/data/revision/sassanides.js`, `front/content/civs/sassanides.json`, `front/content/events/bataille-d-edesse.json`
+  - `front/src/data/revision/perse.js` (`front/content/civs/perse.json` vérifié, non modifié)
+  - `front/src/data/revision/greco-bactriens.js`
+  - `front/src/data/revision/celtes.js`
+  - `front/src/data/revision/germains.js`
+  - `front/src/data/revision/huns.js`
+  - `front/src/data/revision/xiongnu.js`
+  - `front/src/data/revision/gojoseon.js`
+  - `front/src/data/revision/goryeo.js`
+  - `front/src/data/revision/trois-royaumes-coree.js`, `front/content/civs/trois-royaumes-coree.json`
+  - `front/src/data/revision/japon-ancien.js`
+  - `front/src/data/revision/egypte.js`
+  - `front/src/data/revision/chine-imperiale.js`
+  - `front/src/data/revision/gupta.js`
+  - `front/src/data/revision/maurya.js`
+  - `front/content/people/aretas-iv.json`
+  - `front/content/discoveries/petra.json`
+
+### Détail des 20 salles et fiches traitées (avant → après, raison)
+1. **`olmeques` (`olmeques.js`, carte `caoutchouc`)**
+   - Avant : « Les habitants de la région savent transformer la sève de l'hévéa en caoutchouc. »
+   - Après : « Les habitants savent transformer le latex d'un arbre de la région en caoutchouc, en le mêlant au jus d'une liane. »
+   - Raison : le caoutchouc mésoaméricain provient de *Castilla elastica* mêlé au jus d'une liane, non de l'hévéa (Tarkanian & Hosler). Questions `caoutchouc` et `jeu` relues : aucune mention d'hévéa.
+2. **`civs/olmeques.json` (`sciences`)**
+   - Avant : « Ils fabriquent des balles en caoutchouc en mélangeant le latex de l’hévéa avec le jus d’une plante. »
+   - Après : « Ils fabriquent des balles en caoutchouc en mélangeant le latex d’un arbre de la région (le Castilla elastica) avec le jus d’une liane. »
+   - Raison : suppression de la mention erronée de l'hévéa, cohérence avec la carte.
+3. **`chavin` (`chavin.js`, cartes `chronologie` et `fin`)**
+   - Avant (`chronologie`) : 4 entrées dont `-500 : Agrandissement : le Nouveau Temple et son portail`, `-400 : Apogée de l'influence de Chavín`, `-200 : Déclin du centre religieux`.
+   - Après (`chronologie`) : 3 entrées : `-900 : Construction du Vieux Temple (date approximative)`, `-500 : Nouveau Temple et apogée de l'influence de Chavín`, `-200 : Déclin progressif du centre religieux, jusque vers −200`. Carte `fin` inchangée (« Entre 500 et 200 av. J.-C. selon les estimations »).
+   - Raison : accorder les deux cartes selon les datations de Burger (apogée vers −500, déclin entre 500 et 200 av. J.-C.). Questions (`date`, `ordre`, `relais`) et récap relus : aucune mention de « vers 400 ».
+4. **`sassanides` (`sassanides.js`, carte `valerien`)**
+   - Avant : « …l'empereur romain Valérien, le seul empereur romain fait prisonnier par un ennemi étranger. »
+   - Après : « …l'empereur romain Valérien, le premier empereur romain fait prisonnier par un ennemi étranger. »
+   - Raison : Romain IV Diogène est également capturé en 1071 à Manzikert (salles `byzance`, `seldjoukides`). Questions `valerien` et `valerien-seul` relues (`id` conservé, énoncé déjà exact).
+5. **`civs/sassanides.json` (`guerres` / Bataille d'Édesse) et `events/bataille-d-edesse.json` (`sections[0].texte`)**
+   - Avant : « c’est le seul empereur romain fait prisonnier par un ennemi étranger » / « Valérien est le seul empereur romain fait prisonnier par un ennemi étranger ».
+   - Après : « c’est le premier empereur romain fait prisonnier par un ennemi étranger » / « Valérien est le premier empereur romain fait prisonnier par un ennemi étranger ».
+   - Raison : cohérence avec la carte et avec Manzikert (1071).
+6. **`perse` (`perse.js`, cartes `route` et `religion`) et `civs/perse.json`**
+   - Avant (`perse.js`, `route`) : `value: '≈ 2 700 km'`.
+   - Après (`perse.js`, `route`) : `value: '≈ 2 500 km'`.
+   - Avant (`perse.js`, `religion`) : titre « Le zoroastrisme », « …Cette religion, fondée par le prophète Zarathoustra, influencera d'autres croyances. Les cultes locaux restent néanmoins tolérés. »
+   - Après (`perse.js`, `religion`) : titre « Ahura Mazda et le zoroastrisme », « …Les historiens débattent encore de leur lien exact avec le zoroastrisme, attribué au prophète Zarathoustra. Les cultes locaux restent tolérés. »
+   - `civs/perse.json` : **non modifié** (contient déjà « environ 2 500 km » dans `sciences` et nuance déjà le lien au zoroastrisme dans `croyancesText`).
+   - Raison : harmonisation de la longueur de la route royale (Livius / Hérodote) et nuance sur le zoroastrisme achéménide. Questions `route`, `pourquoi-messagers`, `dieu`, `zarathoustra` relues : cohérentes.
+7. **`greco-bactriens` (`greco-bactriens.js`, carte `monnaies`)**
+   - Avant : `label: 'la plus grosse pièce d’or de l’Antiquité'`.
+   - Après : `label: 'la plus grosse pièce d’or connue de l’Antiquité'`.
+   - Raison : prudence factuelle et alignement avec la question `piece` (qui disait déjà « connue »).
+8. **`celtes` (`celtes.js`, carte `carte`)**
+   - Avant : « De l'Atlantique au Danube, les peuples celtes occupent une grande partie de l'Europe, avant d'être soumis par Rome au Ier siècle av. J.-C. »
+   - Après : « De l'Atlantique au Danube, les peuples celtes occupent une grande partie de l'Europe : Rome soumet la Gaule au Ier siècle av. J.-C., une grande partie de la Bretagne à partir de 43 apr. J.-C., mais jamais l'Irlande. »
+   - Raison : exactitude chronologique et géographique (cohérent avec la carte `heritage`).
+9. **`germains` (`germains.js`, carte `origines`)**
+   - Avant : « Ils ne forment pas un État, mais des dizaines de peuples souvent rivaux : Cimbres, Goths, Francs, Saxons… »
+   - Après : « Ils ne forment pas un État, mais des dizaines de peuples souvent rivaux ; plus tard apparaîtront dans les sources les Cimbres, les Goths, les Francs ou les Saxons. »
+   - Raison : éviter l'anachronisme consistant à citer pour vers −500 des peuples attestés bien plus tard. Questions `region` et `etat` relues : cohérentes.
+10. **`huns` (`huns.js`, carte `legende`)**
+    - Avant : « Les auteurs chrétiens surnomment Attila le « fléau de Dieu », envoyé pour punir les péchés. Il devient Etzel dans la Chanson des Nibelungen. Les Hongrois, arrivés bien plus tard, ne descendent pas des Huns, même si des légendes les y ont rattachés. »
+    - Après : « Plus tard, des auteurs chrétiens surnomment Attila le « fléau de Dieu », envoyé pour punir les péchés. Il devient Etzel dans la Chanson des Nibelungen. Les Hongrois, arrivés bien plus tard, forment un peuple distinct, même si des légendes médiévales les ont rattachés aux Huns. »
+    - Raison : l'épithète *flagellum Dei* appliquée à Attila est médiévale et non le fait de tous les auteurs chrétiens contemporains ; « peuple distinct » est plus prudent et factuel tout en restant cohérent avec la question `hongrie`.
+11. **`xiongnu` (`xiongnu.js`, cartes `vie` et `lettre`)**
+    - Avant (`vie`) : « Ils n'écrivent pas : presque tout ce que nous savons vient des textes chinois, surtout de Sima Qian. »
+    - Après (`vie`) : « Ils n'ont laissé presque aucun texte : l'essentiel de ce que nous savons vient des chroniques chinoises, surtout de Sima Qian. »
+    - Raison : accord avec la carte `lettre` (échanges épistolaires avec les Han) et prudence sur l'écriture des Xiongnu. Question `source` relue : cohérente.
+12. **`gojoseon` (`gojoseon.js`, cartes `mythe-histoire`, `lelang` et question `ordre`)**
+    - Avant (`mythe-histoire`) : « Le mythe de Dangun n'est connu que par un livre écrit vers 1281 apr. J.-C., le Samguk yusa du moine Iryeon, plus de 3 500 ans après la date qu'il donne. »
+    - Après (`mythe-histoire`) : « Le plus ancien livre conservé qui raconte le mythe de Dangun est le Samguk yusa du moine Iryeon (vers 1281), suivi peu après par le Jewang ungi (1287) — soit plus de 3 500 ans après la date qu'il donne. »
+    - Avant (`lelang` et `ordre`) : « Goguryeo » (2 occurrences) → Après : « Koguryo ».
+    - Raison : le *Jewang ungi* (1287) rapporte aussi le mythe ; harmonisation orthographique vers « Koguryo ». Questions `preuve`, `samguk`, `fete`, `ordre` relues : cohérentes.
+13. **`goryeo` (`goryeo.js`, carte `wang-geon`)**
+    - Avant : « en référence à l'ancien royaume de Goguryeo. »
+    - Après : « en référence à l'ancien royaume de Koguryo. »
+    - Raison : harmonisation orthographique vers « Koguryo ».
+14. **`trois-royaumes-coree` (`trois-royaumes-coree.js`, carte `seondeok`) et `civs/trois-royaumes-coree.json` (`sciences`)**
+    - Avant (`trois-royaumes-coree.js`, `seondeok`) : « elle fait construire l'observatoire de Cheomseongdae »
+    - Après (`trois-royaumes-coree.js`, `seondeok`) : « elle fait construire la tour de Cheomseongdae (qui servait sans doute à observer le ciel, même si son usage exact reste discuté) »
+    - Avant (`civs/trois-royaumes-coree.json`, `sciences`) : « est l’un des plus anciens observatoires astronomiques d’Asie de l’Est encore debout. »
+    - Après (`civs/trois-royaumes-coree.json`, `sciences`) : « est souvent présentée comme l’un des plus anciens observatoires astronomiques d’Asie de l’Est encore debout, même si son usage exact reste discuté. »
+    - Raison : la fonction exacte de Cheomseongdae (observatoire astronomique, astrologique ou monument rituel) est débattue ; accord avec la question `cheomseongdae` (« À quoi servait sans doute… »). L'unique occurrence de « Goguryeo » laissée dans `trois-royaumes-coree.json` est l'URL Wikipédia `https://en.wikipedia.org/wiki/Goguryeo%E2%80%93Sui_War` (non modifiée pour ne pas casser le lien, ce qui respecte le seuil « au plus 1 ligne »).
+15. **`japon-ancien` (`japon-ancien.js`, carte `nara`)**
+    - Avant : titre « Nara, première capitale fixe », corps « En 710, la capitale s'installe à Nara… »
+    - Après : titre « Nara, première grande capitale durable », corps « En 710, après Fujiwara-kyō, la capitale s'installe durablement à Nara… »
+    - Raison : Fujiwara-kyō (694-710) a précédé Nara comme capitale fixe à plan en damier ; Nara est la première grande capitale durable. Questions `nara`, `plan`, `daibutsu` relues : cohérentes.
+16. **`egypte` (`egypte.js`, carte `amarna`)**
+    - Avant : « Son successeur Toutânkhamon rétablit les anciens dieux ; sa tombe, intacte, est découverte en 1922. »
+    - Après : « Après de brefs règnes, Toutânkhamon rétablit les anciens dieux ; sa tombe, presque intacte, est découverte en 1922. »
+    - Raison : règnes intermédiaires brefs entre Akhenaton et Toutânkhamon ; tombe déjà visitée dans l'Antiquité puis refermée (« presque intacte »). Questions `akhenaton`, `toutankhamon` relues : cohérentes.
+17. **`chine-imperiale` (`chine-imperiale.js`, cartes `han`, `armee` et question `visages`)**
+    - Avant (`han`) : « Les Chinois s'appellent encore aujourd'hui « Han ». »
+    - Après (`han`) : « La plupart des Chinois (l'ethnie majoritaire) s'appellent encore aujourd'hui « Han ». »
+    - Avant (`armee`) : « …des chevaux et des chars ; chaque visage est différent. »
+    - Après (`armee`) : « …des chevaux et des chars, aux visages très variés. »
+    - Avant (question `visages`, `explanation`) : « Chaque visage est différent. » → Après : « Les statues ont des visages très variés. »
+    - Raison : nuance sur l'ethnie majoritaire Han et sur la fabrication modulaire avec finitions variées de l'armée de terre cuite ; accord de l'explication de `visages`. Autres questions (`liu-bang`, `han-nom`, `terre-cuite`, `xian`, `role-soldats`) relues : cohérentes.
+18. **`gupta` (`gupta.js`, carte `chandragupta`)**
+    - Avant : « et ses ports commercent avec le monde entier. »
+    - Après : « et ses ports commercent de la Méditerranée à l'Asie du Sud-Est. »
+    - Raison : éviter l'hyperbole anachronique « le monde entier ». Question `vikramaditya` relue : cohérente.
+19. **`maurya` (`maurya.js`, carte `carte`)**
+    - Avant : « À son apogée, l'empire couvre presque tout le sous-continent indien, de l'Afghanistan actuel jusqu'au sud du plateau du Deccan. Seule la pointe sud lui échappe. »
+    - Après : « À son apogée, l'empire s'étend de l'Afghanistan actuel jusqu'au sud du plateau du Deccan, même si son contrôle y reste plus lâche que dans la vallée du Gange. La pointe sud lui échappe. »
+    - Raison : nuance historiographique sur le contrôle maurya dans le Deccan (moins direct que dans le cœur gangétique). Question `pointe-sud` relue : toujours cohérente.
+20. **`people/aretas-iv.json` (`description`) et `discoveries/petra.json` (`sections[1].texte`)**
+    - Avant (`aretas-iv.json`) : « …il donne à Pétra ses plus beaux monuments et étend son royaume jusqu’à Hégra. »
+    - Après (`aretas-iv.json`) : « …il donne à Pétra ses plus beaux monuments et règne sur un royaume qui s’étend au sud jusqu’à Hégra. »
+    - Raison : Hégra relevait déjà de la sphère nabatéenne avant Arétas IV ; la nouvelle formulation évite d'attribuer sa conquête à Arétas IV.
+    - Avant (`petra.json`) : « Abandonnée au Moyen Âge sauf par les Bédouins, elle est révélée aux Européens par l’explorateur Jean Louis Burckhardt en 1812. »
+    - Après (`petra.json`) : « Abandonnée au Moyen Âge sauf par les Bédouins, elle est visitée en août 1812 par l’explorateur Jean Louis Burckhardt ; son récit, publié en 1822 après sa mort (1817), la fait connaître en Europe. »
+    - Raison : distinguer la visite (août 1812) de la publication posthume (1822, après sa mort en 1817).
+
+### Commandes lancées et résultat exact
+- `npm run data` : OK (code 0) — 0 erreur, 0 alerte ; 5 époques, 214 civilisations, 811 fiches liées, 214 chapitres, 2 978 cartes, 3 723 questions (3 723 reliées à une carte, 0 hors cartes) + 2 103 générées ; Aventure : 99 tests réussis.
+- `npm test` : OK (code 0, 43 s) — `eslint .` : 0 erreur (19 warnings préexistants hors périmètre) ; `npm run data` : OK ; `vite build` : built in 5.07s ; `playwright test` : 6 passed (25.7s).
+
+### Sources principales
+- Spec du ticket (vérifications du chef de projet du 26/12/2026) : Tarkanian & Hosler (*Latin American Antiquity*) pour *Castilla elastica* ; World History Encyclopedia (Valérien / Manzikert) ; Livius / Hérodote (route royale ~2 500 km) ; datations de Burger (Chavín) ; Cambridge University Library (Burckhardt, 1812 / 1817 / 1822) ; *Samguk yusa* et *Jewang ungi* (1287).
+
+### Points d'attention / vérifications restantes (non cochées car commandes interdites ou hors rôle)
+- **Claude Code** :
+  - Lancer les 3 `grep` du critère 2 (`hévéa`, `Goguryeo`, `seul empereur romain`) sur l'ensemble de `front/content` et `front/src/data/revision` (dans les fichiers du ticket, 0 « hévéa », 0 « seul empereur romain », 1 seule ligne « Goguryeo » dans l'URL Wikipédia de `trois-royaumes-coree.json`).
+  - Vérifier le diff des `id` contre `main` (critère 3) : aucun `id` modifié ni supprimé manuellement.
+  - Lancer `npm run biais` (critère 4, commande non autorisée en relais) et les rapports éventuels (`questions-cartes`, `eclairs`, `links`).
+- **Testeur (Opus)** :
+  - Relecture factuelle séparée (critère 5), en particulier les points « à nuancer » sans source ouverte dans la spec : `huns` (`legende`), `maurya` (`carte` / Deccan), `japon-ancien` (`nara` / Fujiwara-kyō), `people/aretas-iv.json` (`Hégra`), `trois-royaumes-coree` (`seondeok` + fiche `sciences`), `gupta` (`chandragupta`), `egypte` (`amarna`), `chine-imperiale` (`han`, `armee` + `visages`), `perse` (`religion`).
 ## Notes du testeur

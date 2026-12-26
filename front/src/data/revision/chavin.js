@@ -66,9 +66,8 @@ export default {
       title: 'Les grandes étapes',
       items: [
         { year: -900, label: 'Construction du Vieux Temple (date approximative)' },
-        { year: -500, label: 'Agrandissement : le Nouveau Temple et son portail' },
-        { year: -400, label: "Apogée de l'influence de Chavín" },
-        { year: -200, label: 'Déclin du centre religieux' },
+        { year: -500, label: "Nouveau Temple et apogée de l'influence de Chavín" },
+        { year: -200, label: 'Déclin progressif du centre religieux, jusque vers −200' },
       ],
     },
     {

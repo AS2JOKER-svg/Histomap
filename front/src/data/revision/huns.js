@@ -141,7 +141,7 @@ export default {
       kicker: 'Héritage',
       title: 'Le « fléau de Dieu »',
       body:
-        "Les auteurs chrétiens surnomment Attila le « fléau de Dieu », envoyé pour punir les péchés. Il devient Etzel dans la Chanson des Nibelungen. Les Hongrois, arrivés bien plus tard, ne descendent pas des Huns, même si des légendes les y ont rattachés.",
+        "Plus tard, des auteurs chrétiens surnomment Attila le « fléau de Dieu », envoyé pour punir les péchés. Il devient Etzel dans la Chanson des Nibelungen. Les Hongrois, arrivés bien plus tard, forment un peuple distinct, même si des légendes médiévales les ont rattachés aux Huns.",
     },
   ],
 

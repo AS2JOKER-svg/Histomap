@@ -179,6 +179,65 @@ test('Atlas : la fiche de Carthage et ses 6 onglets', async ({ page }) => {
     await apercu.getByRole('button', { name: 'Fermer l\'aperçu' }).tap()
     await expect(apercu).toBeHidden()
   }
+
+  // ticket 607 : carte plein écran sur téléphone, curseur d'année toujours visible au-dessus de la barre d'onglets et tiroir
+  const curseur = page.getByRole('slider', { name: 'Année de la carte' })
+  const lecture = page.getByRole('button', { name: 'Faire défiler le temps' })
+  const precedente = page.getByRole('button', { name: 'Carte précédente' })
+  const suivante = page.getByRole('button', { name: 'Carte suivante' })
+  const carte = page.getByRole('img', { name: /^Carte du monde en / })
+
+  await page.goto('#/carte?annee=1279')
+  await expect(carte).toBeVisible()
+  for (const ctrl of [curseur, lecture, precedente, suivante]) {
+    await expect(ctrl).toBeInViewport({ ratio: 0.99 })
+  }
+  const mesures = await carte.evaluate((svgEl) => {
+    const doc = svgEl.ownerDocument
+    const win = doc.defaultView
+    const sl = doc.querySelector('input.map-range').getBoundingClientRect()
+    const svg = svgEl.getBoundingClientRect()
+    const navs = [...doc.querySelectorAll('nav')].filter((n) => win.getComputedStyle(n).position === 'fixed' && win.getComputedStyle(n).display !== 'none')
+    const hautBarre = navs.length ? Math.min(...navs.map((n) => n.getBoundingClientRect().top)) : win.innerHeight
+    return {
+      scrollHeight: doc.documentElement.scrollHeight,
+      innerHeight: win.innerHeight,
+      hauteurCarte: Math.round(svg.height),
+      hauteurCurseur: Math.round(sl.height),
+      basCurseur: sl.bottom,
+      hautBarre,
+    }
+  })
+  expect(mesures.scrollHeight).toBeLessThanOrEqual(mesures.innerHeight + 1)
+  expect(mesures.hauteurCarte).toBeGreaterThanOrEqual(480)
+  expect(mesures.hauteurCurseur).toBeGreaterThanOrEqual(44)
+  expect(mesures.basCurseur).toBeLessThanOrEqual(mesures.hautBarre)
+
+  const boutonTiroir = page.getByRole('button', { name: /^Civilisations · \d+$/ })
+  await boutonTiroir.focus()
+  await page.keyboard.press('Enter')
+  const tiroir = page.getByRole('dialog', { name: /civilisations? HistoMap$/ })
+  await expect(tiroir).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(tiroir).toBeHidden()
+  await expect(boutonTiroir).toBeFocused()
+
+  // en paysage : année lisible à côté du bouton du tiroir, fiche d'un conflit entre l'en-tête et le curseur
+  await page.setViewportSize({ width: 667, height: 375 })
+  const annee = page.locator('p').filter({ hasText: /^1279$/ })
+  for (const el of [annee, boutonTiroir, curseur]) await expect(el).toBeInViewport({ ratio: 0.99 })
+  const [a, b] = [await annee.boundingBox(), await boutonTiroir.boundingBox()]
+  expect(a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y, 'l’année et le bouton « Civilisations » ne se recouvrent pas').toBe(true)
+
+  await carte.locator('circle.cursor-pointer').first().dispatchEvent('click')
+  const fiche = page.getByRole('dialog').filter({ hasText: 'Conflit ·' })
+  await expect(fiche).toBeVisible()
+  await carte.evaluate((el) => el.ownerDocument.defaultView.scrollTo(0, 9999))
+  const [f, entete, c] = [await fiche.boundingBox(), await page.locator('header').first().boundingBox(), await curseur.boundingBox()]
+  expect(f.y).toBeGreaterThanOrEqual(entete.y + entete.height)
+  expect(f.y + f.height).toBeLessThanOrEqual(c.y)
+  await fiche.getByRole('button', { name: 'Fermer' }).tap()
+  await expect(fiche).toBeHidden()
 })
 
 test('Guerres : le dossier de la Seconde Guerre mondiale et son bouton « Lecture »', async ({ page }) => {

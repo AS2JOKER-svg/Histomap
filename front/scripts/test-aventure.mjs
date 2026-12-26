@@ -50,6 +50,7 @@ import { analyserArguments, choisirVerifications, filtrerFichiersModifies } from
 import { signauxBiais } from './lib/biais.mjs'
 import { ORDRE_REPRISE, TITRES_REPRISE } from '../src/lib/ordreReprise.js'
 import { OPACITE_TEXTE_CARTE, contrasteBlancSur, fondCarteSalle } from '../src/lib/color.js'
+import { boiteAutour, chevauche as chevaucheBoite, placerEtiquettes } from '../src/lib/etiquettes.js'
 import { apporteQuelqueChose, creerReprise, fusionner, lienReprise, lireReprise, resumeReprise } from '../src/lib/reprise.js'
 import { createHash } from 'node:crypto'
 import vm from 'node:vm'
@@ -1899,6 +1900,93 @@ test('fonds de carte : sur les 54 cartes du monde, aucun territoire ne dépasse 
     return feature(topo, topo.objects.world).features.filter((t) => geoArea(t) > 2 * Math.PI).map((t) => `${f} : ${t.properties.NAME}`)
   })
   assert.deepEqual(aLEnvers, [])
+})
+
+test('étiquettes de la carte : aucune paire gardée ne se chevauche, priorités respectées, décalage ou masquage sur pastille', () => {
+  // 1. Le plus grand territoire gagne, l'autre est masqué ; un voisin éloigné reste affiché
+  const simple = placerEtiquettes([
+    { id: 'petit', boite: boiteAutour(100, 100, 70, 14), aire: 1200 },
+    { id: 'grand', boite: boiteAutour(115, 102, 90, 14), aire: 4500 },
+    { id: 'loin', boite: boiteAutour(260, 100, 60, 14), aire: 950 },
+  ])
+  assert.ok(simple.has('grand') && simple.has('loin') && !simple.has('petit'))
+  assert.equal(simple.get('grand').dy, 0)
+
+  // 2. La civilisation choisie et celle de la salle (vuDe) passent avant un grand territoire
+  const avecPrio = placerEtiquettes(
+    [
+      { id: 'empire-voisin', boite: boiteAutour(100, 100, 110, 14), aire: 9000 },
+      { id: 'salle', boite: boiteAutour(105, 100, 65, 14), aire: 200 },
+      { id: 'choisie', boite: boiteAutour(240, 100, 70, 14), aire: 300 },
+      { id: 'autre-grand', boite: boiteAutour(245, 100, 100, 14), aire: 7500 },
+    ],
+    { prioritaires: ['choisie', 'salle'] },
+  )
+  assert.ok(avecPrio.has('salle') && !avecPrio.has('empire-voisin'))
+  assert.ok(avecPrio.has('choisie') && !avecPrio.has('autre-grand'))
+
+  // Si la civilisation choisie chevauche celle de la salle, l'ordre de priorité est respecté
+  const duelPrio = placerEtiquettes(
+    [
+      { id: 'salle', boite: boiteAutour(100, 100, 80, 14), aire: 5000 },
+      { id: 'choisie', boite: boiteAutour(102, 100, 80, 14), aire: 400 },
+    ],
+    { prioritaires: ['choisie', 'salle'] },
+  )
+  assert.ok(duelPrio.has('choisie') && !duelPrio.has('salle'))
+
+  // 3. Cas de la pastille de conflit : décalé au-dessus ou au-dessous, ou masqué s'il gêne encore
+  const pastille = boiteAutour(150, 103, 18, 18) // légèrement sous le centre du nom : monter est le plus court
+  const decaleHaut = placerEtiquettes(
+    [{ id: 'saint-empire', boite: boiteAutour(150, 100, 160, 14), aire: 3200 }],
+    { pastilles: [pastille] },
+  )
+  assert.ok(decaleHaut.has('saint-empire'))
+  assert.ok(decaleHaut.get('saint-empire').dy < 0)
+  assert.ok(!chevaucheBoite(decaleHaut.get('saint-empire').boite, pastille))
+
+  // Si le haut est déjà occupé par un nom prioritaire, le nom bascule au-dessous de la pastille
+  const bloqueEnHaut = placerEtiquettes(
+    [
+      { id: 'voisin-nord', boite: boiteAutour(150, 82, 120, 14), aire: 6000 },
+      { id: 'saint-empire', boite: boiteAutour(150, 100, 160, 14), aire: 3200 },
+    ],
+    { pastilles: [pastille] },
+  )
+  assert.ok(bloqueEnHaut.has('voisin-nord') && bloqueEnHaut.has('saint-empire'))
+  assert.ok(bloqueEnHaut.get('saint-empire').dy > 0)
+  assert.ok(!chevaucheBoite(bloqueEnHaut.get('saint-empire').boite, pastille))
+  assert.ok(!chevaucheBoite(bloqueEnHaut.get('saint-empire').boite, bloqueEnHaut.get('voisin-nord').boite))
+
+  // Si le haut ET le bas sont bloqués, le nom est masqué
+  const bloquePartout = placerEtiquettes(
+    [
+      { id: 'voisin-nord', boite: boiteAutour(150, 82, 120, 14), aire: 6000 },
+      { id: 'voisin-sud', boite: boiteAutour(150, 124, 120, 14), aire: 5500 },
+      { id: 'saint-empire', boite: boiteAutour(150, 100, 160, 14), aire: 3200 },
+    ],
+    { pastilles: [pastille] },
+  )
+  assert.ok(bloquePartout.has('voisin-nord') && bloquePartout.has('voisin-sud'))
+  assert.ok(!bloquePartout.has('saint-empire'))
+
+  // 4. Invariant : sur des cartes denses aléatoires, aucune paire gardée ne se chevauche ni ne touche une pastille
+  const hasard = rng('etiquettes-collisions')
+  for (let carte = 0; carte < 30; carte++) {
+    const etiquettes = Array.from({ length: 40 }, (_, i) => ({
+      id: `civ-${i}`,
+      boite: boiteAutour(hasard() * 360, hasard() * 260, 40 + hasard() * 110, 14),
+      aire: Math.round(hasard() * 10000),
+    }))
+    const pastilles = Array.from({ length: 15 }, () => boiteAutour(hasard() * 360, hasard() * 260, 18, 18))
+    const gardees = [...placerEtiquettes(etiquettes, { pastilles, prioritaires: ['civ-0', 'civ-1'] }).values()]
+    for (let i = 0; i < gardees.length; i++) {
+      for (const p of pastilles) assert.ok(!chevaucheBoite(gardees[i].boite, p), `collision pastille (carte ${carte})`)
+      for (let j = i + 1; j < gardees.length; j++) {
+        assert.ok(!chevaucheBoite(gardees[i].boite, gardees[j].boite), `collision étiquettes (carte ${carte})`)
+      }
+    }
+  }
 })
 
 console.log(`✅ Aventure : ${n} tests réussis (chemin, ouverture, à rattraper, étoiles, XP, rangs, progression, migrations, épreuve sur les cartes vues, défis, questions éclair, questions des cartes, carte du parcours, écrans d’une salle, profil et collections, rappels et service worker, lien de reprise, validateur, tests ciblés).`)

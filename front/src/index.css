@@ -184,12 +184,12 @@
 @keyframes map-pulse { 0% { transform: scale(1); opacity: .55 } 100% { transform: scale(2.6); opacity: 0 } }
 .map-pulse { animation: map-pulse 1.8s ease-out infinite; transform-box: fill-box; transform-origin: center; }
 
-/* Curseur de la carte : piste invisible (la piste colorée est dessous), pouce rond */
-.map-range::-webkit-slider-runnable-track { height: 32px; background: transparent; }
-.map-range::-moz-range-track { height: 32px; background: transparent; }
+/* Curseur de la carte : piste invisible (la piste colorée est dessous), pouce rond ; zone tactile de 44 px */
+.map-range::-webkit-slider-runnable-track { height: 44px; background: transparent; }
+.map-range::-moz-range-track { height: 44px; background: transparent; }
 .map-range::-webkit-slider-thumb {
   -webkit-appearance: none; appearance: none;
-  width: 26px; height: 26px; margin-top: 3px; border-radius: 999px;
+  width: 26px; height: 26px; margin-top: 9px; border-radius: 999px;
   background: rgb(var(--c-surface)); border: 3px solid rgb(var(--c-ink));
   box-shadow: var(--shadow-soft); transition: transform .15s ease;
 }
@@ -198,6 +198,53 @@
   background: rgb(var(--c-surface)); border: 3px solid rgb(var(--c-ink)); box-shadow: var(--shadow-soft);
 }
 .map-range:active::-webkit-slider-thumb { transform: scale(1.12); }
+
+/* Carte plein écran sur téléphone (< 768 px, portrait ≥ 480 px de haut) : hauteur en dvh (repli vh),
+   en-tête, bandeau AppBanner, barre d'onglets et safe-area compris. En paysage (< 480 px de haut),
+   la carte garde ≥ 200 px, la page peut défiler et le curseur reste collé au-dessus de la barre d'onglets ;
+   la bascule Frise / Carte, l'année et les boutons de zoom tiennent sur une rangée en haut de la carte, et le bouton
+   « Civilisations » dans la rangée du curseur. Le préfixe `.map-page-mobile` fait passer ces règles devant `sm:`. */
+@media (max-width: 767.98px) and (min-height: 480px) {
+  .map-page-mobile {
+    height: calc(100vh - var(--map-chrome, calc(9.5rem + env(safe-area-inset-bottom, 0px))));
+    height: calc(100dvh - var(--map-chrome, calc(9.5rem + env(safe-area-inset-bottom, 0px))));
+    margin-bottom: var(--map-marge-bas, 0px);
+  }
+}
+@media (max-width: 767.98px) and (max-height: 479.98px) {
+  .map-page-mobile { position: relative; margin-top: -1rem; margin-bottom: var(--map-marge-bas, 0px); }
+  .map-page-mobile .map-curseur-mobile {
+    position: sticky;
+    bottom: var(--map-bas, calc(4.25rem + env(safe-area-inset-bottom, 0px)));
+    z-index: 20;
+    display: flex; align-items: center; gap: 12px;
+    padding-left: 12px; padding-right: 12px;
+  }
+  .map-page-mobile .map-bascule {
+    position: sticky; z-index: 5; top: calc(var(--map-haut, 65px) + 8px);
+    width: 196px; height: 48px; margin: 8px 0 -56px 8px; padding: 2px; background: rgb(var(--c-surface-2)); box-shadow: var(--shadow-soft);
+  }
+  /* bascule et année restent sous l'en-tête quand la page défile (`clip` : contrairement à `hidden`, il laisse coller) */
+  .map-page-mobile .map-cadre { overflow: clip; }
+  .map-page-mobile .map-annee {
+    position: sticky; top: calc(var(--map-haut, 65px) + 10px); left: auto;
+    width: fit-content; margin: 10px 0 0 212px;
+  }
+  .map-page-mobile .map-annee > p:first-child { font-size: 1.5rem; line-height: 2rem; }
+  .map-page-mobile .map-zooms { top: 8px; right: 8px; display: grid; grid-template-columns: repeat(2, 44px); }
+  /* largeur fixe : le nombre de civilisations change avec l'année, la piste du curseur ne doit pas bouger sous le doigt */
+  .map-page-mobile .map-bouton-civs {
+    position: static; flex: none; width: 168px; margin: 0; padding: 0; justify-content: center; white-space: nowrap;
+  }
+  .map-page-mobile .map-message { margin-bottom: 8px; }
+  /* fiche d'un conflit : entre l'en-tête (et le bandeau) et le curseur, son texte défile à l'intérieur */
+  .map-page-mobile .map-fiche-conflit {
+    left: 8px; right: auto; width: min(460px, calc(100% - 16px)); margin-bottom: 6px;
+    max-height: calc(100vh - var(--map-haut, 65px) - var(--map-bas, 75px) - var(--map-curseur, 61px) - 12px);
+    max-height: calc(100dvh - var(--map-haut, 65px) - var(--map-bas, 75px) - var(--map-curseur, 61px) - 12px);
+  }
+  .map-page-mobile .map-fiche-texte { padding: 12px 52px 12px 14px; }
+}
 
 /* Frise : barre mise en évidence à l'arrivée depuis « la suite » */
 @keyframes bar-pulse {

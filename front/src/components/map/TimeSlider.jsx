@@ -37,9 +37,9 @@ export default function TimeSlider({ index, onChange, playing, onTogglePlay }) {
         <Icon name="arrowRight" />
       </button>
 
-      <div className="relative flex-1 min-w-0 pt-1 pb-6">
+      <div className="relative flex-1 min-w-0 md:pb-4">
         {/* Piste colorée par époque */}
-        <div className="absolute left-0 right-0 top-1/2 -mt-[13px] h-2 rounded-full overflow-hidden flex" aria-hidden="true">
+        <div className="absolute left-0 right-0 top-[22px] -translate-y-1/2 h-2 rounded-full overflow-hidden flex" aria-hidden="true">
           {segments.map((e, i) => (
             <span key={i} className="flex-1 transition-opacity" style={{ background: e.color, opacity: i <= index ? 1 : 0.3 }} />
           ))}
@@ -51,19 +51,19 @@ export default function TimeSlider({ index, onChange, playing, onTogglePlay }) {
           step={1}
           value={index}
           onChange={(e) => onChange(Number(e.target.value))}
-          className="map-range relative w-full h-8 bg-transparent appearance-none cursor-pointer"
+          className="map-range block relative w-full h-11 bg-transparent appearance-none cursor-pointer"
           aria-label="Année de la carte"
           aria-valuetext={formatYear(MAP_YEARS[index])}
         />
         {/* Repères d'époque */}
-        <div className="absolute left-0 right-0 bottom-0 h-5 text-[10.5px] text-muted" aria-hidden="true">
+        <div className="hidden md:block absolute left-0 right-0 bottom-0 h-5 text-[10.5px] text-muted" aria-hidden="true">
           {marks.map(({ i, epoch }) => (
             <button
               key={epoch.id}
               type="button"
               tabIndex={-1}
               onClick={() => onChange(i)}
-              className="absolute -translate-x-1/2 first:translate-x-0 whitespace-nowrap hover:text-ink hidden sm:block"
+              className="absolute -translate-x-1/2 first:translate-x-0 whitespace-nowrap hover:text-ink"
               style={{ left: `${pct(i)}%` }}
             >
               {epoch.label.replace(/^Époque\s+/, '')}

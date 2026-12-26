@@ -298,3 +298,8 @@ Points restants :
 - Corrections 1 à 8 et les 4 retouches de style : à faire, en une seule passe (`redacteur`, Opus).
 - `front/content/civs/chavin.json` ajouté à `fichiers` : la spec validée demandait déjà d'adapter toute fiche qui cite « vers 400 », le fichier manquait à la liste.
 - Les 5 points « hors des fichiers du ticket » restent hors périmètre : ils vont dans un ticket `idee` séparé.
+
+### Contrôle du chef de projet après corrections (26/12/2026)
+- Diff `60945f4` relu en entier : corrections 1 à 8 et 4 retouches présentes, les deux écarts du rédacteur sont acceptés.
+- `nara` : recherche web ; l'étendue de Fujiwara-kyō repose sur une reconstitution discutée. Le texte corrigé n'affirme plus rien sur la taille, seulement les dates (694-710).
+- Question générée `carte-chronologie-annee--400` (`chavin`) disparue avec la date retirée. Lu dans le code, non testé : un `id` disparu reste dans `quizzes.failed`, `ARevoirPage.jsx` l'écarte et peut ouvrir une séance vide. Défaut du code antérieur au ticket → ticket `idee` séparé.

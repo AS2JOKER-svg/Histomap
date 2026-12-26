@@ -1,7 +1,7 @@
 ---
 id: 027
 titre: Tests des biais — exemples écrits dans le test, garde-fou qui ne bloque plus une baisse
-statut: ready
+statut: en-cours
 executant: dev-moteur
 complexite: standard
 ux: non

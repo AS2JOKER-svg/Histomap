@@ -184,12 +184,12 @@
 @keyframes map-pulse { 0% { transform: scale(1); opacity: .55 } 100% { transform: scale(2.6); opacity: 0 } }
 .map-pulse { animation: map-pulse 1.8s ease-out infinite; transform-box: fill-box; transform-origin: center; }
 
-/* Curseur de la carte : piste invisible (la piste colorée est dessous), pouce rond */
-.map-range::-webkit-slider-runnable-track { height: 32px; background: transparent; }
-.map-range::-moz-range-track { height: 32px; background: transparent; }
+/* Curseur de la carte : piste invisible (la piste colorée est dessous), pouce rond ; zone tactile de 44 px */
+.map-range::-webkit-slider-runnable-track { height: 44px; background: transparent; }
+.map-range::-moz-range-track { height: 44px; background: transparent; }
 .map-range::-webkit-slider-thumb {
   -webkit-appearance: none; appearance: none;
-  width: 26px; height: 26px; margin-top: 3px; border-radius: 999px;
+  width: 26px; height: 26px; margin-top: 9px; border-radius: 999px;
   background: rgb(var(--c-surface)); border: 3px solid rgb(var(--c-ink));
   box-shadow: var(--shadow-soft); transition: transform .15s ease;
 }
@@ -198,6 +198,24 @@
   background: rgb(var(--c-surface)); border: 3px solid rgb(var(--c-ink)); box-shadow: var(--shadow-soft);
 }
 .map-range:active::-webkit-slider-thumb { transform: scale(1.12); }
+
+/* Carte plein écran sur téléphone (< 768 px, portrait ≥ 480 px de haut) : hauteur en dvh (repli vh),
+   en-tête, bandeau AppBanner, barre d'onglets et safe-area compris. En paysage (< 480 px de haut),
+   la carte garde ≥ 200 px, la page peut défiler et le curseur reste collé au-dessus de la barre d'onglets. */
+@media (max-width: 767.98px) and (min-height: 480px) {
+  .map-page-mobile {
+    height: calc(100vh - var(--map-chrome, calc(9.5rem + env(safe-area-inset-bottom, 0px))));
+    height: calc(100dvh - var(--map-chrome, calc(9.5rem + env(safe-area-inset-bottom, 0px))));
+    margin-bottom: var(--map-marge-bas, 0px);
+  }
+}
+@media (max-width: 767.98px) and (max-height: 479.98px) {
+  .map-curseur-mobile {
+    position: sticky;
+    bottom: var(--map-bas, calc(4.25rem + env(safe-area-inset-bottom, 0px)));
+    z-index: 20;
+  }
+}
 
 /* Frise : barre mise en évidence à l'arrivée depuis « la suite » */
 @keyframes bar-pulse {

@@ -14,9 +14,9 @@ const VIEWS = [
  * des deux vues. Les adresses restent `#/frise` et `#/carte` (anciens liens intacts) ;
  * la dernière vue est mémorisée pour l'onglet Atlas (`#/atlas`).
  */
-export default function AtlasSwitch({ current }) {
+export default function AtlasSwitch({ current, className = 'mb-5' }) {
   return (
-    <div role="group" aria-label="Vue de l’Atlas" className="grid grid-cols-2 p-1 mb-5 rounded-2xl bg-surface2/80 max-w-sm">
+    <div role="group" aria-label="Vue de l’Atlas" className={`grid grid-cols-2 p-1 rounded-2xl bg-surface2/80 max-w-sm ${className}`}>
       {VIEWS.map((v) => {
         const on = v.id === current
         return (

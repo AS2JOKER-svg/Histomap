@@ -5,6 +5,7 @@ import { zoom as d3zoom, zoomIdentity, zoomTransform } from 'd3-zoom'
 import 'd3-transition' // active selection.transition() pour les zooms animés
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { formatYear } from '../../lib/time'
+import { boiteAutour, placerEtiquettes } from '../../lib/etiquettes'
 import { cadreTerritoire, linkTerritoryFor } from '../../lib/map'
 
 // Cadre affiché : on coupe l'Antarctique et le Grand Nord, inutiles ici
@@ -30,6 +31,9 @@ const WorldMap = forwardRef(function WorldMap(
   const wrapRef = useRef(null)
   const svgRef = useRef(null)
   const gRef = useRef(null)
+  const etiquettesRef = useRef(null)
+  const mesuresRef = useRef(new Map())
+  const appliquerEtiquettesRef = useRef(() => {})
   const zoomRef = useRef(null)
   const [size, setSize] = useState({ w: 0, h: 0 })
   const [hover, setHover] = useState(null)
@@ -68,6 +72,7 @@ const WorldMap = forwardRef(function WorldMap(
         svgRef.current.style.setProperty('--k', e.transform.k)
         setHover(null)
       })
+      .on('end', () => appliquerEtiquettesRef.current())
     svg.call(z).on('dblclick.zoom', null)
     svg.call(z.transform, home)
     zoomRef.current = z
@@ -137,23 +142,121 @@ const WorldMap = forwardRef(function WorldMap(
     else svg.transition().duration(750).call(z.transform, cible)
   }, [vue, home, vw]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Un nom par civilisation, sur son plus grand territoire
+  // Un nom par civilisation, sur son plus grand territoire (filtré selon le zoom courant par appliquerEtiquettes)
   const labels = useMemo(() => {
     const best = new Map()
     for (const s of shapes) {
-      if (!s.link || s.link.colony || (s.area < LABEL_MIN_AREA && s.link.civ.id !== vuDe) || !Number.isFinite(s.centroid[0])) continue
+      if (!s.link || s.link.colony || !Number.isFinite(s.centroid[0])) continue
       const prev = best.get(s.link.civ.id)
       if (!prev || s.area > prev.area) best.set(s.link.civ.id, s)
     }
     return [...best.values()]
-  }, [shapes, vuDe])
+  }, [shapes])
+
+  // Mesure et placement DOM des étiquettes (sans re-rendre les territoires lors d'un zoom)
+  const appliquerEtiquettes = useCallback(() => {
+    const svgEl = svgRef.current
+    const groupe = etiquettesRef.current
+    if (!svgEl || !groupe || !path) return
+    const t = zoomTransform(svgEl)
+    const k = t.k || 1
+
+    const noeuds = new Map()
+    for (const el of groupe.children) {
+      const id = el.getAttribute('data-civ')
+      if (id) noeuds.set(id, el)
+    }
+
+    const entrees = []
+    for (const s of labels) {
+      const id = s.link.civ.id
+      const el = noeuds.get(id)
+      if (!el) continue
+      const nom = s.link.civ.label
+      let m = mesuresRef.current.get(nom)
+      if (!m) {
+        const prevDisplay = el.style.display
+        if (prevDisplay === 'none') el.style.display = ''
+        const texte = el.querySelector('text')
+        const b = texte?.getBBox?.()
+        if (prevDisplay === 'none') el.style.display = prevDisplay
+        if (b && b.width > 0 && b.height > 0) {
+          // +3 px couvre le contour (strokeWidth 2.5) autour des glyphes
+          m = { cx: b.x + b.width / 2, cy: b.y + b.height / 2, largeur: b.width + 3, hauteur: b.height + 3 }
+          mesuresRef.current.set(nom, m)
+        } else {
+          m = { cx: 0, cy: 0, largeur: nom.length * 6.4 + 4, hauteur: 14 }
+        }
+      }
+      if (s.area * k * k < LABEL_MIN_AREA && id !== vuDe && id !== selectedCivId) continue
+      const avecRepere = Boolean(vue?.repere && id === vuDe)
+      const [x, y] = avecRepere ? vue.repere.centre : s.centroid
+      const dyBase = avecRepere ? -21 : 0
+      const sx = t.applyX(x + m.cx)
+      const sy = t.applyY(y + m.cy) + dyBase
+      entrees.push({ id, boite: boiteAutour(sx, sy, m.largeur, m.hauteur), aire: s.area })
+    }
+
+    const pastilles = []
+    for (const c of conflicts) {
+      const p = path.projection()(c.coords)
+      if (p) pastilles.push(boiteAutour(t.applyX(p[0]), t.applyY(p[1]), 20, 20))
+    }
+    if (vue?.repere) {
+      pastilles.push(boiteAutour(t.applyX(vue.repere.centre[0]), t.applyY(vue.repere.centre[1]), 18, 18))
+    }
+
+    const gardes = placerEtiquettes(entrees, {
+      pastilles,
+      prioritaires: [selectedCivId, vuDe].filter(Boolean),
+      marge: 2,
+      decalageMax: 28,
+    })
+
+    for (const [id, el] of noeuds) {
+      const garde = gardes.get(id)
+      if (!garde) {
+        el.style.display = 'none'
+        el.setAttribute('aria-hidden', 'true')
+      } else {
+        el.style.display = ''
+        el.removeAttribute('aria-hidden')
+        const dyBase = vue?.repere && id === vuDe ? -21 : 0
+        const totalDy = dyBase + garde.dy
+        const dec = el.firstElementChild
+        if (dec) dec.style.transform = totalDy ? `translateY(calc(${totalDy}px / var(--k, 1)))` : ''
+      }
+    }
+  }, [path, labels, conflicts, vue, vuDe, selectedCivId])
+
+  appliquerEtiquettesRef.current = appliquerEtiquettes
+
+  useLayoutEffect(() => {
+    appliquerEtiquettes()
+  }, [appliquerEtiquettes])
+
+  useEffect(() => {
+    let actif = true
+    document.fonts?.ready?.then(() => {
+      if (!actif) return
+      mesuresRef.current.clear()
+      appliquerEtiquettesRef.current()
+    })
+    return () => {
+      actif = false
+    }
+  }, [])
 
   useImperativeHandle(ref, () => ({
     zoomBy(f) {
-      select(svgRef.current).transition().duration(300).call(zoomRef.current.scaleBy, f)
+      const svg = select(svgRef.current)
+      if (sansAnimation) svg.call(zoomRef.current.scaleBy, f)
+      else svg.transition().duration(300).call(zoomRef.current.scaleBy, f)
     },
     reset() {
-      select(svgRef.current).transition().duration(500).call(zoomRef.current.transform, home)
+      const svg = select(svgRef.current)
+      if (sansAnimation) svg.call(zoomRef.current.transform, home)
+      else svg.transition().duration(500).call(zoomRef.current.transform, home)
     },
     /** Centre la carte sur les territoires d'une civilisation. */
     focusCiv(civId) {
@@ -165,7 +268,9 @@ const WorldMap = forwardRef(function WorldMap(
       )
       const k = Math.max(1, Math.min(K_MAX, 0.6 / Math.max((x1 - x0) / w, (y1 - y0) / h)))
       const t = zoomIdentity.translate(w / 2, h / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2)
-      select(svgRef.current).transition().duration(750).call(zoomRef.current.transform, t)
+      const svg = select(svgRef.current)
+      if (sansAnimation) svg.call(zoomRef.current.transform, t)
+      else svg.transition().duration(750).call(zoomRef.current.transform, t)
     },
   }))
 
@@ -195,10 +300,10 @@ const WorldMap = forwardRef(function WorldMap(
             <AnimatePresence initial={false}>
               <motion.g
                 key={year}
-                initial={{ opacity: 0 }}
+                initial={sansAnimation ? false : { opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.35 }}
+                transition={{ duration: sansAnimation ? 0 : 0.35 }}
               >
                 <Territories
                   shapes={shapes}
@@ -206,30 +311,34 @@ const WorldMap = forwardRef(function WorldMap(
                   onSelect={onSelectTerritory}
                   onMove={onMove}
                 />
-                {labels.map((s) => {
-                  // territoire minuscule de la salle : le nom suit le repère (le centre de l'ensemble peut être loin)
-                  const avecRepere = vue?.repere && s.link.civ.id === vuDe
-                  const [x, y] = avecRepere ? vue.repere.centre : s.centroid
-                  return (
-                    <g key={s.key} transform={`translate(${x},${y})`} pointerEvents="none">
-                      {/* le nom s'écarte du repère d'un territoire minuscule : décalage hors de map-fixed, à taille d'écran */}
-                      <g style={avecRepere ? { transform: 'translateY(calc(-21px / var(--k, 1)))' } : undefined}>
-                        <g className="map-fixed">
-                          <text
-                            textAnchor="middle"
-                            dy="0.35em"
-                            className="font-body"
-                            style={{ fontSize: 10.5, fontWeight: 600, fill: '#fff', paintOrder: 'stroke', stroke: 'rgba(0,0,0,.45)', strokeWidth: 2.5, letterSpacing: '.01em' }}
-                          >
-                            {s.link.civ.label}
-                          </text>
-                        </g>
-                      </g>
-                    </g>
-                  )
-                })}
               </motion.g>
             </AnimatePresence>
+
+            <g ref={etiquettesRef} pointerEvents="none">
+              {labels.map((s) => {
+                // territoire minuscule de la salle : le nom suit le repère (le centre de l'ensemble peut être loin)
+                const id = s.link.civ.id
+                const avecRepere = vue?.repere && id === vuDe
+                const [x, y] = avecRepere ? vue.repere.centre : s.centroid
+                return (
+                  <g key={id} data-civ={id} transform={`translate(${x},${y})`}>
+                    {/* décalage vertical hors de map-fixed, à taille d'écran (repère d'une salle ou pastille de conflit) */}
+                    <g style={avecRepere ? { transform: 'translateY(calc(-21px / var(--k, 1)))' } : undefined}>
+                      <g className="map-fixed">
+                        <text
+                          textAnchor="middle"
+                          dy="0.35em"
+                          className="font-body"
+                          style={{ fontSize: 10.5, fontWeight: 600, fill: '#fff', paintOrder: 'stroke', stroke: 'rgba(0,0,0,.45)', strokeWidth: 2.5, letterSpacing: '.01em' }}
+                        >
+                          {s.link.civ.label}
+                        </text>
+                      </g>
+                    </g>
+                  </g>
+                )
+              })}
+            </g>
 
             {conflicts.map((c) => {
               const p = path.projection()(c.coords)
@@ -239,7 +348,7 @@ const WorldMap = forwardRef(function WorldMap(
               return (
                 <g key={key} transform={`translate(${p[0]},${p[1]})`}>
                   <g className="map-fixed">
-                    <circle r="7" fill="rgb(var(--c-danger))" className="map-pulse" pointerEvents="none" />
+                    <circle r="7" fill="rgb(var(--c-danger))" className="map-pulse motion-reduce:hidden" pointerEvents="none" />
                     <circle
                       r={active ? 8 : 6}
                       fill="rgb(var(--c-danger))"

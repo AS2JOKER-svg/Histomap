@@ -1,7 +1,7 @@
 ---
 id: 108c4
 titre: Questions du Moyen Âge, lot 4 — Steppes et Asie centrale (10 salles)
-statut: review
+statut: en-cours
 executant: redacteur
 complexite: haute
 ux: non
@@ -146,3 +146,28 @@ Dernier moteur : - | Heure : - | En cours : terminé
 - Lecture des 173 questions sans les cartes : aucune erreur nette ; points à regarder transmis au testeur.
 
 ## Notes du testeur
+
+### Verdict du 2026-12-26 : RENVOYÉ (3 petites corrections, le reste est bon)
+- Tests : `verif.sh` (mêmes étapes que `npm test`, qui n'a pas été lancé lui-même) → code 0 : lint 0 erreur et 19 avertissements, validateurs code 0, 99 tests unitaires, build, e2e 6 réussis, 47 s. `npm run biais`, `questions-cartes` (0 salle sous le seuil) et `eclairs` (Découvrir 214 salles à 3) → code 0.
+- Critères :
+  - au plus 5 signalées, 0 leurre suspect, 0 réponse dans l'énoncé ✅ (0 / 0 / 0, `lot.mjs`)
+  - bonne réponse la plus longue < 30 % ✅ (26,6 %)
+  - strictement la plus courte ≤ 30 %, au plus la moitié par salle ✅ (14,4 % ; au plus 3 QCM par salle)
+  - stratégie de longueur ≤ 35 % ✅ (31,8 %)
+  - « vrai » entre 40 et 60 % ✅ (11 / 24, 46 %)
+  - « pourquoi » ✅ (`mongols` 2, chaque annexe au moins 1 sur une carte `tier: 1`)
+  - `id`, `cards`, `recap` ✅ (« structure : OK », 9 `id` ajoutés, conformes aux notes)
+  - `npm run data` et tests ✅ (validateurs code 0, voir ci-dessus)
+  - `questions-cartes`, `eclairs` ✅
+  - relecture factuelle sans erreur ❌ (voir les corrections)
+- Diff : conforme (10 chapitres et le ticket ; ni code, ni `.env`, ni test).
+- Relecture factuelle (contenu) : 173 questions relues face à leur carte et comparées à `main` ; 1 explication à corriger, 1 leurre défendable, 1 réponse en partie soufflée. Faits douteux contrôlés dans des sources ouvertes (Qara Khitai, khanat de Sibérie, titres de Tamar, victoire de 1194, origine des Samanides, douze portes d'Ordu-Baliq, catalogue d'Ulugh Beg, déportation de 1944, Ougra, Behzad, Langdarma) ; les autres de mémoire et face aux cartes et aux fiches.
+- Corrections demandées :
+  1. **Bloquant** — `khwarezm/premiere`, explication — « C'est leur première grande campagne hors de l'Asie de l'Est » : contestable (les Mongols ont conquis le Qara Khitai, en Asie centrale, en 1218) et plus affirmatif que la carte, qui parle de Gengis Khan — attendu : « C'est l'une de leurs premières grandes campagnes hors de l'Asie de l'Est. » (énoncé et réponse inchangés).
+  2. **Bloquant** — `mongols/horde`, leurre « Le khanat de Sibérie » — ce khanat a existé, issu de la Horde d'or, dans la Russie actuelle : un joueur peut le défendre — attendu : « Le khanat d'Ögödei » (Asie centrale).
+  3. **Retouche conseillée** — `horde-d-or/ordre`, « Face-à-face sur l'Ougra » — suggère qu'il n'y a pas eu de bataille et écarte deux leurres de `ougra` — attendu : « Campagne de l'Ougra ».
+- Style, facultatif : `samanides/ordre`, « Les petits-fils de Saman gouverneurs » → « Les petits-fils de Saman nommés gouverneurs ».
+- Questions dont le fait a changé (7) : bonnes, sauf l'explication de `khwarezm/premiere` ; aucun fait important perdu. `khwarezm/otrar` en « pourquoi » : accepté.
+- Points signalés, acceptés : `mongols/demi-tour` (l'explication dit que c'est discuté) ; `gokturks/nom` (conforme à la carte et à la fiche) ; `timourides/pays` et `fin` (rapprochement possible, mais aucun énoncé ne donne la réponse, et le couple Afghanistan / Afghans l'équilibre) ; `samanides/fin` (la liste d'ordre écarte un leurre sans donner la réponse) ; `khwarezm/seldjoukides`, `avant` et `ordre` (le nom des Seldjoukides n'y est plus soufflé).
+- Faits partagés entre salles : pas de contradiction trouvée. Sujets sensibles (Ouïghours, Tibet, Crimée, esclavage, massacres) : neutres et exacts.
+- Cartes à corriger : les 5 signalements du rédacteur sont fondés ; aucun ne rend une question fausse. À ajouter : `khwarezm`, carte `carte`, « L'empire vers 1200 […] à la veille de l'invasion mongole » : cette étendue est plutôt celle des années 1210 (le `recap` dit « vers 1210 »).

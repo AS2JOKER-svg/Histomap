@@ -20,8 +20,8 @@ Signalé par l'utilisateur le 26/12/2026 (sprint 007) : des pages HistoMap s'ouv
 - Hors périmètre : ports, build, Playwright.
 
 ## Critères d'acceptation
-- [ ] `resolveConfig` de Vite (script d'une ligne cité dans les notes) : `preview.open` vaut `false`, `server.open` vaut `true`.
-- [ ] `npm test` lancé sans `BROWSER=none` : vert, et aucun onglet ouvert (vérifié avec des commandes `osascript` et `open` factices placées en tête du `PATH`, qui notent leurs appels et rendent 0 sans rien ouvrir : 0 appel ; le même essai sur `main`, avec les mêmes commandes factices, en note au moins 1). Sur macOS, Vite passe par `osascript` avant `open`.
+- [x] `resolveConfig` de Vite (script d'une ligne cité dans les notes) : `preview.open` vaut `false`, `server.open` vaut `true`.
+- [x] `npm test` lancé sans `BROWSER=none` : vert, et aucun onglet ouvert (vérifié avec des commandes `osascript` et `open` factices placées en tête du `PATH`, qui notent leurs appels et rendent 0 sans rien ouvrir : 0 appel ; le même essai sur `main`, avec les mêmes commandes factices, en note au moins 1). Sur macOS, Vite passe par `osascript` avant `open`.
 - [x] Seul `front/vite.config.js` change (hors ticket).
 
 ## Journal de relais
@@ -41,4 +41,8 @@ Dernier moteur : agy-neon | Heure : 12:36 | En cours : terminé
   - Critère `npm test` sans `BROWSER=none` + commandes factices `osascript` et `open` en tête du `PATH` : vérifier 0 appel sur `ticket/028` et au moins 1 appel avec le même essai sur `main`.
   - Double vérification `git diff main --stat` (seul `front/vite.config.js` modifié hors ticket).
 - **Écarts / points d'attention** : aucun écart à la spec.
+### Vérifications du chef de projet (26/12/2026)
+- `resolveConfig` : `preview.open` false, `server.open` true.
+- Commandes `osascript` et `open` factices en tête du `PATH`, sans `BROWSER` : `vite preview` avec la configuration de `main` → 1 appel (`osascript openChrome.applescript http://localhost:4841/Histomap/`) ; suite complète sur la branche, 6 e2e compris → 0 appel, tout vert (31 s).
+
 ## Notes du testeur

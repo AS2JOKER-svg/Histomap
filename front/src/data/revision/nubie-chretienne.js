@@ -156,13 +156,13 @@ export default {
     { id: 'archers', carte: 'dongola', type: 'mcq', prompt: 'Que visent les archers nubiens, d’après le surnom que les Arabes leur donnent ?', options: ['Les yeux', 'Les mains', 'Les chevaux', 'Les boucliers'], answer: 0 },
     { id: 'baqt', carte: 'dongola', type: 'mcq', prompt: 'Comment s’appelle le traité signé en 652 entre la Nubie et l’Égypte ?', options: ['Le baqt', 'Le waqf', 'La jizya', 'Le firman'], answer: 0 },
     { id: 'duree', carte: 'baqt', type: 'mcq', prompt: 'Combien de temps environ dure la paix signée en 652 avec l’Égypte ?', options: ['Six siècles', 'Un siècle', 'Dix siècles', 'Deux siècles'], answer: 0 },
-    { id: 'role-traite', carte: 'baqt', type: 'mcq', prompt: 'Quel rôle joue le traité de 652 entre la Nubie et l’Égypte ?', options: ['Il organise des échanges', 'Il unit les deux royaumes', 'Il partage les eaux du fleuve', 'Il prépare une guerre commune'], answer: 0, explanation: 'Chaque année, la Nubie livre des esclaves et reçoit des céréales, du vin et des tissus.' },
+    { id: 'role-traite', carte: 'baqt', type: 'mcq', prompt: 'Quel rôle joue le traité de 652 entre la Nubie et l’Égypte ?', options: ['Il organise des échanges', 'Il unit les deux pays', 'Il partage les eaux du fleuve', 'Il prépare une guerre commune'], answer: 0, explanation: 'Chaque année, la Nubie livre des esclaves et reçoit des céréales, du vin et des tissus.' },
     { id: 'faras', carte: 'faras', type: 'mcq', prompt: 'Qu’a-t-on sauvé à Faras dans les années 1960 ?', options: ['Des fresques', 'Des papyrus', 'Des mosaïques', 'Des tombes royales'], answer: 0 },
     { id: 'lac', carte: 'faras', type: 'mcq', prompt: 'Sous quel lac le site de Faras a-t-il disparu ?', options: ['Le lac Nasser', 'Le lac Tana', 'Le lac Tchad', 'Le lac Victoria'], answer: 0 },
     { id: 'ecriture', carte: 'ecriture', type: 'mcq', prompt: 'Avec quelle écriture les Nubiens du Moyen Âge notent-ils leur langue ?', options: ['L’alphabet copte', 'L’alphabet latin', 'L’alphabet arabe', 'Les hiéroglyphes'], answer: 0 },
     { id: 'mamelouks', carte: 'fin', type: 'mcq', prompt: 'Qui intervient en Makurie à partir du XIIIe siècle ?', options: ['Les Mamelouks', 'Les Ottomans', 'Les Fatimides', 'Les Éthiopiens'], answer: 0 },
     { id: 'mosquee', carte: 'chronologie', type: 'tf', prompt: 'En 1317, la salle du trône des rois de Makurie devient une cathédrale.', answer: false, explanation: 'Elle devient une mosquée : l’islam progresse alors dans le royaume.' },
-    { id: 'ordre', carte: 'chronologie', type: 'order', prompt: 'Remets dans l’ordre ces moments de l’histoire de la Nubie.', items: ['Conversion de la Nobadie', 'Siège d’une capitale et traité de paix', 'Grande cathédrale bâtie à Faras', 'Chute de l’Alodie'] },
+    { id: 'ordre', carte: ['royaumes', 'dongola', 'chronologie'], type: 'order', prompt: 'Remets dans l’ordre ces moments de l’histoire de la Nubie.', items: ['Fin du royaume de Méroé', 'Conversion de la Nobadie au christianisme', 'Premier traité de paix avec le califat', 'Chute de l’Alodie'] },
   ],
 
   recap: [

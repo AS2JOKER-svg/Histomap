@@ -146,8 +146,8 @@ export default {
   quiz: [
     { id: 'covadonga', carte: 'covadonga', type: 'mcq', prompt: 'Quel chef chrétien remporte la bataille de Covadonga ?', options: ['Pélage', 'Le Cid', 'Ramire II', 'Charles Martel'], answer: 0 },
     { id: 'asturies', carte: 'covadonga', type: 'mcq', prompt: 'Quel royaume fait de la bataille de Covadonga son mythe fondateur ?', options: ['Les Asturies', 'L’Aragon', 'La Navarre', 'Le Portugal'], answer: 0 },
-    { id: 'reconquista', carte: ['covadonga', 'carte'], type: 'mcq', prompt: 'Que désigne-t-on par le mot « Reconquista » ?', options: ['L’avancée des rois chrétiens vers le sud', 'La conquête de l’Amérique par l’Espagne', 'Le départ des croisés pour Jérusalem', 'La guerre entre la Castille et le Portugal'], answer: 0, explanation: 'Ils prennent peu à peu les terres musulmanes de la péninsule Ibérique. Le mot, lui, est moderne.' },
-    { id: 'uni', carte: 'royaumes', type: 'tf', prompt: 'Au Moyen Âge, les chrétiens d’Espagne forment un seul royaume uni.', answer: false, explanation: 'León, Castille, Navarre et Aragon sont des royaumes séparés, qui se font souvent la guerre.' },
+    { id: 'reconquista', carte: ['covadonga', 'carte'], type: 'mcq', prompt: 'Que désigne-t-on par le mot « Reconquista » ?', options: ['L’avancée des rois chrétiens vers le sud', 'La conquête de l’Amérique par l’Espagne', 'Le départ des croisés pour Jérusalem', 'La guerre entre les Français et les Anglais'], answer: 0, explanation: 'Ils prennent peu à peu les terres musulmanes de la péninsule Ibérique. Le mot, lui, est moderne.' },
+    { id: 'uni', carte: 'royaumes', type: 'tf', prompt: 'Au Moyen Âge, les royaumes chrétiens d’Espagne vivent en paix entre eux.', answer: false, explanation: 'León, Castille, Navarre et Aragon se font souvent la guerre.' },
     { id: 'tolede', carte: 'etapes', type: 'mcq', prompt: 'Quelle ville Alphonse VI de Castille prend-il en 1085 ?', options: ['Tolède', 'Murcie', 'Lisbonne', 'Saragosse'], answer: 0 },
     { id: 'cid-valence', carte: 'cid', type: 'mcq', prompt: 'De quelle ville le Cid s’empare-t-il en 1094 ?', options: ['Valence', 'Grenade', 'Burgos', 'Saragosse'], answer: 0 },
     { id: 'cid-musulman', carte: 'cid', type: 'tf', prompt: 'Le Cid a aussi servi un prince musulman.', answer: true },
@@ -162,7 +162,7 @@ export default {
     { id: 'mariage', carte: 'isabelle', type: 'mcq', prompt: 'Qui Isabelle de Castille épouse-t-elle en 1469 ?', options: ['Ferdinand d’Aragon', 'Charles de France', 'Henri de Navarre', 'Alphonse V de Portugal'], answer: 0 },
     { id: 'fusion', carte: 'isabelle', type: 'tf', prompt: 'Le mariage d’Isabelle de Castille donne aussitôt les mêmes lois à deux royaumes.', answer: false, explanation: 'Chaque royaume garde ses lois, même si le couple gouverne ensemble.' },
     { id: 'grenade', carte: 'grenade-guerre', type: 'mcq', prompt: 'En quelle année Grenade capitule-t-elle ?', options: ['1492', '1462', '1482', '1512'], answer: 0 },
-    { id: 'ordre', carte: ['covadonga', 'etapes'], type: 'order', prompt: 'Remets dans l’ordre ces événements de la péninsule Ibérique.', items: ['Bataille de Covadonga', 'Prise de Tolède', 'Prise de Lisbonne', 'Bataille de Las Navas de Tolosa', 'Prise de Grenade'] },
+    { id: 'ordre', carte: ['covadonga', 'etapes'], type: 'order', prompt: 'Remets dans l’ordre ces victoires chrétiennes en péninsule Ibérique.', items: ['Bataille de Covadonga', 'Prise de Tolède', 'Prise de Lisbonne', 'Bataille de Las Navas de Tolosa', 'Prise de Grenade'] },
   ],
 
   recap: [

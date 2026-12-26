@@ -1,7 +1,7 @@
 ---
 id: 108c3
 titre: Questions du Moyen Âge, lot 3 — Méditerranée et monde musulman (9 salles)
-statut: en-cours
+statut: review
 executant: redacteur
 complexite: haute
 ux: non
@@ -129,10 +129,42 @@ Dernier moteur : - | Heure : - | En cours : terminé
 - `almoravides-almohades`, carte `youssef` : « Il fonde Marrakech vers 1070 » ; « selon la tradition » serait plus prudent.
 - `mamelouks`, carte `ain-jalut` et fiche : « première grande défaite des Mongols dans une bataille rangée » ; discutable (Parwan, 1221). « L'une des premières » suffirait.
 - `califat`, carte `papier` : la diffusion du papier « après la bataille de Talas » est un récit traditionnel, discuté par les historiens.
+- Points relevés par le testeur (aucune question n'en devient fausse) :
+  - `mamelouks`, carte `mamelouks` : « steppes d'Asie » ; préciser « du nord de la mer Noire à l'Asie centrale » (beaucoup des premiers mamelouks sont des Kiptchaks).
+  - `italie-maritime`, carte `chioggia` : ne dit pas que la paix de Turin (1381) coûte la Dalmatie à Venise.
 
 ### Vérifications du chef de projet (26/12/2026)
 - `lot.mjs` et `verif.sh` rejoués : chiffres du rédacteur confirmés (164 questions, 134 QCM, 0 signalée, stratégie 31,3 %, « vrai » 10 sur 21), structure identique à `main`, code 0 (99 tests unitaires, 6 e2e).
 - Lecture des 164 questions sans les cartes : aucune erreur nette ; la liste des questions au même `id` qui demandent un autre fait est à contrôler une par une par le testeur.
+
+### Corrections après le premier verdict (2026-12-26)
+- **Points bloquants**
+  - `califat/consequence-1258` : le leurre sur Damas est retiré. Écart : « Il ramène les Omeyyades au pouvoir » dirait que les Omeyyades ont perdu le pouvoir avant Bagdad, ce qui aide pour `bagdad` ; remplacé par « Il chasse les musulmans de l'Irak ». Les deux autres leurres sont retouchés : « livre » au lieu de « rend », et l'Inde au lieu de l'Espagne (elle aidait pour `espagne`).
+  - `al-andalus/ordre` : « Fondation d'un émirat par un prince omeyyade ». Écart de forme : les autres éléments sont des noms, pas des phrases.
+  - `italie-maritime/chioggia` : « La Hongrie » → « Florence ». En plus, « Padoue », alliée de Gênes, → « Sienne ».
+- **Retouches** : `mamelouks/mot`, `etats-pontificaux/chef`, `nubie-chretienne/role-traite` et `almoravides-almohades/navas` au texte attendu.
+- **Contrôle des trois défauts dans les 9 chapitres : autres cas trouvés et corrigés**
+  - Leurre ou choix qui aide pour une autre question :
+    - `seldjoukides/pourquoi-division` : « Les Mongols prennent sa capitale » (aidait `mongols`) → « Les Arabes… » ; « Le calife partage l'empire… » (disait que le califat existe encore, réponse de `calife`) → « Son sultan meurt sans laisser de fils ».
+    - `reconquista-royaumes/uni` : les choix d'`asturies` et de `majorque` montrent plusieurs royaumes, donc « un seul royaume » était forcément faux. L'énoncé devient « Au Moyen Âge, les royaumes chrétiens d'Espagne vivent en paix entre eux. » (faux, même carte) ; explication réécrite. `reconquista` : la guerre « entre la Castille et le Portugal » → « entre les Français et les Anglais ».
+    - `almoravides-almohades/pourquoi-espagne` : « Ils fuient une révolte à Marrakech » (disait que la ville existe avant 1086, donc l'`ordre`) → « Ils fuient une épidémie de peste ».
+  - Élément d'ordre à deux sens :
+    - `califat/expansion-ordre` : l'Égypte et l'Espagne ont connu d'autres conquêtes ; l'énoncé précise « tous antérieurs à l'an 800 ».
+    - `al-andalus/ordre` : « Chute de Grenade » → « Chute du royaume de Grenade ».
+    - `reconquista-royaumes/ordre` : Tolède est prise aussi par les musulmans vers 711 ; l'énoncé demande des « victoires chrétiennes ».
+    - `etats-pontificaux/ordre` : « Fin du grand schisme d'Occident », pour écarter celui de 1054.
+    - `nubie-chretienne/ordre` : le siège de Dongola et sa paix pouvaient désigner 1276, et Faras a eu une première église avant 652. Nouveaux éléments : « Fin du royaume de Méroé », « Conversion de la Nobadie au christianisme », « Premier traité de paix avec le califat », « Chute de l'Alodie ». `carte` : `chronologie` → `royaumes`, `dongola`, `chronologie`, toutes en `tier: 1`.
+  - Allié ou protecteur d'un camp parmi les leurres :
+    - `califat/1258` : croisés (des Francs d'Antioche sont cités aux côtés des Mongols) → Mamelouks. `mamelouks/ain-jalut` : croisés (Antioche, alliée des Mongols) → Berbères.
+    - `seldjoukides/mongols` : croisés et Byzantins (des Francs et des Grecs combattent avec le sultan) → Hongrois et Fatimides.
+    - `etats-pontificaux/1870` : l'Empire français, protecteur du pape, et la Prusse, ancienne alliée de l'Italie → l'Empire russe et le royaume d'Espagne.
+    - `almoravides-almohades/fin` : Hafsides, dont les Mérinides reconnaissent alors l'autorité → Idrissides.
+    - `mamelouks/ottomans` : Safavides, en contact avec les Mamelouks contre les Ottomans → Espagnols. `mamelouks/baybars` : Qalawun, émir de Baybars à cette époque → Barquq ; Qutuz n'était déjà plus proposé.
+    - `mamelouks/pourquoi-defaite` : « Les croisés débarquent à nouveau » → « Une flotte de croisés les attaque » (plus d'allusion à une croisade passée).
+- **Relecture** : les 9 chapitres relus en entier après les changements, dans les deux sens, leurres et explications compris. Aucune bonne réponse changée, sauf le texte de `mamelouks/mot`.
+- **Moins sûr** : ces alliances et contingents sont vérifiés de mémoire ; dans le doute, le leurre est changé.
+- **Chiffres du lot** : 164 questions, 134 QCM, 0 signalée ; la plus longue 21,6 % (strictement 10,4 %) ; strictement la plus courte 13,4 % (au plus 4 sur 14, `seldjoukides`) ; stratégie 31,3 % ; écart visible 0 ; 10 « vrai » sur 21.
+- **Commandes** : `lot.mjs` → « structure : OK » ; `verif.sh` → code 0 (lint 0 erreur et 19 avertissements, validateurs, 99 tests unitaires, build, e2e 6 réussis en 14,2 s).
 
 ## Notes du testeur
 

@@ -147,7 +147,7 @@ export default {
 
   quiz: [
     { id: 'pays', carte: 'carte', type: 'mcq', prompt: 'Quelle partie de l’Italie les États pontificaux occupent-ils ?', options: ['Le centre', 'Le sud', 'La Sicile', 'Le nord-ouest'], answer: 0 },
-    { id: 'chef', carte: 'pape', type: 'mcq', prompt: 'Quelles sont les deux fonctions du pape dans les États pontificaux ?', options: ['Chef de l’Église et chef d’État', 'Chef de l’Église et empereur', 'Chef des moines et roi des Francs', 'Chef des armées et roi de Naples'], answer: 0 },
+    { id: 'chef', carte: 'pape', type: 'mcq', prompt: 'Au Moyen Âge, quelles sont les deux fonctions du pape ?', options: ['Chef de l’Église et chef d’État', 'Chef de l’Église et empereur', 'Chef des moines et roi des Francs', 'Chef des armées et roi de Naples'], answer: 0 },
     { id: 'capitale', carte: 'prise', type: 'mcq', prompt: 'Quelle est la capitale des États pontificaux jusqu’en 1870 ?', options: ['Rome', 'Pise', 'Ravenne', 'Bologne'], answer: 0 },
     { id: 'pepin', carte: 'donation', type: 'mcq', prompt: 'Quel roi des Francs donne des terres au pape en 754-756 ?', options: ['Pépin le Bref', 'Clovis', 'Dagobert Ier', 'Louis le Pieux'], answer: 0 },
     { id: 'election', carte: 'pape', type: 'mcq', prompt: 'Par qui le pape est-il élu ?', options: ['Les cardinaux', 'Les moines', 'Les chevaliers', 'Les rois d’Europe'], answer: 0 },
@@ -160,9 +160,9 @@ export default {
     { id: 'michelange', carte: 'renaissance', type: 'mcq', prompt: 'Quel artiste peint le célèbre plafond de la chapelle Sixtine ?', options: ['Michel-Ange', 'Titien', 'Raphaël', 'Léonard de Vinci'], answer: 0 },
     { id: 'calendrier', carte: 'calendrier', type: 'mcq', prompt: 'Quel pape fait adopter en 1582 le calendrier que nous utilisons encore ?', options: ['Grégoire XIII', 'Sixte Quint', 'Urbain VIII', 'Boniface VIII'], answer: 0 },
     { id: 'garde', carte: 'garde', type: 'mcq', prompt: 'De quel pays viennent les soldats qui protègent le pape depuis 1506 ?', options: ['De Suisse', 'De France', 'D’Espagne', 'D’Autriche'], answer: 0 },
-    { id: '1870', carte: 'prise', type: 'mcq', prompt: 'Qui met fin aux États pontificaux en 1870 ?', options: ['Le royaume d’Italie', 'L’Empire français', 'L’Autriche-Hongrie', 'Le royaume de Prusse'], answer: 0 },
+    { id: '1870', carte: 'prise', type: 'mcq', prompt: 'Qui met fin aux États pontificaux en 1870 ?', options: ['Le royaume d’Italie', 'L’Empire russe', 'L’Autriche-Hongrie', 'Le royaume d’Espagne'], answer: 0 },
     { id: 'vatican', carte: 'vatican', type: 'mcq', prompt: 'Quel petit État l’Italie reconnaît-elle en 1929 ?', options: ['La Cité du Vatican', 'L’île de Malte', 'L’État de Saint-Marin', 'La principauté de Monaco'], answer: 0 },
-    { id: 'ordre', carte: ['donation', 'empereurs', 'avignon', 'prise'], type: 'order', prompt: 'Remets dans l’ordre ces moments de l’histoire des papes.', items: ['Don de terres par un roi franc', 'Couronnement d’un roi franc comme empereur', 'Pénitence de Canossa', 'Fin du grand schisme', 'Fin des États pontificaux'] },
+    { id: 'ordre', carte: ['donation', 'empereurs', 'avignon', 'prise'], type: 'order', prompt: 'Remets dans l’ordre ces moments de l’histoire des papes.', items: ['Don de terres par un roi franc', 'Couronnement d’un roi franc comme empereur', 'Pénitence de Canossa', 'Fin du grand schisme d’Occident', 'Fin des États pontificaux'] },
   ],
 
   recap: [

@@ -159,7 +159,7 @@ export default {
     { id: 'boabdil', carte: 'grenade', type: 'mcq', prompt: 'Qui est le dernier émir de Grenade ?', options: ['Boabdil', 'Saladin', 'Mohammed V', 'Al-Mansur'], answer: 0 },
     { id: 'rois-catholiques', carte: 'grenade', type: 'mcq', prompt: 'À qui Grenade est-elle remise en 1492 ?', options: ['À Isabelle et Ferdinand', 'À Alphonse le Sage', 'À Jacques le Conquérant', 'À Jeanne et Philippe le Beau'], answer: 0 },
     { id: 'naranja', carte: 'agriculture', type: 'tf', prompt: 'Le mot espagnol naranja (orange) vient de l’arabe.', answer: true },
-    { id: 'ordre', carte: ['conquete', 'omeyyades', 'navas', 'grenade'], type: 'order', prompt: 'Remets dans l’ordre ces moments de l’histoire d’al-Andalus.', items: ['Défaite du roi Rodrigue', 'Fondation d’un émirat', 'Proclamation d’un califat', 'Bataille de Las Navas de Tolosa', 'Chute de Grenade'] },
+    { id: 'ordre', carte: ['conquete', 'omeyyades', 'navas', 'grenade'], type: 'order', prompt: 'Remets dans l’ordre ces moments de l’histoire d’al-Andalus.', items: ['Défaite du roi Rodrigue', 'Fondation d’un émirat par un prince omeyyade', 'Proclamation d’un califat', 'Bataille de Las Navas de Tolosa', 'Chute du royaume de Grenade'] },
     { id: 'presence-780', carte: 'duree', type: 'mcq', prompt: 'Combien de temps environ y a-t-il un pouvoir musulman en Espagne ?', options: ['780 ans', '450 ans', '300 ans', '1 100 ans'], answer: 0 },
   ],
 

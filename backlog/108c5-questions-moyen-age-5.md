@@ -47,12 +47,12 @@ Salles du tronc : `chine-tang-song`, `japon-feodal`, `khmer`. Les autres sont de
 - [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 5
+Dernier moteur : - | Heure : - | En cours : étape 6
 - [x] Étape 1 : `chine-tang-song.js`
 - [x] Étape 2 : `japon-feodal.js`
 - [x] Étape 3 : `khmer.js`
 - [x] Étape 4 : `goryeo.js`
-- [ ] Étape 5 : `champa.js`
+- [x] Étape 5 : `champa.js`
 - [ ] Étape 6 : `dai-viet.js`
 - [ ] Étape 7 : `pagan.js`
 - [ ] Étape 8 : `ayutthaya.js`

@@ -50,9 +50,9 @@ Corriger les formulations du contexte dans les fichiers listés. Aucun `id` reno
 
 ## Critères d'acceptation
 - [x] Les 20 salles et fiches du contexte sont traitées une par une dans les notes : texte avant, texte après, raison (ou « non corrigé » et pourquoi).
-- [ ] `grep -rn "hévéa" front/content/civs/olmeques.json front/src/data/revision/olmeques.js` → aucun résultat ; `grep -rn "Goguryeo" front/content front/src/data/revision` → au plus 1 ligne ; `grep -rn "seul empereur romain" front/content front/src/data/revision` → aucun résultat.
-- [ ] Tous les `id` (cartes et questions) identiques à `main` (script de comparaison cité).
-- [ ] `npm run data` : 0 erreur, 0 alerte ; `npm run biais` : aucune question signalée en plus ; `npm test` vert.
+- [x] `grep -rn "hévéa" front/content/civs/olmeques.json front/src/data/revision/olmeques.js` → aucun résultat ; `grep -rn "Goguryeo" front/content front/src/data/revision` → au plus 1 ligne ; `grep -rn "seul empereur romain" front/content front/src/data/revision` → aucun résultat.
+- [x] Tous les `id` (cartes et questions) identiques à `main` (script de comparaison cité).
+- [x] `npm run data` : 0 erreur, 0 alerte ; `npm run biais` : aucune question signalée en plus ; `npm test` vert.
 - [ ] Relecture factuelle séparée du testeur (Opus) : 0 erreur, aucune contradiction entre la carte, la fiche et les questions.
 
 ## Journal de relais
@@ -197,4 +197,10 @@ Dernier moteur : agy-neon | Heure : 13:34 | En cours : terminé (review)
   - Lancer `npm run biais` (critère 4, commande non autorisée en relais) et les rapports éventuels (`questions-cartes`, `eclairs`, `links`).
 - **Testeur (Opus)** :
   - Relecture factuelle séparée (critère 5), en particulier les points « à nuancer » sans source ouverte dans la spec : `huns` (`legende`), `maurya` (`carte` / Deccan), `japon-ancien` (`nara` / Fujiwara-kyō), `people/aretas-iv.json` (`Hégra`), `trois-royaumes-coree` (`seondeok` + fiche `sciences`), `gupta` (`chandragupta`), `egypte` (`amarna`), `chine-imperiale` (`han`, `armee` + `visages`), `perse` (`religion`).
+### Vérifications du chef de projet (26/12/2026)
+- Comparaison à `main` : 17 chapitres : id de cartes et de questions identiques ; `lot.mjs` : 315 questions avant et après, mêmes totaux de biais.
+- `grep` : « hévéa » 0 ; « seul empereur romain » 0 ; « Goguryeo » 1 ligne (adresse web d'une source).
+- Suite complète rejouée : lint 0 erreur, validateurs 0 erreur et 0 alerte, 99 tests unitaires, build, 6 e2e.
+- Développement : `agy-neon`, étapes 1 à 7.
+
 ## Notes du testeur

@@ -163,10 +163,10 @@ export default {
     { id: 'tang', carte: 'tang', type: 'mcq', prompt: 'Quelle dynastie chinoise soumet une partie des Turcs en 630 ?', options: ['Les Tang', 'Les Han', 'Les Ming', 'Les Song'], answer: 0 },
     { id: 'second', carte: 'chronologie', type: 'tf', prompt: 'Après la domination chinoise, un second empire turc renaît en 682.', answer: true },
     { id: 'orkhon', carte: 'orkhon', type: 'mcq', prompt: 'Que sont les inscriptions de l’Orkhon ?', options: ['De très anciens textes turcs', 'Des prières bouddhistes', 'Des lois de l’empire chinois', 'Des récits de marchands'], answer: 0, explanation: 'Elles racontent l’histoire du peuple turc.' },
-    { id: 'alphabet', carte: 'orkhon', type: 'mcq', prompt: 'Quel alphabet les Turcs utilisent-ils sur les stèles de l’Orkhon ?', options: ['L’alphabet runique', 'L’alphabet arabe', 'L’alphabet grec', 'L’alphabet cyrillique'], answer: 0 },
+    { id: 'alphabet', carte: 'orkhon', type: 'mcq', prompt: 'Quel alphabet est gravé sur les stèles de l’Orkhon ?', options: ['L’alphabet runique', 'L’alphabet arabe', 'L’alphabet grec', 'L’alphabet cyrillique'], answer: 0 },
     { id: 'tonyukuk', carte: 'tonyukuk', type: 'mcq', prompt: 'Que conseille Tonyukuk à son souverain ?', options: ['De ne pas bâtir de villes', 'De se soumettre à la Chine', 'De cultiver la steppe', 'D’envahir la Perse'], answer: 0, explanation: 'Les Turcs restent ainsi mobiles et libres.' },
     { id: 'fin', carte: 'fin', type: 'mcq', prompt: 'Quel peuple renverse les Göktürks en 744 ?', options: ['Les Ouïghours', 'Les Tibétains', 'Les Mongols', 'Les Khitans'], answer: 0 },
-    { id: 'division', carte: 'carte', type: 'tf', prompt: 'L’empire turc est resté uni pendant toute son histoire.', answer: false, explanation: 'Vers 600, il est déjà partagé entre Turcs de l’Est et Turcs de l’Ouest.' },
+    { id: 'division', carte: 'carte', type: 'tf', prompt: 'Vers 600, l’empire turc est encore uni.', answer: false, explanation: 'Il est déjà partagé entre Turcs de l’Est et Turcs de l’Ouest.' },
     { id: 'ordre', carte: ['fondation', 'soie', 'chronologie', 'orkhon'], type: 'order', prompt: 'Remets dans l’ordre ces moments de l’histoire des Göktürks.', items: ['Révolte contre les Ruanruan', 'Ambassade de Maniakh', 'Défaite face à la Chine', 'Stèle en l’honneur de Kül Tegin'] },
   ],
 

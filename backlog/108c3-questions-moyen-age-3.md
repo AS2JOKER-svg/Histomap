@@ -47,14 +47,14 @@ Salles du tronc : `califat`. Les autres sont des annexes.
 - [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 7
+Dernier moteur : - | Heure : - | En cours : étape 8
 - [x] Étape 1 : `califat.js`
 - [x] Étape 2 : `seldjoukides.js`
 - [x] Étape 3 : `al-andalus.js`
 - [x] Étape 4 : `reconquista-royaumes.js`
 - [x] Étape 5 : `italie-maritime.js`
 - [x] Étape 6 : `etats-pontificaux.js`
-- [ ] Étape 7 : `almoravides-almohades.js`
+- [x] Étape 7 : `almoravides-almohades.js`
 - [ ] Étape 8 : `mamelouks.js`
 - [ ] Étape 9 : `nubie-chretienne.js`
 - [ ] Étape 10 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte ; longueurs dans les deux sens et réponses soufflées

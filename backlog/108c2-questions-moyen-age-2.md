@@ -49,7 +49,7 @@ Salles du tronc : `france-capet`, `serg`. Les autres sont des annexes.
 ## Journal de relais
 Dernier moteur : - | Heure : - | En cours : étape 1
 - [x] Étape 1 : `france-capet.js`
-- [ ] Étape 2 : `serg.js`
+- [x] Étape 2 : `serg.js`
 - [ ] Étape 3 : `etat-bourguignon.js`
 - [ ] Étape 4 : `angleterre.js`
 - [ ] Étape 5 : `ecosse.js`

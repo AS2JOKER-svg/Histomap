@@ -1,7 +1,7 @@
 ---
 id: 120
 titre: Quiz express sur petit téléphone — question suivante cachée sous l'en-tête, bouton masqué
-statut: review
+statut: done
 executant: dev-front
 complexite: standard
 ux: oui
@@ -25,10 +25,10 @@ Remarques du ticket 112 (sprint 006, 25/12/2026 ; Notes du testeur et `docs/audi
 
 ## Critères d'acceptation
 - [x] À 360 × 640, 375 × 667 et 390 × 844, sur 5 fiches et dans les deux thèmes : après « Question suivante », « Question N / 3 » et la première ligne de l'énoncé sont entièrement visibles (positions mesurées dans les notes, avant / après).
-- [ ] À 360 × 640 et 375 × 667, après une réponse, « Question suivante » n'est jamais recouvert par « Voir sur la frise » (mesure sur 5 fiches, bonne réponse en A puis en D).
+- [x] À 360 × 640 et 375 × 667, après une réponse, « Question suivante » n'est jamais recouvert par « Voir sur la frise » (mesure sur 5 fiches, bonne réponse en A puis en D).
 - [x] Hors partie, « Voir sur la frise » reste collé comme sur `main`.
 - [x] « Réduire les animations » : aucun défilement animé.
-- [ ] Découvrir et Épreuve : positions de défilement après une réponse identiques à `main` (mesure sur une salle).
+- [x] Découvrir et Épreuve : positions de défilement après une réponse identiques à `main` (mesure sur une salle).
 - [x] `npm test` vert ; pas de nouveau parcours e2e (budget : 8 au plus, 6 aujourd'hui), une vérification ajoutée à un parcours existant si elle échoue sans le correctif.
 
 ## Journal de relais
@@ -81,3 +81,21 @@ Dernier moteur : agy-neon | Heure : 12:44 | En cours : terminé (review)
 - Vérification finale (`verif.sh`, étapes de `npm test`) : code 0, 37 s ; lint 0 erreur (19 avertissements), validateurs, 99 tests unitaires, build, 6 tests e2e réussis.
 
 ## Notes du testeur
+
+### Verdict du 2026-12-26 : VALIDÉ (sans réserve)
+- Tests : `verif.sh` (étapes de `npm test`) → code 0, 35 s ; lint 0 erreur (19 avertissements), validateurs, 99 tests unitaires, build, 6 e2e réussis. Test « Atlas » : avec `ExpressQuiz`, `QuestionView` et `EntityPage` de `main`, échec 2/2 (« Question 2 / 3 » à y = 14,6 px pour un minimum de 64) ; sur la branche, réussite 3/3. Fichiers rétablis, `git status` propre avant l'écriture de ces notes.
+- Critères :
+  - 1 ✅ après « Question suivante », « Question N / 3 » et tout l'énoncé visibles : 66/66 (6 fiches, 3 tailles, clair et sombre sur chaque fiche). `main` : 2/11 à 360 × 640, 8/11 à 375 × 667.
+  - 2 ✅ bonne réponse forcée en A puis en D (6 fiches) : « Question suivante » recouvert par la frise 0/68 ; `main` en A : 15/17 aux deux tailles. À 360 × 640 en A, 3 boutons sur 17 dépassent sous la barre d'onglets (`attila` q2 de 2 px ; `petra`, sans bouton frise, de 16 px) : la bonne réponse passe d'abord (règle du 112).
+  - 3 ✅ frise collée hors partie et en fin de partie, dans le flux pendant ; collée aussi après passage à une fiche liée, retour arrière et changement de fiche en pleine partie (partie abandonnée, comme attendu).
+  - 4 ✅ « réduire les animations » : tous les défilements `instant` (360 × 640 et 667 × 375).
+  - 5 ✅ Découvrir (3 questions) et Épreuve (12) de `hominides-est`, 360 × 640 et 375 × 667 : défilement de la page et de la zone, bonne réponse, bouton et focus identiques à `main`.
+  - 6 ✅ vert, pas de nouveau parcours (6), vérification qui échoue sans le correctif.
+- Fin de partie : carte résultat entière dans la fenêtre libre, jamais recouverte (sur `main` elle pouvait sortir par le haut). « Rejouer » : question 1 visible.
+- Paysage 667 × 375, question d'ordre ratée (3 fiches) : bouton atteignable (34 px trop bas sur `main`).
+- Dossier de guerre (`WarDossierPage` utilise aussi `ExpressQuiz`), Seconde Guerre mondiale, 360 × 640 et 375 × 667 : énoncé et bouton visibles, aucune erreur, pas de régression.
+- Diff : conforme (fichiers de la liste et ticket seulement), aucun `.env`, aucun test retiré ou affaibli, aucun contenu modifié.
+- Relecture factuelle (contenu) : sans objet.
+- Remarques non bloquantes :
+  - l'e2e ne protège que le recadrage après « Question suivante », pas le décollage de « Voir sur la frise » ;
+  - en 667 × 375, après un QCM réussi, « Question suivante » peut rester sous la barre d'onglets (hauteur insuffisante, mêmes positions que sur `main`, hors spec).

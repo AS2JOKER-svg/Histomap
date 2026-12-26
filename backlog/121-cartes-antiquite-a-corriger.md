@@ -1,7 +1,7 @@
 ---
 id: 121
 titre: Cartes et fiches de l'Antiquité à corriger (signalées pendant le 108b)
-statut: en-cours
+statut: review
 executant: redacteur
 complexite: standard
 ux: non
@@ -202,6 +202,62 @@ Dernier moteur : agy-neon | Heure : 13:34 | En cours : terminé (review)
 - `grep` : « hévéa » 0 ; « seul empereur romain » 0 ; « Goguryeo » 1 ligne (adresse web d'une source).
 - Suite complète rejouée : lint 0 erreur, validateurs 0 erreur et 0 alerte, 99 tests unitaires, build, 6 e2e.
 - Développement : `agy-neon`, étapes 1 à 7.
+
+### Corrections après le premier verdict
+Agent `redacteur` (Claude Code, Opus), 26/12/2026. « Avant » = texte du commit `1c4bd8a`. Les textes « Attendu » du testeur sont repris, sauf les écarts signalés (corrections 1 et 7).
+1. **`chavin.js`, carte `chronologie`**
+   - Avant : −500 « Nouveau Temple et apogée de l'influence de Chavín » ; −200 « Déclin progressif du centre religieux, jusque vers −200 ».
+   - Après : −500 « Nouveau Temple et apogée de l'influence de Chavín (date approximative) » ; −200 « Fin du centre religieux, après un long déclin (date approximative) ».
+   - Raison : dates discutées à signaler ; un libellé qui contient sa date est écarté des questions générées. **Écart** avec l'attendu (« Fin du déclin du centre religieux ») : « la fin du déclin » peut se lire comme une reprise, et ce libellé devient une réponse de question.
+   - Questions générées depuis cette carte : 5 (`main`) → 2 (premier passage) → **4** (« vers 900 », « vers 500 », « vers 200 », ordre). Salle entière avec `carte-tello-qui` : 6 → 3 → 5. Seuil : 14 questions sur les cartes de Découvrir pour 10 demandées.
+2. **`civs/chavin.json`**
+   - Date clé −400 « Apogée du culte » : retirée, son texte passe dans la date clé −500.
+   - Date clé −500 : « Le Nouveau Temple » → « Nouveau Temple et apogée » ; texte « Le temple est agrandi, sa porte ornée de colonnes et de rapaces sculptés ; le style de Chavín se diffuse dans une grande partie du Pérou. »
+   - `reperes.apogee` : « Vers −500 à −250 » → « Vers −500 », précision « date discutée ».
+   - Période −500 → −200 : « L'apogée » → « Le Nouveau Temple et le déclin » ; résumé complété par « puis le centre décline peu à peu ».
+   - Raison : la fiche contredisait la carte. Fiche, cartes `chronologie` et `fin`, 17 questions rédigées et récap relus : plus aucune apogée après −500, aucun énoncé à changer.
+   - Usages des dates clés vérifiés dans `front/scripts` et `front/src` : affichage de la fiche, points de la frise, index de recherche, liens entre fiches (cette date n'en portait pas) et chapitre automatique (seulement pour une salle sans chapitre rédigé, donc pas Chavín). Aucune question de la salle n'en dépend.
+3. **`japon-ancien.js`, carte `nara`**
+   - Avant : « Nara, première grande capitale durable » ; « En 710, après Fujiwara-kyō, la capitale s'installe durablement à Nara, dessinée en damier… »
+   - Après : « Nara, première capitale durable » ; « En 710, la cour quitte Fujiwara-kyō, sa capitale depuis seulement seize ans, pour Nara, dessinée en damier… »
+   - Raison : Fujiwara-kyō (694-710) était au moins aussi étendue ; le nom est maintenant expliqué. Questions `nara`, `plan`, `daibutsu` : cohérentes.
+4. **`celtes.js`, carte `carte`**
+   - Avant : « …une grande partie de l'Europe : Rome soumet la Gaule au Ier siècle av. J.-C., une grande partie de la Bretagne à partir de 43 apr. J.-C., mais jamais l'Irlande. »
+   - Après : « …une grande partie de l'Europe. Rome soumet la Gaule au Ier siècle av. J.-C., puis une grande partie de l'île de Bretagne (l'actuelle Grande-Bretagne) à partir de 43 apr. J.-C., mais jamais l'Irlande. »
+   - Raison : confusion possible avec la région française. Aucune question rattachée ; accord avec la carte `heritage`.
+5. **`chine-imperiale.js`, carte `armee`**
+   - Avant : « …compte des fantassins, des archers, des chevaux et des chars, aux visages très variés. »
+   - Après : « …compte des fantassins et des archers aux visages très variés, des chevaux et des chars. »
+   - Raison : les chars n'ont pas de visage. Questions `terre-cuite`, `xian`, `role-soldats`, `visages` : cohérentes.
+6. **`egypte.js`, carte `amarna`**
+   - Avant : « Après de brefs règnes, Toutânkhamon rétablit les anciens dieux… »
+   - Après : « Après lui, un ou deux souverains règnent peu de temps, puis Toutânkhamon rétablit les anciens dieux… »
+   - Raison : les règnes brefs semblaient être ceux de Toutânkhamon. Questions `akhenaton`, `toutankhamon` : cohérentes.
+7. **`gojoseon.js`, carte `mythe-histoire`**
+   - Avant : « …est le Samguk yusa du moine Iryeon (vers 1281), suivi peu après par le Jewang ungi (1287) — soit plus de 3 500 ans après la date qu'il donne. Les historiens le considèrent comme un récit fondateur, pas comme un fait prouvé. »
+   - Après : « …le Samguk yusa du moine Iryeon, date d'environ 1281 apr. J.-C. : plus de 3 500 ans après la fondation qu'il raconte. Un autre livre, le Jewang ungi, rapporte aussi ce mythe en 1287. Les historiens y voient un récit fondateur, pas un fait prouvé. »
+   - Raison : renvois peu clairs, ère manquante. **Écart** avec l'attendu (« le reprend en 1287 ») : « le » pouvait désigner le Samguk yusa, et « reprend » laissait croire à une copie ; la phrase suivante est raccourcie sans changer de sens. Questions `preuve`, `samguk`, `fete` : cohérentes (−2333 → 1281 : environ 3 600 ans).
+8. **`perse.js`, carte `religion`**
+   - Avant : « Les historiens débattent encore de leur lien exact avec le zoroastrisme, attribué au prophète Zarathoustra. »
+   - Après : « Il est aussi le dieu du zoroastrisme, la religion attribuée au prophète Zarathoustra ; les historiens débattent encore du lien exact entre les rois et cette religion. »
+   - Raison : « leur » renvoyait aux historiens ; le zoroastrisme est de nouveau présenté comme une religion. Questions `dieu`, `zarathoustra` et fiche : cohérentes.
+
+Retouches de style :
+- `chine-imperiale.js`, `han` : « La plupart des Chinois (l'ethnie majoritaire) s'appellent encore aujourd'hui « Han ». » → « La plupart des Chinois se disent encore aujourd'hui « Han ». » (parenthèse inutile ; `han-nom` cohérente).
+- `trois-royaumes-coree.js`, `seondeok` : la parenthèse sur Cheomseongdae devient une phrase, placée après celle sur l'alliance avec la Chine (`seondeok`, `reines`, `cheomseongdae` cohérentes).
+- `maurya.js`, `carte` : « même si son contrôle y reste plus lâche que dans la vallée du Gange » → « même s'il contrôle moins bien cette région que la vallée du Gange » (`pointe-sud` cohérente).
+- `gupta.js`, `chandragupta` : « ses ports commercent de la Méditerranée à l'Asie du Sud-Est » → « ses ports commercent avec des pays lointains, de la Méditerranée à l'Asie du Sud-Est » (`vikramaditya` cohérente).
+
+Vérifications (textes définitifs) :
+- `verif.sh` : code 0 en 30 s ; lint 0 erreur (19 avertissements), validateurs code 0, 99 tests unitaires réussis, build OK, e2e 6 passed.
+- `npm run data` : code 0, aucune erreur ni alerte ; 2 978 cartes, 3 723 questions rédigées (inchangé), 2 105 générées (2 103 avant ces corrections).
+- `id` : 17 chapitres modifiés comparés à `main`, 550 `id` de cartes et de questions rédigées, 0 écart. Cette passe ne modifie aucun énoncé de question.
+- `npm run biais` : rapport identique avant et après.
+
+Points restants :
+- Pas de nouvelle source consultée dans cette passe : faits vérifiés avec les sources du ticket, le verdict du testeur et mes connaissances.
+- La fiche `chavin` garde « Le centre décline vers −200 » (`essentiel`) et la date clé −200 « Déclin de Chavín ». Compatible avec « Fin du centre religieux, après un long déclin », mais moins précis ; non demandé, donc non modifié.
+- La question générée `carte-chronologie-annee--400` n'existe plus depuis le premier passage : son `id` vient de l'année, et la spec déplace l'apogée. À la lecture du code (non testé), un joueur qui n'aurait que cette question « à revoir » dans la salle ouvrirait une séance vide : `ARevoirPage.jsx` écarte les questions disparues, mais `quizzes.failed` les compte encore. Fragilité du code qui existait déjà, hors du ticket.
 
 ## Notes du testeur
 ### Verdict du 2026-12-26 : RENVOYÉ

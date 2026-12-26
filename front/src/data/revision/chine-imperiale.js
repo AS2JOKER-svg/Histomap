@@ -29,7 +29,7 @@ export default {
       kicker: 'Découverte',
       value: '≈ 8 000',
       label: 'soldats en terre cuite gardent son tombeau',
-      caption: "Découverte par des paysans près de Xi'an en 1974, cette armée grandeur nature compte des fantassins, des archers, des chevaux et des chars, aux visages très variés.",
+      caption: "Découverte par des paysans près de Xi'an en 1974, cette armée grandeur nature compte des fantassins et des archers aux visages très variés, des chevaux et des chars.",
     },
     {
       id: 'muraille',
@@ -47,7 +47,7 @@ export default {
       kicker: 'Durée',
       title: 'Quatre siècles de Han',
       body:
-        "La dynastie Qin s'effondre peu après la mort de son fondateur. Liu Bang, un homme du peuple, fonde la dynastie Han (206 av. J.-C.), qui règne quatre siècles. La plupart des Chinois (l'ethnie majoritaire) s'appellent encore aujourd'hui « Han ».",
+        "La dynastie Qin s'effondre peu après la mort de son fondateur. Liu Bang, un homme du peuple, fonde la dynastie Han (206 av. J.-C.), qui règne quatre siècles. La plupart des Chinois se disent encore aujourd'hui « Han ».",
       highlight: { value: '≈ 400 ans', label: 'de règne des Han' },
     },
     {

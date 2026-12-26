@@ -78,7 +78,7 @@ export default {
       kicker: 'Croyances',
       title: 'Ahura Mazda et le zoroastrisme',
       body:
-        "Les rois honorent Ahura Mazda, dieu de la lumière et de la vérité, en lutte contre le mal. Les historiens débattent encore de leur lien exact avec le zoroastrisme, attribué au prophète Zarathoustra. Les cultes locaux restent tolérés.",
+        "Les rois honorent Ahura Mazda, dieu de la lumière et de la vérité, en lutte contre le mal. Il est aussi le dieu du zoroastrisme, la religion attribuée au prophète Zarathoustra ; les historiens débattent encore du lien exact entre les rois et cette religion. Les cultes locaux restent tolérés.",
     },
     {
       id: 'gaugameles',

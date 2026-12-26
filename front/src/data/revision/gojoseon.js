@@ -20,7 +20,7 @@ export default {
       kicker: 'Connaissance',
       title: 'Mythe ou histoire ?',
       body:
-        "Le plus ancien livre conservé qui raconte le mythe de Dangun est le Samguk yusa du moine Iryeon (vers 1281), suivi peu après par le Jewang ungi (1287) — soit plus de 3 500 ans après la date qu'il donne. Les historiens le considèrent comme un récit fondateur, pas comme un fait prouvé. En Corée du Sud, le 3 octobre reste la « fête de la fondation de la nation ».",
+        "Le plus ancien livre conservé qui raconte le mythe de Dangun, le Samguk yusa du moine Iryeon, date d'environ 1281 apr. J.-C. : plus de 3 500 ans après la fondation qu'il raconte. Un autre livre, le Jewang ungi, rapporte aussi ce mythe en 1287. Les historiens y voient un récit fondateur, pas un fait prouvé. En Corée du Sud, le 3 octobre reste la « fête de la fondation de la nation ».",
     },
     {
       id: 'attestation',

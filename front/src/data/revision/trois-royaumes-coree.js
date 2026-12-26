@@ -61,7 +61,7 @@ export default {
       role: 'Reine de Silla',
       dates: 'règne 632 – 647',
       description:
-        "Première femme à régner sur un royaume coréen, elle fait construire la tour de Cheomseongdae (qui servait sans doute à observer le ciel, même si son usage exact reste discuté) et prépare l'alliance avec la Chine qui permettra l'unification. Deux autres reines régneront après elle sur Silla.",
+        "Première femme à régner sur un royaume coréen, elle prépare l'alliance avec la Chine qui permettra l'unification. Elle fait construire la tour de Cheomseongdae, qui servait sans doute à observer le ciel, même si son usage exact reste discuté. Deux autres reines régneront après elle sur Silla.",
     },
     {
       id: 'unification',

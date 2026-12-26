@@ -21,13 +21,8 @@
     },
     {
       "annee": -500,
-      "evenement": "Le Nouveau Temple",
-      "info": "Le temple est agrandi ; sa porte est ornée de colonnes et de rapaces sculptés."
-    },
-    {
-      "annee": -400,
-      "evenement": "Apogée du culte",
-      "info": "Le style de Chavín se diffuse dans une grande partie du Pérou."
+      "evenement": "Nouveau Temple et apogée",
+      "info": "Le temple est agrandi, sa porte ornée de colonnes et de rapaces sculptés ; le style de Chavín se diffuse dans une grande partie du Pérou."
     },
     {
       "annee": -200,
@@ -61,7 +56,7 @@
     },
     "langues": { "valeur": "Inconnue", "precision": "pas d’écriture" },
     "religion": { "valeur": "Polythéisme", "precision": "divinités mi-humaines mi-félines, oracle" },
-    "apogee": { "valeur": "Vers −500 à −250" },
+    "apogee": { "valeur": "Vers −500", "precision": "date discutée" },
     "population": { "valeur": "Inconnue", "precision": "peut-être 2 000 à 3 000 habitants autour du temple" },
     "monnaie": { "valeur": "Aucune" },
     "duree": { "valeur": "Environ 700 ans" },
@@ -82,10 +77,10 @@
       "resume": "Le premier temple, en forme de U, est construit autour d’une place circulaire en contrebas, avec ses galeries et le Lanzón."
     },
     {
-      "nom": "L’apogée",
+      "nom": "Le Nouveau Temple et le déclin",
       "debut": -500,
       "fin": -200,
-      "resume": "Le temple s’agrandit ; ses images et son culte se diffusent de la côte aux hautes terres."
+      "resume": "Le temple s’agrandit ; ses images et son culte se diffusent de la côte aux hautes terres, puis le centre décline peu à peu."
     }
   ],
   "regimes": [

@@ -80,3 +80,11 @@
 - Une vingtaine de questions gardent leur `id` mais demandent un autre fait de la même salle (liste dans le ticket) : comparées à `main` par le testeur, justifiées.
 - Tests : vert (99 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : 8da7a7f.
 - 7 points de cartes et de fiches ajoutés à l'idée 125.
+
+### 108c4 — Questions du Moyen Âge, lot 4 : Mongols, steppes, Asie centrale, Tibet (`redacteur` sur Opus, sans relais)
+- 10 salles, 164 → 173 questions (9 `id` ajoutés). Questions signalées : 19 → 0 ; bonne réponse la plus longue : 53 % → 27 % ; « vrai » : 17 → 11 sur 24. Aucun `id` perdu, cartes inchangées.
+- Rédaction coupée une fois par la limite d'usage de 5 h (Claude), reprise par le même agent sans perte.
+- 1re revue (Opus, 173 questions relues, une partie des faits douteux contrôlée dans des sources ouvertes) : **renvoyé**, 2 corrections (explication trop affirmative, leurre défendable) et 2 retouches. Le rédacteur a corrigé 5 autres cas du même genre. 2e revue : **validé sans réserve**.
+- 7 questions gardent leur `id` mais demandent un autre fait de la même salle (liste dans le ticket).
+- Tests : vert (99 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : 8bc73d1.
+- 6 points de cartes ajoutés à l'idée 125.

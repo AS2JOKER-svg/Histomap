@@ -42,6 +42,14 @@ Erreurs et formulations trop affirmatives vues par les rédacteurs et les testeu
 - `mamelouks`, carte `mamelouks` : « steppes d'Asie » ; beaucoup des premiers viennent du nord de la mer Noire.
 - `califat`, carte `papier` : diffusion du papier « après la bataille de Talas », récit discuté.
 - `italie-maritime`, carte `chioggia` : la paix de Turin coûte la Dalmatie à Venise, non dit.
+
+**Lot 108c4**
+- `mongols`, carte `taille` : « de la Corée à la Hongrie » vers 1280 ; la Hongrie est ravagée en 1241-1242, pas conservée.
+- `mongols`, carte `japon` : typhon de 1274 discuté ; `japon-feodal` dit seulement « repoussée ».
+- `khwarezm`, carte `fin` : « première grande campagne… » → « l'une des premières » (Qara Khitai conquis en 1218).
+- `khwarezm`, carte `carte` : étendue datée de « vers 1200 », plutôt celle des années 1210.
+- `horde-d-or`, carte `koulikovo` : « première grande victoire russe » ; Moscou gagne déjà sur la Voja en 1378.
+- `khanat-de-crimee`, carte `roxelane` : « capturée lors d'un raid tatar » → « selon la tradition ».
 ## Spec (à compléter au cadrage)
 ## Critères d'acceptation
 ## Notes du développeur

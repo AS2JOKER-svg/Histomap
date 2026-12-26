@@ -9,6 +9,7 @@
   - quand Gemini est à sec, passage à Claude Code sans redemander (`CONFIRM_QUOTA_CLAUDE` accepté pour ce sprint) ;
   - push sur `main` à la fin du sprint, `npm test` vert.
 - Annoncé au cadrage, sans objection : une seule boucle de correction par ticket ; « Koguryo » partout (121).
+- Ajouté en route, avec l'accord de l'utilisateur : **028** (les serveurs de test n'ouvrent plus d'onglet, `dev-moteur`, `standard`, S), après le 607.
 - Validation : fusion automatique sur `main` si `done` sans réserve.
 
 ## Budget au cadrage
@@ -24,3 +25,20 @@
 - Tests : vert (98 tests unitaires, 6 e2e). Un e2e (`parcours.spec.js:149`) a expiré une fois pendant le relais, non reproduit ensuite.
 - Pour tout le sprint : les étapes de `npm test` sont lancées en parallèle (lint, validateurs, tests unitaires, build), puis les e2e seuls : mêmes vérifications, environ 25 s.
 - Fusion identique à la branche testée : tests non relancés. Fusion : 754cc7c.
+
+### 607 — Carte du monde plein écran sur téléphone (relais : `agy-carbon`, puis `dev-front` sur Opus)
+- Relais : `agy-claude` sauté (0 %), `agy-carbon` du premier coup (8 étapes) ; corrections par l'agent `dev-front`.
+- Fait : sur téléphone, la carte remplit l'écran et le curseur d'année reste visible sans défiler. Le bouton « Civilisations · N » ouvre un tiroir (légende, lien vers la frise, civilisations, crédit). Les noms ne se chevauchent plus, sur PC aussi.
+- 1re revue (Sonnet) : **renvoyé**, tout en paysage (fiche de conflit sous l'en-tête, année recouverte, territoire de la salle caché, boutons rognés). Test UX : 3 majeurs, dont la légende trop bas dans le tiroir (l'ordre venait de la spec du chef de projet). Liste unique de 9 corrections.
+- 2e revue : **validé sans réserve** ; 2e passage UX : mineur.
+- Changement sur PC : curseur, lecture et liste 4 à 7 px plus haut ; message « pas encore de fiche » centré.
+- Tests : vert (99 tests unitaires, 6 e2e), rejoué par le chef de projet avant chaque revue. Un test unitaire ajouté (`etiquettes.js`) ; le parcours « Atlas » vérifie le portrait et le paysage.
+- Fusion identique à la branche testée : tests non relancés. Fusion : 1c990ee.
+- Idée créée : **615** (finitions).
+
+### 028 — Les serveurs de test n'ouvrent plus d'onglet (relais : `agy-neon`)
+- Signalé par l'utilisateur pendant le sprint : des pages HistoMap s'ouvraient sans arrêt dans son Chrome. Cause : `server.open: true`, repris par `vite preview`.
+- Fait : `preview.open: false` ; `npm run dev` ouvre toujours le site ; `npm run preview` affiche seulement l'adresse.
+- Preuve : avec des commandes d'ouverture factices, 1 appel avec la configuration de `main`, 0 pendant toute la suite sur la branche.
+- Revue (Sonnet) : **validé** au 1er passage, aucune réserve exprimée. Tests : vert (99 tests unitaires, 6 e2e).
+- Fusion identique à la branche testée : tests non relancés. Fusion : 9911fbd.

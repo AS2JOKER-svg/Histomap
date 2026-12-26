@@ -1,7 +1,7 @@
 ---
 id: 108c3
 titre: Questions du Moyen Âge, lot 3 — Méditerranée et monde musulman (9 salles)
-statut: en-cours
+statut: review
 executant: redacteur
 complexite: haute
 ux: non
@@ -35,19 +35,19 @@ Salles du tronc : `califat`. Les autres sont des annexes.
 - Hors périmètre : cartes, fiches, autres salles, code.
 
 ## Critères d'acceptation
-- [ ] `npm run biais` : au plus 5 questions encore signalées sur les 9 salles, chacune justifiée dans les notes ; 0 leurre suspect ; 0 réponse dans l'énoncé.
-- [ ] Bonne réponse la plus longue (ex æquo compris) : moins de 30 % des QCM du lot (avant : 39 %).
-- [ ] Bonne réponse strictement la plus courte : au plus 30 % des QCM du lot, et pas plus de la moitié dans une salle.
-- [ ] Pas d'indice de longueur : écarter l'option la plus longue et la plus courte, puis tirer au sort, donne au plus 35 % de bonnes réponses sur les QCM du lot (chiffre et méthode dans les notes).
-- [ ] Vrai / faux du lot : entre 40 % et 60 % de « vrai ».
-- [ ] « Pourquoi » : au moins 1 par annexe et 2 par salle du tronc.
-- [ ] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
-- [ ] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
-- [ ] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
+- [x] `npm run biais` : au plus 5 questions encore signalées sur les 9 salles, chacune justifiée dans les notes ; 0 leurre suspect ; 0 réponse dans l'énoncé.
+- [x] Bonne réponse la plus longue (ex æquo compris) : moins de 30 % des QCM du lot (avant : 39 %).
+- [x] Bonne réponse strictement la plus courte : au plus 30 % des QCM du lot, et pas plus de la moitié dans une salle.
+- [x] Pas d'indice de longueur : écarter l'option la plus longue et la plus courte, puis tirer au sort, donne au plus 35 % de bonnes réponses sur les QCM du lot (chiffre et méthode dans les notes).
+- [x] Vrai / faux du lot : entre 40 % et 60 % de « vrai ».
+- [x] « Pourquoi » : au moins 1 par annexe et 2 par salle du tronc.
+- [x] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
+- [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
+- [x] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
 - [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 10
+Dernier moteur : - | Heure : - | En cours : terminé
 - [x] Étape 1 : `califat.js`
 - [x] Étape 2 : `seldjoukides.js`
 - [x] Étape 3 : `al-andalus.js`
@@ -57,8 +57,77 @@ Dernier moteur : - | Heure : - | En cours : étape 10
 - [x] Étape 7 : `almoravides-almohades.js`
 - [x] Étape 8 : `mamelouks.js`
 - [x] Étape 9 : `nubie-chretienne.js`
-- [ ] Étape 10 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte ; longueurs dans les deux sens et réponses soufflées
-- [ ] Étape 11 : comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
+- [x] Étape 10 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte ; longueurs dans les deux sens et réponses soufflées
+- [x] Étape 11 : comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
 
 ## Notes du développeur
+- **Agent** : `redacteur` (Opus). **Fichiers** : les 9 chapitres et ce ticket. `cards` et `recap` identiques à `main`.
+
+### Chiffres avant → après (lot)
+- Questions : 154 → **164** (124 → 134 QCM, 21 vrai / faux, 9 questions d'ordre). 147 questions existantes modifiées. Total du site : 3748 → 3758.
+- Signalées par `biais` : 17 → **0** ; leurres suspects : 0 ; réponse dans l'énoncé : 0. Aucune question à justifier.
+- Bonne réponse la plus longue, ex æquo compris : 38,7 % → **21,6 %** ; strictement : 29,0 % → **10,4 %**.
+- Bonne réponse strictement la plus courte : 16,1 % → **12,7 %** ; au plus 3 QCM par salle (sur 14 ou 15).
+- Stratégie « écarter la plus longue et la plus courte, puis tirer au sort » : **31,3 %** (avant : 25,2 %). Toutes les options de longueur maximale ou minimale sont écartées ; 25 % compté quand il ne reste rien (`lot.mjs`, scratchpad).
+- Écart visible (au moins 4 caractères et 15 %) : 20 questions → **0**.
+- Vrai / faux : 16 → **10 « vrai » sur 21 (48 %)**. Passées à « faux » : `califat/fatimides`, `seldjoukides/calife`, `al-andalus/mosquee`, `almoravides-almohades/maimonide`, `mamelouks/calife`, `nubie-chretienne/mosquee`.
+- « Pourquoi » comptés par `biais` : `califat` 2, chaque annexe 1, tous sur une carte `tier: 1`.
+
+### `id` ajoutés (10 QCM), aucun retiré
+`califat/role-savants` (carte `sagesse`), `califat/consequence-1258` (`bagdad-1258`), `seldjoukides/pourquoi-division` (`fin`), `al-andalus/consequence-traductions` (`savoirs`), `reconquista-royaumes/pourquoi-privileges` (`repoblacion`), `italie-maritime/pourquoi-croises` (`dandolo`), `etats-pontificaux/pourquoi-conflit` (`empereurs`), `almoravides-almohades/pourquoi-espagne` (`youssef`), `mamelouks/pourquoi-defaite` (`ottomans`), `nubie-chretienne/role-traite` (`baqt`).
+
+### Champ `carte` changé (3 questions d'ordre)
+- `italie-maritime/ordre` : ajoute `dandolo`. `etats-pontificaux/ordre` : `donation`, `empereurs`, `avignon`, `prise`. `mamelouks/ordre` : ajoute `acre`. Toutes en `tier: 1`, chaque date s'y lit.
+
+### Même `id`, fait demandé différent (à regarder de près)
+- `seldjoukides/peuple` : d'où ils viennent (« Turcs » est dans plusieurs énoncés). `seldjoukides/rumi` : comment prient les derviches (« derviches tourneurs » n'avait que des leurres absurdes).
+- `al-andalus/gibraltar` : la langue d'origine (« la montagne de Tariq » donnait `tariq`). `al-andalus/navas` : qui est vaincu en 1212 (le nom de la bataille est dans l'`ordre`).
+- `italie-maritime/quatre` : quelle ville en fait partie (Amalfi) ; `tour` citait les quatre républiques, ce qui donnait « Florence ».
+- `etats-pontificaux/pays` : quelle partie de l'Italie (`1870` répond « Le royaume d'Italie »). `chef` : les deux fonctions du pape (« pape » est partout). `calendrier` : quel pape (« Grégoire » donnait « grégorien »). `garde` : de quel pays viennent les soldats.
+- `etats-pontificaux/canossa` : « roi de Germanie » au lieu d'« empereur » ; l'explication dit que Henri IV n'est couronné empereur qu'en 1084. La carte `empereurs` n'est pas touchée (idée 125).
+- `almoravides-almohades/capitale` : où Marrakech est fondée (la ville est nommée par cinq questions ; `surnom` dit qu'elle est la capitale). `navas` : qui bat les Almohades. `or` : garde le dinar, demande quelle monnaie est imitée.
+- `mamelouks/pays` : quelle région en plus de l'Égypte (« Égypte » est partout). `mot` : d'où viennent les premiers mamelouks (le sens du mot ne se lit sur aucune carte, et il donnait `origine`). `baybars` : qui prend Antioche (« le plus célèbre » est un jugement).
+- `nubie-chretienne/religion` : de quel patriarche dépend l'Église (le titre de la salle donnait « christianisme »). `archers` : ce qu'ils visent.
+- `califat/omeyyades` : la capitale choisie en 661. Cordoue était un leurre défendable (carte `fragmentation`).
+
+### Réponses soufflées corrigées (principales)
+- `califat` : « successeur » dans `chiites`. `seldjoukides` : Tughril dans `ordre`, l'Anatolie dans `croisade` et `ottomans`.
+- `al-andalus` : Tariq et Abd al-Rahman III dans `ordre`, Cordoue dans `calife` et `maimonide`, « impôt spécial » dans `dhimmis` et dans l'explication d'`egalite`.
+- `reconquista-royaumes` : Ferdinand dans `fusion`, 1469 et 1085 parmi les leurres de `grenade`, Valence dans `majorque`, « royaume chrétien » dans `uni` et `asturies`.
+- `italie-maritime` : « doge » dans `dandolo`, `democratie` et `polo-prison`, saint Marc et Constantinople dans `ordre`.
+- `etats-pontificaux` : Pépin, Charlemagne, Avignon et Rome dans `ordre`. `almoravides-almohades` : Las Navas de Tolosa dans `ordre`.
+- `mamelouks` : Le Caire dans `calife`, `voyageur` et `hopital`, Acre et les Ottomans dans `ordre`. `nubie-chretienne` : Dongola dans `dongola` et `mosquee`, « baqt » dans `duree` et `ordre`, les Mamelouks dans `ordre`.
+- Laissés : Cordoue dans `al-andalus/mosquee`, qui ne dit pas qu'elle est la capitale ; des noms repris comme leurres d'une question voisine.
+
+### Leurres défendables évités (principaux)
+- `califat/karbala` : ni Ali ni Abou Bakr ni Othman (des proches de Husayn portant ces noms y meurent aussi) ; l'énoncé demande un petit-fils du Prophète. `califat/1258` : ni Géorgiens, ni Arméniens, ni Seldjoukides, présents aux côtés des Mongols. `califat/avicenne` : pas de livre des animaux.
+- `seldjoukides/konya` : pas de Nicée, capitale avant Konya. `seldjoukides/capitale` : ni Bagdad ni Merv. `pourquoi-division` : pas de famine.
+- `al-andalus/capitale` : pas de Séville, siège des premiers gouverneurs. `al-andalus/averroes` : pas de Platon, qu'Averroès commente aussi.
+- `reconquista-royaumes/mudejars` : pas de morisques. `tolede` : pas de Madrid, prise à la même époque.
+- `italie-maritime/croisade` : ni Zara ni Thessalonique. `pourquoi-croises` : ni reliques, ni promesse d'argent. `ducat` : le florin est de Florence.
+- `etats-pontificaux/election` : pas de « peuple de Rome », vrai avant le XIe siècle. `jules` : ni Sixte IV ni Paul III. `avignon` : pas de Viterbe.
+- `almoravides-almohades/zallaqa` : pas d'Aragon, dont des troupes sont présentes. `averroes` : pas d'Ibn Tufayl. `youssef` : pas d'Abu Bakr ibn Umar.
+- `mamelouks/acre` : ni Tyr ni Sidon, tombées aussi en 1291. `pourquoi-defaite` : pas de trahison, motif avancé par des historiens.
+
+### Points moins sûrs
+- `almoravides-almohades/youssef` : des sources attribuent la fondation de Marrakech à Abu Bakr ibn Umar ; l'énoncé dit « selon la tradition », la carte non.
+- `califat/talas` : le lien entre la bataille et la diffusion du papier est discuté ; la question reprend la carte (« après la bataille »).
+- `reconquista-royaumes/reconquista` : l'explication ajoute que le mot est moderne, ce que la carte ne dit pas.
+- `italie-maritime/polo-chine` : quelques historiens doutent du séjour en Chine ; la carte et l'opinion la plus courante l'acceptent.
+- Leurres vérifiés de mémoire : `koutoubia` (Zitouna à Tunis, Qarawiyyine à Fès), `fin` (Hafsides), `shajar` (Sitt al-Mulk, Razia Sultana, Zubayda), `theodora` (Irène, Hélène, Eudoxie).
+
+### Commandes
+- `verif.sh` (scratchpad ; mêmes étapes que `npm test`, qui n'a pas été lancé lui-même) → code 0 : lint 0 erreur et 19 avertissements, validateurs, 99 tests unitaires, build, e2e 6 réussis en 23,5 s.
+- `npm run data` → code 0, 0 erreur, 0 alerte (214 chapitres, 2978 cartes, 3758 questions). `npm run biais` → code 0.
+- `npm run questions-cartes` → code 0, 0 salle sous le seuil. `npm run eclairs` → code 0, Découvrir 3 / 3 partout, répartition d'Approfondir inchangée pour le site.
+- Comparaison des `id`, `cards` et `recap` avec `main` : `lot.mjs` (scratchpad), « structure : OK », aucun doublon.
+- **Sources** : les cartes et les fiches des 9 salles, les cartes des autres salles sur les mêmes sujets (`byzance`, `francs`, `mongols`, `serg`, `espagne`, `wisigoths`) ; leurres vérifiés de mémoire, sans source ouverte.
+
+### Cartes et fiches à corriger (signalé, non corrigé)
+- `etats-pontificaux`, fiche (`datesCles` 1077 et note de Grégoire VII) : « L'empereur Henri IV », même inexactitude que la carte `empereurs` (idée 125).
+- `etats-pontificaux`, carte `pape` : « élu par les cardinaux » ; ce n'est vrai qu'à partir du XIe siècle (décret de 1059), alors que la salle commence en 754.
+- `almoravides-almohades`, carte `youssef` : « Il fonde Marrakech vers 1070 » ; « selon la tradition » serait plus prudent.
+- `mamelouks`, carte `ain-jalut` et fiche : « première grande défaite des Mongols dans une bataille rangée » ; discutable (Parwan, 1221). « L'une des premières » suffirait.
+- `califat`, carte `papier` : la diffusion du papier « après la bataille de Talas » est un récit traditionnel, discuté par les historiens.
+
 ## Notes du testeur

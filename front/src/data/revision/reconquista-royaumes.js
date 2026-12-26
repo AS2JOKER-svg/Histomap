@@ -144,7 +144,7 @@ export default {
   ],
 
   quiz: [
-    { id: 'covadonga', carte: 'covadonga', type: 'mcq', prompt: 'Quel chef chrétien remporte la bataille de Covadonga ?', options: ['Pélage', 'Le Cid', 'Rodrigue', 'Charles Martel'], answer: 0 },
+    { id: 'covadonga', carte: 'covadonga', type: 'mcq', prompt: 'Quel chef chrétien remporte la bataille de Covadonga ?', options: ['Pélage', 'Le Cid', 'Ramire II', 'Charles Martel'], answer: 0 },
     { id: 'asturies', carte: 'covadonga', type: 'mcq', prompt: 'Quel royaume fait de la bataille de Covadonga son mythe fondateur ?', options: ['Les Asturies', 'L’Aragon', 'La Navarre', 'Le Portugal'], answer: 0 },
     { id: 'reconquista', carte: ['covadonga', 'carte'], type: 'mcq', prompt: 'Que désigne-t-on par le mot « Reconquista » ?', options: ['L’avancée des rois chrétiens vers le sud', 'La conquête de l’Amérique par l’Espagne', 'Le départ des croisés pour Jérusalem', 'La guerre entre la Castille et le Portugal'], answer: 0, explanation: 'Ils prennent peu à peu les terres musulmanes de la péninsule Ibérique. Le mot, lui, est moderne.' },
     { id: 'uni', carte: 'royaumes', type: 'tf', prompt: 'Au Moyen Âge, les chrétiens d’Espagne forment un seul royaume uni.', answer: false, explanation: 'León, Castille, Navarre et Aragon sont des royaumes séparés, qui se font souvent la guerre.' },
@@ -154,7 +154,7 @@ export default {
     { id: 'compostelle', carte: 'compostelle', type: 'mcq', prompt: 'Le tombeau attribué à quel apôtre attire les pèlerins à Compostelle ?', options: ['Saint Jacques', 'Saint Pierre', 'Saint Thomas', 'Saint Barthélemy'], answer: 0 },
     { id: 'fueros', carte: 'repoblacion', type: 'mcq', prompt: 'Comment appelle-t-on les chartes de privilèges accordées par les rois dans les terres conquises ?', options: ['Les fueros', 'Les taïfas', 'Les infants', 'Les maravédis'], answer: 0 },
     { id: 'pourquoi-privileges', carte: 'repoblacion', type: 'mcq', prompt: 'Pourquoi les rois chrétiens accordent-ils des privilèges près de la frontière ?', options: ['Pour y attirer des habitants', 'Pour obtenir l’aide du pape', 'Pour remercier les émirs vaincus', 'Pour financer une croisade en Orient'], answer: 0, explanation: 'Des paysans libres et des chevaliers viennent ainsi garder les terres conquises.' },
-    { id: 'mudejars', carte: 'repoblacion', type: 'mcq', prompt: 'Comment appelle-t-on les musulmans qui vivent dans les villes reprises par les chrétiens ?', options: ['Les mudéjars', 'Les muladis', 'Les mozarabes', 'Les séfarades'], answer: 0 },
+    { id: 'mudejars', carte: 'repoblacion', type: 'mcq', prompt: 'Comment appelle-t-on les musulmans qui vivent dans les villes conquises par les chrétiens ?', options: ['Les mudéjars', 'Les muladis', 'Les mozarabes', 'Les séfarades'], answer: 0 },
     { id: 'ordres', carte: 'ordres', type: 'mcq', prompt: 'Lequel de ces ordres militaires est né dans la péninsule Ibérique ?', options: ['L’ordre de Calatrava', 'L’ordre du Temple', 'L’ordre Teutonique', 'L’ordre de Saint-Lazare'], answer: 0 },
     { id: 'seville', carte: 'etapes', type: 'mcq', prompt: 'Quel roi de Castille prend Cordoue (1236) et Séville (1248) ?', options: ['Ferdinand III', 'Sanche IV', 'Alphonse VIII', 'Pierre Ier'], answer: 0 },
     { id: 'majorque', carte: 'aragon', type: 'mcq', prompt: 'Quel royaume conquiert l’île de Majorque en 1229 ?', options: ['L’Aragon', 'La Castille', 'La Navarre', 'Le Portugal'], answer: 0 },

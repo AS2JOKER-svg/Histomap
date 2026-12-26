@@ -25,7 +25,7 @@ Remarques du ticket 112 (sprint 006, 25/12/2026 ; Notes du testeur et `docs/audi
 
 ## Critères d'acceptation
 - [x] À 360 × 640, 375 × 667 et 390 × 844, sur 5 fiches et dans les deux thèmes : après « Question suivante », « Question N / 3 » et la première ligne de l'énoncé sont entièrement visibles (positions mesurées dans les notes, avant / après).
-- [x] À 360 × 640 et 375 × 667, après une réponse, « Question suivante » n'est jamais recouvert par « Voir sur la frise » (mesure sur 5 fiches, bonne réponse en A puis en D).
+- [ ] À 360 × 640 et 375 × 667, après une réponse, « Question suivante » n'est jamais recouvert par « Voir sur la frise » (mesure sur 5 fiches, bonne réponse en A puis en D).
 - [x] Hors partie, « Voir sur la frise » reste collé comme sur `main`.
 - [x] « Réduire les animations » : aucun défilement animé.
 - [ ] Découvrir et Épreuve : positions de défilement après une réponse identiques à `main` (mesure sur une salle).
@@ -75,7 +75,8 @@ Dernier moteur : agy-neon | Heure : 12:44 | En cours : terminé (review)
 - « Voir sur la frise » : collé avant, dans le flux pendant la partie, collé à la fin (45 cas sur 45 et `main` toujours collé).
 - « Réduire les animations » : tous les défilements sont `instant`.
 - 667 × 375 : question d'ordre ratée, bouton atteignable (il ne l'était pas sur `main`) ; pour deux QCM, la hauteur ne suffit pas, la bonne réponse passe d'abord.
-- Reste à mesurer par le testeur : Découvrir et Épreuve identiques à `main`.
+- Limites de ces mesures : le thème alterne d'une fiche à l'autre (pas les deux thèmes sur chaque fiche) et la place de la bonne réponse n'est pas forcée.
+- Reste à mesurer par le testeur : bonne réponse en A puis en D, et Découvrir et Épreuve identiques à `main`.
 - **Étape 5 (Claude Code)** : vérification ajoutée au parcours « Atlas » (fiche `attila`, 360 × 640, après « Question suivante ») ; avec le code de `main` elle échoue 3 fois sur 3 (« Question 2 / 3 » à y = 14,6 px, en-tête jusqu'à 64 px), sur la branche elle passe 3 fois sur 3.
 - Vérification finale (`verif.sh`, étapes de `npm test`) : code 0, 37 s ; lint 0 erreur (19 avertissements), validateurs, 99 tests unitaires, build, 6 tests e2e réussis.
 

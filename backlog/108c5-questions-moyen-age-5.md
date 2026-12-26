@@ -1,7 +1,7 @@
 ---
 id: 108c5
 titre: Questions du Moyen Âge, lot 5 — Chine, Japon, Corée et Asie du Sud-Est continentale (8 salles)
-statut: ready
+statut: en-cours
 executant: redacteur
 complexite: haute
 ux: non

@@ -1,7 +1,7 @@
 ---
 id: 108c1
 titre: Questions du Moyen Âge, lot 1 — Byzance, Francs et Europe du haut Moyen Âge (10 salles)
-statut: review
+statut: en-cours
 executant: redacteur
 complexite: haute
 ux: non
@@ -133,3 +133,30 @@ Dernier moteur : agent `redacteur` (Opus) | Terminé
 - Lecture des 183 questions sans les cartes : aucune erreur nette. La relecture factuelle revient au testeur.
 
 ## Notes du testeur
+### Verdict du 2026-12-26 : RENVOYÉ (une seule correction bloquante, une ligne)
+- Tests : `verif.sh` (mêmes étapes que `npm test` et `npm run data`, lancé à la place des deux) → code 0 : lint 0 erreur et 19 avertissements, validateurs OK, 99 tests unitaires, build, 6 e2e.
+- Critères :
+  - `biais` ✅ (0 signalée sur les 10 salles, 0 leurre suspect, 0 réponse dans l’énoncé)
+  - plus longue, ex æquo compris ✅ 19,6 % ; strictement la plus courte ✅ 14,9 %, au plus 4 sur 14 (`khazars`) ; stratégie ✅ 29,4 % (`lot.mjs` rejoué)
+  - vrai / faux ✅ 11 « vrai » sur 25 (44 %) ; « pourquoi » ✅ 2 par salle du tronc, 1 ou 2 par annexe, tous en `tier: 1`
+  - `id` ✅ aucun retiré, 13 ajoutés, conformes à la liste ; `cards` et `recap` identiques à `main`
+  - `questions-cartes` et `eclairs` ✅ comparés à une copie de `main` : 0 salle sous le seuil, aucun total en baisse
+  - relecture factuelle ❌ 1 question sur 183 a un leurre défendable (ci-dessous)
+- Diff : conforme (10 chapitres et le ticket ; aucun code, aucun test, aucun `.env`).
+- Relecture factuelle : 183 questions relues face à leur carte ; 0 réponse fausse, 0 explication fausse, 1 leurre défendable, aucune réponse nettement soufflée.
+- Correction demandée (bloquante) :
+  1. `khazars.js`, `religion` — le leurre « Les habitants des steppes » englobe le roi et la noblesse, et peut se lire « tous les Khazars » : c’est ce qu’affirment des sources du Moyen Âge (Ibn al-Faqih, Christian de Stavelot), et l’étendue de la conversion reste discutée. — Attendu : « Les éleveurs des steppes » (24 caractères ; la bonne réponse, 21, reste la plus courte de peu).
+- Retouches conseillées (non bloquantes, à faire dans le même passage) :
+  1. `rus-kiev.js`, `kalka` — « les princes russes » : même anachronisme que celui signalé pour la carte `slaves` de `byzance`, et la carte dit « Princes de la Rus’ ». → « Contre qui les princes de la Rus’ perdent-ils la bataille de la Kalka en 1223 ? »
+  2. `byzance.js`, `troisieme-rome` — la ville ne se proclame pas elle-même : `moscovie` dit que des moines russes la présentent ainsi. → « Quelle ville est présentée comme la « troisième Rome » après 1453 ? »
+  3. `francs.js`, `pourquoi-sacre` — « Il devient aussi chef de l’Église » : « il » renvoie au couronnement. → « Il fait du roi le chef de l’Église »
+  4. `lombards.js`, `consequence-arrivee` — deux options en miroir (« divisée » / « unifiée » plus de mille ans) désignent la paire à regarder, et « redevient une province grecque » est peu clair. → « Elle passe tout entière aux Lombards » et « Elle est abandonnée par le pape »
+  5. `serbie-medievale.js`, `monasteres` — « Pour quoi les monastères… » se lit comme une faute. → « Qu’est-ce qui rend célèbres les monastères serbes ? »
+- Les 9 questions au même `id` : toutes justes et lisibles sur leur carte. Les faits retirés sont donnés dans un énoncé voisin (Italie, judaïsme, Kiev capitale) ou secondaires (nom des Nemanjić, nom de la Lombardie). À part : `kiev-1240` et `ordre` de `rus-kiev` ne demandent plus **qui** prend Kiev en 1240 (les Mongols, fait du récapitulatif) ; acceptable, `kalka` interroge les Mongols.
+- Cartes à corriger : les 3 signalements du rédacteur sont exacts. À ajouter (aucune question n’en devient fausse) :
+  - `byzance`, carte `schisme` : « le pape de Rome et le patriarche […] s’excommunient » ; c’est le légat du pape, comme le dit la fiche (Léon IX était déjà mort).
+  - `byzance`, carte `heritage` : « Moscou se proclame » ; ce sont des moines russes qui la présentent ainsi (carte de `moscovie`).
+  - `lombards`, carte `chronologie` et fiche : « 572 : Pavie capitale » ; 572 est la date traditionnelle de la prise de la ville, qui ne devient la capitale fixe qu’au VIIe siècle.
+  - `wisigoths`, carte `asturies` et fiche : le royaume « survit » ; il naît après la conquête, vers 718-722.
+  - `rus-kiev`, cartes `mongols` et `kalka` : « principautés russes », « Premier contact des Russes » ; « de la Rus’ » serait plus juste.
+  - `francs`, carte `bapteme` : « les autres rois germaniques sont ariens » ; la fiche dit mieux « d’autres rois germaniques » (certains sont encore païens).

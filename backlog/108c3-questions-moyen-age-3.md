@@ -1,7 +1,7 @@
 ---
 id: 108c3
 titre: Questions du Moyen Âge, lot 3 — Méditerranée et monde musulman (9 salles)
-statut: review
+statut: en-cours
 executant: redacteur
 complexite: haute
 ux: non
@@ -135,3 +135,28 @@ Dernier moteur : - | Heure : - | En cours : terminé
 - Lecture des 164 questions sans les cartes : aucune erreur nette ; la liste des questions au même `id` qui demandent un autre fait est à contrôler une par une par le testeur.
 
 ## Notes du testeur
+
+### Verdict du 2026-12-26 : RENVOYÉ
+- Tests : `verif.sh` (mêmes étapes que `npm test`, qui n'a pas été lancé lui-même) → code 0 : lint 0 erreur et 19 avertissements, validateurs, 99 tests unitaires, build, 6 e2e réussis. `npm run data` → code 0, 0 erreur, 0 alerte (3758 questions).
+- Critères :
+  - `biais` ✅ 0 question signalée sur les 9 salles, 0 leurre suspect, 0 réponse dans l'énoncé.
+  - Bonne réponse la plus longue ✅ 21,6 % (strictement 10,4 %). Strictement la plus courte ✅ 12,7 %, au plus 3 par salle.
+  - Stratégie de longueur ✅ 31,3 %. « Vrai » ✅ 10 sur 21.
+  - « Pourquoi » ✅ 2 dans `califat`, 1 par annexe, toutes sur une carte `tier: 1`.
+  - `id`, `cards`, `recap` ✅ `lot.mjs` : structure OK, 10 `id` ajoutés, aucun retiré.
+  - `questions-cartes` et `eclairs` ✅ code 0, 0 salle sous le seuil, Découvrir 3 / 3 partout, Approfondir inchangé.
+  - Relecture factuelle ❌ 3 questions à corriger (ci-dessous).
+- Diff : conforme, les 9 chapitres et le ticket ; aucun test ni validateur touché.
+- Relecture factuelle : 164 questions relues avec leurs cartes et leur version de `main`, de mémoire et avec les autres salles, sans source externe ouverte ; 3 bloquantes, 4 retouches. Les faits partagés entre salles (Las Navas, Zallaqa, Manzikert, 1204, Aïn Djalout, Bagdad 1258, Canossa) concordent. Sujets sensibles : ton neutre, rien à reprendre.
+- Même `id`, autre fait : changements justifiés, aucune question moins bonne au point d'être refusée. Seule perte notable : `nubie-chretienne/religion` ne demande plus la conversion au christianisme, mais `theodora` la couvre et le titre de la salle la donnait.
+- Points moins sûrs du rédacteur : `youssef` (« selon la tradition », Abu Bakr ibn Umar absent des choix), `talas` (énoncé seulement chronologique), `reconquista` (le mot est bien moderne) et `polo-chine` (opinion la plus courante) sont acceptés.
+- Corrections demandées (bloquantes) :
+  1. `califat/consequence-1258` — le leurre « Il ramène la capitale à Damas » dit que Damas a déjà été capitale : il souffle `califat/omeyyades` — le remplacer par « Il ramène les Omeyyades au pouvoir ».
+  2. `al-andalus/ordre` — « Fondation d'un émirat » peut aussi désigner l'émirat de Grenade (XIIIe siècle, après Las Navas de Tolosa), donc deux ordres possibles — « Un prince omeyyade fonde un émirat ».
+  3. `italie-maritime/chioggia` — leurre « La Hongrie » défendable : à la paix de Turin (1381), Venise lui laisse la Dalmatie et lui verse un tribut — le remplacer par « Florence ».
+- Retouches de style (non bloquantes, à faire dans le même passage) :
+  1. `mamelouks/mot` — réponse conforme à la carte et seule possible, mais beaucoup des premiers mamelouks du sultanat sont des Kiptchaks des steppes au nord de la mer Noire — « Des grandes steppes ».
+  2. `etats-pontificaux/chef` — « États pontificaux » dans l'énoncé fait écho à « chef d'État » — « Au Moyen Âge, quelles sont les deux fonctions du pape ? ».
+  3. `nubie-chretienne/role-traite` — l'Égypte de 652 est une province du califat, pas un royaume — leurre « Il unit les deux pays ».
+  4. `almoravides-almohades/navas` — le leurre « Une révolte de tribus berbères » rappelle la réponse de `peuple` — « Une révolte de tribus du Sahara ».
+- Cartes et fiches à corriger : les 5 signalements du rédacteur sont fondés. À ajouter, sans bloquer : `mamelouks`, carte `mamelouks`, « steppes d'Asie » (préciser « du nord de la mer Noire à l'Asie centrale ») ; `italie-maritime`, carte `chioggia`, qui ne dit pas que la paix de Turin coûte la Dalmatie à Venise.

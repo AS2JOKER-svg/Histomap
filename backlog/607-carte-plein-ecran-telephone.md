@@ -1,7 +1,7 @@
 ---
 id: 607
 titre: Carte du monde plein écran sur téléphone, curseur d'année toujours visible
-statut: review
+statut: done
 executant: dev-front
 complexite: haute
 ux: oui
@@ -140,3 +140,22 @@ Mesures : Chrome invisible sur l'app compilée, année 1279 sauf mention ; taill
   4. `front/src/pages/MapPage.jsx` (colonne de zoom) — 4 boutons de 44 px demandent 206 px pour une carte de 200 px : le bouton des conflits est rogné d'environ 6 px même après défilement. Attendu : les 4 boutons entiers, 44 px chacun (par exemple deux colonnes ou carte un peu plus haute en paysage).
   5. `front/tests/e2e/parcours.spec.js` (facultatif, sans nouveau parcours) — rien ne protège le paysage : dans le parcours « Atlas », passer en 667 × 375, ouvrir une fiche de conflit et vérifier que « Fermer » est cliquable.
 - Remarques non bloquantes (hors des corrections) : après Échap sur l'aperçu ouvert depuis le tiroir, le focus tombe sur `body` (même comportement que `main` ; le rendre au bouton « Civilisations » serait mieux) ; « Saint-Empire » est masqué à k = 1, visible à 1,6, masqué à 2,56, revient à 4,1 (effet des pastilles, conforme à la spec) ; à l'arrivée en paysage, seuls 34 à 89 px de carte sont visibles au-dessus du curseur (conforme à la spec « la page peut défiler »).
+
+### Verdict du 2026-12-26 (seconde revue, commit 8838f69) : VALIDÉ, sans réserve
+- Tests : `verif.sh` en entier, sans autre charge → lint 0 erreur (19 avertissements), validateurs code 0, 99 tests unitaires réussis, build OK, 6 e2e réussis, 78 s (budget 90 s tenu). Avec `MapPage.jsx` et `index.css` d'avant les corrections, le parcours « Atlas » échoue (année et bouton « Civilisations » recouverts) ; fichiers restaurés.
+- Les 9 points (mesurés à 568 × 320, 667 × 375 et 740 × 360, avec et sans bandeau) :
+  1. Fiche d'un conflit ✅ (72 cas par taille et par état, 432 au total : entre l'en-tête et le curseur, « Fermer » cliquable texte en haut et en bas, lien de fiche atteignable ; portrait 360 et 390 : 12 fiches sans défilement interne).
+  2. Bouton « Civilisations » ✅ (0 px² sur l'année et les zooms, 44 px de haut).
+  3. `?salle=` ✅ (Tonga et Mongols : nom entier entre l'en-tête et le curseur).
+  4. Zooms ✅ (4 boutons de 44 px, aucun recouvert à l'arrivée, sauf la limite ci-dessous).
+  5. Carte visible à l'arrivée à 667 × 375 ✅ (165 px, 124 px avec bandeau).
+  6. Tiroir ✅ (légende, frise, liste, crédit).
+  7. Message court ✅ (écart au centre 0 px de 320 à 740 px ; à 360 : x = 47 à 313).
+  8. e2e « Atlas » ✅ (vérification du paysage, toujours 6 parcours).
+  9. Contraste ✅ (recalculé, plus faible valeur clair / sombre : bouton et année 14,8 / 13,8 ; bascule 5,27 / 6,46 ; fiche 6,12 / 5,36 ; tiroir 5,76 / 7,82).
+- Critères d'origine : tous tenus, y compris 667 × 375, PC et contraste (les deux cases non cochées plus haut sont vérifiées).
+- Non-régression : portrait 353 / 557 / 628 px, page = fenêtre, aucun contrôle recouvert, avec et sans bandeau, rotation aller-retour ✅ ; focus (tiroir, Échap, choix d'une civilisation) ✅ ; étiquettes : code inchangé, aucun chevauchement aux contrôles faits ✅ ; 768 et 1440 contre `main` : mêmes positions, écarts déjà connus (curseur et liste 3 à 7 px, fiche 1 px).
+- Diff : conforme (`MapPage.jsx`, `LegendeSheet.jsx`, `index.css`, `parcours.spec.js`, tous dans la liste).
+- Relecture factuelle (contenu) : sans objet.
+- Limite connue, jugée acceptable (cas extrême, hors critères) : à 568 × 320 avec le bandeau « Hors ligne », 69 px de carte à l'arrivée ; « Vue d'ensemble » et « conflits » ne montrent que 11 px tant qu'on n'a pas un peu défilé (ensuite entiers) ; « Fermer » d'un conflit reste cliquable.
+- À signaler : le message court est désormais centré aussi à partir de 768 px (correction du défaut de `main`, seul changement de comportement sur PC hors étiquettes).

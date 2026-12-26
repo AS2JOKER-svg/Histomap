@@ -158,7 +158,7 @@ export default {
     { id: 'kubilai', carte: 'kubilai', type: 'mcq', prompt: 'Quelle dynastie Kubilaï fonde-t-il en Chine ?', options: ['Les Yuan', 'Les Ming', 'Les Song', 'Les Tang'], answer: 0 },
     { id: 'kamikaze', carte: 'japon', type: 'mcq', prompt: 'Que signifie « kamikaze », nom que les Japonais donnent aux typhons de 1274 et 1281 ?', options: ['Vents divins', 'Dragons des mers', 'Colère du ciel', 'Eaux sacrées'], answer: 0 },
     { id: 'marco-polo', carte: 'pax', type: 'mcq', prompt: 'Quel voyageur séjourne à la cour de Kubilaï et en tire un livre célèbre ?', options: ['Marco Polo', 'Ibn Battuta', 'Ibn Khaldoun', 'Guillaume de Rubrouck'], answer: 0 },
-    { id: 'horde', carte: 'khanats', type: 'mcq', prompt: 'Quel khanat mongol domine la Russie ?', options: ['La Horde d’or', 'L’Ilkhanat', 'Le khanat de Djaghataï', 'Le khanat de Sibérie'], answer: 0 },
+    { id: 'horde', carte: 'khanats', type: 'mcq', prompt: 'Quel khanat mongol domine la Russie ?', options: ['La Horde d’or', 'L’Ilkhanat', 'Le khanat de Djaghataï', 'Le khanat d’Ögödei'], answer: 0 },
     { id: 'ilkhanat', carte: 'khanats', type: 'mcq', prompt: 'Où se trouve l’Ilkhanat ?', options: ['En Perse', 'En Inde', 'En Corée', 'En Égypte'], answer: 0 },
     { id: 'tolerance', carte: 'yassa', type: 'tf', prompt: 'Les Mongols imposent une religion unique aux peuples conquis.', answer: false, explanation: 'Ils tolèrent bouddhistes, musulmans, chrétiens et taoïstes.' },
     { id: 'subotai', carte: 'subotai', type: 'mcq', prompt: 'Quel général mongol mène des campagnes de la Chine à la Hongrie ?', options: ['Subötaï', 'Hulagu', 'Tamerlan', 'Kubilaï'], answer: 0 },

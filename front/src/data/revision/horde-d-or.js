@@ -150,7 +150,7 @@ export default {
   quiz: [
     { id: 'fondateur', carte: 'fondation', type: 'mcq', prompt: 'Qui fonde la Horde d’or en 1242 ?', options: ['Batu', 'Mamaï', 'Kubilaï', 'Hulagu'], answer: 0 },
     { id: 'lien', carte: 'fondation', type: 'mcq', prompt: 'De quel conquérant le fondateur de la Horde d’or est-il le petit-fils ?', options: ['Gengis Khan', 'Kubilaï Khan', 'Tamerlan', 'Attila'], answer: 0 },
-    { id: 'fleuve', carte: 'saray', type: 'mcq', prompt: 'Sur quel fleuve se trouve Saraï, la capitale de la Horde d’or ?', options: ['La Volga', 'Le Danube', 'Le Dniepr', 'L’Oural'], answer: 0 },
+    { id: 'fleuve', carte: 'saray', type: 'mcq', prompt: 'Sur quel fleuve se trouve Saraï, la capitale de la Horde d’or ?', options: ['La Volga', 'Le Danube', 'Le Dniepr', 'L’Indus'], answer: 0 },
     { id: 'yarlyk', carte: 'yarlyk', type: 'mcq', prompt: 'Que doivent obtenir les princes russes du khan pour régner ?', options: ['Une patente, le yarlyk', 'Une épouse de sang mongol', 'Une couronne d’or', 'Un titre de sultan'], answer: 0 },
     { id: 'tribut', carte: 'yarlyk', type: 'tf', prompt: 'Les principautés russes paient un tribut à la Horde d’or.', answer: true },
     { id: 'religion', carte: 'ozbeg', type: 'mcq', prompt: 'Quelle religion le khan Özbeg rend-il officielle ?', options: ['La religion musulmane', 'La religion bouddhiste', 'La religion orthodoxe', 'La religion juive'], answer: 0 },
@@ -164,7 +164,7 @@ export default {
     { id: 'tatars', carte: 'tatars', type: 'mcq', prompt: 'Comment les Russes appellent-ils les peuples de la Horde ?', options: ['Les Tatars', 'Les Scythes', 'Les Vikings', 'Les Ottomans'], answer: 0 },
     { id: 'fin', carte: 'fin', type: 'mcq', prompt: 'Qui détruit Saraï en 1502 ?', options: ['Le khan de Crimée', 'Le roi de Hongrie', 'Le chah de Perse', 'Le roi de Suède'], answer: 0 },
     { id: 'division', carte: 'carte', type: 'tf', prompt: 'La Horde d’or reste un empire uni jusqu’à sa disparition.', answer: false, explanation: 'Au XVe siècle, elle se divise en khanats rivaux, comme Kazan et Astrakhan.' },
-    { id: 'ordre', carte: ['chronologie', 'ozbeg', 'koulikovo'], type: 'order', prompt: 'Remets dans l’ordre ces moments de l’histoire de la Horde d’or.', items: ['Fondation du khanat', 'Règne d’Özbeg', 'Bataille de Koulikovo', 'Face-à-face sur l’Ougra'] },
+    { id: 'ordre', carte: ['chronologie', 'ozbeg', 'koulikovo'], type: 'order', prompt: 'Remets dans l’ordre ces moments de l’histoire de la Horde d’or.', items: ['Fondation du khanat', 'Règne d’Özbeg', 'Bataille de Koulikovo', 'Campagne de l’Ougra'] },
   ],
 
   recap: [

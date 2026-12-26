@@ -143,7 +143,7 @@ export default {
   quiz: [
     { id: 'region', carte: 'carte', type: 'mcq', prompt: 'Où se trouve l’émirat samanide ?', options: ['En Asie centrale', 'En Asie Mineure', 'En Arabie', 'En Inde du Sud'], answer: 0 },
     { id: 'capitale', carte: 'ismail', type: 'mcq', prompt: 'Quelle est la capitale des Samanides ?', options: ['Boukhara', 'Ispahan', 'Bagdad', 'Damas'], answer: 0 },
-    { id: 'calife', carte: 'origines', type: 'mcq', prompt: 'Au nom de quel souverain les Samanides gouvernent-ils ?', options: ['Le calife abbasside', 'Le calife fatimide', 'L’empereur byzantin', 'Le sultan seldjoukide'], answer: 0 },
+    { id: 'calife', carte: 'origines', type: 'mcq', prompt: 'Au nom de quel souverain les Samanides gouvernent-ils ?', options: ['Le calife abbasside', 'Le calife omeyyade', 'L’empereur byzantin', 'Le sultan seldjoukide'], answer: 0 },
     { id: 'origine', carte: 'origines', type: 'mcq', prompt: 'Quelle est l’origine de la famille samanide ?', options: ['Persane', 'Mongole', 'Grecque', 'Arabe'], answer: 0 },
     { id: 'ismail', carte: 'ismail', type: 'mcq', prompt: 'Quel émir samanide choisit une nouvelle capitale en 892 ?', options: ['Ismaïl', 'Nuh II', 'Nasr II', 'Saman'], answer: 0 },
     { id: 'langue', carte: 'persan', type: 'mcq', prompt: 'Dans quelle langue la poésie renaît-elle à la cour samanide ?', options: ['Le persan', 'Le sanskrit', 'L’araméen', 'L’arménien'], answer: 0 },
@@ -157,7 +157,7 @@ export default {
     { id: 'pourquoi-chute', carte: 'fin', type: 'mcq', prompt: 'Pourquoi les Samanides perdent-ils peu à peu le pouvoir ?', options: ['Leurs soldats turcs s’en emparent', 'Une crue détruit leur capitale', 'Les Byzantins brûlent leurs villes', 'Une famine vide leurs villes'], answer: 0, explanation: 'Leur armée repose sur eux.' },
     { id: 'somoni', carte: 'somoni', type: 'mcq', prompt: 'Quel pays a donné à sa monnaie le nom d’un émir samanide ?', options: ['Le Tadjikistan', 'L’Azerbaïdjan', 'La Turquie', 'L’Afghanistan'], answer: 0 },
     { id: 'mausolee', carte: 'mausolee', type: 'tf', prompt: 'Le mausolée des Samanides est construit en marbre blanc.', answer: false, explanation: 'Il est en brique, avec un décor de briques en relief.' },
-    { id: 'ordre', carte: ['origines', 'chronologie'], type: 'order', prompt: 'Remets dans l’ordre ces moments de l’histoire des Samanides.', items: ['Les petits-fils de Saman gouverneurs', 'Victoire sur les Saffarides', 'Début de l’écriture du Shahnameh', 'Chute de la capitale'] },
+    { id: 'ordre', carte: ['origines', 'chronologie'], type: 'order', prompt: 'Remets dans l’ordre ces moments de l’histoire des Samanides.', items: ['Les petits-fils de Saman nommés gouverneurs', 'Victoire sur les Saffarides', 'Début de l’écriture du Shahnameh', 'Chute de la capitale'] },
   ],
 
   recap: [

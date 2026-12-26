@@ -1,7 +1,7 @@
 ---
 id: 108c4
 titre: Questions du Moyen Âge, lot 4 — Steppes et Asie centrale (10 salles)
-statut: en-cours
+statut: review
 executant: redacteur
 complexite: haute
 ux: non
@@ -139,11 +139,30 @@ Dernier moteur : - | Heure : - | En cours : terminé
 - `khwarezm`, carte `fin` : « première grande campagne de Gengis Khan hors de l'Asie de l'Est » ; le Qara Khitai est conquis en 1218. « L'une des premières » suffirait.
 - `horde-d-or`, carte `koulikovo` : « Première grande victoire russe sur la Horde » ; Moscou a déjà battu une armée de la Horde sur la Voja en 1378.
 - `khanat-de-crimee`, carte `roxelane` : « capturée lors d'un raid tatar » ; « selon la tradition » serait plus prudent, ses origines sont mal connues.
+- Point relevé par le testeur (aucune question n'en devient fausse) : `khwarezm`, carte `carte` : « L'empire vers 1200 […] à la veille de l'invasion mongole » ; cette étendue est plutôt celle des années 1210, comme le dit le `recap` (« vers 1210 »).
 
 ### Vérifications du chef de projet (26/12/2026)
 - `lot.mjs` et `verif.sh` rejoués : chiffres du rédacteur confirmés (173 questions, 139 QCM, 0 signalée, stratégie 31,8 %, « vrai » 11 sur 24), structure identique à `main`, code 0 (99 tests unitaires, 6 e2e).
 - Rédaction coupée une fois par la limite d'usage après l'étape 10, reprise par le même agent sans perte.
 - Lecture des 173 questions sans les cartes : aucune erreur nette ; points à regarder transmis au testeur.
+
+### Corrections après le premier verdict (2026-12-26)
+- **Points bloquants**
+  - `khwarezm/premiere`, explication : « L'invasion du Khwarezm est l'une de leurs premières grandes campagnes hors de l'Asie de l'Est. » Écart : « L'invasion du Khwarezm » au lieu de « C' », qui pouvait renvoyer à l'Europe de l'Est, citée juste avant. Énoncé et réponse inchangés.
+  - `mongols/horde` : « Le khanat de Sibérie » → « Le khanat d'Ögödei », texte attendu.
+- **Retouches** : `horde-d-or/ordre` (« Campagne de l'Ougra ») et `samanides/ordre` (« Les petits-fils de Saman nommés gouverneurs »), textes attendus.
+- **Contrôle des deux défauts dans les 10 chapitres**
+  - Explication plus affirmative que sa carte, un autre cas : `ouighours/affaiblissement`, « querelles entre chefs » → « querelles internes » (la carte dit seulement « les querelles »). `ouighours/unique` garde « le seul État connu », qui est la nuance de la carte.
+  - Leurre qui a existé au même endroit ou joué le rôle demandé, quatre autres cas :
+    - `khwarezm/titre` : « Khan » → « Tsar » (les souverains de la région portent le titre de khan à partir du XVIe siècle).
+    - `ouighours/capitale` : « Karakorum » → « Boukhara » (la capitale mongole est toute proche des ruines d'Ordu-Baliq, et un auteur persan lui donne aussi ce nom).
+    - `horde-d-or/fleuve` : « L'Oural » → « L'Indus » (la Horde a sur l'Oural une ville nommée Saraïtchik, « petit Saraï »).
+    - `samanides/calife` : « Le calife fatimide » → « Le calife omeyyade » (l'émir Nasr II se serait rapproché des Fatimides).
+  - Laissés, car la date de l'énoncé les écarte : `ouighours/avant` (Xiongnu, Huns), `gokturks/fondateur` (Modu), `georgie-medievale/capitale` (Koutaïssi, capitale avant 1122).
+- **Relecture** : `mongols`, `ouighours`, `samanides`, `khwarezm` et `horde-d-or` relus en entier, dans les deux sens. Ni `id`, ni `carte`, ni bonne réponse changés.
+- **Moins sûr** : ces quatre leurres sont écartés de mémoire, sans source ouverte ; dans le doute, le leurre est changé.
+- **Chiffres du lot** : 173 questions, 139 QCM, 0 signalée ; la plus longue 26,6 % (strictement 12,9 %) ; strictement la plus courte 14,4 % ; stratégie 31,7 % ; écart visible 0 ; 11 « vrai » sur 24.
+- **Commandes** : `lot.mjs` → « structure : OK » ; `verif.sh` → code 0 (lint 0 erreur et 19 avertissements, validateurs, 99 tests unitaires, build, e2e 6 réussis en 22,8 s).
 
 ## Notes du testeur
 

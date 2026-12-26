@@ -149,7 +149,7 @@ export default {
 
   quiz: [
     { id: 'region', carte: 'origines', type: 'mcq', prompt: 'Près de quelle mer se trouve le Khwarezm ?', options: ['La mer d’Aral', 'La mer Noire', 'La mer Rouge', 'La mer Morte'], answer: 0 },
-    { id: 'titre', carte: 'origines', type: 'mcq', prompt: 'Quel titre portent les souverains du Khwarezm ?', options: ['Chah', 'Khan', 'Calife', 'Négus'], answer: 0 },
+    { id: 'titre', carte: 'origines', type: 'mcq', prompt: 'Quel titre portent les souverains du Khwarezm ?', options: ['Chah', 'Tsar', 'Calife', 'Négus'], answer: 0 },
     { id: 'avant', carte: 'origines', type: 'mcq', prompt: 'Quelle dynastie nomme un gouverneur turc au Khwarezm en 1077 ?', options: ['Les Seldjoukides', 'Les Karakhanides', 'Les Abbassides', 'Les Fatimides'], answer: 0 },
     { id: 'seldjoukides', carte: 'expansion', type: 'mcq', prompt: 'Quel souverain du Khwarezm remporte la grande victoire de 1194 ?', options: ['Tekish', 'Atsiz', 'Muhammad II', 'Jalal ad-Din'], answer: 0 },
     { id: 'villes', carte: 'expansion', type: 'mcq', prompt: 'Quelles grandes villes Muhammad II ajoute-t-il à son empire ?', options: ['Boukhara et Samarcande', 'Constantinople et Nicée', 'Antioche et Trébizonde', 'Alexandrie et Le Caire'], answer: 0 },
@@ -162,7 +162,7 @@ export default {
     { id: 'muhammad', carte: 'muhammad', type: 'mcq', prompt: 'Où meurt Muhammad II en 1220 ?', options: ['Sur une île de la Caspienne', 'Sur un navire de la mer Rouge', 'Dans une prison de l’Inde du Nord', 'Dans un monastère du Caucase'], answer: 0, explanation: 'Il fuyait devant les Mongols.' },
     { id: 'algorithme', carte: 'savants', type: 'mcq', prompt: 'Quel mot vient du nom du savant al-Khwarizmi ?', options: ['Algorithme', 'Arithmétique', 'Almanach', 'Alchimie'], answer: 0 },
     { id: 'capitale', carte: 'ruines', type: 'mcq', prompt: 'Quelle ville, aujourd’hui en ruines, est l’ancienne capitale du Khwarezm ?', options: ['Gurganj', 'Nichapour', 'Persépolis', 'Pétra'], answer: 0 },
-    { id: 'premiere', carte: 'fin', type: 'tf', prompt: 'Avant d’attaquer le Khwarezm, les Mongols ont déjà conquis l’Europe de l’Est.', answer: false, explanation: 'C’est leur première grande campagne hors de l’Asie de l’Est.' },
+    { id: 'premiere', carte: 'fin', type: 'tf', prompt: 'Avant d’attaquer le Khwarezm, les Mongols ont déjà conquis l’Europe de l’Est.', answer: false, explanation: 'L’invasion du Khwarezm est l’une de leurs premières grandes campagnes hors de l’Asie de l’Est.' },
     { id: 'ordre', carte: ['chronologie', 'expansion'], type: 'order', prompt: 'Remets dans l’ordre ces moments de l’histoire du Khwarezm.', items: ['Nomination d’un gouverneur turc', 'Victoire sur un sultan rival', 'Incident d’Otrar', 'Mort du dernier souverain'] },
   ],
 

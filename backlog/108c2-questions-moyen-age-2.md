@@ -132,4 +132,8 @@ Dernier moteur : - | Heure : - | En cours : terminé
 - `france-capet`, carte `territoire` : « la Bretagne, encore indépendante » ; c'est un duché très autonome, mais vassal du roi.
 - `etat-bourguignon`, carte `philippe` : « Allié aux Anglais, ses troupes capturent Jeanne d'Arc » ; tournure fautive (c'est le duc qui est allié).
 
+### Vérifications du chef de projet (26/12/2026)
+- `lot.mjs` et `verif.sh` rejoués : chiffres du rédacteur confirmés (165 questions, 136 QCM, 0 signalée, stratégie 30,9 %, « vrai » 10 sur 20), structure identique à `main`, code 0 (99 tests unitaires, 6 e2e).
+- Lecture des 165 questions sans les cartes : aucune erreur nette ; points à regarder transmis au testeur.
+
 ## Notes du testeur

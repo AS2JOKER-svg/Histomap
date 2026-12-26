@@ -89,6 +89,10 @@ export default defineConfig({
     port: 5173,
     open: true,
   },
+  preview: {
+    // Vite reprend server.open par défaut pour vite preview (lancé par Playwright et les mesures).
+    open: false,
+  },
   build: {
     rollupOptions: {
       output: {

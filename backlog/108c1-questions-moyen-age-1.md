@@ -1,7 +1,7 @@
 ---
 id: 108c1
 titre: Questions du Moyen Âge, lot 1 — Byzance, Francs et Europe du haut Moyen Âge (10 salles)
-statut: review
+statut: done
 executant: redacteur
 complexite: haute
 ux: non
@@ -44,7 +44,7 @@ Salles du tronc : `byzance`, `francs`, `vikings`. Les autres sont des annexes.
 - [x] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
 - [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
 - [x] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
-- [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
+- [x] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
 Dernier moteur : agent `redacteur` (Opus) | Terminé
@@ -179,3 +179,12 @@ Dernier moteur : agent `redacteur` (Opus) | Terminé
   - `wisigoths`, carte `asturies` et fiche : le royaume « survit » ; il naît après la conquête, vers 718-722.
   - `rus-kiev`, cartes `mongols` et `kalka` : « principautés russes », « Premier contact des Russes » ; « de la Rus’ » serait plus juste.
   - `francs`, carte `bapteme` : « les autres rois germaniques sont ariens » ; la fiche dit mieux « d’autres rois germaniques » (certains sont encore païens).
+
+### Verdict du 2026-12-26 (seconde revue, commit 9e6c6ea) : VALIDÉ, sans réserve
+- Tests : `verif.sh` (mêmes étapes que `npm test` et `npm run data`, lancé à la place des deux) → code 0 : lint 0 erreur et 19 avertissements, validateurs OK, 99 tests unitaires, build, 6 e2e.
+- Critères : tous ✅. `lot.mjs` rejoué : 183 questions, 148 QCM, 0 signalée ; la plus longue 20,3 % ; strictement la plus courte 14,9 % (au plus 4 sur 14) ; stratégie 29,2 % ; 11 « vrai » sur 25 ; « structure : OK ». `questions-cartes` et `eclairs` non relancés : comparés à `main` à la première revue, et ni `id`, ni `carte`, ni type n'ont changé depuis.
+- Diff depuis le premier verdict : conforme (6 lignes dans 6 chapitres, et le ticket).
+- Point bloquant : corrigé (`khazars/religion`, « Les éleveurs des steppes »). Les 5 retouches sont faites, au texte attendu.
+- Relecture factuelle : les 6 questions relues comme neuves, face à leur carte et aux questions voisines : 0 erreur, une seule bonne réponse, rien de soufflé. Les 177 autres sont inchangées depuis la première relecture.
+- `lombards/ravenne` : la remarque du rédacteur est juste, mais sans gravité. Une ville encore à prendre en 751 aide à écarter un leurre sur trois, sans désigner la bonne réponse ; aucune question ne parle de plus de mille ans de division.
+- Cartes à corriger : les 6 points sont bien dans les notes, à traiter dans un autre ticket.

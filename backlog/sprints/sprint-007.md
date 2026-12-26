@@ -59,3 +59,10 @@
 - Une question générée disparaît avec la date retirée (Chavín, « vers 400 ») : voir l'idée 124.
 - Tests : vert (99 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : 393f9fb.
 - Idées créées : **123** (fiches à accorder, moissonneuse des Celtes), **124** (séance « À revoir » vide).
+
+### 108c1 — Questions du Moyen Âge, lot 1 : Byzance, Francs et voisins (`redacteur` sur Opus, sans relais)
+- 10 salles, 170 → 183 questions (13 « pourquoi / conséquence / rôle » ajoutés). Questions signalées : 24 → 0 ; bonne réponse la plus longue : 44 % → 20 % ; « vrai » : 18 → 11 sur 25. Aucun `id` perdu, cartes inchangées.
+- 1re revue (Opus, 183 questions relues) : **renvoyé** pour un leurre défendable (`khazars/religion`), plus 5 retouches. 2e revue : **validé sans réserve**.
+- 9 questions gardent leur `id` mais demandent un autre fait de la même salle (liste dans le ticket).
+- Tests : vert (99 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : 12ea76e.
+- 9 points de cartes et de fiches à corriger, réunis avec ceux des lots suivants dans l'idée **125**.

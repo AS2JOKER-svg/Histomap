@@ -1693,18 +1693,24 @@ test('tests ciblés : filtrage git (sans doublon, .DS_Store ignoré) et options 
 })
 
 // ── Biais des questions rédigées (scripts/lib/biais.mjs) ──
-const questionRedigee = (civ, id) => {
-  const q = HANDWRITTEN[civ]?.quiz.find((x) => x.id === id)
-  assert.ok(q, `Question introuvable : ${civ}:${id}`)
-  return q
-}
-
 test('biais : longueur de la bonne réponse (plusLongue, nettementPlusLongue) et mot dans l’énoncé (reponseDansEnonce)', () => {
-  const tonga = signauxBiais(questionRedigee('tui-tonga', 'pays'))
+  const qTonga = {
+    type: 'mcq',
+    prompt: 'Quel pays actuel correspond à l’empire Tuʻi Tonga ?',
+    options: ['Tonga', 'Le Japon', 'Madagascar', 'Cuba'],
+    answer: 0,
+  }
+  const tonga = signauxBiais(qTonga)
   assert.equal(tonga.reponseDansEnonce, true)
   assert.equal(tonga.plusLongue, false)
 
-  const carthage = signauxBiais(questionRedigee('carthage', 'fondateurs'))
+  const qCarthageFondateurs = {
+    type: 'mcq',
+    prompt: 'Qui fonde Carthage ?',
+    options: ['Des Phéniciens de Tyr', 'Des Grecs d’Athènes', 'Des Romains', 'Des Égyptiens'],
+    answer: 0,
+  }
+  const carthage = signauxBiais(qCarthageFondateurs)
   assert.equal(carthage.plusLongue, true)
   assert.equal(carthage.nettementPlusLongue, false)
   assert.equal(carthage.reponseDansEnonce, false)
@@ -1720,15 +1726,35 @@ test('biais : longueur de la bonne réponse (plusLongue, nettementPlusLongue) et
 })
 
 test('biais : leurres suspects (vide, restrictif, fantaisie, anachronique selon fin)', () => {
-  assert.deepEqual(signauxBiais(questionRedigee('avars', 'tributs')).leurreSuspect, {
+  const qVide = {
+    type: 'mcq',
+    prompt: 'Que paie Byzance aux Avars pour éviter leurs raids ?',
+    options: ['Des tributs en or', 'Des chevaux', 'Des esclaves', 'Rien'],
+    answer: 0,
+  }
+  assert.deepEqual(signauxBiais(qVide).leurreSuspect, {
     texte: 'Rien',
     motif: 'vide',
   })
-  assert.deepEqual(signauxBiais(questionRedigee('rapa-nui', 'moai')).leurreSuspect, {
+
+  const qFantaisie = {
+    type: 'mcq',
+    prompt: 'Que représentent les moaï ?',
+    options: ['Les ancêtres des clans', 'Des extraterrestres', 'Des rois européens', 'Des animaux'],
+    answer: 0,
+  }
+  assert.deepEqual(signauxBiais(qFantaisie).leurreSuspect, {
     texte: 'Des extraterrestres',
     motif: 'fantaisie',
   })
-  assert.equal(signauxBiais(questionRedigee('carthage', 'pays')).leurreSuspect, null)
+
+  const qSansLeurreSuspect = {
+    type: 'mcq',
+    prompt: 'Dans quel pays actuel se trouvent les ruines de Carthage ?',
+    options: ['La Tunisie', "L'Algérie", 'La Libye', 'Le Portugal'],
+    answer: 0,
+  }
+  assert.equal(signauxBiais(qSansLeurreSuspect).leurreSuspect, null)
 
   const qRestrictif = {
     type: 'mcq',
@@ -1763,30 +1789,64 @@ test('biais : leurres suspects (vide, restrictif, fantaisie, anachronique selon 
 })
 
 test('biais : questions « pourquoi » (motifs et exclusions) et questions vrai / faux', () => {
-  assert.equal(signauxBiais(questionRedigee('azteque', 'soleil')).pourquoi, true)
-  assert.equal(signauxBiais(questionRedigee('pagan', 'mongols')).pourquoi, true)
-  assert.equal(signauxBiais(questionRedigee('carthage', 'pays')).pourquoi, false)
-  assert.equal(signauxBiais(questionRedigee('rapa-nui', 'roggeveen')).pourquoi, false)
-  assert.equal(signauxBiais(questionRedigee('pakistan-bangladesh', 'malala')).pourquoi, false)
+  const qPourquoi = {
+    type: 'mcq',
+    prompt: 'Pourquoi les Aztèques pratiquent-ils des sacrifices humains ?',
+    options: ['Pour nourrir le Soleil', 'Pour punir les voleurs', 'Pour faire tomber la neige', 'Pour honorer les Espagnols'],
+    answer: 0,
+  }
+  const qProvoquent = {
+    type: 'mcq',
+    prompt: 'Quels envahisseurs provoquent la chute de Pagan ?',
+    options: ['Les Mongols', 'Les Britanniques', 'Les Khmers', 'Les Portugais'],
+    answer: 0,
+  }
+  const qFactuelle = {
+    type: 'mcq',
+    prompt: 'Dans quel pays actuel se trouvent les ruines de Carthage ?',
+    options: ['La Tunisie', "L'Algérie", 'La Libye', 'Le Portugal'],
+    answer: 0,
+  }
+  const qExclueNom = {
+    type: 'mcq',
+    prompt: 'Pourquoi l’île s’appelle-t-elle île de Pâques ?',
+    options: ['Roggeveen l’aborde le jour de Pâques 1722', 'Elle a la forme d’un œuf', 'On y fête Pâques depuis toujours', 'Un pape l’a nommée ainsi'],
+    answer: 0,
+  }
+  const qExclueCause = {
+    type: 'mcq',
+    prompt: 'Pour quelle cause Malala Yousafzai reçoit-elle le prix Nobel de la paix ?',
+    options: ['L’éducation des filles', 'La protection des forêts', 'La lutte contre la faim', 'Le désarmement nucléaire'],
+    answer: 0,
+  }
+  assert.equal(signauxBiais(qPourquoi).pourquoi, true)
+  assert.equal(signauxBiais(qProvoquent).pourquoi, true)
+  assert.equal(signauxBiais(qFactuelle).pourquoi, false)
+  assert.equal(signauxBiais(qExclueNom).pourquoi, false)
+  assert.equal(signauxBiais(qExclueCause).pourquoi, false)
 
-  const qVraiFaux = HANDWRITTEN.carthage.quiz.find((q) => q.type === 'tf')
-  assert.ok(qVraiFaux)
+  const qVraiFaux = {
+    type: 'tf',
+    prompt: 'Carthage est avant tout une puissance maritime et commerciale.',
+    answer: true,
+  }
   const sVf = signauxBiais(qVraiFaux, { fin: content.civs.get('carthage').data.end })
   assert.equal(sVf.plusLongue, false)
   assert.equal(sVf.nettementPlusLongue, false)
   assert.equal(sVf.reponseDansEnonce, false)
   assert.equal(sVf.leurreSuspect, null)
+  assert.equal(sVf.pourquoi, false)
 })
 
 test('biais : totaux sur tous les chapitres (garde-fou reponseDansEnonce)', () => {
-  // Garde-fou : ce test devra être mis à jour par la passe de correction (ticket 108).
+  // Garde-fou : le plafond ne fait que baisser au fil des passes de correction (ticket 108).
   let totalReponseDansEnonce = 0
   for (const ch of Object.values(HANDWRITTEN)) {
     for (const q of ch.quiz) {
       if (signauxBiais(q).reponseDansEnonce) totalReponseDansEnonce++
     }
   }
-  assert.equal(totalReponseDansEnonce, 24)
+  assert.ok(totalReponseDansEnonce <= 24, `reponseDansEnonce dépasse le plafond de 24 : ${totalReponseDansEnonce}`)
 })
 
 test('contraste : le texte blanc de la carte de salle (opacité la plus faible comprise) atteint 4,5:1 sur les 214 salles', () => {

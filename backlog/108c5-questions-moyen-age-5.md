@@ -136,4 +136,8 @@ Dernier moteur : agent redacteur (Opus) | Heure : - | En cours : terminé
 - `pagan`, carte `ecriture` : origine môn donnée comme sûre ; « sans doute » serait plus prudent.
 - Orthographes différentes d'une salle à l'autre : « Angkor Wat » et « Angkor Vat », « Dai Viet » (`khmer`) et « Đại Việt ».
 
+### Vérifications du chef de projet (26/12/2026)
+- `lot.mjs` et `verif.sh` rejoués : chiffres du rédacteur confirmés (144 questions, 117 QCM, 0 signalée, stratégie 31,4 %, « vrai » 9 sur 19), structure identique à `main`, code 0 (99 tests unitaires, 6 e2e).
+- Lecture des 144 questions : doutes transmis au testeur sur `goryeo/capitale` (leurre Séoul, capitale secondaire sous le nom de Namgyeong), `dai-viet/pieux` (« deux fois » : 981 est aussi cité), `ayutthaya/religion`, `ayutthaya/pourquoi-port` et `chine-tang-song/pourquoi-marchands` (réponse déduite, pas lue sur la carte).
+
 ## Notes du testeur

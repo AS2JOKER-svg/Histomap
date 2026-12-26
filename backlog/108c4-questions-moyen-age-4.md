@@ -47,8 +47,8 @@ Salles du tronc : `mongols`. Les autres sont des annexes.
 - [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 1
-- [ ] Étape 1 : `mongols.js`
+Dernier moteur : - | Heure : - | En cours : étape 2
+- [x] Étape 1 : `mongols.js`
 - [ ] Étape 2 : `gokturks.js`
 - [ ] Étape 3 : `ouighours.js`
 - [ ] Étape 4 : `samanides.js`

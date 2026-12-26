@@ -1,7 +1,7 @@
 ---
 id: 120
 titre: Quiz express sur petit téléphone — question suivante cachée sous l'en-tête, bouton masqué
-statut: en-cours
+statut: review
 executant: dev-front
 complexite: standard
 ux: oui
@@ -24,12 +24,12 @@ Remarques du ticket 112 (sprint 006, 25/12/2026 ; Notes du testeur et `docs/audi
 - Hors périmètre : Découvrir, Épreuve, « À revoir », défis, bienvenue (`QuestionView` y est aussi utilisé : comportement identique à `main`).
 
 ## Critères d'acceptation
-- [ ] À 360 × 640, 375 × 667 et 390 × 844, sur 5 fiches et dans les deux thèmes : après « Question suivante », « Question N / 3 » et la première ligne de l'énoncé sont entièrement visibles (positions mesurées dans les notes, avant / après).
-- [ ] À 360 × 640 et 375 × 667, après une réponse, « Question suivante » n'est jamais recouvert par « Voir sur la frise » (mesure sur 5 fiches, bonne réponse en A puis en D).
-- [ ] Hors partie, « Voir sur la frise » reste collé comme sur `main`.
-- [ ] « Réduire les animations » : aucun défilement animé.
+- [x] À 360 × 640, 375 × 667 et 390 × 844, sur 5 fiches et dans les deux thèmes : après « Question suivante », « Question N / 3 » et la première ligne de l'énoncé sont entièrement visibles (positions mesurées dans les notes, avant / après).
+- [x] À 360 × 640 et 375 × 667, après une réponse, « Question suivante » n'est jamais recouvert par « Voir sur la frise » (mesure sur 5 fiches, bonne réponse en A puis en D).
+- [x] Hors partie, « Voir sur la frise » reste collé comme sur `main`.
+- [x] « Réduire les animations » : aucun défilement animé.
 - [ ] Découvrir et Épreuve : positions de défilement après une réponse identiques à `main` (mesure sur une salle).
-- [ ] `npm test` vert ; pas de nouveau parcours e2e (budget : 8 au plus, 6 aujourd'hui), une vérification ajoutée à un parcours existant si elle échoue sans le correctif.
+- [x] `npm test` vert ; pas de nouveau parcours e2e (budget : 8 au plus, 6 aujourd'hui), une vérification ajoutée à un parcours existant si elle échoue sans le correctif.
 
 ## Journal de relais
 Dernier moteur : agy-neon | Heure : 12:44 | En cours : terminé (review)
@@ -37,7 +37,7 @@ Dernier moteur : agy-neon | Heure : 12:44 | En cours : terminé (review)
 - [x] Étape 2 : `ExpressQuiz.jsx`
 - [x] Étape 3 : `EntityPage.jsx`
 - [x] Étape 4 : mesures aux trois tailles (à effectuer en navigateur par Claude Code / testeur UX, hors commandes autorisées en relais), Notes du développeur, `npm test`, statut `review`
-- [ ] Étape 5 : vérification e2e ajoutée à un parcours existant de `front/tests/e2e/parcours.spec.js` (oubli de la liste `fichiers`, ajouté par le chef de projet)
+- [x] Étape 5 : vérification e2e ajoutée à un parcours existant de `front/tests/e2e/parcours.spec.js` (oubli de la liste `fichiers`, ajouté par le chef de projet)
 
 ## Notes du développeur
 - **Relais** : étapes 1 à 4 réalisées par `agy-neon` (Gemini Neon High).
@@ -76,5 +76,7 @@ Dernier moteur : agy-neon | Heure : 12:44 | En cours : terminé (review)
 - « Réduire les animations » : tous les défilements sont `instant`.
 - 667 × 375 : question d'ordre ratée, bouton atteignable (il ne l'était pas sur `main`) ; pour deux QCM, la hauteur ne suffit pas, la bonne réponse passe d'abord.
 - Reste à mesurer par le testeur : Découvrir et Épreuve identiques à `main`.
+- **Étape 5 (Claude Code)** : vérification ajoutée au parcours « Atlas » (fiche `attila`, 360 × 640, après « Question suivante ») ; avec le code de `main` elle échoue 3 fois sur 3 (« Question 2 / 3 » à y = 14,6 px, en-tête jusqu'à 64 px), sur la branche elle passe 3 fois sur 3.
+- Vérification finale (`verif.sh`, étapes de `npm test`) : code 0, 37 s ; lint 0 erreur (19 avertissements), validateurs, 99 tests unitaires, build, 6 tests e2e réussis.
 
 ## Notes du testeur

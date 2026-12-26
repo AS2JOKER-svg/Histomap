@@ -165,6 +165,45 @@ test('une salle : « Jouer », « Commencer », puis « Compris » sur 3 cartes 
   await revoirLaCarteAuClavier(page)
 })
 
+/**
+ * Ticket 120 : sur petit téléphone, après « Question suivante » du quiz express, « Question 2 / 3 » et tout
+ * l'énoncé restent entre l'en-tête et la barre d'onglets. On mesure une fois la page immobile.
+ */
+async function quizExpressSurPetitEcran(page) {
+  await page.setViewportSize({ width: 360, height: 640 })
+  await page.goto('#/fiche/attila')
+  await page.getByRole('button', { name: 'Me tester' }).tap()
+  await repondre(page, 1)
+
+  const question = page.getByRole('group', { name: 'Question 2', exact: true })
+  const numero = question.getByText('Question 2 / 3')
+  const enonce = question.getByRole('heading')
+  await expect(enonce).toBeVisible()
+  // immobile = même position sur 30 images d'affilée (fin du défilement et de l'animation d'arrivée)
+  await enonce.evaluate(
+    (el) =>
+      new Promise((resolve) => {
+        let avant = null
+        let stables = 0
+        const image = () => {
+          const haut = el.getBoundingClientRect().top
+          stables = haut === avant ? stables + 1 : 0
+          avant = haut
+          if (stables >= 30) resolve()
+          else el.ownerDocument.defaultView.requestAnimationFrame(image)
+        }
+        image()
+      })
+  )
+  const entete = await page.locator('header').first().boundingBox()
+  const onglets = await page.locator('nav').filter({ has: page.getByRole('link', { name: 'Profil', exact: true }) }).filter({ visible: true }).boundingBox()
+  for (const [nom, el] of [['« Question 2 / 3 »', numero], ['l’énoncé', enonce]]) {
+    const r = await el.boundingBox()
+    expect(r.y, `${nom} sous l’en-tête`).toBeGreaterThanOrEqual(entete.y + entete.height - 1)
+    expect(r.y + r.height, `${nom} au-dessus de la barre d’onglets`).toBeLessThanOrEqual(onglets.y + 1)
+  }
+}
+
 test('Atlas : la fiche de Carthage et ses 6 onglets', async ({ page }) => {
   await page.goto('#/frise/antiquite/carthage')
   await expect(page.getByRole('heading', { level: 1, name: 'Carthage' })).toBeVisible()
@@ -238,6 +277,8 @@ test('Atlas : la fiche de Carthage et ses 6 onglets', async ({ page }) => {
   expect(f.y + f.height).toBeLessThanOrEqual(c.y)
   await fiche.getByRole('button', { name: 'Fermer' }).tap()
   await expect(fiche).toBeHidden()
+
+  await quizExpressSurPetitEcran(page)
 })
 
 test('Guerres : le dossier de la Seconde Guerre mondiale et son bouton « Lecture »', async ({ page }) => {

@@ -1,7 +1,7 @@
 ---
 id: 108c2
 titre: Questions du Moyen Âge, lot 2 — Europe des royaumes (9 salles)
-statut: review
+statut: en-cours
 executant: redacteur
 complexite: haute
 ux: non
@@ -137,3 +137,33 @@ Dernier moteur : - | Heure : - | En cours : terminé
 - Lecture des 165 questions sans les cartes : aucune erreur nette ; points à regarder transmis au testeur.
 
 ## Notes du testeur
+### Verdict du 2026-12-26 : RENVOYÉ (4 corrections bloquantes, chacune d'une ligne)
+- Tests : `verif.sh` (mêmes étapes que `npm test` et `npm run data`, lancé à la place des deux) → code 0 : lint 0 erreur et 19 avertissements, validateurs OK, 99 tests unitaires, build, 6 e2e.
+- Critères :
+  - `biais` ✅ (0 signalée sur les 9 salles, 0 leurre suspect, 0 réponse dans l’énoncé)
+  - plus longue, ex æquo compris ✅ 19,1 % ; strictement la plus courte ✅ 11,0 %, au plus 4 sur 15 (`etat-bourguignon`) ; stratégie ✅ 30,9 % (`lot.mjs` rejoué)
+  - vrai / faux ✅ 10 « vrai » sur 20 ; « pourquoi » ✅ 3 et 2 dans le tronc, 1 ou 2 par annexe, au moins un en `tier: 1` partout
+  - `id` ✅ aucun retiré, 12 ajoutés, conformes à la liste ; `cards` et `recap` identiques à `main`
+  - `questions-cartes` et `eclairs` ✅ comparés à une copie de `main` : 0 salle sous le seuil, aucun total en baisse
+  - relecture factuelle ❌ 1 leurre défendable et 3 réponses soufflées (ci-dessous)
+- Diff : conforme (9 chapitres et le ticket ; aucun code, aucun test, aucun `.env`).
+- Relecture factuelle : 165 questions relues face à leur carte ; 0 réponse fausse, 0 explication fausse, 1 leurre défendable, 3 réponses soufflées. Relecture faite de mémoire et avec les cartes et fiches du jeu, sans source extérieure ouverte.
+- Corrections demandées (bloquantes) :
+  1. `pologne-piast.js`, `pourquoi-bapteme` — le leurre « Il les libère du Saint-Empire » est défendable : beaucoup d’historiens expliquent ce baptême, reçu par l’intermédiaire de la Bohême, par la volonté d’échapper à la tutelle germanique. — Attendu : « Il fait de leur duc un empereur ».
+  2. `serg.js`, `heredite` — l’énoncé de `electeurs` (« Combien de princes élisent l’empereur… ») dit que « sans élection » est faux. — Attendu, même carte `nom`, toujours « faux » : « L’empereur du Saint-Empire gouverne seul toutes les terres de l’Empire. » ; explication : « Ducs, évêques, comtes et villes libres administrent leurs propres terres. » L’élection reste demandée par `electeurs`.
+  3. `ecosse.js`, `pourquoi-alliance`, explication — « son voisin du sud » donne « Le nord » à `region`. — Attendu : « Menacée par ce puissant voisin, elle cherche un allié sur le continent. »
+  4. `ecosse.js`, `ennemi`, explication — « Le roi d’Angleterre Édouard Ier… », avec « à la fin du XIIIe siècle » dans l’énoncé, donne la réponse de `pourquoi-alliance` (1295). — Attendu : « Les Écossais lui résistent pendant des années. »
+- Retouches conseillées (non bloquantes, à faire dans le même passage) :
+  1. `serg.js`, `consequence-lechfeld` — les raids hongrois continuent vers Byzance jusque vers 970 ; la fiche dit « en Europe de l’Ouest ». → « Quelle conséquence la bataille du Lechfeld a-t-elle en Europe de l’Ouest ? »
+  2. `boheme.js`, `electeur` — « électeurs de l’empereur » aide un peu pour `empire`, sans désigner la réponse (les quatre choix sont des empires ; déjà ainsi sur `main`). → « Le roi de Bohême est l’un des sept princes-électeurs. »
+  3. `boheme.js`, `horloge` — « dans la capitale » est vague hors du chapitre. → « L’horloge astronomique installée en 1410 dans la capitale de la Bohême fonctionne toujours. »
+  4. `serg.js`, `gutenberg` — l’imprimerie existe déjà en Asie (salles `goryeo` et `chine-tang-song`). → « Dans quelle ville Gutenberg met-il au point son imprimerie ? »
+- Les 9 questions au même `id` : justes et lisibles sur leur carte ; les faits retirés sont donnés dans un énoncé voisin ou demandés ailleurs. Seule `ecosse/ennemi` est à retoucher (point 4).
+- Points moins sûrs du rédacteur : acceptés. `boheme/croisades` : cinq est le compte courant, et « quatre » n’est pas proposé. `serg/habsbourg` : juste, « à partir de 1438 » vaut pour la famille ; Luxembourg s’arrête en 1437. `hongrie-medievale/consequence-1526` : l’énoncé demande une conséquence, sans dire qu’elle est immédiate. Leurres de `pologne-piast/capitale` et `moscovie/roublev` : corrects.
+- Autres points signalés : `moscovie/ivan-iii` (les énoncés qui le citent ne parlent pas de la Horde) et les questions autour de Mohács (aucune ne nomme la bataille, le sultan ou le partage avant la réponse) : rien de soufflé.
+- Cohérence avec les autres salles : aucune contradiction dans les questions (« troisième Rome », Kalka, Novgorod, Mongols en 1241, Mohács, Charles IV et les sept électeurs).
+- Cartes à corriger : les 6 signalements du rédacteur sont exacts. À ajouter (aucune question n’en devient fausse) :
+  - `boheme`, `recap` et fiche : même « capitale de l’Empire » que la carte `charles`.
+  - `serg`, carte `lechfeld` : « Leurs raids cessent » ; plutôt « en Europe de l’Ouest », comme la fiche.
+  - `hongrie-medievale`, carte `mohacs` : le partage en trois se fixe peu à peu, après la prise de Buda en 1541.
+  - `etats-pontificaux`, carte `empereurs` et question `canossa` : « l’empereur Henri IV » en 1077 ; il n’est que roi, couronné empereur en 1084 (`serg` dit bien « futur empereur »).

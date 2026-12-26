@@ -47,7 +47,7 @@ Salles du tronc : `mongols`. Les autres sont des annexes.
 - [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 10
+Dernier moteur : - | Heure : - | En cours : étape 11
 - [x] Étape 1 : `mongols.js`
 - [x] Étape 2 : `gokturks.js`
 - [x] Étape 3 : `ouighours.js`
@@ -57,7 +57,7 @@ Dernier moteur : - | Heure : - | En cours : étape 10
 - [x] Étape 7 : `timourides.js`
 - [x] Étape 8 : `tibet-empire.js`
 - [x] Étape 9 : `horde-d-or.js`
-- [ ] Étape 10 : `khanat-de-crimee.js`
+- [x] Étape 10 : `khanat-de-crimee.js`
 - [ ] Étape 11 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte ; longueurs dans les deux sens et réponses soufflées
 - [ ] Étape 12 : comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
 

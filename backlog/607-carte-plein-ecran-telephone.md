@@ -1,7 +1,7 @@
 ---
 id: 607
 titre: Carte du monde plein écran sur téléphone, curseur d'année toujours visible
-statut: ready
+statut: en-cours
 executant: dev-front
 complexite: haute
 ux: oui

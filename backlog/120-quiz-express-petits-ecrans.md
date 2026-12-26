@@ -1,14 +1,14 @@
 ---
 id: 120
 titre: Quiz express sur petit téléphone — question suivante cachée sous l'en-tête, bouton masqué
-statut: review
+statut: en-cours
 executant: dev-front
 complexite: standard
 ux: oui
 contenu: non
 taille: S
 phase: 1
-fichiers: [front/src/components/quiz/ExpressQuiz.jsx, front/src/components/quiz/QuestionView.jsx, front/src/pages/EntityPage.jsx, front/src/lib/defilement.js]
+fichiers: [front/src/components/quiz/ExpressQuiz.jsx, front/src/components/quiz/QuestionView.jsx, front/src/pages/EntityPage.jsx, front/src/lib/defilement.js, front/tests/e2e/parcours.spec.js]
 ---
 ## Contexte
 Remarques du ticket 112 (sprint 006, 25/12/2026 ; Notes du testeur et `docs/audit/ux-2026-12-25-ticket-112.md`) :
@@ -37,6 +37,7 @@ Dernier moteur : agy-neon | Heure : 12:44 | En cours : terminé (review)
 - [x] Étape 2 : `ExpressQuiz.jsx`
 - [x] Étape 3 : `EntityPage.jsx`
 - [x] Étape 4 : mesures aux trois tailles (à effectuer en navigateur par Claude Code / testeur UX, hors commandes autorisées en relais), Notes du développeur, `npm test`, statut `review`
+- [ ] Étape 5 : vérification e2e ajoutée à un parcours existant de `front/tests/e2e/parcours.spec.js` (oubli de la liste `fichiers`, ajouté par le chef de projet)
 
 ## Notes du développeur
 - **Relais** : étapes 1 à 4 réalisées par `agy-neon` (Gemini Neon High).
@@ -64,4 +65,16 @@ Dernier moteur : agy-neon | Heure : 12:44 | En cours : terminé (review)
     4. Mode `prefers-reduced-motion: reduce` : vérifier l'absence de défilement animé sur « Question suivante » et à la correction.
     5. Découvrir et Épreuve sur une salle : vérifier que les positions de défilement après une réponse sont identiques à `main`.
   - Test e2e : aucun nouveau parcours ajouté (6/6) ; `front/e2e/parcours.spec.js` n'étant pas dans `fichiers`, aucune assertion n'y a été ajoutée (Claude Code peut décider s'il faut en ajouter une à un parcours existant).
+### Mesures du chef de projet (26/12/2026, `mesure120.mjs`, 5 fiches de 3 questions, clair et sombre)
+| Taille | « Question N / 3 » et énoncé visibles après « Question suivante » : `main` → branche | Bouton atteignable après une réponse : `main` → branche |
+|---|---|---|
+| 360 × 640 | 2/10 → 10/10 | 13/15 → 14/15 |
+| 375 × 667 | 5/10 → 10/10 | 13/15 → 15/15 |
+| 390 × 844 | 10/10 → 10/10 | 15/15 → 15/15 |
+- Le seul bouton hors d'atteinte à 360 × 640 est plus bas dans la page, pas recouvert : la bonne réponse et la correction dépassent la hauteur libre, et la bonne réponse passe d'abord (règle du 112). Bonne réponse visible : 45/45.
+- « Voir sur la frise » : collé avant, dans le flux pendant la partie, collé à la fin (45 cas sur 45 et `main` toujours collé).
+- « Réduire les animations » : tous les défilements sont `instant`.
+- 667 × 375 : question d'ordre ratée, bouton atteignable (il ne l'était pas sur `main`) ; pour deux QCM, la hauteur ne suffit pas, la bonne réponse passe d'abord.
+- Reste à mesurer par le testeur : Découvrir et Épreuve identiques à `main`.
+
 ## Notes du testeur

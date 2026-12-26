@@ -1,7 +1,7 @@
 ---
 id: 120
 titre: Quiz express sur petit téléphone — question suivante cachée sous l'en-tête, bouton masqué
-statut: ready
+statut: en-cours
 executant: dev-front
 complexite: standard
 ux: oui

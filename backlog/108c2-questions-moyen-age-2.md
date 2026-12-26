@@ -1,7 +1,7 @@
 ---
 id: 108c2
 titre: Questions du Moyen Âge, lot 2 — Europe des royaumes (9 salles)
-statut: en-cours
+statut: review
 executant: redacteur
 complexite: haute
 ux: non
@@ -35,19 +35,19 @@ Salles du tronc : `france-capet`, `serg`. Les autres sont des annexes.
 - Hors périmètre : cartes, fiches, autres salles, code.
 
 ## Critères d'acceptation
-- [ ] `npm run biais` : au plus 5 questions encore signalées sur les 9 salles, chacune justifiée dans les notes ; 0 leurre suspect ; 0 réponse dans l'énoncé.
-- [ ] Bonne réponse la plus longue (ex æquo compris) : moins de 30 % des QCM du lot (avant : 47 %).
-- [ ] Bonne réponse strictement la plus courte : au plus 30 % des QCM du lot, et pas plus de la moitié dans une salle.
-- [ ] Pas d'indice de longueur : écarter l'option la plus longue et la plus courte, puis tirer au sort, donne au plus 35 % de bonnes réponses sur les QCM du lot (chiffre et méthode dans les notes).
-- [ ] Vrai / faux du lot : entre 40 % et 60 % de « vrai ».
-- [ ] « Pourquoi » : au moins 1 par annexe et 2 par salle du tronc.
-- [ ] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
-- [ ] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
-- [ ] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
+- [x] `npm run biais` : au plus 5 questions encore signalées sur les 9 salles, chacune justifiée dans les notes ; 0 leurre suspect ; 0 réponse dans l'énoncé.
+- [x] Bonne réponse la plus longue (ex æquo compris) : moins de 30 % des QCM du lot (avant : 47 %).
+- [x] Bonne réponse strictement la plus courte : au plus 30 % des QCM du lot, et pas plus de la moitié dans une salle.
+- [x] Pas d'indice de longueur : écarter l'option la plus longue et la plus courte, puis tirer au sort, donne au plus 35 % de bonnes réponses sur les QCM du lot (chiffre et méthode dans les notes).
+- [x] Vrai / faux du lot : entre 40 % et 60 % de « vrai ».
+- [x] « Pourquoi » : au moins 1 par annexe et 2 par salle du tronc.
+- [x] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
+- [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
+- [x] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
 - [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 1
+Dernier moteur : - | Heure : - | En cours : terminé
 - [x] Étape 1 : `france-capet.js`
 - [x] Étape 2 : `serg.js`
 - [x] Étape 3 : `etat-bourguignon.js`
@@ -57,8 +57,79 @@ Dernier moteur : - | Heure : - | En cours : étape 1
 - [x] Étape 7 : `pologne-piast.js`
 - [x] Étape 8 : `hongrie-medievale.js`
 - [x] Étape 9 : `moscovie.js`
-- [ ] Étape 10 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte ; longueurs dans les deux sens et réponses soufflées
-- [ ] Étape 11 : comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
+- [x] Étape 10 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte ; longueurs dans les deux sens et réponses soufflées
+- [x] Étape 11 : comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
 
 ## Notes du développeur
+- **Agent** : `redacteur` (Opus). **Fichiers** : les 9 chapitres et ce ticket. `cards` et `recap` identiques à `main`.
+
+### Chiffres avant → après (lot)
+- Questions : 153 → **165** (124 → 136 QCM, 20 vrai / faux, 9 questions d'ordre). 135 questions existantes modifiées. Total du site : 3736 → 3748.
+- Signalées par `biais` : 27 → **0** ; leurres suspects : 3 → **0** ; réponse dans l'énoncé : 2 → **0**. Aucune question à justifier.
+- Bonne réponse la plus longue, ex æquo compris : 46,8 % → **19,1 %** ; strictement : 37,9 % → **11,8 %**.
+- Bonne réponse strictement la plus courte : 9,7 % → **11,0 %** ; au plus 4 QCM sur 15 dans une salle (`etat-bourguignon`).
+- Stratégie « écarter la plus longue et la plus courte, puis tirer au sort » : **30,9 %** (avant : 21,0 %, parce que la bonne réponse était souvent la plus longue). Toutes les options de longueur maximale ou minimale sont écartées ; 25 % compté quand il ne reste rien (`lot.mjs`, scratchpad).
+- Écart visible (au moins 4 caractères et 15 %) : 27 questions → **0**.
+- Vrai / faux : 16 → **10 « vrai » sur 20 (50 %)**. Passées à « faux » : `france-capet/vassaux`, `france-capet/sorbonne`, `etat-bourguignon/arras`, `angleterre/broderie`, `ecosse/macbeth`, `hongrie-medievale/langue`.
+- « Pourquoi » comptés par `biais` : `france-capet` 3 ; `serg`, `angleterre` 2 ; `etat-bourguignon` 2 (dont `beaune`, carte `tier: 2`) ; `pologne-piast` 2 (dont `hedwige`, `tier: 2`) ; les autres 1. Les 12 ajouts se lisent tous sur une carte `tier: 1`.
+
+### `id` ajoutés (12 QCM), aucun retiré
+`france-capet/pourquoi-sacre-fils` (carte `duree`), `france-capet/consequence-bouvines` (`bouvines`), `serg/consequence-lechfeld` (`lechfeld`), `serg/consequence-imprimerie` (`gutenberg`), `etat-bourguignon/pourquoi-guerre-civile` (`guerre-civile`), `angleterre/pourquoi-becket` (`becket`), `angleterre/consequence-magna-carta` (`magna-carta`), `ecosse/pourquoi-alliance` (`alliance`), `boheme/pourquoi-critique-eglise` (`hus`), `pologne-piast/pourquoi-bapteme` (`bapteme`), `hongrie-medievale/consequence-1526` (`mohacs`), `moscovie/consequence-ougra` (`ougra`).
+
+### Champ `carte` changé (7 questions)
+- `ordre` de `serg`, `etat-bourguignon`, `ecosse`, `boheme`, `hongrie-medievale` : éléments remplacés, chaque date se lit sur les cartes citées. L'`ordre` de `moscovie` change un élément, pas ses cartes ; celui de `pologne-piast` et sa carte `chronologie` sont inchangés (test unitaire).
+- `ecosse/ennemi` : `bruce` → `wallace` ; `pologne-piast/pays` : `chronologie` → `bapteme`.
+
+### Même `id`, fait demandé différent (à regarder de près)
+- `etat-bourguignon/region` : les villes réunies (« bourguignon » donnait « Bourgogne », `habsbourg` donnait les Pays-Bas).
+- `ecosse/ennemi` : quel roi tente de soumettre l'Écosse (l'Angleterre était donnée par trois questions).
+- `ecosse/region` : quelle partie de son île (`1707` demande « La Grande-Bretagne »).
+- `boheme/charles` : le roi et empereur qui fonde une université dans sa capitale. « Capitale de l'Empire » contredisait `serg` (« pas de capitale fixe ») et donnait Prague.
+- `pologne-piast/pays` : la chrétienté latine (« la Pologne » était dans le titre de la salle et dans plusieurs énoncés).
+- `pologne-piast/universite` : la date (Cracovie est dans l'`ordre`, que le test impose de garder).
+- `moscovie/capitale` : à quoi ressemble Moscou au XIIIe siècle (la ville est nommée partout).
+- `moscovie/donskoi` : l'origine du surnom (« Donskoï » donnait « Du Don »).
+- `france-capet/sorbonne` : à qui le collège est destiné (« Sorbon » donnait « Sorbonne »).
+
+### Réponses soufflées corrigées (principales)
+- `serg` : « Frédéric Barberousse » dans `otton`, `noyade` et `legnano`, Otton dans `lechfeld` et `ordre`, Henri IV dans `gregoire`, les sept électeurs dans `heredite`.
+- `etat-bourguignon` : Philippe le Hardi dans `flandre` et `ordre`, l'assassinat de Louis d'Orléans dans `ordre`.
+- `angleterre` : « conquête normande » dans `bayeux`, « Guillaume le Conquérant » parmi trois listes de leurres, 927 et 1215 parmi ceux de `hastings-date`.
+- `ecosse` : Bannockburn dans `bruce` et `ordre`, « Réforme protestante » dans `knox` et `ordre`, Marie Stuart dans `elisabeth`, les Anglais dans `wallace`.
+- `boheme` : Prague dans trois énoncés et l'`ordre`, « hussites » dans `croisades` et `zizka`, Jan Hus dans `langue` et `ordre`, Venceslas dans `ordre`, « Tchèques » dans `venceslas` et `dynastie`.
+- `pologne-piast` : Casimir III dans `universite`. `moscovie` : Koulikovo dans `ordre`, « byzantin » dans `aigle`.
+- `hongrie-medievale` : Étienne Ier dans `an1000` et `ordre`, « invasion mongole » dans `chateaux` et `ordre`, la Bulle d'or et Mohács dans `ordre`, Mohács dans `soliman`.
+- Laissés : des noms repris comme leurres d'une question voisine, sans dire lequel est juste ; « Cracovie » dans `universite` et `ordre` de `pologne-piast`, qui ne disent pas qu'elle est la capitale.
+
+### Leurres défendables retirés ou évités (principaux)
+- `serg/gregoire` : pas d'Urbain II (il s'oppose aussi à Henri IV) ; l'énoncé demande qui a excommunié le roi de Canossa. `serg/gutenberg` : pas de Strasbourg (Gutenberg y travaille avant 1450). `serg/charles4` : pas de Frédéric II, auteur d'autres « bulles d'or ».
+- `etat-bourguignon/temeraire` : pas de Philippe le Bon, qui a négocié un titre royal. `eyck` : pas de Van der Weyden. `dynastie` : pas de Habsbourg, ducs titulaires après 1477.
+- `angleterre/magna-roi` : ni Henri III ni Édouard Ier, qui confirment la Charte. `tyler` : pas de John Ball. `becket` : pas de chancelier d'Angleterre, sa fonction d'avant.
+- `ecosse/knox` : ni Luther ni Calvin. `ecosse/wallace` : pas d'Andrew Moray, vainqueur avec lui.
+- `boheme/venceslas` : pas d'Adalbert, autre patron du pays. `boheme/croisades` : pas de « Quatre ». `boheme/langue` : pas de latin (il a aussi prêché en latin à l'université). `boheme/argent` : pas de cuivre, extrait aussi à Kutná Hora.
+- `hongrie-medievale/mongols` : pas de Coumans, qui pillent aussi le pays en 1241.
+- `moscovie/rome` : pas de Jérusalem, comparaison faite à l'époque. `roublev` : ni Théophane le Grec, ni Daniel Tcherny, ni Simon Ouchakov.
+- `france-capet/consequence-bouvines` : pas d'invasion de l'Angleterre (le prince Louis y débarque en 1216).
+
+### Points moins sûrs
+- `boheme/croisades` : le nombre de croisades varie selon les historiens (quatre ou cinq) ; la carte et deux fiches disent cinq.
+- `serg/habsbourg` : 1438 est l'élection d'Albert II comme roi ; la carte parle de « couronne impériale ».
+- `hongrie-medievale/consequence-1526` : le partage en trois s'installe peu à peu, jusqu'en 1541 ; la carte le donne comme suite de la bataille.
+- `pologne-piast/capitale` et `moscovie/roublev` : leurres vérifiés de mémoire (Sandomierz ; Philothée de Pskov, Nil Sorski).
+
+### Commandes
+- `verif.sh` (scratchpad ; mêmes étapes que `npm test`, qui n'a pas été lancé lui-même) → code 0 : lint 0 erreur et 19 avertissements, validateurs, 99 tests unitaires, build, e2e 6 réussis en 18,3 s.
+- `npm run data` → code 0, 0 erreur, 0 alerte (214 chapitres, 2978 cartes, 3748 questions). `npm run biais` → code 0.
+- `npm run questions-cartes` → code 0, 0 salle sous le seuil. `npm run eclairs` → code 0, Découvrir 3 / 3 partout, répartition d'Approfondir inchangée pour le site.
+- Comparaison des `id`, `cards` et `recap` avec `main` : `lot.mjs` (scratchpad), « structure : OK », aucun doublon.
+- **Sources** : les cartes et les fiches des 9 salles, les cartes des autres salles sur les mêmes sujets ; leurres vérifiés de mémoire, sans source ouverte.
+
+### Cartes et fiches à corriger (signalé, non corrigé)
+- `ecosse`, carte `clans` : « Chaque clan porte un tissu à carreaux, le tartan ». Le tartan est ancien, mais un motif propre à chaque clan est surtout une mode du XIXe siècle. Même idée dans la fiche (`quotidien`).
+- `boheme`, carte `charles` : « il fait de Prague la capitale du Saint-Empire ». La carte `nom` de `serg` dit que l'Empire « n'a pas de capitale fixe » ; « sa résidence et le cœur de l'Empire » accorderait les deux.
+- `boheme`, carte `hussites` : « empereur Sigismond » en 1420 ; il n'est couronné empereur qu'en 1433.
+- `serg`, carte `etapes` : « 1438 : Les Habsbourg obtiennent la couronne impériale » ; Albert II est élu roi, le premier Habsbourg couronné empereur est Frédéric III, en 1452.
+- `france-capet`, carte `territoire` : « la Bretagne, encore indépendante » ; c'est un duché très autonome, mais vassal du roi.
+- `etat-bourguignon`, carte `philippe` : « Allié aux Anglais, ses troupes capturent Jeanne d'Arc » ; tournure fautive (c'est le duc qui est allié).
+
 ## Notes du testeur

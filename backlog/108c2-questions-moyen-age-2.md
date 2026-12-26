@@ -1,7 +1,7 @@
 ---
 id: 108c2
 titre: Questions du Moyen Âge, lot 2 — Europe des royaumes (9 salles)
-statut: en-cours
+statut: review
 executant: redacteur
 complexite: haute
 ux: non
@@ -90,6 +90,7 @@ Dernier moteur : - | Heure : - | En cours : terminé
 - `moscovie/capitale` : à quoi ressemble Moscou au XIIIe siècle (la ville est nommée partout).
 - `moscovie/donskoi` : l'origine du surnom (« Donskoï » donnait « Du Don »).
 - `france-capet/sorbonne` : à qui le collège est destiné (« Sorbon » donnait « Sorbonne »).
+- `serg/heredite` (depuis la revue) : si l'empereur gouverne seul (`electeurs` disait déjà qu'il est élu).
 
 ### Réponses soufflées corrigées (principales)
 - `serg` : « Frédéric Barberousse » dans `otton`, `noyade` et `legnano`, Otton dans `lechfeld` et `ordre`, Henri IV dans `gregoire`, les sept électeurs dans `heredite`.
@@ -131,10 +132,29 @@ Dernier moteur : - | Heure : - | En cours : terminé
 - `serg`, carte `etapes` : « 1438 : Les Habsbourg obtiennent la couronne impériale » ; Albert II est élu roi, le premier Habsbourg couronné empereur est Frédéric III, en 1452.
 - `france-capet`, carte `territoire` : « la Bretagne, encore indépendante » ; c'est un duché très autonome, mais vassal du roi.
 - `etat-bourguignon`, carte `philippe` : « Allié aux Anglais, ses troupes capturent Jeanne d'Arc » ; tournure fautive (c'est le duc qui est allié).
+- Points relevés par le testeur (aucune question n'en devient fausse) :
+  - `boheme`, `recap` et fiche : même « capitale de l'Empire » que la carte `charles`.
+  - `serg`, carte `lechfeld` : « Leurs raids cessent » ; plutôt « en Europe de l'Ouest », comme la fiche.
+  - `hongrie-medievale`, carte `mohacs` : le partage en trois se fixe peu à peu, après la prise de Buda en 1541.
+  - `etats-pontificaux`, carte `empereurs` et question `canossa` : « l'empereur Henri IV » en 1077 ; il n'est que roi, couronné empereur en 1084.
 
 ### Vérifications du chef de projet (26/12/2026)
 - `lot.mjs` et `verif.sh` rejoués : chiffres du rédacteur confirmés (165 questions, 136 QCM, 0 signalée, stratégie 30,9 %, « vrai » 10 sur 20), structure identique à `main`, code 0 (99 tests unitaires, 6 e2e).
 - Lecture des 165 questions sans les cartes : aucune erreur nette ; points à regarder transmis au testeur.
+
+### Corrections après le premier verdict (2026-12-26)
+- **Points bloquants**
+  - `pologne-piast/pourquoi-bapteme` : leurre « Il fait de leur duc un empereur », texte attendu.
+  - `serg/heredite` : « L'empereur gouverne seul toutes les terres du Saint-Empire. » (faux), explication attendue. Écart : l'énoncé attendu disait deux fois « Empire ».
+  - `ecosse/pourquoi-alliance` : « Menacée par ce puissant voisin, elle cherche un allié. » Écart : « sur le continent » retiré, il écartait l'Irlande dans `alliance`.
+  - `ecosse/ennemi` : explication attendue.
+- **Retouches conseillées** : `boheme/electeur`, `boheme/horloge` et `serg/gutenberg` au texte attendu. `serg/consequence-lechfeld` : énoncé attendu ; l'explication devient « Ils la pillaient depuis des décennies. » pour ne pas répéter « l'Europe ».
+- **Explications des 9 chapitres relues contre toutes les questions de leur chapitre** : deux autres réponses soufflées, toutes deux dans `france-capet`, corrigées.
+  - `templiers` : « C'est Philippe le Bel, en 1307 » donnait `etats-generaux` (1302) → « Ils sont arrêtés en 1307, bien avant le règne de ce roi. »
+  - `vassaux` : « Le duc de Normandie ou le comte de Flandre » écartait deux leurres de `domaine-987` → « Ses plus grands vassaux sont souvent plus puissants que lui. »
+- **Relecture** : `france-capet`, `serg`, `ecosse`, `boheme` et `pologne-piast` relus en entier, dans les deux sens. Ni `id`, ni `carte`, ni bonne réponse changés.
+- **Chiffres du lot** : inchangés (165 questions, 136 QCM, 0 signalée, la plus longue 19,1 %, la plus courte 11,0 %, stratégie 30,9 %, écart visible 0, 10 « vrai » sur 20). Questions existantes modifiées face à `main` : 137.
+- **Commandes** : `lot.mjs` → « structure : OK » ; `verif.sh` → code 0 (lint 0 erreur et 19 avertissements, validateurs, 99 tests unitaires, build, e2e 6 réussis en 18,9 s).
 
 ## Notes du testeur
 ### Verdict du 2026-12-26 : RENVOYÉ (4 corrections bloquantes, chacune d'une ligne)

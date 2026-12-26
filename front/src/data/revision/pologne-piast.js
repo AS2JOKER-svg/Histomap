@@ -146,7 +146,7 @@ export default {
   quiz: [
     { id: 'pays', carte: 'bapteme', type: 'mcq', prompt: 'À quel monde la Pologne se rattache-t-elle avec le baptême du duc Mieszko Ier ?', options: ['La chrétienté latine', 'La chrétienté byzantine', 'La chrétienté arménienne', 'Le monde musulman'], answer: 0 },
     { id: 'annee', carte: 'bapteme', type: 'mcq', prompt: 'En quelle année Mieszko Ier se fait-il baptiser ?', options: ['966', '866', '936', '1066'], answer: 0 },
-    { id: 'pourquoi-bapteme', carte: 'bapteme', type: 'mcq', prompt: 'Pourquoi le baptême de Mieszko Ier compte-t-il tant pour les Polonais ?', options: ['Il marque la naissance de leur État', 'Il leur donne leur première université', 'Il les libère du Saint-Empire', 'Il met fin à leurs guerres'], answer: 0 },
+    { id: 'pourquoi-bapteme', carte: 'bapteme', type: 'mcq', prompt: 'Pourquoi le baptême de Mieszko Ier compte-t-il tant pour les Polonais ?', options: ['Il marque la naissance de leur État', 'Il leur donne leur première université', 'Il fait de leur duc un empereur', 'Il met fin à leurs guerres'], answer: 0 },
     { id: 'dynastie', carte: 'bapteme', type: 'mcq', prompt: 'Comment s’appelle la première dynastie polonaise ?', options: ['Les Piast', 'Les Árpád', 'Les Jagellon', 'Les Habsbourg'], answer: 0 },
     { id: 'roi', carte: 'roi', type: 'mcq', prompt: 'Qui est le premier roi de Pologne ?', options: ['Boleslas Ier', 'Mieszko Ier', 'Casimir III', 'Jogaila'], answer: 0 },
     { id: 'otton', carte: 'roi', type: 'mcq', prompt: 'Quel empereur rend visite à Boleslas Ier à Gniezno en l’an 1000 ?', options: ['Otton III', 'Henri IV', 'Conrad II', 'Charles IV'], answer: 0 },

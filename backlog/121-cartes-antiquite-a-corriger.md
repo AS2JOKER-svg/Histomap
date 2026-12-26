@@ -1,7 +1,7 @@
 ---
 id: 121
 titre: Cartes et fiches de l'Antiquité à corriger (signalées pendant le 108b)
-statut: review
+statut: done
 executant: redacteur
 complexite: standard
 ux: non
@@ -53,7 +53,7 @@ Corriger les formulations du contexte dans les fichiers listés. Aucun `id` reno
 - [x] `grep -rn "hévéa" front/content/civs/olmeques.json front/src/data/revision/olmeques.js` → aucun résultat ; `grep -rn "Goguryeo" front/content front/src/data/revision` → au plus 1 ligne ; `grep -rn "seul empereur romain" front/content front/src/data/revision` → aucun résultat.
 - [x] Tous les `id` (cartes et questions) identiques à `main` (script de comparaison cité).
 - [x] `npm run data` : 0 erreur, 0 alerte ; `npm run biais` : aucune question signalée en plus ; `npm test` vert.
-- [ ] Relecture factuelle séparée du testeur (Opus) : 0 erreur, aucune contradiction entre la carte, la fiche et les questions.
+- [x] Relecture factuelle séparée du testeur (Opus) : 0 erreur, aucune contradiction entre la carte, la fiche et les questions.
 
 ## Journal de relais
 Dernier moteur : agy-neon | Heure : 13:34 | En cours : terminé (review)
@@ -303,3 +303,24 @@ Points restants :
 - Diff `60945f4` relu en entier : corrections 1 à 8 et 4 retouches présentes, les deux écarts du rédacteur sont acceptés.
 - `nara` : recherche web ; l'étendue de Fujiwara-kyō repose sur une reconstitution discutée. Le texte corrigé n'affirme plus rien sur la taille, seulement les dates (694-710).
 - Question générée `carte-chronologie-annee--400` (`chavin`) disparue avec la date retirée. Lu dans le code, non testé : un `id` disparu reste dans `quizzes.failed`, `ARevoirPage.jsx` l'écarte et peut ouvrir une séance vide. Défaut du code antérieur au ticket → ticket `idee` séparé.
+
+### Verdict du 2026-12-26 (seconde revue) : VALIDÉ, sans réserve
+- Tests : `verif.sh` → code 0 en 32 s (lint 0 erreur, 19 avertissements ; validateurs code 0 ; 99 tests unitaires réussis ; build OK ; e2e 6 passed). `npm run biais` : mêmes totaux qu'à la première revue.
+- Critères :
+  - 20 salles et fiches traitées dans les notes ✅ (avant, après, raison, corrections comprises)
+  - `grep` ✅ (« hévéa » : seulement le Viêt Nam ; « Goguryeo » : 1 ligne, une adresse web ; « seul empereur romain » : 0)
+  - `id` identiques à `main` ✅ (550 cartes et questions, 17 chapitres, 0 écart)
+  - données, biais et tests ✅
+  - relecture factuelle ✅ (0 erreur, aucune contradiction restante dans le périmètre)
+- Diff : conforme (24 fichiers de contenu de la liste et le ticket).
+- Relecture factuelle (contenu) : les 8 corrections et les 4 retouches sont en place ; textes réécrits relus comme neufs, avec leurs questions, et fiche `chavin` relue en entier ; 0 erreur.
+- Écarts du rédacteur, acceptés tous les deux :
+  - `chavin`, −200 : « Fin du centre religieux, après un long déclin » est plus clair que mon texte et s'accorde avec la carte `fin`. Questions générées depuis la carte : 4, toutes avec « vers ».
+  - `gojoseon` : « rapporte aussi ce mythe en 1287 » évite de laisser croire à une copie.
+- Fiche `chavin` : « Le centre décline vers −200 » et la date clé « Déclin de Chavín » sont compatibles avec les cartes : −200 est la fin de la fourchette, le texte de la date clé décrit un centre qui a déjà perdu son rôle, et la période dit « décline peu à peu ». Plus précis, à joindre au ticket `idee` : « Le centre décline peu à peu jusque vers −200 ».
+- Points laissés au ticket `idee` : aucun n'empêche la validation.
+  - Armée de terre cuite : « tous différents » est plus affirmatif que « très variés », sans le contredire (j'avais écrit « contredit », c'était trop fort) ; la question `visages` reste juste avec les deux.
+  - Seondeok et Xiongnu : nuance absente de la fiche, aucune question faussée.
+  - Égypte : la liste des pharaons est annoncée comme une sélection aux dates approximatives.
+  - `celtes`, moissonneuse « tirée » : vraie erreur, mais antérieure, sur une carte que le ticket ne touche pas et sans question. À corriger en premier.
+  - Question générée `carte-chronologie-annee--400` disparue : lu dans le code, non testé. Pas de progression perdue : `failed` est remplacé à l'épreuve suivante, `composerEpreuve` ignore les `id` absents, et la séance vide garde son bouton « Quitter ». Seul un joueur qui a raté cette question est concerné.

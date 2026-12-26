@@ -1,7 +1,7 @@
 ---
 id: 108c2
 titre: Questions du Moyen Âge, lot 2 — Europe des royaumes (9 salles)
-statut: ready
+statut: en-cours
 executant: redacteur
 complexite: haute
 ux: non

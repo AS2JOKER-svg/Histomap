@@ -1,7 +1,7 @@
 ---
 id: 028
 titre: Les serveurs de test n'ouvrent plus d'onglet dans le navigateur
-statut: en-cours
+statut: review
 executant: dev-moteur
 complexite: standard
 ux: non
@@ -22,12 +22,23 @@ Signalé par l'utilisateur le 26/12/2026 (sprint 007) : des pages HistoMap s'ouv
 ## Critères d'acceptation
 - [ ] `resolveConfig` de Vite (script d'une ligne cité dans les notes) : `preview.open` vaut `false`, `server.open` vaut `true`.
 - [ ] `npm test` lancé sans `BROWSER=none` : vert, et aucun onglet ouvert (vérifié avec des commandes `osascript` et `open` factices placées en tête du `PATH`, qui notent leurs appels et rendent 0 sans rien ouvrir : 0 appel ; le même essai sur `main`, avec les mêmes commandes factices, en note au moins 1). Sur macOS, Vite passe par `osascript` avant `open`.
-- [ ] Seul `front/vite.config.js` change (hors ticket).
+- [x] Seul `front/vite.config.js` change (hors ticket).
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 1
-- [ ] Étape 1 : `front/vite.config.js`
-- [ ] Étape 2 : Notes du développeur, `npm test`, statut `review`
+Dernier moteur : agy-neon | Heure : 12:36 | En cours : terminé
+- [x] Étape 1 : `front/vite.config.js`
+- [x] Étape 2 : Notes du développeur, `npm test`, statut `review`
 
 ## Notes du développeur
+- **Moteur** : `agy-neon` (étapes 1 et 2).
+- **Fichiers touchés** : `front/vite.config.js` (ajout de `preview: { open: false }` avec un commentaire court ; `server.open: true` conservé inchangé).
+- **Commandes lancées et résultat exact** :
+  - `npm test` (depuis la racine, sans `BROWSER=none`) : code 0 (43 s) — `eslint .` : 0 erreur, 19 warnings préexistants hors `vite.config.js` ; `npm run data` : contenu valide (5 époques, 214 civilisations, 811 fiches liées, 5 dossiers de guerre), chapitres rédigés valides (214 chapitres, 2978 cartes, 3723 questions + 2106 générées), 99 tests unitaires Aventure réussis ; build Vite OK (6,55 s) ; Playwright : `6 passed (23.5s)`.
+- **Vérifications restantes (à effectuer par Claude Code / le testeur, commandes non autorisées en relais)** :
+  - Critère `resolveConfig` (script d'une ligne depuis la racine) :
+    `(cd front && node -e "import('vite').then(m => m.resolveConfig({ configFile: 'vite.config.js' }, 'serve')).then(c => console.log({ previewOpen: c.preview.open, serverOpen: c.server.open }))")`
+    Attendu : `{ previewOpen: false, serverOpen: true }`.
+  - Critère `npm test` sans `BROWSER=none` + commandes factices `osascript` et `open` en tête du `PATH` : vérifier 0 appel sur `ticket/028` et au moins 1 appel avec le même essai sur `main`.
+  - Double vérification `git diff main --stat` (seul `front/vite.config.js` modifié hors ticket).
+- **Écarts / points d'attention** : aucun écart à la spec.
 ## Notes du testeur

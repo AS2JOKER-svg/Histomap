@@ -145,9 +145,9 @@ export default {
 
   quiz: [
     { id: 'fondation', carte: 'tang', type: 'mcq', prompt: 'En quelle année la dynastie Tang est-elle fondée ?', options: ['618', '581', '907', '1127'], answer: 0 },
-    { id: 'capitale-tang', carte: 'changan', type: 'mcq', prompt: 'Quelle est la capitale des Tang ?', options: ['Chang’an', 'Nankin', 'Dunhuang', 'Canton'], answer: 0 },
+    { id: 'capitale-tang', carte: 'changan', type: 'mcq', prompt: 'Quelle est la capitale des Tang ?', options: ['Chang’an', 'Suzhou', 'Dunhuang', 'Canton'], answer: 0 },
     { id: 'changan', carte: 'changan', type: 'tf', prompt: 'Au VIIIe siècle, la capitale des Tang compte environ un million d’habitants.', answer: true },
-    { id: 'pourquoi-marchands', carte: ['tang', 'changan'], type: 'mcq', prompt: 'Pourquoi des marchands perses et arabes viennent-ils jusqu’à la capitale des Tang ?', options: ['Des routes de la soie y mènent', 'Un grand port de mer s’y trouve', 'On y exploite des mines d’or', 'Les Arabes gouvernent la ville'], answer: 0 },
+    { id: 'pourquoi-marchands', carte: ['tang', 'changan'], type: 'mcq', prompt: 'Pourquoi des marchands perses et arabes viennent-ils jusqu’à la capitale des Tang ?', options: ['L’empire contrôle des routes de la soie', 'La ville possède un grand port de mer', 'L’empire leur donne des mines d’or', 'Les Arabes gouvernent la ville'], answer: 0 },
     { id: 'taizong', carte: 'tang', type: 'mcq', prompt: 'Quel empereur Tang règne de 626 à 649 ?', options: ['Taizong', 'Taizu', 'Xuanzong', 'Qin Shi Huang'], answer: 0, explanation: 'Fils du fondateur, il fait des Tang un empire puissant.' },
     { id: 'wu', carte: 'wu', type: 'mcq', prompt: 'Qui est la seule femme à avoir régné sur la Chine en son propre nom ?', options: ['Wu Zetian', 'Cixi', 'Yang Guifei', 'Mulan'], answer: 0 },
     { id: 'an-lushan', carte: 'an-lushan', type: 'mcq', prompt: 'Quelle révolte affaiblit durablement les Tang à partir de 755 ?', options: ['La révolte d’An Lushan', 'La révolte des Boxers', 'La révolte des Taiping', 'La révolte des Turbans jaunes'], answer: 0 },
@@ -161,7 +161,7 @@ export default {
     { id: 'inventions', carte: 'inventions', type: 'tf', prompt: 'La poudre à canon et la boussole arrivent en Chine depuis l’Europe.', answer: false, explanation: 'C’est l’inverse : elles sont mises au point en Chine et n’arrivent en Europe que bien plus tard.' },
     { id: 'monnaie', carte: 'economie', type: 'tf', prompt: 'Sous les Song, l’État interdit la monnaie de papier.', answer: false, explanation: 'Au contraire, l’État émet des billets dès le XIe siècle pour remplacer les lourdes pièces de cuivre.' },
     { id: 'jurchen', carte: 'chronologie', type: 'mcq', prompt: 'Quel peuple prend Kaifeng en 1127 ?', options: ['Les Jurchen', 'Les Mongols', 'Les Arabes', 'Les Coréens'], answer: 0 },
-    { id: 'hangzhou', carte: 'fin', type: 'mcq', prompt: 'Quelle ville devient la capitale des Song du Sud ?', options: ['Hangzhou', 'Chongqing', 'Kaifeng', 'Canton'], answer: 0 },
+    { id: 'hangzhou', carte: 'fin', type: 'mcq', prompt: 'Quelle ville devient la capitale des Song du Sud ?', options: ['Hangzhou', 'Chongqing', 'Chengdu', 'Suzhou'], answer: 0 },
     { id: 'kubilai', carte: 'chronologie', type: 'mcq', prompt: 'Quel souverain mongol achève la conquête de la Chine en 1279 ?', options: ['Kubilai Khan', 'Gengis Khan', 'Batu Khan', 'Ögödei'], answer: 0 },
     { id: 'ordre', carte: ['chronologie', 'an-lushan', 'fin'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Fondation de la dynastie Tang', 'Début d’une révolte de huit ans', 'Fondation de la dynastie Song', 'Bataille de Yamen'] },
   ],

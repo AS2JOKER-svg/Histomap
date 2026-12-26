@@ -1,7 +1,7 @@
 ---
 id: 108c5
 titre: Questions du Moyen Âge, lot 5 — Chine, Japon, Corée et Asie du Sud-Est continentale (8 salles)
-statut: en-cours
+statut: review
 executant: redacteur
 complexite: haute
 ux: non
@@ -135,10 +135,42 @@ Dernier moteur : agent redacteur (Opus) | Heure : - | En cours : terminé
 - `khmer` : la fiche place la fondation d'Angkor en 889, la carte `angkor` « vers 900 ».
 - `pagan`, carte `ecriture` : origine môn donnée comme sûre ; « sans doute » serait plus prudent.
 - Orthographes différentes d'une salle à l'autre : « Angkor Wat » et « Angkor Vat », « Dai Viet » (`khmer`) et « Đại Việt ».
+- Point relevé par le testeur (aucune question n'en devient fausse) : `japon-feodal`, carte `kamikaze` et `recap`, qui attribuent aussi l'échec de 1274 à un typhon ; c'est discuté, et la carte `mongols` dit seulement « repoussée ».
 
 ### Vérifications du chef de projet (26/12/2026)
 - `lot.mjs` et `verif.sh` rejoués : chiffres du rédacteur confirmés (144 questions, 117 QCM, 0 signalée, stratégie 31,4 %, « vrai » 9 sur 19), structure identique à `main`, code 0 (99 tests unitaires, 6 e2e).
 - Lecture des 144 questions : doutes transmis au testeur sur `goryeo/capitale` (leurre Séoul, capitale secondaire sous le nom de Namgyeong), `dai-viet/pieux` (« deux fois » : 981 est aussi cité), `ayutthaya/religion`, `ayutthaya/pourquoi-port` et `chine-tang-song/pourquoi-marchands` (réponse déduite, pas lue sur la carte).
+
+### Corrections après le premier verdict (2026-12-26)
+- **Points bloquants**
+  - `khmer/apsaras`, `dai-viet/pieux`, `ayutthaya/pourquoi-port` : textes attendus.
+  - `goryeo/capitale` : énoncé attendu. Écart : « Cheongju » → « Daejeon », car la cour y a séjourné en 1362 (capitale de passage). Choix : Gaegyeong, Daejeon, Daegu, Busan.
+  - `ayutthaya/religion` : texte attendu. Écart : « Un grand lion de pierre » au lieu de « Un lion de pierre », pour les longueurs. La question porte maintenant sur la tête de Bouddha ; la religion est dans l'explication, d'après la fiche.
+  - `chine-tang-song/pourquoi-marchands` : écart, « L'empire contrôle des routes de la soie » au lieu de « tient » (le verbe de la carte ; 2 caractères de plus que le leurre le plus long).
+- **Retouches** : `khmer/devaraja`, `ayutthaya/bangkok` et `japon-feodal/yoritomo` (`carte: ['shogun', 'yoritomo']`), textes attendus.
+- **Contrôle des quatre défauts dans les 8 chapitres : 12 autres questions corrigées**
+  - Réponse déduite de la carte, ou énoncé qui ajoute à la carte :
+    - `khmer/pays` : « Sur quel pays actuel l'Empire khmer est-il centré ? » (la carte ne dit pas où est Angkor).
+    - `khmer/religion-auj` : « dans le pays où se trouve Angkor » (la carte parle du Cambodge, pas des Khmers).
+    - `dai-viet/pays` : « Dans quel pays actuel naît en 939 le royaume qui deviendra le Đại Việt ? » (la carte ne dit pas le nom de Đại Việt).
+    - `japon-feodal/shogun-def` : « Il dirige l'armée et le pays » (« avec ses guerriers » n'est pas sur la carte).
+  - Leurre qui a été capitale :
+    - `chine-tang-song/capitale-tang` : Nankin (capitale des Tang du Sud) → Suzhou.
+    - `chine-tang-song/hangzhou` : Kaifeng (capitale des Song avant 1127) → Chengdu ; Canton (région où se replie la cour à la fin) → Suzhou.
+    - `dai-viet/capitale` : Huế (capitale des seigneurs Nguyễn, puis du Vietnam) → Vientiane.
+  - Synonyme courant : `goryeo/celadon`, « La terre cuite » (terme général de céramique) → « La majolique ».
+  - « Premier » ou « le plus » contestable :
+    - `japon-feodal/kamakura` : « Dans quelle ville est installé le shōgun en 1192 ? » au lieu du « premier shogunat ».
+    - `japon-feodal/samourai` : « Au Moyen Âge » au lieu des « premiers samouraïs ».
+    - `khmer/plus-grand`, explication : « est considéré comme le plus grand monument religieux du monde ».
+    - `pagan/ordre` : « Construction des remparts de la ville » au lieu des « premiers remparts ».
+  - Laissés, conformes à la carte et à l'opinion courante : `chine-tang-song/wu` (« seule femme »), `sutra` (« plus ancien livre imprimé daté connu »), `goryeo/bnf` (« seul volume »), `ayutthaya/colonise` (« seul pays »), `pagan/temples` (« plus de 10 000 »), `dai-viet/mongols` (trois invasions). `dai-viet/ordre` garde « Première bataille du fleuve Bạch Đằng » : 938 précède 981 et 1288.
+- **Vus à la relecture, non corrigés (hors des défauts demandés), à trancher**
+  - `chine-tang-song/li-bai` : leurre « Un moine » ; Li Bai a reçu une initiation taoïste. Proposition : « Un médecin ».
+  - `pagan/nats` : leurre « Des rois » ; selon la tradition, plusieurs nats sont d'anciens rois ou princes. Proposition : « Des poètes ».
+- **Relecture** : les 7 chapitres modifiés relus en entier, dans les deux sens ; `champa` contrôlé, inchangé. Aucun `id` changé ; seul champ `carte` changé : `japon-feodal/yoritomo`. Leurres nouveaux écartés de mémoire, sans source ouverte.
+- **Chiffres du lot** : 144 questions, 117 QCM, 0 signalée ; la plus longue 21,4 % (strictement 15,4 %) ; strictement la plus courte 17,9 %, au plus 4 sur 16 ; stratégie 31,0 % ; écart visible 0 ; 9 « vrai » sur 19. Ces chiffres et les textes ci-dessus remplacent ceux des sections précédentes.
+- **Commandes** : `lot.mjs` → « structure : OK » ; `verif.sh` → code 0 (lint 0 erreur et 19 avertissements, validateurs, 99 tests unitaires, build, e2e 6 réussis en 15,2 s) ; `npm run biais` → code 0 ; `npm run questions-cartes` → code 0, 0 salle sous le seuil.
 
 ## Notes du testeur
 

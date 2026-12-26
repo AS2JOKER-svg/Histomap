@@ -163,7 +163,7 @@ export default {
     { id: 'dons', carte: 'monasteres', type: 'mcq', prompt: 'Qu’est-ce qui appauvrit le trésor royal de Pagan à la longue ?', options: ['Des dons aux monastères', 'La construction de navires', 'Le commerce avec la Chine', 'Des achats d’épices'], answer: 0, explanation: 'Les terres et les travailleurs donnés ne rapportent plus d’impôts.' },
     { id: 'mongols', carte: 'mongols', type: 'mcq', prompt: 'Quels envahisseurs affaiblissent le royaume de Pagan à la fin du XIIIe siècle ?', options: ['Les Mongols', 'Les Khmers', 'Les Arabes', 'Les Chams'], answer: 0 },
     { id: 'unesco', carte: 'aujourdhui', type: 'tf', prompt: 'Tous les temples de Pagan ont aujourd’hui disparu.', answer: false, explanation: 'Beaucoup subsistent, et le site est inscrit au patrimoine mondial de l’UNESCO depuis 2019.' },
-    { id: 'ordre', carte: ['fondation', 'anawrahta', 'chronologie', 'mongols'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Construction des premiers remparts', 'Unification de la vallée', 'Achèvement du temple d’Ananda', 'Renversement du dernier roi'] },
+    { id: 'ordre', carte: ['fondation', 'anawrahta', 'chronologie', 'mongols'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Construction des remparts de la ville', 'Unification de la vallée', 'Achèvement du temple d’Ananda', 'Renversement du dernier roi'] },
   ],
 
   recap: [

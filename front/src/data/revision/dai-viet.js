@@ -147,11 +147,11 @@ export default {
   ],
 
   quiz: [
-    { id: 'pays', carte: 'independance', type: 'mcq', prompt: 'Quel pays actuel correspond au Đại Việt ?', options: ['Le Vietnam', 'La Thaïlande', 'La Corée', 'La Birmanie'], answer: 0 },
+    { id: 'pays', carte: 'independance', type: 'mcq', prompt: 'Dans quel pays actuel naît en 939 le royaume qui deviendra le Đại Việt ?', options: ['Le Vietnam', 'La Thaïlande', 'La Corée', 'La Birmanie'], answer: 0 },
     { id: 'chine', carte: 'independance', type: 'mcq', prompt: 'De quel pays le futur Đại Việt se libère-t-il en 938-939 ?', options: ['La Chine', 'Le Japon', 'L’Inde', 'La France'], answer: 0 },
     { id: 'ngo', carte: 'independance', type: 'mcq', prompt: 'Qui remporte la bataille du Bạch Đằng en 938 ?', options: ['Ngô Quyền', 'Lê Lợi', 'Quang Trung', 'Kubilai Khan'], answer: 0 },
-    { id: 'pieux', carte: 'bachdang', type: 'mcq', prompt: 'Quelle ruse sert deux fois à détruire une flotte sur le fleuve Bạch Đằng ?', options: ['Des pieux sous l’eau', 'Un faux pont de bois', 'Une longue chaîne de fer', 'Un barrage de sable'], answer: 0 },
-    { id: 'capitale', carte: 'thanglong', type: 'mcq', prompt: 'Quelle ville devient la capitale du Đại Việt en 1010 ?', options: ['Thăng Long', 'Luang Prabang', 'Phnom Penh', 'Huế'], answer: 0 },
+    { id: 'pieux', carte: 'bachdang', type: 'mcq', prompt: 'En 938, quelle ruse permet de détruire la flotte ennemie sur le fleuve Bạch Đằng ?', options: ['Des pieux sous l’eau', 'Un faux pont de bois', 'Une longue chaîne de fer', 'Un barrage de sable'], answer: 0 },
+    { id: 'capitale', carte: 'thanglong', type: 'mcq', prompt: 'Quelle ville devient la capitale du Đại Việt en 1010 ?', options: ['Thăng Long', 'Luang Prabang', 'Phnom Penh', 'Vientiane'], answer: 0 },
     { id: 'litterature', carte: 'confucius', type: 'mcq', prompt: 'De quel penseur les lettrés du Đại Việt étudient-ils les textes ?', options: ['Confucius', 'Zoroastre', 'Avicenne', 'Aristote'], answer: 0 },
     { id: 'concours', carte: 'confucius', type: 'mcq', prompt: 'Comment le Đại Việt recrute-t-il ses fonctionnaires ?', options: ['Par des concours', 'Par un tirage au sort', 'Par des tournois', 'Par un vote'], answer: 0, explanation: 'Les noms des lauréats sont gravés sur des stèles.' },
     { id: 'mongols', carte: 'mongols', type: 'mcq', prompt: 'Combien d’invasions mongoles le Đại Việt repousse-t-il ?', options: ['Trois', 'Sept', 'Cinq', 'Deux'], answer: 0, explanation: 'Elles ont lieu en 1258, en 1285 et en 1287-1288.' },

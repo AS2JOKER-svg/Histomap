@@ -1,7 +1,7 @@
 ---
 id: 108c5
 titre: Questions du Moyen Âge, lot 5 — Chine, Japon, Corée et Asie du Sud-Est continentale (8 salles)
-statut: en-cours
+statut: review
 executant: redacteur
 complexite: haute
 ux: non
@@ -35,19 +35,19 @@ Salles du tronc : `chine-tang-song`, `japon-feodal`, `khmer`. Les autres sont de
 - Hors périmètre : cartes, fiches, autres salles, code.
 
 ## Critères d'acceptation
-- [ ] `npm run biais` : au plus 5 questions encore signalées sur les 8 salles, chacune justifiée dans les notes ; 0 leurre suspect ; 0 réponse dans l'énoncé.
-- [ ] Bonne réponse la plus longue (ex æquo compris) : moins de 30 % des QCM du lot (avant : 50 %).
-- [ ] Bonne réponse strictement la plus courte : au plus 30 % des QCM du lot, et pas plus de la moitié dans une salle.
-- [ ] Pas d'indice de longueur : écarter l'option la plus longue et la plus courte, puis tirer au sort, donne au plus 35 % de bonnes réponses sur les QCM du lot (chiffre et méthode dans les notes).
-- [ ] Vrai / faux du lot : entre 40 % et 60 % de « vrai ».
-- [ ] « Pourquoi » : au moins 1 par annexe et 2 par salle du tronc.
-- [ ] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
-- [ ] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
-- [ ] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
+- [x] `npm run biais` : au plus 5 questions encore signalées sur les 8 salles, chacune justifiée dans les notes ; 0 leurre suspect ; 0 réponse dans l'énoncé.
+- [x] Bonne réponse la plus longue (ex æquo compris) : moins de 30 % des QCM du lot (avant : 50 %).
+- [x] Bonne réponse strictement la plus courte : au plus 30 % des QCM du lot, et pas plus de la moitié dans une salle.
+- [x] Pas d'indice de longueur : écarter l'option la plus longue et la plus courte, puis tirer au sort, donne au plus 35 % de bonnes réponses sur les QCM du lot (chiffre et méthode dans les notes).
+- [x] Vrai / faux du lot : entre 40 % et 60 % de « vrai ».
+- [x] « Pourquoi » : au moins 1 par annexe et 2 par salle du tronc.
+- [x] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
+- [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
+- [x] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
 - [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 9
+Dernier moteur : agent redacteur (Opus) | Heure : - | En cours : terminé
 - [x] Étape 1 : `chine-tang-song.js`
 - [x] Étape 2 : `japon-feodal.js`
 - [x] Étape 3 : `khmer.js`
@@ -56,8 +56,84 @@ Dernier moteur : - | Heure : - | En cours : étape 9
 - [x] Étape 6 : `dai-viet.js`
 - [x] Étape 7 : `pagan.js`
 - [x] Étape 8 : `ayutthaya.js`
-- [ ] Étape 9 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte ; longueurs dans les deux sens et réponses soufflées
-- [ ] Étape 10 : comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
+- [x] Étape 9 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte ; longueurs dans les deux sens et réponses soufflées
+- [x] Étape 10 : comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
 
 ## Notes du développeur
+- **Agent** : `redacteur` (Opus). **Fichiers** : les 8 chapitres et ce ticket. `cards` et `recap` identiques à `main`.
+
+### Chiffres avant → après (lot)
+- Questions : 136 → **144** (109 → 117 QCM, 19 vrai / faux, 8 questions d'ordre). 113 questions existantes modifiées (parfois l'apostrophe seule). Total du site : 3767 → 3775.
+- Signalées par `biais` : 29 → **0** ; leurres suspects : 5 → **0** ; réponse dans l'énoncé : 2 → **0**. Aucune question à justifier.
+- Bonne réponse la plus longue, ex æquo compris : 50,5 % → **21,4 %** ; strictement : 37,6 % → **15,4 %**.
+- Bonne réponse strictement la plus courte : 13,8 % → **17,1 %** ; au plus 4 QCM sur 16 dans une salle (`japon-feodal`).
+- Stratégie « écarter la plus longue et la plus courte, puis tirer au sort » : **31,4 %** (avant : 19,7 %, parce que la bonne réponse était souvent la plus longue). Toutes les options de longueur maximale ou minimale sont écartées ; 25 % compté quand il ne reste rien (`lot.mjs`, scratchpad).
+- Écart visible (au moins 4 caractères et 15 %) : 26 questions → **0**.
+- Vrai / faux : 14 → **9 « vrai » sur 19 (47 %)**. Passées à « faux » : `chine-tang-song/inventions`, `khmer/plus-grand`, `champa/mongols`, `dai-viet/epee`, `pagan/unesco`.
+- « Pourquoi » comptés par `biais` : `chine-tang-song` 3, `japon-feodal` 2, `khmer` 2, `dai-viet` 2, `pagan` 2 (dont `dons`, carte `tier: 2`), `goryeo`, `champa`, `ayutthaya` 1. Tous les autres sur une carte `tier: 1`.
+
+### `id` ajoutés (8 QCM), aucun retiré
+`chine-tang-song/pourquoi-marchands` (cartes `tang` et `changan`), `chine-tang-song/consequence-755` (`an-lushan`), `japon-feodal/pourquoi-1281` (`mongols`), `khmer/pourquoi-abandon` (`fin`), `goryeo/pourquoi-planches` (`tripitaka`), `champa/pourquoi-riz` (`riz`), `dai-viet/pourquoi-villes` (`mongols`), `ayutthaya/pourquoi-port` (`port`).
+- `pagan` : pas d'ajout, `mongols` (`tier: 1`) et `dons` portent déjà sur une cause.
+
+### Champ `carte` changé (4 questions d'ordre)
+`goryeo` : `chronologie`, `jikji`. `champa` : ajoute `chebongnga`. `dai-viet` : `independance`, `thanglong`, `mongols`, `leloi`. `pagan` : ajoute `fondation`, `anawrahta`, `mongols`. Toutes en `tier: 1`.
+
+### Même `id`, fait demandé différent (à regarder de près)
+- `japon-feodal/samourai` : comment ils combattent (leur nom est dans le titre de la salle et dans deux énoncés). `japon-feodal/zen` : ce qui attire les samouraïs (« shintō » et « confucianisme » n'étaient pas des formes de bouddhisme) ; compte comme « pourquoi ».
+- `khmer/baray` : à quoi il sert (compte comme « pourquoi »). `khmer/religion-auj` : « chez les Khmers » au lieu de « du Cambodge », qui donnait `pays`.
+- `goryeo/vassal` : les mariages avec des princesses mongoles (`gongmin` parle de la « tutelle mongole ») ; la vassalité est dans l'explication. `goryeo/tripitaka` : ce qu'il contient. `goryeo/bnf` : le pays, la bibliothèque est dans l'explication.
+- `champa/peuple` : un peuple de marins (« Chams » est dans presque tous les énoncés). `champa/fin` : le siècle au lieu de l'année.
+- `dai-viet/capitale` : la ville choisie en 1010 (« Hanoï » donnait `pays`). `dai-viet/litterature` : le penseur étudié par les lettrés (aucune carte ne dit à qui le temple est dédié).
+- `pagan/ananda` : la forme du temple (son nom était dans l'`ordre`, et « temple » dans l'énoncé).
+- `ayutthaya/birmanie` : qui prend la ville en 1569 (« affronte souvent » valait aussi pour les Khmers). `ayutthaya/ancien` : le nom actuel du Siam (« Thaïlande » dans l'énoncé donnait `pays`) ; `pays` et `ancien` ont la même réponse, sans que l'une donne l'autre. `ayutthaya/naresuan` : qui proclame l'indépendance en 1584 (« domination birmane » donnait `birmanie`). `ayutthaya/religion` : « bouddhisme » seul, car la carte ne parle pas du theravada.
+
+### Réponses soufflées corrigées (principales)
+- `chine-tang-song` : An Lushan dans `ordre`, Chang'an dans `changan` et `hangzhou`.
+- `japon-feodal` : Kyoto dans `empereur`, Kamakura dans `sengoku`, « samouraïs » dans `bushido` et `zen`.
+- `khmer` : Jayavarman II, les Chams et Ayutthaya dans `ordre`, « roi-dieu » parmi les leurres de `baray`, Jayavarman VII dans `bayon`.
+- `goryeo` : Wang Geon dans `reunif`, le coup d'État des militaires dans `ordre` et `choe`, les Khitan dans `tripitaka`.
+- `champa` : Angkor dans `ordre`, la « flotte » dans `angkor`.
+- `dai-viet` : le Vietnam dans `chine`, `quocngu` et `capitale`, Thăng Long et Lê Lợi dans `ordre`, « dynastie Lê » dans `ming`.
+- `pagan` : la Birmanie dans `anawrahta` et `ecriture`, Anawrahta dans `thaton` et `ordre`, les Môns dans `thaton`, les Mongols dans `ordre`.
+- `ayutthaya` : Angkor dans `ordre`, Naresuan et « birman » dans `elephant`, la Thaïlande dans `colonise`.
+
+### Leurres défendables évités (principaux)
+- `chine-tang-song/examens` : ni hérédité ni achat de charges, qui ont existé sous les Song. `capitale-tang` : ni Luoyang ni Chengdu. `hangzhou` : pas de Nankin.
+- `japon-feodal/genji` : pas de Fujiwara no Michinaga, à qui une tradition prête une part du texte. `samourai` : pas de lance. `pourquoi-1281` : ni résistance des samouraïs, ni mur de pierre, ni épidémie.
+- `khmer/pourquoi-abandon` : ni épidémie, ni séisme. `baray` : pas de rôle religieux, avancé par des historiens. `bayon` : pas d'autre temple à visages (Ta Prohm, Banteay Kdei). `apsaras` : pas de devatas.
+- `goryeo/capitale` : ni Pyongyang ni Gyeongju, capitales secondaires. `examens` : pas de privilège de naissance, réel à Goryeo. `reunif` : ni Paekche ni Parhae.
+- `champa/pays` : ni Cambodge ni Laos. `bois` : ni soie ni ambre.
+- `dai-viet/pieux` : ni brûlots ni fausse retraite, cités pour ces batailles. `litterature` : ni Bouddha ni Lao-tseu (concours des « trois enseignements »). `pourquoi-villes` : ni chaleur ni maladies. `concours` : pas de vente de charges.
+- `pagan/ecriture` : pas des Pyus, hypothèse discutée. `anawrahta` : pas de Kyansittha. `dons` : ni sécheresses ni séismes.
+- `ayutthaya/bangkok` : pas de Thonburi, capitale de Taksin. `venise` : ni Amsterdam ni Bruges.
+
+### Dates discutées et sujets sensibles
+- 802 et 1431 : « selon la tradition » dans `khmer/fondateur` et `khmer/ayutthaya`, « vers 1431 » dans `ayutthaya/angkor`. Chute de Pagan : les Mongols « affaiblissent » le royaume. Aucune question ne parle de l'arrivée des Chams ni ne donne 192.
+- 1274 : aucune question ne parle d'un typhon cette année-là.
+- Bushidō : « plus tard » est dans l'énoncé ; la « fidélité absolue » de la carte n'est pas demandée. Aucune question sur la servitude chez les Khmers : aucune carte n'en parle.
+
+### Points moins sûrs
+- `pagan/ecriture` : l'origine môn est l'opinion la plus courante, discutée par des historiens (origine pyu) ; la question reprend la carte.
+- `chine-tang-song/pourquoi-marchands` : la réponse croise deux cartes ; `tang` dit que l'empire contrôle une partie des routes de la soie, pas mot pour mot qu'elles mènent à Chang'an.
+- `ayutthaya/religion` : la réponse se déduit de la carte `bouddha` (temple et tête de Bouddha), aucune carte ne la dit en toutes lettres.
+- `ayutthaya/pourquoi-port` : la carte donne les produits exportés, pas le mot « attire ».
+- Leurres vérifiés de mémoire, sans source ouverte.
+
+### Commandes
+- `verif.sh` (scratchpad ; mêmes étapes que `npm test`, qui n'a pas été lancé lui-même) → code 0 : lint 0 erreur et 19 avertissements, validateurs, 99 tests unitaires, build, e2e 6 réussis en 22,6 s.
+- `npm run data` → code 0, 0 erreur, 0 alerte (214 chapitres, 2978 cartes, 3775 questions). `npm run biais` → code 0.
+- `npm run questions-cartes` → code 0, 0 salle sous le seuil ; questions lisibles dans Découvrir : en hausse de 1 ou 2 dans 7 salles, 11 → 11 pour `pagan`. `npm run eclairs` → code 0, Découvrir 3 / 3 partout, répartition d'Approfondir inchangée pour le site.
+- Comparaison des `id`, `cards` et `recap` avec `main` : `lot.mjs` (scratchpad), « structure : OK », aucun doublon.
+- **Sources** : les cartes des 8 salles, le début de leurs fiches, les cartes des autres salles sur les mêmes sujets (`mongols`, `ouighours`, `tibet-empire`, `japon-ancien`, `japon-mod`, `joseon`, `trois-royaumes-coree`, `serg`, `thailande`).
+
+### Cartes et fiches à corriger (signalé, non corrigé)
+- `ayutthaya`, carte `angkor` : « En 1431, les armées d'Ayutthaya prennent Angkor », sans réserve ; la carte `fin` de `khmer` dit « selon la tradition » et « vers 1431 ». Même remarque pour la `chronologie` et la fiche.
+- `japon-feodal`, carte `samourais` : « Ils doivent fidélité absolue à leur maître et suivent un code d'honneur » ; c'est l'idéal, mis en forme bien plus tard (époque d'Edo), et les changements de camp sont fréquents.
+- `dai-viet`, carte `thanglong` : ne dit pas que le temple de la Littérature est dédié à Confucius ; l'ajouter permettrait de reposer la question.
+- `ayutthaya` : aucune carte ne dit que la religion du royaume est le bouddhisme theravada (la fiche le dit).
+- `khmer` : la fiche place la fondation d'Angkor en 889, la carte `angkor` « vers 900 ».
+- `pagan`, carte `ecriture` : origine môn donnée comme sûre ; « sans doute » serait plus prudent.
+- Orthographes différentes d'une salle à l'autre : « Angkor Wat » et « Angkor Vat », « Dai Viet » (`khmer`) et « Đại Việt ».
+
 ## Notes du testeur

@@ -1,7 +1,7 @@
 ---
 id: 121
 titre: Cartes et fiches de l'Antiquité à corriger (signalées pendant le 108b)
-statut: ready
+statut: en-cours
 executant: redacteur
 complexite: standard
 ux: non

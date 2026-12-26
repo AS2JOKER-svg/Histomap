@@ -1,7 +1,7 @@
 ---
 id: 108c5
 titre: Questions du Moyen Âge, lot 5 — Chine, Japon, Corée et Asie du Sud-Est continentale (8 salles)
-statut: review
+statut: en-cours
 executant: redacteur
 complexite: haute
 ux: non
@@ -141,3 +141,36 @@ Dernier moteur : agent redacteur (Opus) | Heure : - | En cours : terminé
 - Lecture des 144 questions : doutes transmis au testeur sur `goryeo/capitale` (leurre Séoul, capitale secondaire sous le nom de Namgyeong), `dai-viet/pieux` (« deux fois » : 981 est aussi cité), `ayutthaya/religion`, `ayutthaya/pourquoi-port` et `chine-tang-song/pourquoi-marchands` (réponse déduite, pas lue sur la carte).
 
 ## Notes du testeur
+
+### Verdict du 2026-12-26 : RENVOYÉ
+- Tests : `verif.sh` (mêmes étapes que `npm test`, qui n'a pas été lancé lui-même) → code 0 : lint 0 erreur et 19 avertissements, validateurs, 99 tests unitaires, build, 6 e2e réussis en 26,3 s (37 s en tout). `npm run data` → code 0, 0 erreur, 0 alerte (3775 questions).
+- Critères :
+  - `biais` ✅ 0 question signalée sur les 8 salles, 0 leurre suspect, 0 réponse dans l'énoncé.
+  - Bonne réponse la plus longue ✅ 21,4 % (strictement 15,4 %). Strictement la plus courte ✅ 17,1 %, au plus 4 sur 16.
+  - Stratégie de longueur ✅ 31,4 %. « Vrai » ✅ 9 sur 19 (47 %).
+  - « Pourquoi » ✅ au moins 2 par salle du tronc et 1 par annexe, sur une carte `tier: 1`.
+  - `id`, `cards`, `recap` ✅ comparés à `main` par `lot.mjs` et par un second script : identiques, 8 `id` ajoutés, aucun retiré.
+  - `questions-cartes` et `eclairs` ✅ code 0, 0 salle sous le seuil, Découvrir 214 salles à 3.
+  - Relecture factuelle ❌ 6 questions à corriger (ci-dessous).
+- Diff : conforme, les 8 chapitres et le ticket ; ni code, ni test, ni validateur, ni `.env`.
+- Relecture factuelle (contenu) : 144 questions relues face à leur carte et à leur version de `main` ; 6 bloquantes, 3 retouches. Sources ouvertes consultées (Wikipédia en anglais et en coréen) pour Séoul sous Goryeo, le séjour de la cour à Cheongju, l'origine de l'écriture birmane, la bataille de 981, le riz de Champa et le rôle des barays ; le reste de mémoire et avec les autres salles, dont le séjour de la cour à Séoul à la fin du XIVe siècle, les pieux de 981 et la définition des apsaras, que je n'ai pas pu confirmer dans une source.
+- Corrections demandées (bloquantes) :
+  1. `goryeo/capitale` — le leurre « Séoul » est défendable : capitale du Sud (Namgyeong) avec un palais royal dès 1104, et la cour s'y installe brièvement à la fin du XIVe siècle. L'énoncé rend aussi « Cheongju » discutable (Gongmin y séjourne environ quatre mois en 1362) — énoncé « Quelle est la capitale du royaume de Goryeo ? », choix « Gaegyeong », « Cheongju », « Daegu », « Busan » (pas Incheon : l'île de Ganghwa en fait partie aujourd'hui).
+  2. `khmer/apsaras` — le leurre « Les nymphes » est défendable : on définit couramment les apsaras comme des « nymphes célestes » — « Les sirènes ».
+  3. `dai-viet/pieux` — « sert deux fois » est contestable : des récits vietnamiens citent aussi des pieux en 981 — « En 938, quelle ruse permet de détruire la flotte ennemie sur le fleuve Bạch Đằng ? » (choix inchangés ; ne pas écrire « chinoise », qui soufflerait `chine`).
+  4. `ayutthaya/religion` — aucune carte ne dit la religion du royaume, et l'explication ne la justifie pas — énoncé « Dans les ruines d'un temple d'Ayutthaya, que voit-on pris dans les racines d'un arbre ? », choix « Une tête de Bouddha », « Une cloche de bronze », « Un masque de théâtre », « Un lion de pierre » ; explication « Elle se trouve au temple Wat Mahathat. Le bouddhisme est la religion principale du royaume. » (ne pas écrire « Thaïlande », qui soufflerait `pays` et `ancien`).
+  5. `ayutthaya/pourquoi-port` — la carte dit ce que le royaume exporte, pas ce qui « attire » ; et le leurre « Ses chevaux et ses fourrures » est proche des « peaux de cerf » de la carte — énoncé « Pourquoi des marchands étrangers viennent-ils à Ayutthaya ? », choix « Pour y acheter du riz et du bois », « Pour y acheter de la laine et du lin », « Pour y acheter des chevaux », « Pour y acheter du vin et de l'huile ». Acheter ce que le royaume exporte : la réponse se lit alors sur la carte.
+  6. `chine-tang-song/pourquoi-marchands` — « Des routes de la soie y mènent » n'est écrit sur aucune carte ; la carte `tang` dit que l'empire en contrôle une partie — énoncé et cartes inchangés, choix « L'empire tient des routes de la soie », « La ville possède un grand port de mer », « L'empire leur donne des mines d'or », « Les Arabes gouvernent la ville ».
+- Retouches (non bloquantes, à faire dans le même passage) :
+  1. `khmer/devaraja` — « rois khmers » dans l'énoncé fait écho à « Roi des dieux » — « Que signifie « devaraja », nom d'un culte de l'Empire khmer ? ».
+  2. `ayutthaya/bangkok` — « ensuite » ne renvoie à rien quand la question est posée seule, et Thonburi vient avant Bangkok — « Après la destruction d'Ayutthaya, quelle ville finit par devenir la capitale du Siam ? ».
+  3. `japon-feodal/yoritomo` — la date de 1192 est sur la carte `shogun`, pas sur `yoritomo` — `carte: ['shogun', 'yoritomo']`.
+- Les 8 textes proposés ci-dessus passent `signauxBiais` sans signal, et les deux « pourquoi » restent comptés. Relancer `lot.mjs` après correction.
+- Même `id`, autre fait : les 16 changements sont justifiés, sauf `ayutthaya/religion` (point 4). Rien d'important n'est perdu : la vassalité de Goryeo est dans une explication, et le nom des samouraïs dans le titre de sa carte.
+- Points examinés et acceptés :
+  - `pagan/ecriture` : l'origine môn est l'opinion la plus courante, et aucun leurre ne cite les Pyus.
+  - `dai-viet/pourquoi-villes` : la carte enchaîne « abandonne les villes, harcèle l'ennemi ».
+  - `khmer/baray` : un rôle religieux est aussi avancé, mais il n'est pas dans les choix.
+  - `ayutthaya/pays` et `ancien` : même réponse, sans que l'une donne l'autre.
+- Faits partagés entre salles : invasions mongoles, Angkor 1177 et 1431, Vijaya 1471, imprimerie, Chang'an et Heian-kyō, Koguryo et Goryeo ; pas de contradiction dans les questions. Ton neutre sur les sujets sensibles.
+- Cartes et fiches à corriger : les 7 signalements du rédacteur sont fondés ; aucun ne rend une question fausse. À ajouter : `japon-feodal`, carte `kamikaze` et `recap`, qui attribuent aussi l'échec de 1274 à un typhon (discuté ; la carte `mongols` dit seulement « repoussée »).

@@ -20,7 +20,7 @@ export default {
       kicker: 'Territoire',
       title: 'Le premier empire indien',
       years: [-300, -200],
-      caption: "À son apogée, l'empire couvre presque tout le sous-continent indien, de l'Afghanistan actuel jusqu'au sud du plateau du Deccan. Seule la pointe sud lui échappe.",
+      caption: "À son apogée, l'empire s'étend de l'Afghanistan actuel jusqu'au sud du plateau du Deccan, même s'il contrôle moins bien cette région que la vallée du Gange. La pointe sud lui échappe.",
     },
     {
       id: 'elephants',

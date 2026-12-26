@@ -10,7 +10,7 @@ export default {
       kicker: 'Origines',
       title: 'Les peuples du Nord',
       body:
-        "Vers −500, des peuples parlant des langues germaniques vivent dans le nord de l'Allemagne et au Danemark. Ils ne forment pas un État, mais des dizaines de peuples souvent rivaux : Cimbres, Goths, Francs, Saxons…",
+        "Vers −500, des peuples parlant des langues germaniques vivent dans le nord de l'Allemagne et au Danemark. Ils ne forment pas un État, mais des dizaines de peuples souvent rivaux ; plus tard apparaîtront dans les sources les Cimbres, les Goths, les Francs ou les Saxons.",
     },
     {
       id: 'carte',

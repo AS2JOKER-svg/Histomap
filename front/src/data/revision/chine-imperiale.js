@@ -29,7 +29,7 @@ export default {
       kicker: 'Découverte',
       value: '≈ 8 000',
       label: 'soldats en terre cuite gardent son tombeau',
-      caption: "Découverte par des paysans près de Xi'an en 1974, cette armée grandeur nature compte des fantassins, des archers, des chevaux et des chars ; chaque visage est différent.",
+      caption: "Découverte par des paysans près de Xi'an en 1974, cette armée grandeur nature compte des fantassins et des archers aux visages très variés, des chevaux et des chars.",
     },
     {
       id: 'muraille',
@@ -47,7 +47,7 @@ export default {
       kicker: 'Durée',
       title: 'Quatre siècles de Han',
       body:
-        "La dynastie Qin s'effondre peu après la mort de son fondateur. Liu Bang, un homme du peuple, fonde la dynastie Han (206 av. J.-C.), qui règne quatre siècles. Les Chinois s'appellent encore aujourd'hui « Han ».",
+        "La dynastie Qin s'effondre peu après la mort de son fondateur. Liu Bang, un homme du peuple, fonde la dynastie Han (206 av. J.-C.), qui règne quatre siècles. La plupart des Chinois se disent encore aujourd'hui « Han ».",
       highlight: { value: '≈ 400 ans', label: 'de règne des Han' },
     },
     {
@@ -165,7 +165,7 @@ export default {
     { id: 'role-soldats', carte: 'armee', type: 'mcq', prompt: 'À quoi servent les soldats en terre cuite de Qin Shi Huang ?', options: ['À garder son tombeau', 'À décorer son palais', 'À entraîner ses archers', 'À orner ses murailles'], answer: 0 },
     { id: 'jusqu-1912', carte: 'unification', type: 'mcq', prompt: 'Jusqu’en quelle année la Chine reste-t-elle un empire ?', options: ['1912', '1644', '1279', '1949'], answer: 0 },
     { id: 'sel-fer', carte: 'wudi', type: 'mcq', prompt: 'Quelles ressources Han Wudi place-t-il sous monopole d’État ?', options: ['Le sel et le fer', 'Le thé et la soie', 'L’or et l’argent', 'Le riz et le blé'], answer: 0 },
-    { id: 'visages', carte: 'armee', type: 'tf', prompt: 'Dans l’armée de terre cuite, tous les soldats ont le même visage.', answer: false, explanation: 'Chaque visage est différent.' },
+    { id: 'visages', carte: 'armee', type: 'tf', prompt: 'Dans l’armée de terre cuite, tous les soldats ont le même visage.', answer: false, explanation: 'Les statues ont des visages très variés.' },
   ],
 
   recap: [

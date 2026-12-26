@@ -58,7 +58,7 @@ export default {
       type: 'keyfigure',
       kicker: 'Arts',
       value: '20 statères',
-      label: 'la plus grosse pièce d’or de l’Antiquité',
+      label: 'la plus grosse pièce d’or connue de l’Antiquité',
       caption: "Le roi Eucratide fait frapper cette pièce géante. Les monnaies gréco-bactriennes montrent des portraits très réalistes des rois, avec leurs rides et leurs coiffures.",
     },
     {

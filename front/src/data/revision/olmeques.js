@@ -68,7 +68,7 @@ export default {
       kicker: 'Découvertes',
       title: 'Les balles de caoutchouc',
       body:
-        "Les habitants de la région savent transformer la sève de l'hévéa en caoutchouc. Sur le site d'El Manatí, on a retrouvé parmi les plus anciennes balles de caoutchouc connues. Elles servaient sans doute au jeu de balle, un rituel pratiqué ensuite dans toute la Mésoamérique.",
+        "Les habitants savent transformer le latex d'un arbre de la région en caoutchouc, en le mêlant au jus d'une liane. Sur le site d'El Manatí, on a retrouvé parmi les plus anciennes balles de caoutchouc connues. Elles servaient sans doute au jeu de balle, un rituel pratiqué ensuite dans toute la Mésoamérique.",
     },
     {
       id: 'jade',

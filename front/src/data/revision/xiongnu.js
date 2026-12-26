@@ -58,7 +58,7 @@ export default {
       kicker: 'Société',
       title: 'La vie dans la steppe',
       body:
-        "Les Xiongnu vivent sous des tentes de feutre et se déplacent avec leurs troupeaux selon les saisons. Les enfants apprennent très jeunes à monter à cheval et à tirer à l'arc. Ils n'écrivent pas : presque tout ce que nous savons vient des textes chinois, surtout de Sima Qian.",
+        "Les Xiongnu vivent sous des tentes de feutre et se déplacent avec leurs troupeaux selon les saisons. Les enfants apprennent très jeunes à monter à cheval et à tirer à l'arc. Ils n'ont laissé presque aucun texte : l'essentiel de ce que nous savons vient des chroniques chinoises, surtout de Sima Qian.",
     },
     {
       id: 'chronologie',

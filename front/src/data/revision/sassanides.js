@@ -32,7 +32,7 @@ export default {
       allies: ['Empire sassanide (Shapur Ier)'],
       vainqueur: 'Empire sassanide',
       consequences:
-        "Le roi Shapur Ier capture l'empereur romain Valérien, le seul empereur romain fait prisonnier par un ennemi étranger. Il fait graver la scène sur les rochers de Naqsh-e Rostam.",
+        "Le roi Shapur Ier capture l'empereur romain Valérien, le premier empereur romain fait prisonnier par un ennemi étranger. Il fait graver la scène sur les rochers de Naqsh-e Rostam.",
     },
     {
       id: 'zoroastrisme',

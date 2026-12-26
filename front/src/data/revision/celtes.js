@@ -20,7 +20,7 @@ export default {
       kicker: 'Territoire',
       title: "Les Celtes en Europe",
       years: [-500, -200, -100],
-      caption: "De l'Atlantique au Danube, les peuples celtes occupent une grande partie de l'Europe, avant d'être soumis par Rome au Ier siècle av. J.-C.",
+      caption: "De l'Atlantique au Danube, les peuples celtes occupent une grande partie de l'Europe. Rome soumet la Gaule au Ier siècle av. J.-C., puis une grande partie de l'île de Bretagne (l'actuelle Grande-Bretagne) à partir de 43 apr. J.-C., mais jamais l'Irlande.",
     },
     {
       id: 'trois-parties',

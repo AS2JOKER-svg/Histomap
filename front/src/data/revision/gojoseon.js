@@ -20,7 +20,7 @@ export default {
       kicker: 'Connaissance',
       title: 'Mythe ou histoire ?',
       body:
-        "Le mythe de Dangun n'est connu que par un livre écrit vers 1281 apr. J.-C., le Samguk yusa du moine Iryeon, plus de 3 500 ans après la date qu'il donne. Les historiens le considèrent comme un récit fondateur, pas comme un fait prouvé. En Corée du Sud, le 3 octobre reste la « fête de la fondation de la nation ».",
+        "Le plus ancien livre conservé qui raconte le mythe de Dangun, le Samguk yusa du moine Iryeon, date d'environ 1281 apr. J.-C. : plus de 3 500 ans après la fondation qu'il raconte. Un autre livre, le Jewang ungi, rapporte aussi ce mythe en 1287. Les historiens y voient un récit fondateur, pas un fait prouvé. En Corée du Sud, le 3 octobre reste la « fête de la fondation de la nation ».",
     },
     {
       id: 'attestation',
@@ -129,7 +129,7 @@ export default {
       kicker: 'Héritage',
       title: 'Après la conquête',
       body:
-        "La commanderie chinoise de Lelang (Nangnang), près de l'actuelle Pyongyang, dure jusqu'en 313 apr. J.-C., quand le royaume coréen de Goguryeo s'en empare. L'emplacement exact de la capitale du Gojoseon fait encore débat : Pyongyang ou la région du Liaoning.",
+        "La commanderie chinoise de Lelang (Nangnang), près de l'actuelle Pyongyang, dure jusqu'en 313 apr. J.-C., quand le royaume coréen de Koguryo s'en empare. L'emplacement exact de la capitale du Gojoseon fait encore débat : Pyongyang ou la région du Liaoning.",
     },
   ],
 
@@ -151,7 +151,7 @@ export default {
     { id: 'fin', carte: 'guerre-han', type: 'mcq', prompt: 'En quelle année la capitale du Gojoseon tombe-t-elle ?', options: ['108 av. J.-C.', '221 av. J.-C.', '313 apr. J.-C.', '668 apr. J.-C.'], answer: 0 },
     { id: 'ugeo', carte: 'guerre-han', type: 'tf', prompt: 'Le dernier roi, Ugeo, meurt au combat en défendant sa capitale.', answer: false, explanation: 'Il est assassiné par ses propres ministres pendant le siège.' },
     { id: 'lelang', carte: 'lelang', type: 'mcq', prompt: 'Comment s’appelle la commanderie chinoise installée près de l’actuelle Pyongyang ?', options: ['Lelang', 'Xuantu', 'Luoyang', 'Liaodong'], answer: 0 },
-    { id: 'ordre', carte: ['chronologie', 'lelang'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Fondation légendaire du royaume', 'Guerre contre le royaume de Yan', 'Chute de la capitale Wanggeom', 'Goguryeo s’empare de la région de Pyongyang'] },
+    { id: 'ordre', carte: ['chronologie', 'lelang'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Fondation légendaire du royaume', 'Guerre contre le royaume de Yan', 'Chute de la capitale Wanggeom', 'Koguryo s’empare de la région de Pyongyang'] },
   ],
 
   recap: [

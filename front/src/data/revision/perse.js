@@ -45,7 +45,7 @@ export default {
       tier: 1,
       type: 'keyfigure',
       kicker: 'Découverte',
-      value: '≈ 2 700 km',
+      value: '≈ 2 500 km',
       label: 'la route royale, de Sardes à Suse',
       caption: "Grâce à des relais de chevaux, les messagers royaux la parcourent en une semaine environ, là où un voyageur à pied met trois mois.",
     },
@@ -76,9 +76,9 @@ export default {
       tier: 1,
       type: 'text',
       kicker: 'Croyances',
-      title: 'Le zoroastrisme',
+      title: 'Ahura Mazda et le zoroastrisme',
       body:
-        "Les rois honorent Ahura Mazda, dieu de la lumière et de la vérité, en lutte contre le mal. Cette religion, fondée par le prophète Zarathoustra, influencera d'autres croyances. Les cultes locaux restent néanmoins tolérés.",
+        "Les rois honorent Ahura Mazda, dieu de la lumière et de la vérité, en lutte contre le mal. Il est aussi le dieu du zoroastrisme, la religion attribuée au prophète Zarathoustra ; les historiens débattent encore du lien exact entre les rois et cette religion. Les cultes locaux restent tolérés.",
     },
     {
       id: 'gaugameles',

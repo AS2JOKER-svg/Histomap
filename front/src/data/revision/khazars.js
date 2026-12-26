@@ -145,7 +145,7 @@ export default {
 
   quiz: [
     { id: 'famille', carte: 'qui', type: 'mcq', prompt: 'De quel empire les Khazars sont-ils issus ?', options: ['L’empire des Göktürks', 'L’empire des Sassanides', 'L’empire des Carolingiens', 'L’empire des Tang'], answer: 0 },
-    { id: 'capitale', carte: 'qui', type: 'mcq', prompt: 'Où se trouve Itil, la capitale khazare ?', options: ['Dans le delta de la Volga', 'Dans le delta du Danube', 'Dans les montagnes du Caucase', 'Sur les rives du Dniepr'], answer: 0 },
+    { id: 'capitale', carte: 'qui', type: 'mcq', prompt: 'Où se trouve Itil, la capitale khazare ?', options: ['Dans le delta de la Volga', 'Dans le delta du Danube', 'Sur les rives du Dniepr', 'Au pied du Caucase'], answer: 0 },
     { id: 'arabes', carte: 'arabes', type: 'mcq', prompt: 'Quelle expansion les Khazars arrêtent-ils au nord du Caucase ?', options: ['L’expansion arabe', 'L’expansion mongole', 'L’expansion franque', 'L’expansion byzantine'], answer: 0 },
     { id: 'consequence-caucase', carte: 'arabes', type: 'mcq', prompt: 'Quelle conséquence les longues guerres des Khazars ont-elles pour le Caucase ?', options: ['Il devient une frontière durable', 'Il devient une province byzantine', 'Il devient le centre du khaganat', 'Il se vide de ses habitants'], answer: 0 },
     { id: 'allies', carte: 'byzance', type: 'mcq', prompt: 'Quel empire est le principal allié des Khazars ?', options: ['L’Empire byzantin', 'L’Empire carolingien', 'La Chine des Tang', 'L’Empire bulgare'], answer: 0 },
@@ -158,7 +158,7 @@ export default {
     { id: 'sarkel', carte: 'sarkel', type: 'mcq', prompt: 'Qui aide les Khazars à bâtir la forteresse de Sarkel ?', options: ['Des ingénieurs byzantins', 'Des ingénieurs arabes', 'Des architectes arméniens', 'Des architectes francs'], answer: 0 },
     { id: 'sviatoslav', carte: 'fin', type: 'mcq', prompt: 'Quel prince de Kiev abat la puissance khazare ?', options: ['Sviatoslav', 'Vladimir', 'Iaroslav', 'Riourik'], answer: 0 },
     { id: 'fin', carte: 'fin', type: 'mcq', prompt: 'Vers quand le khaganat khazar disparaît-il ?', options: ['Vers 969', 'Vers 750', 'Vers 1066', 'Vers 1240'], answer: 0 },
-    { id: 'cyrille', carte: 'cyrille', type: 'mcq', prompt: 'Quel futur saint vient débattre de religion chez les Khazars en 861 ?', options: ['Cyrille', 'Boniface', 'Grégoire', 'Benoît'], answer: 0 },
+    { id: 'cyrille', carte: 'cyrille', type: 'mcq', prompt: 'Quel futur saint vient débattre de religion chez les Khazars en 861 ?', options: ['Cyrille', 'Boniface', 'Grégoire', 'Augustin'], answer: 0 },
     { id: 'mythe', carte: 'mythe', type: 'tf', prompt: 'Les études confirment que la plupart des juifs d’Europe de l’Est descendent des Khazars.', answer: false, explanation: 'Cette idée n’est pas confirmée par les études historiques et génétiques.' },
     { id: 'ordre', carte: 'chronologie', type: 'order', prompt: 'Remets dans l’ordre ces moments de l’histoire des Khazars.', items: ['Victoire de Balanjar', 'Invasion du général Marwan', 'Construction de Sarkel', 'Prise de Sarkel par le prince de Kiev'] },
   ],

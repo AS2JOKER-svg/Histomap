@@ -151,9 +151,9 @@ export default {
     { id: 'nika', carte: 'theodora', type: 'mcq', prompt: 'Quelle impératrice convainc Justinien de ne pas fuir pendant la révolte Nika ?', options: ['Théodora', 'Théophano', 'Eudoxie', 'Irène'], answer: 0 },
     { id: 'feu', carte: 'feu-gregeois', type: 'tf', prompt: 'Le feu grégeois s’éteint au contact de l’eau.', answer: false, explanation: 'Il brûle même sur l’eau, ce qui le rend redoutable en mer.' },
     { id: 'schisme', carte: 'schisme', type: 'mcq', prompt: 'Entre quels chrétiens la rupture de 1054 se produit-elle ?', options: ['Catholiques et orthodoxes', 'Catholiques et protestants', 'Orthodoxes et coptes', 'Catholiques et ariens'], answer: 0 },
-    { id: '1204', carte: 'sac-1204', type: 'mcq', prompt: 'Qui pille Constantinople en 1204 ?', options: ['Les croisés', 'Les Ottomans', 'Les Bulgares', 'Les Arabes'], answer: 0 },
+    { id: '1204', carte: 'sac-1204', type: 'mcq', prompt: 'Qui pille Constantinople en 1204 ?', options: ['Les croisés', 'Les Ottomans', 'Les Bulgares', 'Les Mongols'], answer: 0 },
     { id: 'consequence-1204', carte: 'sac-1204', type: 'mcq', prompt: 'Quelle conséquence le pillage de 1204 a-t-il pour l’Empire byzantin ?', options: ['Il perd sa capitale pour 57 ans', 'Il se convertit à l’islam', 'Il s’unit au royaume de France', 'Il devient une province arabe'], answer: 0 },
-    { id: 'mehmed', carte: 'chute', type: 'mcq', prompt: 'Quel sultan prend Constantinople en 1453 ?', options: ['Mehmed II', 'Soliman Ier', 'Bayezid Ier', 'Murad II'], answer: 0 },
+    { id: 'mehmed', carte: 'chute', type: 'mcq', prompt: 'Quel sultan prend Constantinople en 1453 ?', options: ['Mehmed II', 'Soliman Ier', 'Bayezid Ier', 'Murad Ier'], answer: 0 },
     { id: 'canons', carte: 'chute', type: 'tf', prompt: 'En 1453, Constantinople ouvre ses portes aux Ottomans sans combattre.', answer: false, explanation: 'La ville tombe après un siège, où les Ottomans utilisent des canons géants.' },
     { id: 'dernier', carte: 'chute', type: 'mcq', prompt: 'Qui est le dernier empereur byzantin ?', options: ['Constantin XI', 'Alexis Comnène', 'Michel VIII', 'Jean VIII'], answer: 0 },
     { id: 'bulgaroctone', carte: 'basile', type: 'mcq', prompt: 'Que signifie le surnom de Basile II, « Bulgaroctone » ?', options: ['Le tueur de Bulgares', 'Le roi des Bulgares', 'L’allié des Bulgares', 'Le protecteur des Bulgares'], answer: 0 },
@@ -161,7 +161,7 @@ export default {
     { id: 'cyrillique', carte: 'slaves', type: 'mcq', prompt: "Quels missionnaires sont à l'origine de l'alphabet des Slaves ?", options: ['Cyrille et Méthode', 'Pierre et Paul', 'Basile et Grégoire', 'Benoît et Scholastique'], answer: 0 },
     { id: 'manzikert', carte: 'manzikert', type: 'mcq', prompt: 'Contre qui les Byzantins perdent-ils à Manzikert en 1071 ?', options: ['Les Seldjoukides', 'Les Fatimides d’Égypte', 'Les Petchénègues', 'Les Normands'], answer: 0 },
     { id: 'ordre', carte: ['origine', 'sainte-sophie', 'schisme', 'sac-1204', 'chute'], type: 'order', prompt: 'Remets dans l’ordre ces moments de l’Empire byzantin.', items: ['Fondation d’une nouvelle capitale', 'Inauguration de Sainte-Sophie', 'Grande rupture entre chrétiens', 'Pillage de la capitale', 'Fin de l’Empire'] },
-    { id: 'troisieme-rome', carte: 'heritage', type: 'mcq', prompt: 'Quelle ville se proclame « troisième Rome » après 1453 ?', options: ['Moscou', 'Florence', 'Novgorod', 'Vilnius'], answer: 0 },
+    { id: 'troisieme-rome', carte: 'heritage', type: 'mcq', prompt: 'Quelle ville se proclame « troisième Rome » après 1453 ?', options: ['Moscou', 'Florence', 'Cracovie', 'Vilnius'], answer: 0 },
   ],
 
   recap: [

@@ -140,7 +140,7 @@ export default {
   ],
 
   quiz: [
-    { id: 'capitale', carte: 'riourik', type: 'mcq', prompt: 'Qui s’empare de Kiev vers 882 et en fait sa capitale ?', options: ['Oleg', 'Igor', 'Iaroslav', 'Sviatoslav'], answer: 0 },
+    { id: 'capitale', carte: 'riourik', type: 'mcq', prompt: 'Selon la tradition, qui s’empare de Kiev vers 882 et en fait sa capitale ?', options: ['Oleg', 'Igor', 'Iaroslav', 'Sviatoslav'], answer: 0 },
     { id: 'vareges', carte: 'riourik', type: 'mcq', prompt: 'Qui sont les Varègues ?', options: ['Des Scandinaves', 'Des Petchénègues', 'Des Byzantins', 'Des Khazars'], answer: 0 },
     { id: 'riourik', carte: 'riourik', type: 'mcq', prompt: 'Selon la tradition, quel chef varègue vient régner à Novgorod en 862 ?', options: ['Riourik', 'Sviatoslav', 'Vladimir', 'Igor'], answer: 0 },
     { id: 'chronique', carte: 'riourik', type: 'tf', prompt: 'La chronique qui raconte les débuts de la Rus’ est écrite plus de deux siècles après les faits.', answer: true, explanation: 'La Chronique des temps passés date du début du XIIe siècle.' },

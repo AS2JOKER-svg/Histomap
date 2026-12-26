@@ -1,7 +1,7 @@
 ---
 id: 108c1
 titre: Questions du Moyen Âge, lot 1 — Byzance, Francs et Europe du haut Moyen Âge (10 salles)
-statut: en-cours
+statut: review
 executant: redacteur
 complexite: haute
 ux: non
@@ -35,19 +35,19 @@ Salles du tronc : `byzance`, `francs`, `vikings`. Les autres sont des annexes.
 - Hors périmètre : cartes, fiches, autres salles, code.
 
 ## Critères d'acceptation
-- [ ] `npm run biais` : au plus 5 questions encore signalées sur les 10 salles, chacune justifiée dans les notes ; 0 leurre suspect ; 0 réponse dans l'énoncé.
-- [ ] Bonne réponse la plus longue (ex æquo compris) : moins de 30 % des QCM du lot (avant : 44 %).
-- [ ] Bonne réponse strictement la plus courte : au plus 30 % des QCM du lot, et pas plus de la moitié dans une salle.
-- [ ] Pas d'indice de longueur : écarter l'option la plus longue et la plus courte, puis tirer au sort, donne au plus 35 % de bonnes réponses sur les QCM du lot (chiffre et méthode dans les notes).
-- [ ] Vrai / faux du lot : entre 40 % et 60 % de « vrai ».
-- [ ] « Pourquoi » : au moins 1 par annexe et 2 par salle du tronc.
-- [ ] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
-- [ ] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
-- [ ] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
+- [x] `npm run biais` : au plus 5 questions encore signalées sur les 10 salles, chacune justifiée dans les notes ; 0 leurre suspect ; 0 réponse dans l'énoncé.
+- [x] Bonne réponse la plus longue (ex æquo compris) : moins de 30 % des QCM du lot (avant : 44 %).
+- [x] Bonne réponse strictement la plus courte : au plus 30 % des QCM du lot, et pas plus de la moitié dans une salle.
+- [x] Pas d'indice de longueur : écarter l'option la plus longue et la plus courte, puis tirer au sort, donne au plus 35 % de bonnes réponses sur les QCM du lot (chiffre et méthode dans les notes).
+- [x] Vrai / faux du lot : entre 40 % et 60 % de « vrai ».
+- [x] « Pourquoi » : au moins 1 par annexe et 2 par salle du tronc.
+- [x] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
+- [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
+- [x] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
 - [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 11
+Dernier moteur : agent `redacteur` (Opus) | Terminé
 - [x] Étape 1 : `byzance.js`
 - [x] Étape 2 : `francs.js`
 - [x] Étape 3 : `vikings.js`
@@ -58,8 +58,74 @@ Dernier moteur : - | Heure : - | En cours : étape 11
 - [x] Étape 8 : `serbie-medievale.js`
 - [x] Étape 9 : `khazars.js`
 - [x] Étape 10 : `rus-kiev.js`
-- [ ] Étape 11 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte ; longueurs dans les deux sens et réponses soufflées
-- [ ] Étape 12 : comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
+- [x] Étape 11 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte ; longueurs dans les deux sens et réponses soufflées
+- [x] Étape 12 : comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
 
 ## Notes du développeur
+- **Agent** : `redacteur` (Opus). **Fichiers** : les 10 chapitres et ce ticket. `cards` et `recap` identiques à `main`.
+
+### Chiffres avant → après (lot)
+- Questions : 170 → **183** (135 → 148 QCM, 25 vrai / faux, 10 questions d'ordre). 139 questions existantes modifiées. Total du site : 3723 → 3736.
+- Signalées par `biais` : 24 → **0** ; leurres suspects : 1 → **0** ; réponse dans l'énoncé : 1 → **0** (total du site 24 → 23, plafond du test inchangé). Aucune question à justifier.
+- Bonne réponse la plus longue, ex æquo compris : 44,4 % → **19,6 %** ; strictement : 37,0 % → **14,9 %**.
+- Bonne réponse strictement la plus courte : 11,9 % → **14,9 %** ; au plus 4 QCM sur 14 dans une salle (`khazars`, 29 %).
+- Stratégie « écarter la plus longue et la plus courte, puis tirer au sort » : **29,4 %** (avant : 18,9 %, parce que la bonne réponse était souvent la plus longue). Toutes les options de longueur maximale ou minimale sont écartées ; 25 % compté quand il ne reste rien (`lot.mjs`, scratchpad).
+- Écart visible (au moins 4 caractères et 15 %) : 25 questions → **0**.
+- Vrai / faux : 18 → **11 « vrai » sur 25 (44 %)**. Passées à « faux » : `byzance/canons`, `vikings/vareges`, `wisigoths/arien`, `lombards/pape`, `avars/perses`, `empire-bulgare/slaves`, `serbie-medievale/code`.
+- « Pourquoi » comptés par `biais` : `byzance`, `francs`, `vikings` et `lombards` 2, les autres 1. Les ajouts se lisent tous sur une carte `tier: 1`.
+
+### `id` ajoutés (13 QCM), aucun retiré
+`byzance/pourquoi-reconquetes` (carte `justinien`), `byzance/consequence-1204` (`sac-1204`), `francs/consequence-poitiers` (`poitiers`), `francs/pourquoi-sacre` (`sacre`), `vikings/role-knorrs` (`navires`), `vikings/pourquoi-1066` (`stamford`), `wisigoths/pourquoi-376` (`origines`), `lombards/consequence-arrivee` (`partage`), `avars/consequence-626` (`constantinople`), `empire-bulgare/consequence-pliska` (`kroum`), `serbie-medievale/consequence-kosovo` (`kosovo`), `khazars/consequence-caucase` (`arabes`), `rus-kiev/role-portages` (`route`).
+
+### Champ `carte` changé (6 questions)
+- `ordre` de `vikings` (la Normandie se lit sur `expeditions`, pas sur les cartes citées avant), `wisigoths`, `lombards`, `empire-bulgare`, `rus-kiev` : éléments remplacés, chaque date se lit sur les cartes citées.
+- `empire-bulgare/tarnovo` : `chronologie` → `second` (« autour de Tarnovo » y est écrit).
+
+### Même `id`, énoncé tourné autrement (à regarder de près)
+- `lombards/pays` : d'où partent les Lombards (la Pannonie). « L'Italie » était donnée par cinq autres questions.
+- `lombards/rothari` : la langue de l'édit (`prix` donnait « les lois »). `lombards/lombardie` : la ville au cœur de la région (« Lombards » donnait « Lombardie »).
+- `empire-bulgare/pays` : les Balkans (« bulgare » donnait « Bulgarie »).
+- `serbie-medievale/fondateur` : qui unifie les terres serbes (« Nemanjić » donnait « Nemanja »).
+- `khazars/religion` : qui adopte le judaïsme (`mythe` donnait la religion).
+- `rus-kiev/capitale` : qui prend Kiev et en fait sa capitale (la ville est nommée dans quatre questions et dans le titre de la salle).
+- `avars/bayan` : la prise de Sirmium ; la carte ne dit pas qu'il « fonde » la puissance avare.
+- `wisigoths/roderic` : le roi tué au Guadalete. « Dernier roi » est contestable : des rois sont encore reconnus au nord-est après 711.
+
+### Réponses soufflées corrigées (principales)
+- `byzance` : Constantin dans « Constantinople », les croisés et les Ottomans dans `ordre`, 330, 1054 et 1453 parmi les leurres de `sophie`.
+- `francs` : le baptême de Clovis dans `remi`, `catholique` et `ordre`, les Mérovingiens dans `pepin` et `maires`, Verdun dans `ordre`, l'évêque Remi parmi les leurres de `sacre-pape`, 732 et 843 parmi ceux de `sacre-date`, « minuscules » dans `caroline`.
+- `vikings` : Odin dans `valhalla`, les runes dans `danegeld`, la Scandinavie dans `un-peuple` et `stamford`.
+- `wisigoths` : Toulouse dans `ordre`, l'islam dans `asturies`. `lombards` : les Byzantins et Ravenne dans `ravenne` et `ordre`, Pavie dans `charlemagne` et `ordre`.
+- `avars` : « khagan » dans `bayan` et `ring`, le Ring, les Francs et Constantinople dans `ordre`.
+- `empire-bulgare` : Boris et Tarnovo dans `ordre`. `serbie-medievale` : Dušan dans `code` et `ordre`, le sultan dans `chefs`, Smederevo dans `ordre`.
+- `khazars` : le judaïsme dans `tous`, Sviatoslav dans `ordre`. `rus-kiev` : Riourik dans `chronique` et `ordre`, Vladimir dans `religion`, `alcool` et `ordre`, les Mongols dans `kiev-1240` et `ordre`, la France dans `ordre` (Henri Ier).
+- Laissés : des noms repris comme leurres d'une question voisine, sans dire lequel est juste.
+
+### Leurres défendables retirés ou évités (principaux)
+- `wisigoths/tolede` : Barcelone, résidence royale au VIe siècle ; ni Séville ni Mérida. `wisigoths/vouille` : pas de Burgondes, alliés des Francs en 507.
+- `lombards/capitale` : ni Milan ni Vérone (résidences royales). `lombards/byzantins` : ni Francs ni Ostrogoths.
+- `avars/slaves` : pas de Germains (les Gépides). `avars/tributs` : pas de soie. `avars/charlemagne` : pas de Pépin (Pépin d'Italie prend le Ring en 796).
+- `byzance/troisieme-rome` : pas de Novgorod (légende du klobouk blanc). `byzance/manzikert` : Normands gardés, l'énoncé nomme la bataille.
+- `empire-bulgare/alphabet` : pas de glagolitique, utilisé aussi en Bulgarie. `vikings/valhalla` : ni Asgard ni Folkvang.
+- `serbie-medievale/raguse` : pas de Venise (la fiche dit que la Serbie commerce avec elle) ; `argent` : pas d'or ni de cuivre.
+- `rus-kiev/olga` : pas d'Hélène, son nom de baptême. `khazars/cyrille` : pas de Méthode.
+
+### Points moins sûrs
+- `lombards/charlemagne` : Pépin le Bref a aussi battu les Lombards (754-756) ; l'énoncé est daté de 774.
+- `serbie-medievale/vidovdan` : les leurres sont de vraies fêtes serbes (Saint-Georges, Saint-Dimitri, Saint-Sava).
+- `serbie-medievale/chefs` : d'après la carte, « les chefs » sont le prince Lazar et le sultan Murad Ier.
+- `rus-kiev/role-portages` : la carte dit « on tire les bateaux à terre » ; la réponse est « À faire passer les bateaux par la terre ».
+
+### Commandes
+- `npm run biais` → code 0. `npm run data` → code 0, 0 erreur, 0 alerte (214 chapitres, 2978 cartes, 3736 questions).
+- `npm run questions-cartes` → code 0, 0 salle sous le seuil. `npm run eclairs` → code 0, Découvrir 3 / 3 partout. Comparés à une copie de `main` : aucun total en baisse pour les 10 salles.
+- Étapes de `npm test` lancées par `verif.sh` (scratchpad), pas par `npm test` lui-même → code 0 (lint 0 erreur et 19 avertissements, validateurs, 99 tests unitaires, build, e2e 6 réussis en 22,8 s).
+- Comparaison des `id`, `cards` et `recap` avec `main` : `lot.mjs` (scratchpad), « structure : OK », aucun doublon.
+- **Sources** : les cartes et les fiches des 10 salles, les cartes des autres salles sur les mêmes sujets ; leurres vérifiés de mémoire, sans source ouverte.
+
+### Cartes et fiches à corriger (signalé, non corrigé)
+- `byzance`, carte `slaves` : « créent un alphabet pour leur langue, ancêtre de l'alphabet cyrillique ». Cet alphabet est le glagolitique ; le cyrillique vient surtout de l'alphabet grec, avec quelques lettres du glagolitique. Même idée dans la fiche `byzance` (« l'alphabet glagolitique, ancêtre du cyrillique »).
+- `byzance`, carte `slaves` : « la Russie devient orthodoxe » (988) est un anachronisme ; il s'agit de la Rus' de Kiev, dont se réclament aussi l'Ukraine et la Biélorussie.
+- `serbie-medievale`, carte `monasteres` : « Les rois serbes bâtissent de grands monastères, comme Studenica ». Studenica est fondé par Stefan Nemanja, grand joupan, avant le royaume (1217) ; « Les souverains serbes » serait exact.
+
 ## Notes du testeur

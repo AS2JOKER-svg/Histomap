@@ -140,4 +140,9 @@ Dernier moteur : - | Heure : - | En cours : terminé
 - `horde-d-or`, carte `koulikovo` : « Première grande victoire russe sur la Horde » ; Moscou a déjà battu une armée de la Horde sur la Voja en 1378.
 - `khanat-de-crimee`, carte `roxelane` : « capturée lors d'un raid tatar » ; « selon la tradition » serait plus prudent, ses origines sont mal connues.
 
+### Vérifications du chef de projet (26/12/2026)
+- `lot.mjs` et `verif.sh` rejoués : chiffres du rédacteur confirmés (173 questions, 139 QCM, 0 signalée, stratégie 31,8 %, « vrai » 11 sur 24), structure identique à `main`, code 0 (99 tests unitaires, 6 e2e).
+- Rédaction coupée une fois par la limite d'usage après l'étape 10, reprise par le même agent sans perte.
+- Lecture des 173 questions sans les cartes : aucune erreur nette ; points à regarder transmis au testeur.
+
 ## Notes du testeur

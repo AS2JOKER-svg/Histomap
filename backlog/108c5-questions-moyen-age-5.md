@@ -47,7 +47,7 @@ Salles du tronc : `chine-tang-song`, `japon-feodal`, `khmer`. Les autres sont de
 - [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 8
+Dernier moteur : - | Heure : - | En cours : étape 9
 - [x] Étape 1 : `chine-tang-song.js`
 - [x] Étape 2 : `japon-feodal.js`
 - [x] Étape 3 : `khmer.js`
@@ -55,7 +55,7 @@ Dernier moteur : - | Heure : - | En cours : étape 8
 - [x] Étape 5 : `champa.js`
 - [x] Étape 6 : `dai-viet.js`
 - [x] Étape 7 : `pagan.js`
-- [ ] Étape 8 : `ayutthaya.js`
+- [x] Étape 8 : `ayutthaya.js`
 - [ ] Étape 9 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte ; longueurs dans les deux sens et réponses soufflées
 - [ ] Étape 10 : comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
 

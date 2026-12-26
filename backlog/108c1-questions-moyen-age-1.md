@@ -128,4 +128,8 @@ Dernier moteur : agent `redacteur` (Opus) | Terminé
 - `byzance`, carte `slaves` : « la Russie devient orthodoxe » (988) est un anachronisme ; il s'agit de la Rus' de Kiev, dont se réclament aussi l'Ukraine et la Biélorussie.
 - `serbie-medievale`, carte `monasteres` : « Les rois serbes bâtissent de grands monastères, comme Studenica ». Studenica est fondé par Stefan Nemanja, grand joupan, avant le royaume (1217) ; « Les souverains serbes » serait exact.
 
+### Vérifications du chef de projet (26/12/2026)
+- `lot.mjs` et `verif.sh` rejoués : chiffres du rédacteur confirmés (183 questions, 148 QCM, 0 signalée, stratégie 29,4 %, « vrai » 11 sur 25), structure identique à `main`, code 0 (99 tests unitaires, 6 e2e).
+- Lecture des 183 questions sans les cartes : aucune erreur nette. La relecture factuelle revient au testeur.
+
 ## Notes du testeur

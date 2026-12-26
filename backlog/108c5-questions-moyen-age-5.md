@@ -1,7 +1,7 @@
 ---
 id: 108c5
 titre: Questions du Moyen Âge, lot 5 — Chine, Japon, Corée et Asie du Sud-Est continentale (8 salles)
-statut: review
+statut: ready
 executant: redacteur
 complexite: haute
 ux: non
@@ -43,8 +43,8 @@ Salles du tronc : `chine-tang-song`, `japon-feodal`, `khmer`. Les autres sont de
 - [x] « Pourquoi » : au moins 1 par annexe et 2 par salle du tronc.
 - [x] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
 - [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
-- [x] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
-- [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
+- [ ] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
+- [x] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
 Dernier moteur : agent redacteur (Opus) | Heure : - | En cours : terminé
@@ -206,3 +206,22 @@ Dernier moteur : agent redacteur (Opus) | Heure : - | En cours : terminé
   - `ayutthaya/pays` et `ancien` : même réponse, sans que l'une donne l'autre.
 - Faits partagés entre salles : invasions mongoles, Angkor 1177 et 1431, Vijaya 1471, imprimerie, Chang'an et Heian-kyō, Koguryo et Goryeo ; pas de contradiction dans les questions. Ton neutre sur les sujets sensibles.
 - Cartes et fiches à corriger : les 7 signalements du rédacteur sont fondés ; aucun ne rend une question fausse. À ajouter : `japon-feodal`, carte `kamikaze` et `recap`, qui attribuent aussi l'échec de 1274 à un typhon (discuté ; la carte `mongols` dit seulement « repoussée »).
+
+### Verdict du 2026-12-26 (seconde revue, commit 9097b88) : RENVOYÉ, pour un seul point, né de ma propre retouche
+- Tests : `verif.sh` (mêmes étapes que `npm test`, qui n'a pas été lancé lui-même) → code 0 : lint 0 erreur et 19 avertissements, validateurs, 99 tests unitaires, build, 6 e2e réussis en 18,8 s. `npm run data` → code 0, 0 erreur, 0 alerte. `biais`, `questions-cartes`, `eclairs` → code 0.
+- Critères :
+  - Longueurs, vrai / faux, « pourquoi », `id`, `cards`, `recap` ✅ `lot.mjs` : 144 questions, 117 QCM, 0 signalée, la plus longue 21,4 %, strictement la plus courte 18,8 % (au plus 4 sur 16), stratégie 31,2 %, 9 « vrai » sur 19, « structure : OK ».
+  - `questions-cartes` ✅ 0 salle sous le seuil.
+  - `eclairs`, « pas de régression » ❌ `japon-feodal` passe de 4 questions en Approfondir sur `main` à 3 (site : 54 → 53 salles à 4). Cause : `carte: ['shogun', 'yoritomo']`, que j'avais demandé sans mesurer l'effet ; une séance d'Approfondir ne contient pas la carte `shogun` (`tier: 1`). Les notes du rédacteur ne citent pas de nouveau passage d'`eclairs`.
+  - Relecture factuelle ✅ (ci-dessous).
+- Correction demandée :
+  1. `japon-feodal/yoritomo` — remettre `carte: 'yoritomo'` et écrire l'énoncé « Qui devient shōgun à la fin du XIIe siècle ? » (choix inchangés). La réponse se lit alors sur cette seule carte (« Premier shōgun de Kamakura », 1147 – 1199), rien n'est soufflé, et la salle revient à 4 questions en Approfondir (vérifié par calcul). Relancer `eclairs`.
+- Diff : conforme, 7 chapitres du lot et le ticket.
+- Relecture factuelle (contenu) : les 23 questions changées relues comme neuves, puis les 7 chapitres dans les deux sens ; 0 erreur, une seule bonne réponse par question, rien de soufflé. Nouveaux leurres vérifiés de mémoire et par recherche dans les autres salles, sans source ouverte.
+  - Mes 6 points bloquants et mes 3 retouches sont faits.
+  - Écarts acceptés : `goryeo/capitale` (Daejeon et Daegu n'ont jamais été capitales de Goryeo), `chine-tang-song/pourquoi-marchands` (« contrôle » est le mot de la carte, 1 ou 2 caractères de plus ne se voient pas), `ayutthaya/religion` (se lit sur la carte ; l'explication est exacte d'après la fiche).
+  - `khmer/pays` et `religion-auj` : clairs, réponses sur leur carte ; l'un parle de l'Empire khmer, l'autre d'Angkor, sans nommer le Cambodge ni la religion.
+  - `dai-viet/pays` : un peu long, mais clair ; ne souffle ni `chine` ni `capitale`.
+  - `japon-feodal/shogun-def` : « l'armée et le pays » reprend « chef militaire » et « vrai pouvoir » de la carte.
+- Mon point sur la carte `kamikaze` et le `recap` de `japon-feodal` est bien dans « Cartes et fiches à corriger ».
+- Aucune autre réserve : ce point corrigé et `eclairs` revenu à 54 salles à 4, le ticket peut passer `done`.

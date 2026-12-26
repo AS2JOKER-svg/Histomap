@@ -47,7 +47,7 @@ Salles du tronc : `byzance`, `francs`, `vikings`. Les autres sont des annexes.
 - [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 8
+Dernier moteur : - | Heure : - | En cours : étape 9
 - [x] Étape 1 : `byzance.js`
 - [x] Étape 2 : `francs.js`
 - [x] Étape 3 : `vikings.js`
@@ -55,7 +55,7 @@ Dernier moteur : - | Heure : - | En cours : étape 8
 - [x] Étape 5 : `lombards.js`
 - [x] Étape 6 : `avars.js`
 - [x] Étape 7 : `empire-bulgare.js`
-- [ ] Étape 8 : `serbie-medievale.js`
+- [x] Étape 8 : `serbie-medievale.js`
 - [ ] Étape 9 : `khazars.js`
 - [ ] Étape 10 : `rus-kiev.js`
 - [ ] Étape 11 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte ; longueurs dans les deux sens et réponses soufflées

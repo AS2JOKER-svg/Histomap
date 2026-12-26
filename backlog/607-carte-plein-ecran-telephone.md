@@ -1,7 +1,7 @@
 ---
 id: 607
 titre: Carte du monde plein écran sur téléphone, curseur d'année toujours visible
-statut: en-cours
+statut: review
 executant: dev-front
 complexite: haute
 ux: oui
@@ -39,8 +39,8 @@ Hors périmètre : 114 (finitions de la vue d'une salle), couches et animations 
 - [x] Aucun chevauchement entre deux noms affichés à 390 × 844 et 1440 × 900, zoom 1 et zoom 3, pour −323, 117, 800, 1279, 1492 et 1914 (script de mesure cité) ; en 1279, « Saint-Empire romain germanique » n'est pas sous une pastille.
 - [x] Test unitaire de `etiquettes.js` : aucune paire gardée ne se chevauche, priorités respectées, cas de la pastille.
 - [x] « Revoir la carte » (`CarteSource.jsx`) : parcours e2e existant vert, focus inchangé.
-- [ ] À partir de 768 px, mise en page identique à `main` hors étiquettes (captures comparées).
-- [ ] Contraste AA dans les deux thèmes ; « réduire les animations » respecté.
+- [x] À partir de 768 px, mise en page identique à `main` hors étiquettes (captures comparées).
+- [x] Contraste AA dans les deux thèmes ; « réduire les animations » respecté.
 - [x] `npm test` vert ; pas de nouveau parcours e2e, une vérification du curseur visible ajoutée au parcours « Atlas ».
 
 ## Journal de relais
@@ -98,6 +98,21 @@ Toutes tailles de téléphone :
 8. Parcours e2e « Atlas » : une vérification du paysage (année, bouton « Civilisations », « Fermer » d'un conflit), sans nouveau parcours.
 9. Contraste des éléments nouveaux (bouton, tiroir) calculé dans les deux thèmes, chiffres dans les notes.
 Le portrait et la mise en page à partir de 768 px ne changent pas.
+
+### Corrections réalisées (26/12/2026, `dev-front` sur Claude Code)
+Mesures : Chrome invisible sur l'app compilée, année 1279 sauf mention ; tailles données dans l'ordre 568 × 320 / 667 × 375 / 740 × 360. Fichiers : `MapPage.jsx`, `LegendeSheet.jsx`, `index.css`, `parcours.spec.js`. Les règles du paysage sont toutes dans un seul bloc `@media` d'`index.css` : le portrait et le PC ne les lisent pas.
+1. **Fiche d'un conflit** : hauteur limitée à la place réelle entre l'en-tête (bandeau compris) et le curseur (`--map-haut`, `--map-curseur`, mesurés) ; seul le texte défile, « Fermer » reste en place. 12 conflits × 3 défilements de page par taille : 108 cas, aucun hors de la zone, « Fermer » atteignable texte en haut et texte en bas ; 18 fermetures au toucher sur 18. Hauteur : 107 / 162 / 147 px (haut de fiche à y = 71 ou 72 pour un en-tête à 65).
+2. **Bouton « Civilisations »** : dans la rangée du curseur, 44 px de haut, largeur fixe (la piste ne bouge pas quand le nombre change). Recouvrement avec l'année et avec les zooms : 0 px², à l'arrivée, page défilée, avec le bandeau, et en −123000, −10000 et 1492. L'année reste entière sous l'en-tête quand la page défile. Piste : 170 / 241 / 314 px (172 en portrait à 390).
+3. **`?salle=`** : la page défile juste assez pour garder le milieu de la carte au-dessus du curseur (16 / 0 / 0 px). Tonga (1300) : bas du repère à 164 / 180 / 180 pour un curseur à 184 / 239 / 224 ; nom entier, non recouvert. Mongols (1279) : nom entier et visible, le sud du territoire passe sous le curseur (bas à 218 / 234 / 234).
+4. **Boutons de zoom et de conflits** : grille 2 × 2, quatre boutons de 44 × 44 px entiers et atteignables à l'arrivée aux 3 tailles.
+5. **Carte visible à l'arrivée** : 110 / 165 / 150 px (demandé : 130 à 667 × 375). La bascule Frise / Carte et l'année sont sur la carte, en haut à gauche ; la carte garde 200 px.
+6. **Tiroir** : légende (2 colonnes, 13 px), lien vers la frise, liste, crédit. Légende à y = 174 à 360 × 640 et 199 à 390 × 844 ; aucun débordement.
+7. **Message court** : centré par ses marges, écart au centre 0 px aux 6 tailles de téléphone ; à 360 px, de x = 47 à 313. Un nom long passe à la ligne au lieu d'être coupé. Le même code sert à partir de 768 px : le message y est donc centré aussi (sur `main` il partait du centre vers la droite), seul changement visible sur PC.
+8. **e2e « Atlas »** : passage en 667 × 375, année et bouton sans recouvrement, fiche entre l'en-tête et le curseur page défilée, « Fermer » au toucher. Sur le code d'avant les corrections, ce parcours échoue bien (recouvrement de l'année).
+9. **Contraste** (le plus faible, clair / sombre) : tiroir 5,76 / 7,82 ; fiche de conflit 6,12 / 5,36 ; bascule sur la carte 5,27 / 6,46. Éléments translucides, pire cas calculé sur fond noir ou blanc : bouton, texte 13,2 / 12,0 et icône 6,5 / 5,8 ; année 7,5 / 5,5. Tous au-dessus de 4,5. « Réduire les animations » : fiche, tiroir et message affichés d'emblée, sans état intermédiaire (20 images relevées).
+- **Non-régression** : 360 × 640, 390 × 844, 412 × 915 : carte 353 / 557 / 628 px, page = fenêtre, curseur 7 px au-dessus de la barre, comme avant. 768 × 1024 et 1440 × 900 contre `main` : titre, bascule, carte, année, zooms à la même place ; écarts déjà connus seulement (curseur et liste 3 à 7 px plus haut, fiche de conflit 1 px).
+- **Tests** : `verif.sh` (mêmes étapes que `npm test`) → lint 0 erreur (19 avertissements), validateurs code 0, 99 tests unitaires, build OK, 6 e2e réussis, 49 s.
+- **Limite connue** : à 568 × 320 avec le bandeau « Hors ligne », il ne reste que 69 px de carte : la 2e rangée de zooms demande de défiler, la fiche de conflit fait 66 px (« Fermer » atteignable), et l'année recouvre une partie du nom de Tonga (repère visible). Rien de cela aux deux autres tailles avec le bandeau.
 
 ## Notes du testeur
 

@@ -19,11 +19,20 @@ import AtlasSwitch, { rememberAtlasView } from '../components/AtlasSwitch'
 const YEAR_KEY = 'histomap_map_year'
 const DEFAULT_YEAR = 1279
 const PLAY_DELAY = 1700 // ms entre deux cartes en lecture automatique
+const MARGE_REPERE = 26 // px gardés sous le milieu de la carte pour le repère d'une salle et son contour (paysage)
+
+/** Distance du haut de la page, sans les transformations (l'AppShell anime l'arrivée des pages). */
+function hautDansLaPage(element) {
+  let haut = 0
+  for (let el = element; el; el = el.offsetParent) haut += el.offsetTop
+  return haut
+}
 
 export default function MapPage() {
   const [params, setParams] = useSearchParams()
   const sectionRef = useRef(null)
   const mapRef = useRef(null)
+  const curseurRef = useRef(null)
   const legendeBtnRef = useRef(null)
   const sansAnimation = useReducedMotion()
 
@@ -92,12 +101,14 @@ export default function MapPage() {
         section.style.removeProperty('--map-chrome')
         section.style.removeProperty('--map-marge-bas')
         section.style.removeProperty('--map-bas')
+        section.style.removeProperty('--map-haut')
+        section.style.removeProperty('--map-curseur')
         return
       }
 
-      const racine = main ?? section
-      let haut = 0
-      for (let el = racine; el; el = el.offsetParent) haut += el.offsetTop
+      // bas de l'en-tête et du bandeau AppBanner, tous deux collés en haut de l'écran
+      const hautContenu = hautDansLaPage(main ?? section)
+      let haut = hautContenu
 
       let basFlux = 0
       for (let el = section.parentElement; el && el !== document.documentElement; el = el.parentElement) {
@@ -122,6 +133,8 @@ export default function MapPage() {
       const chrome = Math.ceil(haut + basCible)
       const margeBas = basFlux > basCible ? -Math.ceil(basFlux - basCible) : 0
 
+      section.style.setProperty('--map-haut', `${hautContenu}px`)
+      section.style.setProperty('--map-curseur', `${curseurRef.current?.offsetHeight ?? 0}px`)
       section.style.setProperty('--map-bas', `${basCible}px`)
       section.style.setProperty('--map-chrome', hBarre > 0 ? `${chrome}px` : `calc(${chrome}px + env(safe-area-inset-bottom, 0px))`)
       section.style.setProperty('--map-marge-bas', `${margeBas}px`)
@@ -204,12 +217,21 @@ export default function MapPage() {
     return [...seen.values()].sort((a, b) => a.civ.label.localeCompare(b.civ.label, 'fr'))
   }, [features, shownYear, vuDe])
 
-  // Arrivée depuis une salle : sur grand écran ou en paysage, amène la carte à l'écran (en portrait téléphone, elle y est déjà)
+  // Arrivée depuis une salle : sur grand écran, amène la carte à l'écran. En paysage sur téléphone, le bas de la carte
+  // passe sous le curseur collé : défile juste assez pour que son milieu, où se trouve le territoire, reste au-dessus.
+  // En portrait, toute la carte est déjà visible.
   const carteRef = useRef(null)
   useEffect(() => {
     if (!vuDe || shownYear !== year) return
-    if (window.innerWidth >= 768) carteRef.current?.scrollIntoView({ block: 'center' })
-    else if (window.innerHeight < 480) carteRef.current?.scrollIntoView({ block: 'nearest' })
+    const carte = carteRef.current
+    if (!carte) return
+    if (window.innerWidth >= 768) carte.scrollIntoView({ block: 'center' })
+    else if (window.innerHeight < 480) {
+      const bas = parseFloat(sectionRef.current.style.getPropertyValue('--map-bas')) || 0
+      const hautCurseur = window.innerHeight - bas - curseurRef.current.offsetHeight
+      const milieu = hautDansLaPage(carte) + carte.offsetHeight / 2
+      window.scrollTo({ top: Math.max(0, milieu + MARGE_REPERE - hautCurseur) })
+    }
   }, [vuDe, shownYear, year])
 
   const [toast, setToast] = useState(null)
@@ -243,7 +265,7 @@ export default function MapPage() {
 
   return (
     <section ref={sectionRef} className="map-page-mobile flex flex-col md:block">
-      <AtlasSwitch current="carte" className="shrink-0 mb-2 md:mb-5" />
+      <AtlasSwitch current="carte" className="map-bascule shrink-0 mb-2 md:mb-5" />
       {/* En-tête : titre h1 accessible aux lecteurs d'écran sur téléphone, affiché à partir de 768 px */}
       <div className="sr-only md:not-sr-only md:flex md:flex-wrap md:items-end md:justify-between md:gap-3 md:mb-4">
         <div>
@@ -266,7 +288,7 @@ export default function MapPage() {
         {/* Carte */}
         <div
           ref={carteRef}
-          className="relative flex-1 min-h-[200px] md:flex-none md:h-[62vh] md:min-h-[360px] md:max-h-[760px] overflow-hidden overscroll-none rounded-t-xl2 md:rounded-none"
+          className="map-cadre relative flex-1 min-h-[200px] md:flex-none md:h-[62vh] md:min-h-[360px] md:max-h-[760px] overflow-hidden overscroll-none rounded-t-xl2 md:rounded-none"
         >
           <WorldMap
             ref={mapRef}
@@ -285,7 +307,7 @@ export default function MapPage() {
           />
 
           {/* Grande année en surimpression */}
-          <div className="pointer-events-none absolute left-3 top-3 sm:left-4 sm:top-4 px-3 py-1.5 rounded-2xl glass shadow-soft">
+          <div className="map-annee pointer-events-none absolute left-3 top-3 sm:left-4 sm:top-4 px-3 py-1.5 rounded-2xl glass shadow-soft">
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.p
                 key={year}
@@ -303,7 +325,7 @@ export default function MapPage() {
           </div>
 
           {/* Contrôles de zoom et calques */}
-          <div className="absolute right-3 top-3 flex flex-col gap-1.5">
+          <div className="map-zooms absolute right-3 top-3 flex flex-col gap-1.5">
             <MapButton label="Zoomer" onClick={() => mapRef.current?.zoomBy(1.6)}><Icon name="plus" size={18} /></MapButton>
             <MapButton label="Dézoomer" onClick={() => mapRef.current?.zoomBy(1 / 1.6)}><Icon name="minus" size={18} /></MapButton>
             <MapButton label="Vue d’ensemble" onClick={() => mapRef.current?.reset()}><Icon name="globe" size={18} /></MapButton>
@@ -318,7 +340,7 @@ export default function MapPage() {
         </div>
 
         {/* Curseur temporel (et repère d'ancrage bas pour le bouton du tiroir, la fiche d'un conflit et le message court, jamais cachés) */}
-        <div className="map-curseur-mobile relative shrink-0 px-3 py-1.5 sm:px-5 md:pt-4 md:pb-0 bg-surface border-t border-line rounded-b-xl2 md:rounded-none">
+        <div ref={curseurRef} className="map-curseur-mobile relative shrink-0 px-3 py-1.5 sm:px-5 md:pt-4 md:pb-0 bg-surface border-t border-line rounded-b-xl2 md:rounded-none">
           {/* Bouton du tiroir sur téléphone (< 768 px) */}
           <button
             ref={legendeBtnRef}
@@ -329,7 +351,7 @@ export default function MapPage() {
             }}
             aria-haspopup="dialog"
             aria-expanded={legendeOuverte}
-            className="md:hidden absolute left-3 bottom-full mb-3 z-[5] inline-flex items-center gap-2 min-h-[44px] px-3.5 rounded-xl bg-surface/95 border border-line text-ink text-sm font-semibold shadow-soft active:scale-95 transition"
+            className="map-bouton-civs md:hidden absolute left-3 bottom-full mb-3 z-[5] inline-flex items-center gap-2 min-h-[44px] px-3.5 rounded-xl bg-surface/95 border border-line text-ink text-sm font-semibold shadow-soft active:scale-95 transition"
           >
             <Icon name="layers" size={16} className="text-accent shrink-0" />
             <span>
@@ -342,7 +364,8 @@ export default function MapPage() {
             {conflict && <ConflictCard conflict={conflict} sansAnimation={sansAnimation} onClose={() => setConflict(null)} />}
           </AnimatePresence>
 
-          {/* Message court (territoire sans fiche) : au-dessus du curseur et du bouton Civilisations */}
+          {/* Message court (territoire sans fiche) : au-dessus du curseur et du bouton Civilisations. Centré par ses
+              marges : framer-motion écrit `transform` et effacerait un `-translate-x-1/2`. */}
           <AnimatePresence>
             {toast && (
               <motion.p
@@ -350,7 +373,7 @@ export default function MapPage() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 10 }}
                 transition={sansAnimation ? { duration: 0 } : undefined}
-                className="pointer-events-none absolute left-1/2 bottom-full mb-16 md:mb-3 -translate-x-1/2 z-20 px-3.5 py-2 rounded-xl bg-ink text-bg text-sm shadow-lift whitespace-nowrap max-w-[90%] truncate"
+                className="map-message pointer-events-none absolute inset-x-0 mx-auto w-fit max-w-[90%] bottom-full mb-16 md:mb-3 z-20 px-3.5 py-2 rounded-xl bg-ink text-bg text-sm text-center shadow-lift"
                 role="status"
               >
                 {toast}
@@ -358,7 +381,9 @@ export default function MapPage() {
             )}
           </AnimatePresence>
 
-          <TimeSlider index={index} onChange={goTo} playing={playing} onTogglePlay={togglePlay} />
+          <div className="flex-1 min-w-0">
+            <TimeSlider index={index} onChange={goTo} playing={playing} onTogglePlay={togglePlay} />
+          </div>
         </div>
 
         {/* Légende (à partir de 768 px) */}
@@ -460,42 +485,45 @@ function ConflictCard({ conflict, sansAnimation, onClose }) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 12 }}
       transition={sansAnimation ? { duration: 0 } : undefined}
-      className="absolute left-3 right-3 bottom-full mb-3 sm:right-auto sm:w-[340px] max-h-[min(340px,calc(100vh-9.5rem))] supports-[height:100dvh]:max-h-[min(340px,calc(100dvh-9.5rem))] md:max-h-none overflow-y-auto bg-surface border border-line rounded-xl2 shadow-lift p-4 z-10"
+      className="map-fiche-conflit absolute left-3 right-3 bottom-full mb-3 sm:right-auto sm:w-[340px] max-h-[min(340px,calc(100vh-9.5rem))] supports-[height:100dvh]:max-h-[min(340px,calc(100dvh-9.5rem))] md:max-h-none flex flex-col overflow-hidden bg-surface border border-line rounded-xl2 shadow-lift z-10"
       role="dialog"
       aria-label={conflict.nom}
     >
-      <button onClick={onClose} className="btn-icon absolute top-1 right-1" aria-label="Fermer">
+      <button onClick={onClose} className="btn-icon absolute z-10 top-1 right-1 bg-surface" aria-label="Fermer">
         <Icon name="close" size={18} />
       </button>
-      <p className="eyebrow text-danger flex items-center gap-1.5">
-        <Icon name="swords" size={14} /> Conflit · {formatYear(conflict.annee)}
-      </p>
-      <h3 className="font-display text-lg font-semibold text-ink leading-tight mt-1 pr-10">{conflict.nom}</h3>
-      {conflict.adversaires?.length > 0 && (
-        <p className="text-xs text-muted mt-2">
-          <span className="font-semibold text-ink">Face à : </span>
-          {conflict.adversaires.join(', ')}
+      {/* Seul le texte défile : « Fermer » reste en place (clé : un autre conflit se lit depuis le début) */}
+      <div key={`${conflict.nom}|${conflict.annee}`} className="map-fiche-texte min-h-0 overflow-y-auto overscroll-contain p-4">
+        <p className="eyebrow text-danger flex items-center gap-1.5">
+          <Icon name="swords" size={14} /> Conflit · {formatYear(conflict.annee)}
         </p>
-      )}
-      {conflict.vainqueur && (
-        <p className="text-xs text-muted mt-1">
-          <span className="font-semibold text-ink">Vainqueur : </span>
-          {conflict.vainqueur}
-        </p>
-      )}
-      {conflict.consequences && <p className="text-sm text-muted mt-2 leading-relaxed line-clamp-3">{conflict.consequences}</p>}
-      {conflict.dossier && (
-        <Link to={`/guerres/${conflict.dossier}`} className="mt-3 mr-4 inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:underline">
-          <Icon name="layers" size={14} /> Dossier complet de la guerre
+        <h3 className="font-display text-lg font-semibold text-ink leading-tight mt-1 pr-10">{conflict.nom}</h3>
+        {conflict.adversaires?.length > 0 && (
+          <p className="text-xs text-muted mt-2">
+            <span className="font-semibold text-ink">Face à : </span>
+            {conflict.adversaires.join(', ')}
+          </p>
+        )}
+        {conflict.vainqueur && (
+          <p className="text-xs text-muted mt-1">
+            <span className="font-semibold text-ink">Vainqueur : </span>
+            {conflict.vainqueur}
+          </p>
+        )}
+        {conflict.consequences && <p className="text-sm text-muted mt-2 leading-relaxed line-clamp-3">{conflict.consequences}</p>}
+        {conflict.dossier && (
+          <Link to={`/guerres/${conflict.dossier}`} className="mt-3 mr-4 inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:underline">
+            <Icon name="layers" size={14} /> Dossier complet de la guerre
+          </Link>
+        )}
+        <Link
+          to={`/frise/${ref.epoch.id}/${ref.civ.id}`}
+          className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
+        >
+          <span className="w-2.5 h-2.5 rounded-full" style={{ background: ref.civ.color }} />
+          Fiche : {ref.civ.label} <Icon name="arrowRight" size={14} />
         </Link>
-      )}
-      <Link
-        to={`/frise/${ref.epoch.id}/${ref.civ.id}`}
-        className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
-      >
-        <span className="w-2.5 h-2.5 rounded-full" style={{ background: ref.civ.color }} />
-        Fiche : {ref.civ.label} <Icon name="arrowRight" size={14} />
-      </Link>
+      </div>
     </motion.div>
   )
 }

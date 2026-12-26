@@ -221,6 +221,23 @@ test('Atlas : la fiche de Carthage et ses 6 onglets', async ({ page }) => {
   await page.keyboard.press('Escape')
   await expect(tiroir).toBeHidden()
   await expect(boutonTiroir).toBeFocused()
+
+  // en paysage : année lisible à côté du bouton du tiroir, fiche d'un conflit entre l'en-tête et le curseur
+  await page.setViewportSize({ width: 667, height: 375 })
+  const annee = page.locator('p').filter({ hasText: /^1279$/ })
+  for (const el of [annee, boutonTiroir, curseur]) await expect(el).toBeInViewport({ ratio: 0.99 })
+  const [a, b] = [await annee.boundingBox(), await boutonTiroir.boundingBox()]
+  expect(a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y, 'l’année et le bouton « Civilisations » ne se recouvrent pas').toBe(true)
+
+  await carte.locator('circle.cursor-pointer').first().dispatchEvent('click')
+  const fiche = page.getByRole('dialog').filter({ hasText: 'Conflit ·' })
+  await expect(fiche).toBeVisible()
+  await carte.evaluate((el) => el.ownerDocument.defaultView.scrollTo(0, 9999))
+  const [f, entete, c] = [await fiche.boundingBox(), await page.locator('header').first().boundingBox(), await curseur.boundingBox()]
+  expect(f.y).toBeGreaterThanOrEqual(entete.y + entete.height)
+  expect(f.y + f.height).toBeLessThanOrEqual(c.y)
+  await fiche.getByRole('button', { name: 'Fermer' }).tap()
+  await expect(fiche).toBeHidden()
 })
 
 test('Guerres : le dossier de la Seconde Guerre mondiale et son bouton « Lecture »', async ({ page }) => {

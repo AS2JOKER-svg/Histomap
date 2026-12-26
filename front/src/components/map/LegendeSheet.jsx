@@ -6,8 +6,9 @@ import { isoler } from '../../lib/isoler'
 import Icon from '../ui/Icon'
 
 /**
- * Tiroir du bas sur téléphone : civilisations visibles sur la carte, lien vers la frise de l’époque,
- * légende des couleurs et crédit des frontières. Page rendue inerte derrière, focus géré à l’ouverture et au retour.
+ * Tiroir du bas sur téléphone : légende des couleurs, lien vers la frise de l’époque, civilisations visibles sur la
+ * carte et crédit des frontières. La légende passe avant la liste, longue de plusieurs écrans.
+ * Page rendue inerte derrière, focus géré à l’ouverture et au retour.
  */
 export default function LegendeSheet({ opener, onClose, epoch, visibleCivs, selectedCivId, onSelectCiv }) {
   const conteneur = useRef(null)
@@ -68,27 +69,27 @@ export default function LegendeSheet({ opener, onClose, epoch, visibleCivs, sele
         </div>
 
         <div className="min-h-0 overflow-y-auto overscroll-contain px-5 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-5">
-          {visibleCivs.length === 0 ? (
-            <p className="text-sm text-muted">Aucune civilisation HistoMap sur cette carte : essaie une autre année.</p>
-          ) : (
-            <div className="flex flex-wrap gap-2">
-              {visibleCivs.map((link) => (
-                <button
-                  key={link.civ.id}
-                  type="button"
-                  onClick={() => onSelectCiv(link)}
-                  className={`inline-flex items-center gap-2 min-h-[44px] px-3.5 rounded-xl border text-sm text-left transition ${
-                    selectedCivId === link.civ.id
-                      ? 'border-ink bg-surface text-ink font-semibold'
-                      : 'border-line bg-surface text-ink hover:border-muted/40'
-                  }`}
-                >
-                  <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: link.civ.color }} />
-                  <span>{link.civ.label}</span>
-                </button>
-              ))}
+          <div>
+            <h3 className="eyebrow mb-2.5">Légende</h3>
+            <div className="grid grid-cols-2 gap-x-3 gap-y-2.5 text-[13px] leading-snug text-muted">
+              <span className="flex items-start gap-2">
+                <span className="mt-0.5 w-3.5 h-3.5 rounded bg-accent shrink-0" />
+                Civilisation avec fiche (cliquable)
+              </span>
+              <span className="flex items-start gap-2">
+                <span className="mt-0.5 w-3.5 h-3.5 rounded bg-accent/40 shrink-0" />
+                Territoire sous sa domination
+              </span>
+              <span className="flex items-start gap-2">
+                <span className="mt-0.5 w-3.5 h-3.5 rounded border border-line shrink-0" style={{ background: 'var(--map-other)' }} />
+                Autres peuples et États
+              </span>
+              <span className="flex items-start gap-2">
+                <span className="mt-[3px] mx-px w-3 h-3 rounded-full bg-danger ring-2 ring-surface shrink-0" />
+                Conflit de cette période
+              </span>
             </div>
-          )}
+          </div>
 
           <Link
             to={`/frise/${epoch.id}`}
@@ -105,25 +106,28 @@ export default function LegendeSheet({ opener, onClose, epoch, visibleCivs, sele
           </Link>
 
           <div className="pt-4 border-t border-line">
-            <h3 className="eyebrow mb-2.5">Légende</h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-muted">
-              <span className="inline-flex items-center gap-2">
-                <span className="w-3.5 h-3.5 rounded bg-accent shrink-0" />
-                Civilisation avec fiche (cliquable)
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <span className="w-3.5 h-3.5 rounded bg-accent/40 shrink-0" />
-                Territoire sous sa domination
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <span className="w-3.5 h-3.5 rounded border border-line shrink-0" style={{ background: 'var(--map-other)' }} />
-                Autres peuples et États
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <span className="w-3 h-3 rounded-full bg-danger ring-2 ring-surface shrink-0" />
-                Conflit de cette période
-              </span>
-            </div>
+            <h3 className="eyebrow mb-2.5">Civilisations</h3>
+            {visibleCivs.length === 0 ? (
+              <p className="text-sm text-muted">Aucune civilisation HistoMap sur cette carte : essaie une autre année.</p>
+            ) : (
+              <div className="flex flex-wrap gap-2">
+                {visibleCivs.map((link) => (
+                  <button
+                    key={link.civ.id}
+                    type="button"
+                    onClick={() => onSelectCiv(link)}
+                    className={`inline-flex items-center gap-2 min-h-[44px] px-3.5 rounded-xl border text-sm text-left transition ${
+                      selectedCivId === link.civ.id
+                        ? 'border-ink bg-surface text-ink font-semibold'
+                        : 'border-line bg-surface text-ink hover:border-muted/40'
+                    }`}
+                  >
+                    <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: link.civ.color }} />
+                    <span>{link.civ.label}</span>
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           <p className="pt-3 border-t border-line text-[11px] text-muted leading-relaxed">

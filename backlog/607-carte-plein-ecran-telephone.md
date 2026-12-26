@@ -80,4 +80,9 @@ Dernier moteur : agy-carbon | Heure : 12:01 | En cours : terminé
 - **Reste à vérifier visuellement (Claude Code / `testeur-ux`, cases laissées non cochées)** :
   - Comparaison visuelle par captures à partir de `768 px` (`768 × 1024`, `1440 × 900`) par rapport à `main` (hors étiquettes).
   - Captures visuelles `390 × 844`, `360 × 640` et `667 × 375` en thèmes clair et sombre (carte, tiroir `LegendeSheet` ouvert, `ConflictCard` ouverte, message court, contraste AA et préférence « réduire les animations »).
+### Vérifications du chef de projet (26/12/2026)
+- Suite complète rejouée : lint 0 erreur, validateurs, 99 tests unitaires, build, 6 e2e, tous verts.
+- PC comparé à `main` (768 × 1024 et 1440 × 900, 1279) : titre, carte et boutons de zoom à la même place ; curseur, lecture et liste 4 à 7 px plus haut, à cause de la zone tactile de 44 px.
+- À corriger, vu à 667 × 375 : le bouton « Civilisations · N » recouvre l'année affichée sur la carte.
+
 ## Notes du testeur

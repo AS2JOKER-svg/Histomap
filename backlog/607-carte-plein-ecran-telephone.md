@@ -1,7 +1,7 @@
 ---
 id: 607
 titre: Carte du monde plein écran sur téléphone, curseur d'année toujours visible
-statut: review
+statut: en-cours
 executant: dev-front
 complexite: haute
 ux: oui
@@ -85,4 +85,43 @@ Dernier moteur : agy-carbon | Heure : 12:01 | En cours : terminé
 - PC comparé à `main` (768 × 1024 et 1440 × 900, 1279) : titre, carte et boutons de zoom à la même place ; curseur, lecture et liste 4 à 7 px plus haut, à cause de la zone tactile de 44 px.
 - À corriger, vu à 667 × 375 : le bouton « Civilisations · N » recouvre l'année affichée sur la carte.
 
+### Corrections demandées après revue et test UX (26/12/2026, liste unique)
+Paysage = moins de 480 px de haut (568 × 320, 667 × 375, 740 × 360).
+1. **Fiche d'un conflit** : entièrement entre l'en-tête et la barre d'onglets, à toute position de défilement ; « Fermer » visible et cliquable, y compris quand le texte défile dans la fiche.
+2. **Bouton « Civilisations · N »** : ne recouvre plus l'année ni un bouton de zoom.
+3. **`?salle=`** (Tonga, Mongols) : le territoire de la salle est visible à l'arrivée, au-dessus du curseur collé.
+4. **Boutons de zoom et de conflits** : les quatre entiers et cliquables (44 px chacun) ; la colonne de 206 px dépasse la carte de 200 px.
+5. À l'arrivée, sans défiler, au moins 130 px de carte visibles à 667 × 375 (environ 90 aujourd'hui). La bascule Frise / Carte, le bouton « Civilisations » et l'année peuvent changer de place en paysage.
+Toutes tailles de téléphone :
+6. **Tiroir** : légende et lien vers la frise au-dessus de la liste des civilisations ; crédit en bas.
+7. **Message court** « pas encore de fiche » : centré et entier à 360 px (framer-motion écrase le `-translate-x-1/2`, défaut présent sur `main`).
+8. Parcours e2e « Atlas » : une vérification du paysage (année, bouton « Civilisations », « Fermer » d'un conflit), sans nouveau parcours.
+9. Contraste des éléments nouveaux (bouton, tiroir) calculé dans les deux thèmes, chiffres dans les notes.
+Le portrait et la mise en page à partir de 768 px ne changent pas.
+
 ## Notes du testeur
+
+### Verdict du 2026-12-26 : RENVOYÉ
+- Tests : `verif.sh` (mêmes étapes que `npm test`) → lint 0 erreur (19 avertissements), validateurs code 0, 99 tests unitaires réussis, build OK, 6 e2e réussis. 113 s, au-dessus du budget de 90 s, mais machine non au repos (testeur UX en parallèle) : à remesurer, non bloquant. Casse volontaire de `etiquettes.js` (chevauchement entre noms, priorité, tri par aire, pastilles, décalage) : le test unitaire échoue les 5 fois ; fichier restauré.
+- Critères :
+  - Portrait 360 × 640, 390 × 844, 412 × 915 ✅ (carte 353 / 557 / 628 px, `scrollHeight` = fenêtre, aucun contrôle recouvert ; idem avec le bandeau « Hors ligne » : 292 / 496 / 567 px ; arrivée depuis Profil, Frise défilée à 3 324 px, Recherche, et rotation aller-retour).
+  - Hauteurs ≥ 480 et ≥ 290 px ✅.
+  - 667 × 375 ❌ : la boîte fait 200 px et le curseur est visible, mais l'écran est inutilisable en partie (points 1 à 3 ci-dessous).
+  - Glisser sans faire défiler ✅ (CDP tactile, 4 directions, année, bouton zoom, curseur : `scrollY` = 0).
+  - Tiroir ✅ (37 civilisations, légende, frise, crédit ; page inerte ; Échap et voile rendent le focus au bouton ; après un choix, focus sur « Fermer l'aperçu »). Tab passe une fois par `body` en fin de cycle (barre du navigateur), aucun élément de la page n'est atteint.
+  - Adresses ✅ (`?annee`, `?civ`, `?salle` Mongols et Tu'i Tonga identiques à `main` à 1440 ; même cadrage relatif à 390). À 667 × 375, `?salle=` régresse (point 3).
+  - Chevauchements ✅ (0 sur les 24 cas, puis 0 après changements d'année, lecture, boutons de zoom, conflits masqués, choix dans le tiroir, `?salle=`, avec et sans animations).
+  - Test unitaire de `etiquettes.js` ✅.
+  - « Revoir la carte » ✅ (`isoler` déplacé à l'identique, e2e vert).
+  - PC ≥ 768 px ✅ (captures 768 et 1440, clair et sombre : mêmes blocs ; seuls écarts : 4 à 7 px du curseur, 1 px sur la fiche de conflit, anneau de la pastille de légende en sombre, apostrophes typographiques, étiquettes).
+  - Contraste et « réduire les animations » : rien à signaler sur ce qui a été regardé (classes de thème, clair et sombre ; halo masqué, zooms et fondus coupés).
+  - `npm test` vert, pas de nouveau parcours ✅.
+- Diff : conforme (fichiers de la liste seulement, aucun `.env`, aucun test retiré ou affaibli).
+- Relecture factuelle (contenu) : sans objet.
+- Corrections demandées (toutes en paysage `< 480 px` de haut et `< 768 px` de large ; le portrait ne doit pas changer ; mesurer à 568 × 320, 667 × 375 et 740 × 360) :
+  1. `front/src/pages/MapPage.jsx` (`ConflictCard`) — **bloquant** : la fiche d'un conflit passe sous l'en-tête (haut à y = 5) et son bouton « Fermer » n'est pas cliquable (`elementFromPoint` rend l'en-tête), à `scrollY` 0, 60 et au maximum, aux 3 tailles. Attendu : fiche entière entre l'en-tête et le curseur, « Fermer » cliquable, contenu qui défile dans la fiche. Le `max-h` actuel (`100dvh − 9.5rem`) ne tient pas compte du curseur ni de `--map-bas`.
+  2. `front/src/pages/MapPage.jsx` (bouton « Civilisations · N ») — le bouton recouvre l'année affichée à 667 × 375 (3 220 px² d'intersection). Attendu : année entièrement lisible, bouton ≥ 44 px, à l'arrivée et après défilement, avec et sans bandeau.
+  3. `front/src/pages/MapPage.jsx` (effet `vuDe`, `scrollIntoView`) — régression : `#/carte?annee=1300&salle=tui-tonga` à 667 × 375, le centre de la carte (y = 250), donc le territoire de la salle et son repère, est caché sous le curseur collé (haut à y = 239) ; `scrollIntoView({ block: 'nearest' })` ignore le curseur `sticky`. `main` amenait la carte à l'écran. Attendu : repère et nom de la salle visibles dès l'arrivée, au-dessus du curseur (par exemple `scroll-margin-bottom` = `--map-bas` + hauteur du curseur).
+  4. `front/src/pages/MapPage.jsx` (colonne de zoom) — 4 boutons de 44 px demandent 206 px pour une carte de 200 px : le bouton des conflits est rogné d'environ 6 px même après défilement. Attendu : les 4 boutons entiers, 44 px chacun (par exemple deux colonnes ou carte un peu plus haute en paysage).
+  5. `front/tests/e2e/parcours.spec.js` (facultatif, sans nouveau parcours) — rien ne protège le paysage : dans le parcours « Atlas », passer en 667 × 375, ouvrir une fiche de conflit et vérifier que « Fermer » est cliquable.
+- Remarques non bloquantes (hors des corrections) : après Échap sur l'aperçu ouvert depuis le tiroir, le focus tombe sur `body` (même comportement que `main` ; le rendre au bouton « Civilisations » serait mieux) ; « Saint-Empire » est masqué à k = 1, visible à 1,6, masqué à 2,56, revient à 4,1 (effet des pastilles, conforme à la spec) ; à l'arrivée en paysage, seuls 34 à 89 px de carte sont visibles au-dessus du curseur (conforme à la spec « la page peut défiler »).

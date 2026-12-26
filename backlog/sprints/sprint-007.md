@@ -66,3 +66,10 @@
 - 9 questions gardent leur `id` mais demandent un autre fait de la même salle (liste dans le ticket).
 - Tests : vert (99 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : 12ea76e.
 - 9 points de cartes et de fiches à corriger, réunis avec ceux des lots suivants dans l'idée **125**.
+
+### 108c2 — Questions du Moyen Âge, lot 2 : France, Saint-Empire, Angleterre et voisins (`redacteur` sur Opus, sans relais)
+- 9 salles, 153 → 165 questions (12 « pourquoi / conséquence » ajoutés). Questions signalées : 27 → 0 ; bonne réponse la plus longue : 47 % → 19 % ; « vrai » : 16 → 10 sur 20. Aucun `id` perdu, cartes inchangées.
+- 1re revue (Opus, 165 questions relues) : **renvoyé**, 3 réponses soufflées (dont 2 par une explication) et 1 leurre défendable, plus 4 retouches. Le rédacteur a trouvé 2 autres réponses soufflées dans `france-capet`. 2e revue : **validé sans réserve**.
+- 10 questions gardent leur `id` mais demandent un autre fait de la même salle (liste dans le ticket).
+- Tests : vert (99 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : b4a170c.
+- 10 points de cartes et de fiches ajoutés à l'idée 125.

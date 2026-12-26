@@ -22,6 +22,17 @@ Erreurs et formulations trop affirmatives vues par les rédacteurs et les testeu
 - `wisigoths`, carte `asturies` et fiche : le royaume naît vers 718-722, il ne « survit » pas.
 - `rus-kiev`, cartes `mongols` et `kalka` : « russes » au lieu de « de la Rus' ».
 - `francs`, carte `bapteme` : « les autres rois germaniques sont ariens », trop absolu.
+
+**Lot 108c2**
+- `ecosse`, carte `clans` et fiche (`quotidien`) : un tartan propre à chaque clan est surtout une mode du XIXe siècle.
+- `boheme`, carte `charles`, `recap` et fiche : Prague « capitale du Saint-Empire » ; la salle `serg` dit que l'Empire n'a pas de capitale fixe.
+- `boheme`, carte `hussites` : « empereur Sigismond » en 1420, couronné empereur en 1433 seulement.
+- `serg`, carte `etapes` : 1438 est une élection royale ; le premier Habsbourg couronné empereur est Frédéric III (1452).
+- `serg`, carte `lechfeld` : « Leurs raids cessent » → « en Europe de l'Ouest », comme la fiche.
+- `france-capet`, carte `territoire` : la Bretagne « encore indépendante » ; duché très autonome, mais vassal du roi.
+- `etat-bourguignon`, carte `philippe` : « Allié aux Anglais, ses troupes capturent… », tournure fautive.
+- `hongrie-medievale`, carte `mohacs` : le partage en trois se fixe après la prise de Buda (1541).
+- `etats-pontificaux`, carte `empereurs` : « l'empereur Henri IV » en 1077, couronné empereur en 1084 (question `canossa` : voir 108c3).
 ## Spec (à compléter au cadrage)
 ## Critères d'acceptation
 ## Notes du développeur

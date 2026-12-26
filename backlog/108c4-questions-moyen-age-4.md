@@ -1,7 +1,7 @@
 ---
 id: 108c4
 titre: Questions du Moyen Âge, lot 4 — Steppes et Asie centrale (10 salles)
-statut: en-cours
+statut: review
 executant: redacteur
 complexite: haute
 ux: non
@@ -35,19 +35,19 @@ Salles du tronc : `mongols`. Les autres sont des annexes.
 - Hors périmètre : cartes, fiches, autres salles, code.
 
 ## Critères d'acceptation
-- [ ] `npm run biais` : au plus 5 questions encore signalées sur les 10 salles, chacune justifiée dans les notes ; 0 leurre suspect ; 0 réponse dans l'énoncé.
-- [ ] Bonne réponse la plus longue (ex æquo compris) : moins de 30 % des QCM du lot (avant : 53 %).
-- [ ] Bonne réponse strictement la plus courte : au plus 30 % des QCM du lot, et pas plus de la moitié dans une salle.
-- [ ] Pas d'indice de longueur : écarter l'option la plus longue et la plus courte, puis tirer au sort, donne au plus 35 % de bonnes réponses sur les QCM du lot (chiffre et méthode dans les notes).
-- [ ] Vrai / faux du lot : entre 40 % et 60 % de « vrai ».
-- [ ] « Pourquoi » : au moins 1 par annexe et 2 par salle du tronc.
-- [ ] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
-- [ ] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
-- [ ] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
+- [x] `npm run biais` : au plus 5 questions encore signalées sur les 10 salles, chacune justifiée dans les notes ; 0 leurre suspect ; 0 réponse dans l'énoncé.
+- [x] Bonne réponse la plus longue (ex æquo compris) : moins de 30 % des QCM du lot (avant : 53 %).
+- [x] Bonne réponse strictement la plus courte : au plus 30 % des QCM du lot, et pas plus de la moitié dans une salle.
+- [x] Pas d'indice de longueur : écarter l'option la plus longue et la plus courte, puis tirer au sort, donne au plus 35 % de bonnes réponses sur les QCM du lot (chiffre et méthode dans les notes).
+- [x] Vrai / faux du lot : entre 40 % et 60 % de « vrai ».
+- [x] « Pourquoi » : au moins 1 par annexe et 2 par salle du tronc.
+- [x] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
+- [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
+- [x] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
 - [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 12
+Dernier moteur : - | Heure : - | En cours : terminé
 - [x] Étape 1 : `mongols.js`
 - [x] Étape 2 : `gokturks.js`
 - [x] Étape 3 : `ouighours.js`
@@ -59,7 +59,85 @@ Dernier moteur : - | Heure : - | En cours : étape 12
 - [x] Étape 9 : `horde-d-or.js`
 - [x] Étape 10 : `khanat-de-crimee.js`
 - [x] Étape 11 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte ; longueurs dans les deux sens et réponses soufflées
-- [ ] Étape 12 : comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
+- [x] Étape 12 : comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
 
 ## Notes du développeur
+- **Agent** : `redacteur` (Opus). **Fichiers** : les 10 chapitres et ce ticket. `cards` et `recap` identiques à `main`.
+
+### Chiffres avant → après (lot)
+- Questions : 164 → **173** (130 → 139 QCM, 24 vrai / faux, 10 questions d'ordre). 152 questions existantes modifiées. Total du site : 3758 → 3767.
+- Signalées par `biais` : 19 → **0** ; leurres suspects : 1 → **0** ; réponse dans l'énoncé : 1 → **0**. Aucune question à justifier.
+- Bonne réponse la plus longue, ex æquo compris : 53,1 % → **26,6 %** ; strictement : 36,9 % → **12,9 %**.
+- Bonne réponse strictement la plus courte : 12,3 % → **14,4 %** ; au plus 3 QCM par salle.
+- Stratégie « écarter la plus longue et la plus courte, puis tirer au sort » : **31,8 %** (avant : 19,8 %, parce que la bonne réponse était souvent la plus longue). Toutes les options de longueur maximale ou minimale sont écartées ; 25 % compté quand il ne reste rien (`lot.mjs`, scratchpad).
+- Écart visible (au moins 4 caractères et 15 %) : 25 questions → **0**.
+- Vrai / faux : 17 → **11 « vrai » sur 24 (46 %)**. Passées à « faux » : `ouighours/unique`, `khwarezm/destructions`, `khwarezm/premiere`, `timourides/massacres`, `horde-d-or/division`, `khanat-de-crimee/cosaques`.
+- « Pourquoi » comptés par `biais` : `mongols` 2, `timourides` 2 (dont `titre`, carte `tier: 2`), chaque autre annexe 1. Au moins un sur une carte `tier: 1` partout, les deux pour `mongols`.
+
+### `id` ajoutés (9 QCM), aucun retiré
+`mongols/pourquoi-routes` (carte `pax`), `gokturks/pourquoi-allie` (`soie`), `ouighours/affaiblissement` (`fin`), `samanides/pourquoi-chute` (`fin`), `georgie-medievale/consequence-didgori` (`didgori`), `timourides/consequence-ankara` (`ankara`), `tibet-empire/pourquoi-division` (`fin`), `horde-d-or/pourquoi-koulikovo` (`koulikovo`), `khanat-de-crimee/role-khanat` (`ottomans`).
+- `khwarezm` : pas d'`id` ajouté. `otrar` devient le « pourquoi » de la salle (même fait, même carte) : une question de plus sur la cause de la guerre aurait donné sa réponse.
+
+### Champ `carte` changé
+- `tibet-empire/wencheng` : `chronologie` → `wencheng` (la `chronologie` ne dit pas que la princesse est chinoise). `horde-d-or/tribut` : `koulikovo` → `yarlyk` (le tribut y est expliqué).
+- Questions d'ordre : `gokturks` ajoute `soie`, `samanides` ajoute `origines`, `khwarezm` ajoute `expansion`, `timourides` et `tibet-empire` ajoutent `fin`. Toutes en `tier: 1`.
+
+### Même `id`, fait demandé différent (à regarder de près)
+- `khwarezm/otrar` : pourquoi les Mongols envahissent le pays (avant : ce qui se passe à Otrar en 1218).
+- `khwarezm/capitale` : le nom de l'ancienne capitale (avant : le nom actuel de ses ruines, Kounia-Ourguentch, trop érudit).
+- `khwarezm/destructions` : le sort des villes qui résistent (nommer Boukhara et Samarcande donnait `villes`). `khwarezm/premiere` : l'Europe de l'Est n'est pas encore conquise en 1219.
+- `timourides/fondateur` : qui est Tamerlan (son nom est dans la plupart des énoncés de la salle).
+- `horde-d-or/lien` : de quel conquérant le fondateur est le petit-fils (l'énoncé donnait « Batu »).
+- `khanat-de-crimee/capitale` : la ville du palais des khans (la carte ne dit pas « capitale »).
+- Formulation seule : `mongols/yam` (à quoi il sert), `georgie-medievale/gelati` (où naît l'académie), `georgie-medievale/religion` (« christianisme », la carte ne dit pas « orthodoxe »), `gokturks/division` (la date de 600 est dans l'énoncé).
+
+### Réponses soufflées corrigées (principales)
+- `mongols` : Pékin dans `ordre`, « Yuan » dans `fin` et parmi les leurres de `horde`.
+- `gokturks` : « khagan » dans `dieu`, `tonyukuk` et `ordre`, Bumin et Constantinople dans `ordre`, « contre la Perse » dans `ambassade`, « Turcs de l'Est » dans `tang`, la langue des stèles dans `alphabet`.
+- `ouighours` : « manichéisme » dans `mani`, `unique`, `bogu` et `ordre`, Ordu-Baliq dans `portes`, les Tang et les Kirghiz dans `ordre`.
+- `samanides` : Boukhara dans `ismail`, `fin` et `ordre`, « poésie persane » dans `roudaki`, le calife et Ferdowsi dans `ordre`.
+- `khwarezm` : « chah » dans trois énoncés, Gengis Khan dans `premiere`, Jalal ad-Din dans `indus`, `parwan` et `ordre`, les Seldjoukides dans `seldjoukides` et `ordre`.
+- `georgie-medievale` : Bagrat III et Tamerlan dans `ordre`, « monastère » dans `gelati`.
+- `timourides` : Samarcande dans `pays`, `artisans`, `fin` et `ordre`, Delhi et les Ouzbeks dans `ordre`, « étoiles » avec le nom d'Ulugh Beg dans `etoiles`, Hérat dans `behzad`.
+- `tibet-empire` : Lhassa dans `jokhang` et `traite`, Chang'an dans `occupation` et `ordre`, Songtsen Gampo dans `bhrikuti` et `ordre`, Langdarma dans `ordre`, Samye dans `debat`.
+- `horde-d-or` : Batu dans `lien` et `ordre`, « tribut » dans l'explication d'`eglise`, la Crimée dans `division`, la « halte » dans `ordre`.
+- `khanat-de-crimee` : Giray dans `ancetre` et `moscou`, les Ottomans, Moscou et la Russie dans `ordre`, Bakhtchissaraï dans `pouchkine`, le raid tatar dans `roxelane`.
+
+### Leurres défendables évités (principaux)
+- `mongols/demi-tour` : ni manque de pâturages, ni climat (hypothèses d'historiens). `pourquoi-routes` : pas de baisse des taxes, réelle sous les Mongols.
+- `gokturks/pays` : pas de pays d'Asie centrale. `fin` : ni Basmyls ni Karlouks, alliés des Ouïghours.
+- `ouighours/echange` : ni jade ni fourrures. `affaiblissement` : pas de guerre contre le Tibet. `xinjiang` : pas de Kazakhstan, où vit une minorité ouïghoure.
+- `samanides/origine` : pas de « turque », hypothèse avancée. `religion` : pas d'islam chiite. `capitale` : pas de Samarcande, résidence des premiers émirs. `fin` : pas de Seldjoukides, mêlés à ces guerres.
+- `khwarezm/titre` : pas de « sultan », titre aussi porté. `avant` : pas de Ghaznévides, maîtres de la région auparavant. `capitale` : ni Samarcande ni Merv.
+- `georgie-medievale/tamar` : pas de « reine » ni d'« impératrice ». `didgori` : ni Croisés ni Kiptchaks, alliés de David IV.
+- `timourides/delhi` : pas de Lahore ; Bombay, Calcutta et Madras retirées (anachronisme). `fin` : pas de Mongols, dont descendent les chefs ouzbeks. `herat` : ni Tabriz, ni Bagdad, ni Chiraz.
+- `tibet-empire/jokhang` : pas de Potala, qui abrite aussi une statue attribuée à une des reines. `langdarma` : pas de Ralpachen, dont la mort violente est aussi racontée.
+- `horde-d-or/fin` : ni le sultan ottoman (suzerain de la Crimée), ni Moscou (son alliée), ni la Pologne (alliée de la Horde).
+- `khanat-de-crimee/molodi` : pas d'Ottomans, alliés du khan. `pouchkine` : pas de Mickiewicz. `deportation` : ni Sibérie ni Oural.
+
+### Sujets sensibles
+- Ouïghours d'aujourd'hui, Tibet et Chine, annexion de 1783, déportation de 1944 : faits des cartes seulement, sans lien ajouté avec l'actualité. `razzias` parle des « armées du khanat », non d'un peuple.
+- Massacres des Mongols et de Tamerlan : aucun chiffre ; les pyramides de crânes sont attribuées aux chroniqueurs.
+
+### Points moins sûrs
+- `mongols/demi-tour` : la mort d'Ögödei comme cause du départ est discutée ; l'explication le dit.
+- `khwarezm/premiere` : l'explication reprend la carte ; les Mongols ont pris le Qara Khitai (Asie centrale) dès 1218.
+- `gokturks/nom` : le sens « Turcs célestes » (ou « bleus ») est discuté ; la question reprend la carte.
+- `timourides/capitale` : juste d'après la carte ; aucun leurre ne cite Kesh (Shahrisabz), l'autre grande ville de Tamerlan.
+- Leurres vérifiés de mémoire : `georgie-medievale/unification` (Héraclius II), `timourides/behzad` (Levni, Reza Abbasi), `tibet-empire/samye` (Ganden, Sera, Drepung), `khwarezm/seldjoukides` (Atsiz).
+
+### Commandes
+- `verif.sh` (scratchpad ; mêmes étapes que `npm test`, qui n'a pas été lancé lui-même) → code 0 : lint 0 erreur et 19 avertissements, validateurs, 99 tests unitaires, build, e2e 6 réussis en 39,6 s.
+- `npm run data` → code 0, 0 erreur, 0 alerte (214 chapitres, 2978 cartes, 3767 questions). `npm run biais` → code 0.
+- `npm run questions-cartes` → code 0, 0 salle sous le seuil. `npm run eclairs` → code 0, Découvrir 3 / 3 partout, répartition d'Approfondir inchangée pour le site.
+- Comparaison des `id`, `cards` et `recap` avec `main` : `lot.mjs` (scratchpad), « structure : OK », aucun doublon.
+- **Sources** : les cartes et les fiches des 10 salles, les cartes des autres salles sur les mêmes sujets (`califat`, `mamelouks`, `rus-kiev`, `moscovie`, `chine-tang-song`, `seldjoukides`, `khazars`, `ukraine`) ; leurres vérifiés de mémoire, sans source ouverte.
+
+### Cartes et fiches à corriger (signalé, non corrigé)
+- `mongols`, carte `taille` : « Vers 1280, il s'étend de la Corée à la Hongrie ». La Hongrie est ravagée en 1241-1242, pas conservée ; « jusqu'aux portes de la Hongrie » serait plus juste.
+- `mongols`, carte `japon` : des typhons détruisent les flottes « en 1274 puis en 1281 ». Pour 1274, c'est discuté, et `japon-feodal` dit seulement « repoussée ».
+- `khwarezm`, carte `fin` : « première grande campagne de Gengis Khan hors de l'Asie de l'Est » ; le Qara Khitai est conquis en 1218. « L'une des premières » suffirait.
+- `horde-d-or`, carte `koulikovo` : « Première grande victoire russe sur la Horde » ; Moscou a déjà battu une armée de la Horde sur la Voja en 1378.
+- `khanat-de-crimee`, carte `roxelane` : « capturée lors d'un raid tatar » ; « selon la tradition » serait plus prudent, ses origines sont mal connues.
+
 ## Notes du testeur

@@ -1,7 +1,7 @@
 ---
 id: 108c4
 titre: Questions du Moyen Âge, lot 4 — Steppes et Asie centrale (10 salles)
-statut: review
+statut: done
 executant: redacteur
 complexite: haute
 ux: non
@@ -44,7 +44,7 @@ Salles du tronc : `mongols`. Les autres sont des annexes.
 - [x] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
 - [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
 - [x] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
-- [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
+- [x] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
 Dernier moteur : - | Heure : - | En cours : terminé
@@ -190,3 +190,13 @@ Dernier moteur : - | Heure : - | En cours : terminé
 - Points signalés, acceptés : `mongols/demi-tour` (l'explication dit que c'est discuté) ; `gokturks/nom` (conforme à la carte et à la fiche) ; `timourides/pays` et `fin` (rapprochement possible, mais aucun énoncé ne donne la réponse, et le couple Afghanistan / Afghans l'équilibre) ; `samanides/fin` (la liste d'ordre écarte un leurre sans donner la réponse) ; `khwarezm/seldjoukides`, `avant` et `ordre` (le nom des Seldjoukides n'y est plus soufflé).
 - Faits partagés entre salles : pas de contradiction trouvée. Sujets sensibles (Ouïghours, Tibet, Crimée, esclavage, massacres) : neutres et exacts.
 - Cartes à corriger : les 5 signalements du rédacteur sont fondés ; aucun ne rend une question fausse. À ajouter : `khwarezm`, carte `carte`, « L'empire vers 1200 […] à la veille de l'invasion mongole » : cette étendue est plutôt celle des années 1210 (le `recap` dit « vers 1210 »).
+
+### Verdict du 2026-12-26 (seconde revue, commit 7d2c768) : VALIDÉ, sans réserve
+- Tests : `verif.sh` (mêmes étapes que `npm test`, qui n'a pas été lancé lui-même) → code 0 : lint 0 erreur et 19 avertissements, validateurs, 99 tests unitaires, build, e2e 6 réussis, 34 s. `npm run biais` → code 0. `questions-cartes` et `eclairs` n'ont pas été relancés : ni `id`, ni `carte`, ni nombre de questions n'ont changé depuis la première revue.
+- Critères : tous ✅. `lot.mjs` : 173 questions, 139 QCM, 0 signalée, la plus longue 26,6 %, strictement la plus courte 14,4 %, stratégie 31,7 %, 11 « vrai » sur 24, « structure : OK ». Relecture factuelle ✅ (ci-dessous).
+- Diff : conforme (5 chapitres du lot et le ticket).
+- Relecture factuelle (contenu) : les 9 questions changées relues comme neuves, avec les 5 chapitres en entier dans les deux sens ; 0 erreur.
+  - Mes 2 points bloquants et mes 2 retouches sont faits. Écart de `khwarezm/premiere` accepté : nommer « L'invasion du Khwarezm » est plus clair que « C' », qui pouvait renvoyer à l'Europe de l'Est.
+  - Les 5 autres changements sont bons. Leurres faux, une seule bonne réponse : `khwarezm/titre` (« Tsar »), `ouighours/capitale` (« Boukhara »), `horde-d-or/fleuve` (« L'Indus »), `samanides/calife` (« Le calife omeyyade »). `ouighours/affaiblissement` : « querelles internes » ne dit pas plus que la carte.
+  - Aucune réponse soufflée par ces changements.
+- Mon point sur la carte `carte` de `khwarezm` est bien dans « Cartes et fiches à corriger ».

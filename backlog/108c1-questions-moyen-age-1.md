@@ -47,9 +47,9 @@ Salles du tronc : `byzance`, `francs`, `vikings`. Les autres sont des annexes.
 - [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 2
+Dernier moteur : - | Heure : - | En cours : étape 3
 - [x] Étape 1 : `byzance.js`
-- [ ] Étape 2 : `francs.js`
+- [x] Étape 2 : `francs.js`
 - [ ] Étape 3 : `vikings.js`
 - [ ] Étape 4 : `wisigoths.js`
 - [ ] Étape 5 : `lombards.js`

@@ -1,7 +1,7 @@
 ---
 id: 108c2
 titre: Questions du Moyen Âge, lot 2 — Europe des royaumes (9 salles)
-statut: review
+statut: done
 executant: redacteur
 complexite: haute
 ux: non
@@ -44,7 +44,7 @@ Salles du tronc : `france-capet`, `serg`. Les autres sont des annexes.
 - [x] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
 - [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
 - [x] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
-- [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
+- [x] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
 Dernier moteur : - | Heure : - | En cours : terminé
@@ -187,3 +187,13 @@ Dernier moteur : - | Heure : - | En cours : terminé
   - `serg`, carte `lechfeld` : « Leurs raids cessent » ; plutôt « en Europe de l’Ouest », comme la fiche.
   - `hongrie-medievale`, carte `mohacs` : le partage en trois se fixe peu à peu, après la prise de Buda en 1541.
   - `etats-pontificaux`, carte `empereurs` et question `canossa` : « l’empereur Henri IV » en 1077 ; il n’est que roi, couronné empereur en 1084 (`serg` dit bien « futur empereur »).
+
+### Verdict du 2026-12-26 (seconde revue, commit 38908b4) : VALIDÉ, sans réserve
+- Tests : `verif.sh` (mêmes étapes que `npm test` et `npm run data`, lancé à la place des deux) → code 0 : lint 0 erreur et 19 avertissements, validateurs OK, 99 tests unitaires, build, 6 e2e.
+- Critères : tous ✅. `lot.mjs` rejoué : 165 questions, 136 QCM, 0 signalée ; la plus longue 19,1 % ; strictement la plus courte 11,0 % (au plus 4 sur 15) ; stratégie 30,9 % ; 10 « vrai » sur 20 ; « structure : OK ». `questions-cartes` et `eclairs` non relancés : comparés à `main` à la première revue, et ni `id`, ni `carte`, ni type n'ont changé depuis.
+- Diff depuis le premier verdict : conforme (10 questions dans 5 chapitres, et le ticket).
+- Points bloquants : les 4 sont corrigés. Retouches : les 4 sont faites.
+- Écarts du rédacteur : acceptés, tous les trois améliorent mon texte. `serg/heredite` évite de répéter « Empire » ; `ecosse/pourquoi-alliance` n'écarte plus l'Irlande dans `alliance` ; `serg/consequence-lechfeld` évite de répéter « l'Europe » et reste claire.
+- `france-capet/templiers` et `vassaux` : corrections justes. L'explication de `templiers` donnait bien la réponse de `etats-generaux`, ce que ma première revue n'avait pas relevé.
+- Relecture factuelle : les 10 questions relues comme neuves, face à leur carte, et leurs 5 chapitres relus en entier dans les deux sens : 0 erreur, une seule bonne réponse, rien de soufflé ni contredit. Les 4 autres chapitres sont inchangés depuis la première relecture. Relecture de mémoire et avec les cartes du jeu, sans source extérieure ouverte.
+- Cartes à corriger : mes 4 points sont bien dans les notes, à traiter dans un autre ticket.

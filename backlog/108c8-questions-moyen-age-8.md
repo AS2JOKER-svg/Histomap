@@ -1,7 +1,7 @@
 ---
 id: 108c8
 titre: Questions du Moyen Âge, lot 8 — Amériques (9 salles)
-statut: review
+statut: ready
 executant: redacteur
 complexite: haute
 ux: non
@@ -135,3 +135,34 @@ Dernier moteur : agent `redacteur` (Opus) | En cours : terminé
 - Lecture des 159 questions : doutes transmis au testeur sur `tiwanaku/akapana` (leurre Kalasasaya, monument du même site), `tiwanaku/fin`, `chimu/peril`, `maya/jeu`, `maya/caracol`, `mississippiens/record` et `cuivre`, `tainos/epidemies`.
 
 ## Notes du testeur
+### Verdict du 2026-12-27 : RENVOYÉ
+- Tests : `verif.sh` (mêmes étapes que `npm test`, qui n'a pas été lancé lui-même) → code 0 : lint 0 erreur (19 avertissements), validateurs, 100 tests unitaires, build, e2e 6 réussis. `npm run data` → code 0, 0 erreur, 0 alerte. `biais`, `questions-cartes`, `eclairs` → code 0.
+- Critères :
+  - Signalées ≤ 5, 0 leurre suspect, 0 réponse dans l'énoncé ✅ (0 / 0 / 0, `lot.mjs`)
+  - Plus longue < 30 % ✅ (17,2 %) ; plus courte ≤ 30 % et ≤ la moitié par salle ✅ (10,9 %, au plus 3 sur 16) ; stratégie ≤ 35 % ✅ (33,4 %)
+  - Vrai / faux ✅ (10 sur 22, 45 %) ; « pourquoi » ✅ (2 dans `maya`, au moins 1 ailleurs, en `tier: 1`)
+  - `id` conservés, `cards` et `recap` identiques à `main` ✅ (comparaison refaite par script)
+  - `questions-cartes` : 0 salle sous le seuil ✅ ; `eclairs`, salle par salle face à `main` : aucune baisse ✅ (`maya` 15/3 → 16/3, `tolteques` 12/4 → 13/4, `tiwanaku` 14/5 → 14/6, `huari` 14/5 → 15/5, `muiscas` 12/4 → 13/4, les 4 autres identiques)
+  - Relecture factuelle : 0 erreur ❌ (2 questions, ci-dessous)
+- Diff : conforme (9 chapitres et le ticket).
+- Relecture factuelle (contenu) : 159 questions relues face à leurs cartes, 2 à corriger obligatoirement, 4 retouches.
+- Corrections demandées (bloquantes) :
+  1. `mississippiens/record` — l'affirmation notée « vraie » est fausse. Le plateau artificiel d'Aguada Fénix (Tabasco, Mexique) mesure 1 400 m de long et 10 à 15 m de haut (Inomata et al., Nature, 2020, résumé lu sur PubMed), bien plus que le Monks Mound ; la pyramide de Cholula, en brique crue, est aussi plus grande (de mémoire). Attendu, `carte` et `answer: true` inchangés : prompt « Le Monks Mound est le plus grand tertre ancien au nord du Mexique. »
+  2. `tainos/epidemies` — « la principale cause » donne pour sûr un point débattu : le poids des épidémies face au travail forcé et aux violences est discuté pour Hispaniola (Livi-Bacci, « Return to Hispaniola », 2003, titre seul vu ; « Las múltiples causas de la catástrofe », 2003, résumé lu ; première variole attestée vers 1518, de mémoire). Sujet sensible. Attendu, `carte`, options et `answer` inchangés : prompt « En plus de la violence et du travail forcé, quelle grande cause explique la chute de la population taïno après 1492 ? » ; explanation « Le peuple taïno n’a pas totalement disparu : une partie des habitants de ces îles a aujourd’hui des ancêtres taïnos. »
+- Retouches conseillées (non bloquantes) :
+  1. `maya/caracol` — le vainqueur de 562 est discuté. Prompt : « Quelle cité contribue à la défaite de Tikal en 562 ? » (options inchangées ; juste dans les deux lectures).
+  2. `tolteques/turquoise` — explanation : « Elle venait sans doute du sud-ouest des États-Unis actuels. » (Thibodeau et al., Science Advances, 2018, conteste cette origine pour les turquoises aztèques et mixtèques ; Tula n'est pas étudiée.)
+  3. `chimu/peril` — « Les bombes d'une guerre » est absurde. Options : « La pluie et le vent », « Le gel et la neige », « Un volcan tout proche », « Les incendies de forêt » (réponse : la première).
+  4. `tiwanaku/fin` — remplacer « Une invasion aztèque » par « La conquête inca » (fausse d'après la carte `viracocha` : ville en ruines depuis des siècles).
+  - Les 6 textes ont été relus contre toutes les cartes de leur chapitre et simulés avec `signauxBiais` : 0 signalée, plus longue 17,2 %, plus courte 10,2 %, stratégie 33,8 %, « pourquoi » inchangés (`tainos` 1, `chimu` 1). Aucun champ `carte` ne change, donc `eclairs` non plus.
+- Doutes tranchés, rien à changer :
+  - `tiwanaku/akapana` : la carte distingue l'Akapana (pyramide à terrasses) du Kalasasaya (plateforme bordée de piliers) ; leurre juste.
+  - `chimu/ordre` : 900, 1375, 1450, 1470, un seul ordre ; Huanchaquito vers 1450 confirmé (Prieto et al., PLOS ONE, 2019) ; ton neutre.
+  - `maya/jeu` (« surtout » suffit), `effondrement`, `pays` : une seule bonne réponse.
+  - `mississippiens/cuivre` : les Appalaches ne sont pas dans les choix ; `epidemies` juste.
+  - `tolteques/ordre` : le dernier fait n'est pas daté, mais il suit forcément l'abandon ; `chichen` juste.
+  - `tainos` : `anacaona`, `hatuey`, `lascasas` justes et neutres.
+  - `muiscas` (`guatavita`, `radeau`, `eldorado`, `chocconta`) et `huari` (`dieu`, `voisin`) : aucune réponse soufflée.
+  - Mêmes `id`, fait changé : tous acceptables, aucun fait majeur perdu.
+- Cartes et fiches à corriger, hors ticket : liste du rédacteur approuvée. À ajouter : « le plus grand ouvrage de terre des Amériques » est faux aussi dans la carte `monks`, dans `discoveries/cahokia.json` et dans `civs/mississippiens.json` (écrire « au nord du Mexique ») ; `tainos`, carte `conquete` : « surtout les épidémies » à nuancer ; `tolteques`, carte `obsidienne` : « sans doute » pour l'origine de la turquoise.
+- Limites : UNESCO, Britannica (403) et Nature (503) n'ont pas répondu, sans nouvel essai. Le reste est vérifié face aux cartes et de mémoire.

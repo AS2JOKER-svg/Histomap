@@ -1,7 +1,7 @@
 ---
 id: 108c7
 titre: Questions du Moyen Âge, lot 7 — Afrique (10 salles)
-statut: review
+statut: ready
 executant: redacteur
 complexite: haute
 ux: non
@@ -137,3 +137,39 @@ Dernier moteur : redacteur (Opus) | Heure : 2026-12-27 | En cours : terminé
 - Lecture des 183 questions : doutes transmis au testeur sur `buganda/martyrs`, `kongo/fleuve`, `kongo/pourquoi-bapteme`, `cites-swahilies/religion`, `mali/chameaux`, `kanem-bornou/pays`, `zimbabwe-civilisation/pays` et `caton`.
 
 ## Notes du testeur
+### Verdict du 2026-12-27 : RENVOYÉ
+- **Raison** : 3 questions sur 183 à corriger (`caton`, `martyrs`, `fleuve`). Tout le reste est conforme.
+- Tests : `verif.sh` (mêmes étapes que `npm test` et `npm run data`, lancé à leur place selon les consignes) → code 0 : lint 0 erreur et 19 avertissements, validateurs code 0, 100 tests unitaires, build, e2e 6 réussis (21,4 s), 32 s au total. `npm run biais`, `questions-cartes`, `eclairs` → code 0.
+- Critères :
+  - `biais` ✅ (0 signalée, 0 leurre suspect, 0 réponse dans l'énoncé ; `lot.mjs`)
+  - Plus longue, ex æquo compris ✅ (21,9 % des 146 QCM)
+  - Strictement la plus courte ✅ (11,0 % ; au plus 3 dans une salle)
+  - Indice de longueur ✅ (32,4 %)
+  - Vrai / faux ✅ (12 « vrai » sur 27, 44 %)
+  - « Pourquoi » ✅ (`mali` 2, 1 dans chaque annexe, toutes en `tier: 1`)
+  - `id`, `cards`, `recap` ✅ (« structure : OK », 8 `id` ajoutés, tous listés)
+  - `npm run data` et `npm test` ✅ (par `verif.sh`)
+  - `questions-cartes` et `eclairs` ✅ (0 salle sous le seuil ; comparaison salle par salle avec `main` : aucune baisse, ni en Découvrir ni en Approfondir, chiffres des notes confirmés)
+  - Relecture factuelle ❌ (3 questions)
+- Diff : conforme (10 chapitres et le ticket ; ni code, ni `.env`, ni test touché).
+- Relecture factuelle : 183 questions relues face aux cartes, 3 à corriger. Réponses soufflées : recherche par script dans les deux sens, puis tri à la main ; aucune bloquante.
+- Corrections demandées (bloquantes) :
+  1. `zimbabwe-civilisation/caton` — le leurre « Kathleen Kenyon » est défendable : elle a participé à l'expédition de 1929 et dirigé une partie de la fouille (encyclopedia.com, notice Kenyon). « Prouve à son tour » est aussi obscur. — prompt : `Quelle archéologue confirme, en 1929, l’origine africaine du site ?` ; options : `Gertrude Caton-Thompson` (bonne), `Tatiana Proskouriakoff`, `Dorothy Garrod`, `Mary Leakey`.
+  2. `buganda/martyrs` — toutes les victimes n'étaient pas des pages : 26 pages condamnés par le roi, 31 victimes à Namugongo, dont Luke Banabakintu, au service d'un chef de comté (dacb.org, notices Lwanga et Banabakintu). « Des soldats prisonniers » est à retirer : les victimes étaient bien prisonnières, et certaines auraient été des gardes (de mémoire). — prompt : `Qui sont, pour la plupart, les victimes du 3 juin 1886, honorées à Namugongo ?` ; options : `De jeunes pages de la cour` (bonne), `Des missionnaires européens`, `Des marchands de Zanzibar`, `Des pêcheurs du lac`.
+  3. `kongo/fleuve` — le fleuve coule en biais vers le sud-ouest : selon le tronçon, le royaume est aussi à l'est ou à l'ouest du fleuve. — prompt : `Selon la tradition, où le royaume du Kongo est-il né ?` ; options : `Au sud du fleuve Congo` (bonne), `Au nord du fleuve Congo`, `Sur une île du Congo`, `À la source du Congo`.
+- Retouches conseillées (non bloquantes, à faire dans la même passe) :
+  1. `cites-swahilies/religion` — « fait partie de » est faible — prompt : `Quelle religion est au cœur de la culture swahilie ?` (options inchangées).
+  2. `zimbabwe-civilisation/pays` — deux leurres trop faciles — options : `Un site du patrimoine mondial` (bonne), `Un lieu de pèlerinage chrétien`, `Une réserve de chasse privée`, `Un camp militaire`.
+  3. `mali/pourquoi-chefs` — « fêter un mariage » trop facile — prompt : `Selon la tradition, pourquoi le fondateur du Mali réunit-il les chefs ?` ; options : `Pour organiser la société` (bonne), `Pour préparer un pèlerinage`, `Pour déclarer une guerre`, `Pour bâtir une mosquée`.
+  4. `kongo/pourquoi-bapteme` — « accepte » laisse croire qu'on le lui impose — prompt : `Pourquoi le roi Nzinga a Nkuwu se fait-il baptiser ?` (options inchangées).
+- Effet mesuré des 7 textes appliqués ensemble (simulation, rien d'écrit) : 0 signalée, plus longue 21,2 %, plus courte 10,3 %, stratégie 33,4 %, écart visible 0, « pourquoi » inchangés. Aucun champ `carte` à changer. Aucun ne souffle une autre réponse.
+- Doutes tranchés, rien à changer :
+  - `mali/chameaux` : les chevaux sont bien sur la carte `or`, et c'est exact. `pourquoi-retour` : se lit sur `soundiata`.
+  - `kongo/pourquoi-bapteme` : les « alliés puissants » sont écrits sur `nzinga`.
+  - `kanem-bornou/pays` : partage britannique, français et allemand écrit sur `fin` ; leurres faux mais crédibles.
+  - `cites-swahilies/mousson` et `corail` : une seule réponse possible.
+  - `royaume-du-benin` (`expedition`, `pillage`, `restitution`) : ton neutre et factuel. `ghana-med/almoravides` : « offensive », comme la carte.
+  - Listes d'ordre : un seul ordre possible, aucun nom qui réponde à une autre question.
+  - Même `id`, fait changé : nouveaux faits utiles. Perte du pays actuel acceptable : il reste écrit sur les cartes, et `buganda/nom` relie Buganda et Ouganda.
+- Cartes à corriger plus tard (ne bloquent pas) : liste du rédacteur relue. Vérifiés dans les fichiers : les deux dates de mort d'Ibn Battuta, et 1482 / 1483 pour le Kongo. Carte `buganda/martyrs` : écrire « une trentaine de personnes, surtout de jeunes pages ». Les autres points de la liste n'ont pas été vérifiés en ligne.
+- Non vérifié : Britannica a refusé l'accès (403), non relancé. Les autres faits hors cartes ont été relus de mémoire.

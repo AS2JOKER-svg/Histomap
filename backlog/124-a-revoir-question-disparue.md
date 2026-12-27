@@ -1,7 +1,7 @@
 ---
 id: 124
 titre: « À revoir » — une question disparue du jeu reste comptée et peut ouvrir une séance vide
-statut: review
+statut: done
 executant: dev-moteur
 complexite: standard
 ux: non
@@ -72,3 +72,17 @@ Dernier moteur : agy-neon | Heure : 09:54 | En cours : terminé
   - `attempts`, `best`, `asked`, `history`, `lastAt` identiques avant et après.
 
 ## Notes du testeur
+
+### Verdict du 2026-12-27 : VALIDÉ
+- Tests : `BROWSER=none bash verif.sh` (mêmes étapes que `npm test`) → code 0, 43 s : lint 0 erreur / 19 warnings, validateurs 0, 100 tests unitaires réussis, build OK, e2e 6 passed. `npm run data` non requis (aucun contenu modifié).
+- Critères :
+  - Seul `id` disparu : ✅ (navigateur, ouverture par un tap depuis Profil : liste, salle absente, `failed` et `toReview` vidés, XP 0 → 0, `aRevoirJour` nul, `days` inchangé, défilement non bloqué, retour arrière sans boucle).
+  - Disparu + vraies erreurs : ✅ (disparue + 7 cartes, disparue + 7 questions : « carte 1 / 6 » puis « question 1 / 6 », 6 jouées, disparus retirés, la 7e carte et la 7e question restent, +20 XP).
+  - Rien de vrai perdu : ✅ (214 salles : 5 872 `id` de questions de `reservoirSalle` / `questionPool` niveaux 1 et 1+2, 3 497 `id` de cartes dont `cover`, `lineage` (91 salles), `recap` : tous reconnus, 0 retrait ; chapitre absent → `questionPool` vide → rien retiré (test unitaire) ; autres champs et salles intacts).
+  - e2e sans le correctif : ✅ (copie hors dépôt avec `ARevoirPage.jsx` de `main` : 1 failed / 5 passed, bloqué sur `#/aventure/a-revoir/hominides-est` ; avec le correctif : 6 passed).
+  - 6 parcours, suite verte, fichiers de la liste seulement : ✅.
+- Diff : conforme (5 fichiers de la liste + le ticket ; aucun `.env` ; aucun test supprimé ni affaibli ; pas de changement de `VERSION`, justifié : forme inchangée). Liste de séance figée, hooks avant le retour anticipé.
+- Relecture factuelle (contenu) : sans objet.
+- Remarques non bloquantes :
+  - `findCivilization` rend un objet neuf à chaque rendu : `byId` / `pool` sont recalculés et l'effet de nettoyage rejoué quand le store change ; sans effet (aucune écriture, liste figée).
+  - Cas théorique, non reproduit : un appareil resté sur un ancien contenu qui reçoit par lien de reprise un `id` plus récent le retirerait localement à l'ouverture de la séance (conforme à la spec ; l'appareil d'origine le garde).

@@ -96,3 +96,10 @@
 - Limite connue : les compteurs (carte, Profil) peuvent inclure une question disparue jusqu'à la première ouverture de la séance.
 - Revue (Sonnet) : **validé sans réserve** au 1er passage ; tous les `id` des 214 salles sont reconnus, aucun retrait à tort.
 - Tests : vert (100 tests unitaires, 6 e2e), relancés par le chef de projet. Fusion identique à la branche testée : tests non relancés. Fusion : 0b9d110.
+
+### 108c5 — Questions du Moyen Âge, lot 5 : Asie de l'Est et du Sud-Est (`redacteur` sur Opus, sans relais)
+- 8 salles, 136 → 144 questions (8 `id` ajoutés). Questions signalées : 29 → 0 ; bonne réponse la plus longue : 50 % → 21 % ; « vrai » : 14 → 9 sur 19. Aucun `id` perdu, cartes inchangées.
+- 1re revue (Opus) : **renvoyé**, 6 corrections et 3 retouches ; le rédacteur a corrigé 14 autres questions. 2e revue : **renvoyé** pour un seul point, né d'une retouche demandée par le testeur (`japon-feodal/yoritomo` reliée à une carte de Découvrir : la salle perdait une question en Approfondir). Arrêt, puis reprise avec l'accord de l'utilisateur (27/12/2026). 3e contrôle : **validé sans réserve**.
+- Incident : le testeur a envoyé 34 requêtes à Wikipédia, dont 11 en se présentant comme un navigateur après avoir été limité (titres d'articles seulement). Signalé à l'utilisateur ; règle ajoutée aux consignes des agents.
+- Tests : vert (100 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : fe01ef0.
+- 8 points de cartes ajoutés à l'idée 125.

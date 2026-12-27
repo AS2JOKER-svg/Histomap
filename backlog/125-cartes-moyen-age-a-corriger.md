@@ -50,6 +50,15 @@ Erreurs et formulations trop affirmatives vues par les rédacteurs et les testeu
 - `khwarezm`, carte `carte` : étendue datée de « vers 1200 », plutôt celle des années 1210.
 - `horde-d-or`, carte `koulikovo` : « première grande victoire russe » ; Moscou gagne déjà sur la Voja en 1378.
 - `khanat-de-crimee`, carte `roxelane` : « capturée lors d'un raid tatar » → « selon la tradition ».
+**Lot 108c5**
+- `ayutthaya`, carte `angkor`, `chronologie` et fiche : prise d'Angkor en 1431 sans réserve ; `khmer` dit « selon la tradition » et « vers 1431 ».
+- `ayutthaya` : le bouddhisme theravada n'est sur aucune carte (la fiche le dit).
+- `japon-feodal`, carte `samourais` : « fidélité absolue » et « code d'honneur », idéal mis en forme bien plus tard.
+- `japon-feodal`, carte `kamikaze` et `recap` : typhon de 1274 discuté (voir aussi `mongols`, carte `japon`).
+- `dai-viet`, carte `thanglong` : ne dit pas que le temple de la Littérature est dédié à Confucius.
+- `khmer` : fondation d'Angkor en 889 dans la fiche, « vers 900 » sur la carte `angkor`.
+- `pagan`, carte `ecriture` : origine môn donnée comme sûre → « sans doute ».
+- Orthographes à unifier : « Angkor Wat » / « Angkor Vat », « Dai Viet » / « Đại Việt ».
 ## Spec (à compléter au cadrage)
 ## Critères d'acceptation
 ## Notes du développeur

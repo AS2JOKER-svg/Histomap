@@ -34,7 +34,7 @@ Hors périmètre : les compteurs (carte du parcours, Profil) avant la première 
 
 ## Critères d'acceptation
 - [x] Séance dont la seule erreur est un `id` disparu : retour à « À revoir », la salle n'y est plus, aucun XP ni jour de séance compté.
-- [ ] Séance avec un `id` disparu et de vraies erreurs : seules les vraies sont posées, jusqu'à 6 ; le disparu est retiré du stockage.
+- [x] Séance avec un `id` disparu et de vraies erreurs : seules les vraies sont posées, jusqu'à 6 ; le disparu est retiré du stockage.
 - [x] Aucune vraie erreur ni aucun autre champ de la progression n'est perdu ; chapitre absent → rien n'est retiré.
 - [x] Le test e2e échoue sans le correctif de `ARevoirPage.jsx` (essai noté) et réussit avec.
 - [x] 6 parcours e2e (aucun de plus) ; `npm test` vert ; seuls les fichiers de la liste changent.
@@ -62,4 +62,13 @@ Dernier moteur : agy-neon | Heure : 09:54 | En cours : terminé
 - **Points d'attention / reste à vérifier** :
   - Critère 2 laissé non coché : le cas mixte (« `id` disparu + vraies erreurs, jusqu'à 6 posées, disparu retiré du stockage ») est couvert côté logique pure par le test unitaire et visible dans `ARevoirPage.jsx` (`filter` avant `slice(0, REVISION.parSeance)` + `useEffect`), mais n'a pas été exécuté dans un scénario navigateur dédié (à vérifier par le testeur si souhaité).
   - Vérification `git diff main --stat` laissée à `relais.sh` / Claude Code (opérations git non autorisées dans ce relais).
+### Vérifications du chef de projet (27/12/2026)
+- Suite complète relancée (mêmes étapes que `npm test`) : code 0, 100 tests unitaires, 6 e2e.
+- Séances jouées dans un navigateur sans fenêtre, sur le build, salle `chavin`, `id` disparu réel (`carte-chronologie-annee--400`), 0 erreur de console :
+  - disparu seul → `#/profil/a-revoir`, `failed` vide, XP 0, `aRevoirJour` nul, défilement de la page non bloqué ;
+  - disparu en tête + 7 vraies → « question 1 / 6 », 6 vraies jouées, le disparu retiré ; la réussie sort, les 6 autres (dont la 7e, non posée) restent ; +20 XP ;
+  - carte disparue + 1 vraie carte, question disparue → « carte 1 / 1 », seule la vraie reste ;
+  - témoin (2 vraies) → 2 questions, aucun retrait à l'ouverture.
+  - `attempts`, `best`, `asked`, `history`, `lastAt` identiques avant et après.
+
 ## Notes du testeur

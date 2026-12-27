@@ -148,7 +148,7 @@ export default {
     { id: 'lac', carte: 'lac', type: 'mcq', prompt: 'Autour de quel lac se trouve le Kanem-Bornou ?', options: ['Le lac Tchad', 'Le lac Victoria', 'Le lac Tanganyika', 'Le lac Tana'], answer: 0 },
     { id: 'pays', carte: 'fin', type: 'mcq', prompt: 'Que devient le Bornou après 1900 ?', options: ['Trois pays européens se le partagent', 'Il redevient un royaume indépendant', 'Il est rattaché à l’Empire ottoman', 'Il devient une colonie portugaise'], answer: 0 },
     { id: 'duree', carte: 'lac', type: 'mcq', prompt: 'Combien de temps le royaume dure-t-il ?', options: ['Plus de 1 000 ans', 'Moins de 200 ans', 'Environ 400 ans', 'Plus de 2 000 ans'], answer: 0 },
-    { id: 'commerce', carte: 'lac', type: 'mcq', prompt: 'Grâce à quoi le royaume s’enrichit-il ?', options: ['Le commerce à travers le désert', 'Le commerce par la mer Rouge', 'La vente de blé aux villes du nord', 'La pêche des perles dans le lac'], answer: 0 },
+    { id: 'commerce', carte: 'lac', type: 'mcq', prompt: 'Grâce à quoi le royaume s’enrichit-il ?', options: ['Le commerce à travers le désert', 'Le commerce par la mer Rouge', 'La vente de blé aux villes du nord', 'L’exploitation de mines d’argent'], answer: 0 },
     { id: 'chevaux', carte: 'lac', type: 'mcq', prompt: 'Que le royaume achète-t-il à des marchands venus de loin ?', options: ['Des chevaux', 'De l’ivoire', 'Des peaux de léopard', 'Des plumes d’autruche'], answer: 0 },
     { id: 'islam', carte: 'islam', type: 'mcq', prompt: 'Vers quand le roi Hummay se convertit-il à l’islam ?', options: ['Vers 1085', 'Vers 780', 'Vers 1240', 'Vers 1420'], answer: 0 },
     { id: 'titre', carte: 'idris', type: 'mcq', prompt: 'Quel titre portent les rois du Kanem-Bornou ?', options: ['Mai', 'Oba', 'Mansa', 'Négus'], answer: 0 },
@@ -161,7 +161,7 @@ export default {
     { id: 'rabih', carte: 'fin', type: 'mcq', prompt: 'Quel conquérant s’empare du Bornou en 1893 ?', options: ['Rabih az-Zubayr', 'El Hadj Omar Tall', 'Samory Touré', 'Ménélik II'], answer: 0 },
     { id: 'barth', carte: 'barth', type: 'mcq', prompt: 'Quel explorateur allemand décrit le Bornou dans les années 1850 ?', options: ['Heinrich Barth', 'Georg Schweinfurth', 'Alexander von Humboldt', 'Carl Peters'], answer: 0 },
     { id: 'ordre', carte: ['chronologie', 'bornou', 'idris', 'fin'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Conversion du roi Hummay', 'Fondation d’une capitale en brique', 'Arrivée de fusils ottomans', 'Conquête par un chef venu du Soudan'] },
-    { id: 'libye-egypte', carte: 'commerce', type: 'mcq', prompt: 'Quelles régions les marchands relient-ils au Kanem-Bornou ?', options: ['La Libye et l’Égypte', 'Le Maroc et l’Espagne', 'L’Éthiopie et le Yémen', 'Le Congo et l’Angola'], answer: 0 },
+    { id: 'libye-egypte', carte: 'commerce', type: 'mcq', prompt: 'Avec quelles régions les marchands du Kanem-Bornou commercent-ils surtout ?', options: ['La Libye et l’Égypte', 'Le Portugal et l’Espagne', 'L’Éthiopie et le Yémen', 'Le Congo et l’Angola'], answer: 0 },
   ],
 
   recap: [

@@ -132,8 +132,8 @@ export default {
   ],
 
   quiz: [
-    { id: 'pays', carte: 'heritage', type: 'mcq', prompt: 'Que deviennent les ruines du Grand Zimbabwe en 1986 ?', options: ['Un site du patrimoine mondial', 'Un lieu de pèlerinage chrétien', 'La nouvelle capitale du pays', 'Le palais du président'], answer: 0 },
-    { id: 'peuple', carte: 'maisons-pierre', type: 'mcq', prompt: 'Quel peuple est considéré comme le bâtisseur du site ?', options: ['Les ancêtres des Shona', 'Les ancêtres des Masaï', 'Les ancêtres des Zoulous', 'Les ancêtres des Swahilis'], answer: 0 },
+    { id: 'pays', carte: 'heritage', type: 'mcq', prompt: 'Que deviennent les ruines du Grand Zimbabwe en 1986 ?', options: ['Un site du patrimoine mondial', 'Un lieu de pèlerinage chrétien', 'Une réserve de chasse privée', 'Un camp militaire'], answer: 0 },
+    { id: 'peuple', carte: 'maisons-pierre', type: 'mcq', prompt: 'Selon les historiens, qui a bâti le Grand Zimbabwe ?', options: ['Les ancêtres des Shona', 'Les ancêtres des Masaï', 'Les ancêtres des Zoulous', 'Les ancêtres des Swahilis'], answer: 0 },
     { id: 'sens', carte: 'maisons-pierre', type: 'mcq', prompt: 'Que signifierait le mot « zimbabwe » ?', options: ['Maisons de pierre', 'Terre des ancêtres', 'Pays du grand fleuve', 'Ville de l’or'], answer: 0 },
     { id: 'mortier', carte: 'enceinte', type: 'tf', prompt: 'Les murs de la Grande Enceinte tiennent grâce à un mortier de chaux.', answer: false, explanation: 'Ils sont montés à sec : les blocs de granit taillés tiennent ensemble sans aucun mortier.' },
     { id: 'tour', carte: 'enceinte', type: 'mcq', prompt: 'Quel monument se dresse à l’intérieur de la Grande Enceinte ?', options: ['Une tour conique', 'Une statue de roi', 'Une pyramide à degrés', 'Un obélisque'], answer: 0 },
@@ -146,7 +146,7 @@ export default {
     { id: 'successeur', carte: 'abandon', type: 'mcq', prompt: 'Quel royaume, plus au nord, prend le relais après l’abandon de la ville ?', options: ['Le Mutapa', 'Le Kongo', 'Le Dahomey', 'Le Mapungubwe'], answer: 0 },
     { id: 'abandon', carte: 'abandon', type: 'tf', prompt: 'On sait avec certitude pourquoi la ville a été abandonnée.', answer: false, explanation: 'Plusieurs hypothèses existent (épuisement des ressources, déplacement des routes de l’or), mais aucune n’est certaine.' },
     { id: 'mythe', carte: 'mythe', type: 'mcq', prompt: 'À qui des Européens du XIXe siècle attribuaient-ils à tort la construction du site ?', options: ['À la reine de Saba', 'À Alexandre le Grand', 'Aux croisés', 'À Marco Polo'], answer: 0 },
-    { id: 'caton', carte: 'mythe', type: 'mcq', prompt: 'Quelle archéologue prouve à son tour, en 1929, l’origine africaine du site ?', options: ['Gertrude Caton-Thompson', 'Tatiana Proskouriakoff', 'Kathleen Kenyon', 'Mary Leakey'], answer: 0 },
+    { id: 'caton', carte: 'mythe', type: 'mcq', prompt: 'Quelle archéologue confirme, en 1929, l’origine africaine du site ?', options: ['Gertrude Caton-Thompson', 'Tatiana Proskouriakoff', 'Dorothy Garrod', 'Mary Leakey'], answer: 0 },
     { id: 'datation', carte: 'datation', type: 'mcq', prompt: 'Quelle méthode permet de dater des restes de bois ou de charbon ?', options: ['Le carbone 14', 'La radiographie', 'La photo aérienne', 'Le sonar'], answer: 0 },
     { id: 'rhodesie', carte: 'heritage', type: 'mcq', prompt: 'Quel pays prend le nom de Zimbabwe en 1980 ?', options: ['La Rhodésie', 'Le Nyassaland', 'Le Tanganyika', 'Le Dahomey'], answer: 0 },
     { id: 'ordre', carte: ['chronologie', 'mythe'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Premiers villages sur le site', 'Apogée de la ville', 'Abandon de la capitale', 'Fouilles qui prouvent l’origine du site'] },

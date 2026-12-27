@@ -159,7 +159,7 @@ export default {
     { id: 'pillage', carte: 'restitutions', type: 'tf', prompt: 'Les œuvres d’art prises à Benin City en 1897 sont toutes conservées dans le même musée.', answer: false, explanation: 'Elles ont été dispersées dans les musées du monde.' },
     { id: 'restitution', carte: 'restitutions', type: 'tf', prompt: 'Au début des années 2020, des bronzes du Bénin ont commencé à être rendus.', answer: true },
     { id: 'ovonramwen', carte: 'expedition', type: 'mcq', prompt: 'Quel roi du Bénin est exilé après l’expédition de 1897 ?', options: ['Ovonramwen', 'Osemwende', 'Akengbuda', 'Esigie'], answer: 0 },
-    { id: 'murs', carte: 'murs', type: 'mcq', prompt: 'Qu’ont élevé les habitants autour de Benin City ?', options: ['Des remparts de terre', 'Des murs de brique cuite', 'Des tours de pierre', 'Des colonnes de marbre'], answer: 0 },
+    { id: 'murs', carte: 'murs', type: 'mcq', prompt: 'Qu’ont élevé les habitants autour de Benin City ?', options: ['Des remparts de terre', 'Des murs de brique cuite', 'Des tours de pierre', 'Des murs de pierre taillée'], answer: 0 },
     { id: 'ordre', carte: ['chronologie', 'ewuare', 'expedition'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Fondation de la dynastie royale', 'Reconstruction de Benin City', 'Arrivée de navigateurs européens', 'Incendie de Benin City'] },
     { id: 'pourquoi-manilles', carte: 'portugais', type: 'mcq', prompt: 'Pourquoi les artisans du Bénin fondent-ils les manilles ?', options: ['Pour créer des œuvres', 'Pour ferrer des chevaux', 'Pour frapper des pièces', 'Pour réparer des navires'], answer: 0 },
   ],

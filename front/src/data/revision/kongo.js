@@ -140,7 +140,7 @@ export default {
   ],
 
   quiz: [
-    { id: 'fleuve', carte: 'fondation', type: 'mcq', prompt: 'De quel côté du fleuve Congo le royaume du Kongo est-il né ?', options: ['Au sud', 'Au nord', 'À l’est', 'À l’ouest'], answer: 0 },
+    { id: 'fleuve', carte: 'fondation', type: 'mcq', prompt: 'Selon la tradition, où le royaume du Kongo est-il né ?', options: ['Au sud du fleuve Congo', 'Au nord du fleuve Congo', 'Sur une île du Congo', 'À la source du Congo'], answer: 0 },
     { id: 'capitale', carte: 'capitale', type: 'mcq', prompt: 'Où est bâtie Mbanza Kongo, la capitale du royaume ?', options: ['Sur une colline', 'Au bord de la mer', 'Dans un marais', 'Sur une île'], answer: 0 },
     { id: 'pays', carte: 'capitale', type: 'mcq', prompt: 'Dans quel pays actuel se trouve Mbanza Kongo ?', options: ['L’Angola', 'Le Gabon', 'Le Rwanda', 'Le Cameroun'], answer: 0 },
     { id: 'fondateur', carte: 'fondation', type: 'mcq', prompt: 'Qui fonde le royaume du Kongo selon la tradition ?', options: ['Lukeni lua Nimi', 'Nyatsimba Mutota', 'Soundiata Keïta', 'Sonni Ali Ber'], answer: 0 },
@@ -158,8 +158,8 @@ export default {
     { id: 'soyo', carte: 'bapteme', type: 'tf', prompt: 'Le gouverneur de Soyo est baptisé avant le roi.', answer: true },
     { id: 'ecriture', carte: 'sources', type: 'tf', prompt: 'Des Kongo lettrés ont participé à la mise par écrit des traditions orales du royaume.', answer: true },
     { id: 'ordre', carte: ['fondation', 'contact'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Fondation du royaume', 'Arrivée d’un navigateur portugais au fleuve Congo', 'Retour des Kongo emmenés à Lisbonne', 'Baptême du roi'] },
-    { id: 'roi-choisi', carte: 'provinces', type: 'mcq', prompt: 'Parmi qui le roi du Kongo est-il choisi ?', options: ['Les descendants du fondateur', 'Les marchands les plus riches', 'Les prêtres des ancêtres', 'Les chefs de l’armée'], answer: 0 },
-    { id: 'pourquoi-bapteme', carte: 'nzinga', type: 'mcq', prompt: 'Pourquoi le roi Nzinga a Nkuwu accepte-t-il d’être baptisé ?', options: ['Pour gagner des alliés', 'Pour partir à Lisbonne', 'Pour rembourser une dette', 'Pour épouser une princesse'], answer: 0 },
+    { id: 'roi-choisi', carte: 'provinces', type: 'mcq', prompt: 'Parmi qui le roi du Kongo est-il choisi ?', options: ['Les descendants du fondateur', 'Les marchands les plus riches', 'Les prêtres des ancêtres', 'Les anciens des villages'], answer: 0 },
+    { id: 'pourquoi-bapteme', carte: 'nzinga', type: 'mcq', prompt: 'Pourquoi le roi Nzinga a Nkuwu se fait-il baptiser ?', options: ['Pour gagner des alliés', 'Pour partir à Lisbonne', 'Pour rembourser une dette', 'Pour épouser une princesse'], answer: 0 },
   ],
 
   recap: [

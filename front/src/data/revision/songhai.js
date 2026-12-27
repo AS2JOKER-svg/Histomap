@@ -155,15 +155,15 @@ export default {
     { id: 'savants', carte: 'tombouctou', type: 'tf', prompt: 'Après la prise de Tombouctou par les Songhaï, beaucoup de savants s’enfuient de la ville.', answer: true },
     { id: 'djenne', carte: 'djenne', type: 'mcq', prompt: 'Quelle ville marchande se rend aux Songhaï vers 1473, après un très long siège ?', options: ['Djenné', 'Oualata', 'Agadez', 'Niani'], answer: 0 },
     { id: 'siege', carte: 'djenne', type: 'mcq', prompt: 'Selon la chronique, combien de temps dure le siège que les Songhaï gagnent vers 1473 ?', options: ['Sept ans, sept mois et sept jours', 'Trois ans, trois mois et trois jours', 'Neuf mois et neuf jours', 'Un an et un jour'], answer: 0 },
-    { id: 'armee', carte: 'flotte', type: 'mcq', prompt: 'Sur quoi repose la force de l’armée songhaï à la fin du XVe siècle ?', options: ['Des cavaliers et des pirogues', 'Des archers et des éléphants', 'Des arquebusiers et des canons', 'Des chars et des catapultes'], answer: 0 },
+    { id: 'armee', carte: 'flotte', type: 'mcq', prompt: 'Sur quoi repose la force de l’armée songhaï à la fin du XVe siècle ?', options: ['Des cavaliers et des pirogues', 'Des éléphants et des chars', 'Des mousquets et des canons', 'Des arbalètes et des catapultes'], answer: 0 },
     { id: 'mossis', carte: 'expansion', type: 'mcq', prompt: 'Quel peuple les Songhaï repoussent-ils en 1483 ?', options: ['Les Mossis', 'Les Edo', 'Les Yorubas', 'Les Ashantis'], answer: 0 },
     { id: 'religion', carte: 'religion', type: 'tf', prompt: 'Le fondateur de l’Empire songhaï se dit musulman, mais pratique aussi des cultes traditionnels.', answer: true },
-    { id: 'chroniques', carte: 'sources', type: 'mcq', prompt: 'Quelle chronique, écrite à Tombouctou au XVIIe siècle, raconte les conquêtes songhaï ?', options: ['Le Tarikh al-Sudan', 'La Chronique de Kano', 'Le Livre des merveilles', 'L’Atlas catalan'], answer: 0 },
+    { id: 'chroniques', carte: 'sources', type: 'mcq', prompt: 'Quelle chronique, écrite à Tombouctou au XVIIe siècle, raconte les conquêtes songhaï ?', options: ['Le Tarikh al-Sudan', 'La Chronique de Kano', 'Le Livre des merveilles', 'Le Livre de Roger'], answer: 0 },
     { id: 'hostile', carte: 'religion', type: 'tf', prompt: 'Les lettrés musulmans de Tombouctou font l’éloge du fondateur de l’Empire songhaï.', answer: false, explanation: 'Ils le jugent sévèrement et le présentent comme un tyran ; les traditions orales, elles, en font un héros.' },
     { id: 'mort', carte: 'fin', type: 'mcq', prompt: 'En quelle année meurt le fondateur de l’Empire songhaï ?', options: ['1492', '1487', '1499', '1512'], answer: 0 },
     { id: 'askia', carte: 'fin', type: 'mcq', prompt: 'Quelle dynastie prend le pouvoir chez les Songhaï à la fin du XVe siècle ?', options: ['Les Askia', 'Les Keïta', 'Les Sefuwa', 'Les Saadiens'], answer: 0 },
     { id: 'ordre', carte: ['expansion', 'djenne', 'fin'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Avènement du fondateur de l’empire', 'Prise de Tombouctou par les Songhaï', 'Reddition d’une ville après un très long siège', 'Mort du fondateur de l’empire'] },
-    { id: 'role-fleuve', carte: 'flotte', type: 'mcq', prompt: 'Quel rôle le fleuve joue-t-il dans l’Empire songhaï ?', options: ['Il relie les grandes villes', 'Il fournit le sel du pays', 'Il éloigne les marchands', 'Il fait tourner des moulins'], answer: 0 },
+    { id: 'role-fleuve', carte: 'flotte', type: 'mcq', prompt: 'Quel rôle le fleuve joue-t-il dans l’Empire songhaï ?', options: ['Il relie les grandes villes', 'Il fournit le sel du pays', 'Il fournit le cuivre du pays', 'Il fait tourner des moulins'], answer: 0 },
   ],
 
   recap: [

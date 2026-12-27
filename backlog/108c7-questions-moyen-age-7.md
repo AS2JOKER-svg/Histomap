@@ -1,7 +1,7 @@
 ---
 id: 108c7
 titre: Questions du Moyen Âge, lot 7 — Afrique (10 salles)
-statut: ready
+statut: review
 executant: redacteur
 complexite: haute
 ux: non
@@ -126,7 +126,7 @@ Dernier moteur : redacteur (Opus) | Heure : 2026-12-27 | En cours : terminé
 - Ibn Battuta : mort « vers 1377 » dans `mali`, « vers 1369 » dans `cites-swahilies`. Choisir une seule date.
 - `kongo` : la fiche place le premier contact avec les Portugais en 1483, les cartes `contact` et `diogo-cao` en 1482.
 - `buganda`, carte `matoke` et fiche : « banane plantain » ; le matoke se fait surtout avec une banane à cuire des hauts plateaux, distincte du plantain.
-- `buganda`, carte `martyrs` : « une trentaine de jeunes pages » ; toutes les victimes du 3 juin 1886 n'étaient sans doute pas des pages.
+- `buganda`, carte `martyrs` : « une trentaine de jeunes pages » ; toutes les victimes du 3 juin 1886 n'étaient pas des pages (précision du testeur : 26 pages condamnés par le roi, 31 victimes à Namugongo, dont Luke Banabakintu, au service d'un chef de comté ; dacb.org). Écrire « une trentaine de personnes, surtout de jeunes pages ».
 - `kanem-bornou`, carte `islam`, titre : « Afrique noire », expression datée ; préférer « au sud du Sahara ».
 - `royaume-du-benin`, carte `portugais` : 1486 sans réserve ; la date (1485 ou 1486) est discutée.
 - `ghana-med`, carte `almoravides` : `vainqueur: 'Almoravides'`, alors que le texte dit que la conquête est discutée.
@@ -135,6 +135,29 @@ Dernier moteur : redacteur (Opus) | Heure : 2026-12-27 | En cours : terminé
 ### Vérifications du chef de projet (27/12/2026)
 - `lot.mjs` et `verif.sh` rejoués : chiffres du rédacteur confirmés (183 questions, 146 QCM, 0 signalée, plus longue 21,9 %, stratégie 32,4 %, « vrai » 12 sur 27), structure identique à `main`, code 0 (100 tests unitaires, 6 e2e).
 - Lecture des 183 questions : doutes transmis au testeur sur `buganda/martyrs`, `kongo/fleuve`, `kongo/pourquoi-bapteme`, `cites-swahilies/religion`, `mali/chameaux`, `kanem-bornou/pays`, `zimbabwe-civilisation/pays` et `caton`.
+
+### Corrections après le premier verdict (2026-12-27)
+21 questions changées, aucun `id` ni champ `carte` touché. Ces textes et ces chiffres remplacent ceux des sections précédentes.
+- **Points bloquants (3)** : `zimbabwe-civilisation/caton`, `buganda/martyrs`, `kongo/fleuve`, textes attendus tels quels.
+- **Retouches (4)** : `cites-swahilies/religion`, `zimbabwe-civilisation/pays`, `mali/pourquoi-chefs`, `kongo/pourquoi-bapteme`, textes attendus tels quels.
+- **Contrôle des 10 chapitres : 14 autres questions corrigées**
+  - Leurre vrai en partie ou défendable :
+    - `mali/banco` : « En bois sculpté » (la mosquée a des poutres de bois) → « En brique émaillée ».
+    - `mali/griots` : « Les orfèvres » (proches des forgerons, qui ont leurs propres récits) → « Les bergers ».
+    - `songhai/armee` : « Des archers et des éléphants » (l'armée avait sans doute des archers) → « Des éléphants et des chars » ; « Des arquebusiers et des canons » → « Des mousquets et des canons » ; « Des chars et des catapultes » → « Des arbalètes et des catapultes ».
+    - `kanem-bornou/libye-egypte` : « Le Maroc et l'Espagne » (la fiche cite le Maroc) → « Le Portugal et l'Espagne ».
+    - `cites-swahilies/gama` : Bartolomeu Dias (il accompagne la flotte de 1497 au début du voyage) → Amerigo Vespucci.
+    - `kongo/roi-choisi` : « Les chefs de l'armée » (ils pouvaient être de la famille du fondateur) → « Les anciens des villages ».
+  - Leurre trop facile ou d'un autre type :
+    - `songhai/role-fleuve` : « Il éloigne les marchands » → « Il fournit le cuivre du pays ».
+    - `songhai/chroniques` : « L'Atlas catalan », qui est une carte → « Le Livre de Roger ».
+    - `kanem-bornou/commerce` : « La pêche des perles dans le lac » → « L'exploitation de mines d'argent ».
+    - `royaume-du-benin/murs` : « Des colonnes de marbre » → « Des murs de pierre taillée ».
+  - Énoncé obscur ou peu naturel, réponse inchangée : `mali/bambouk` (« aurifères » → « riches en or »), `kanem-bornou/libye-egypte` (« commercent-ils surtout »), `cites-swahilies/dhow` (« de la région » → « swahilis »), `buganda/matoke` (énoncé raccourci), `zimbabwe-civilisation/peuple` (« Selon les historiens, qui a bâti… »).
+- **Réponses soufflées et grammaire** : `souffle.mjs` (scratchpad) relancé sur les 10 chapitres avec les nouveaux textes, puis tri à la main ; il ne reste que des mots communs et les indices faibles déjà listés dans « Points moins sûrs ». Aucune réponse trahie par sa grammaire trouvée.
+- **Chiffres du lot** : 183 questions, 146 QCM, 0 signalée ; la plus longue 20,5 % (strictement 9,6 %) ; strictement la plus courte 10,3 %, au plus 3 dans une salle ; stratégie 33,4 % ; écart visible 0 ; 12 « vrai » sur 27 ; « pourquoi » inchangés.
+- **Commandes** : `lot.mjs` → « structure : OK » ; `npm run data` → code 0, 0 erreur, 0 alerte (3787 questions, 100 tests unitaires) ; `biais`, `questions-cartes`, `eclairs` → code 0, 0 salle sous le seuil ; `eclairs` par salle face à `main` : mêmes chiffres qu'au premier passage, aucune baisse ; `verif.sh` (mêmes étapes que `npm test`, non lancé lui-même) → code 0 : lint 0 erreur et 19 avertissements, validateurs, 100 tests unitaires, build, e2e 6 réussis en 21,6 s.
+- Nouveaux leurres (hors textes du testeur) vérifiés de mémoire, sans source ouverte.
 
 ## Notes du testeur
 ### Verdict du 2026-12-27 : RENVOYÉ

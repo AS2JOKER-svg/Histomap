@@ -1,7 +1,7 @@
 ---
 id: 124
 titre: « À revoir » — une question disparue du jeu reste comptée et peut ouvrir une séance vide
-statut: ready
+statut: en-cours
 executant: dev-moteur
 complexite: standard
 ux: non

@@ -1,7 +1,7 @@
 ---
 id: 108c7
 titre: Questions du Moyen Âge, lot 7 — Afrique (10 salles)
-statut: review
+statut: ready
 executant: redacteur
 complexite: haute
 ux: non
@@ -196,3 +196,18 @@ Dernier moteur : redacteur (Opus) | Heure : 2026-12-27 | En cours : terminé
   - Même `id`, fait changé : nouveaux faits utiles. Perte du pays actuel acceptable : il reste écrit sur les cartes, et `buganda/nom` relie Buganda et Ouganda.
 - Cartes à corriger plus tard (ne bloquent pas) : liste du rédacteur relue. Vérifiés dans les fichiers : les deux dates de mort d'Ibn Battuta, et 1482 / 1483 pour le Kongo. Carte `buganda/martyrs` : écrire « une trentaine de personnes, surtout de jeunes pages ». Les autres points de la liste n'ont pas été vérifiés en ligne.
 - Non vérifié : Britannica a refusé l'accès (403), non relancé. Les autres faits hors cartes ont été relus de mémoire.
+
+### Verdict du 2026-12-27 (seconde revue, commit 2af915b) : RENVOYÉ
+- **Raison** : un seul leurre à changer, dans `mali/pourquoi-chefs`. **L'erreur vient du testeur** : c'est le texte que j'avais proposé au premier verdict, le rédacteur l'a repris tel quel.
+- Correction demandée (bloquante) :
+  1. `mali/pourquoi-chefs` — le leurre « Pour déclarer une guerre » est défendable : la carte `kirina` cite une « coalition des clans mandingues » menée par Soundiata, et l'épopée raconte qu'il rassemble ses alliés à Sibi avant d'affronter Soumaoro (Sibi : de mémoire, pas de source ouverte). L'énoncé ne dit pas de quelle réunion il s'agit. — remplacer ce leurre par `Pour changer de religion` ; énoncé et autres options inchangés. Longueurs 25/27/24/22, identiques à celles d'aujourd'hui : aucun chiffre du lot ne bouge, `signauxBiais` ne signale rien, rien de soufflé.
+- Les 20 autres questions changées : relues comme neuves, conformes. Les 3 points bloquants du premier verdict sont corrigés.
+  - `kanem-bornou/libye-egypte` : la carte `commerce` ne dit pas « surtout », mais la Libye et l'Égypte sont les seules régions reliées qu'elle nomme ; une seule réponse possible.
+  - `songhai/role-fleuve` : le sel et le cuivre viennent de mines du Sahara ; le fleuve peut les transporter, il ne les « fournit » pas.
+  - `songhai/armee` : aucun leurre défendable.
+  - `kongo/roi-choisi` : la carte dit « parmi les descendants du fondateur » ; les anciens des villages sont faux et crédibles.
+  - `kongo/fleuve` : conforme à la carte `fondation` (titre et « selon la tradition »).
+- Tests : `BROWSER=none verif.sh` (à la place de `npm test` et `npm run data`) → code 0 : lint 0 erreur et 19 avertissements, 100 tests unitaires, build, e2e 6 réussis (20,9 s). `biais`, `questions-cartes`, `eclairs` → code 0.
+- Critères : tous ✅ sauf la relecture factuelle ❌ (1 leurre). `lot.mjs` : structure OK, 0 signalée, plus longue 20,5 %, plus courte 10,3 % (au plus 3 par salle), stratégie 33,4 %, « vrai » 12 sur 27, « pourquoi » 2 dans `mali` et 1 par annexe. 0 salle sous le seuil ; `eclairs` par salle face à `main` : aucune baisse.
+- Diff : conforme (10 chapitres et le ticket).
+- Préférences de style : aucune.

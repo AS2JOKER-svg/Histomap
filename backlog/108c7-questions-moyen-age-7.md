@@ -132,4 +132,8 @@ Dernier moteur : redacteur (Opus) | Heure : 2026-12-27 | En cours : terminé
 - `ghana-med`, carte `almoravides` : `vainqueur: 'Almoravides'`, alors que le texte dit que la conquête est discutée.
 - `zimbabwe-civilisation`, carte `population` : 10 000 à 18 000 habitants ; des travaux récents proposent moins.
 
+### Vérifications du chef de projet (27/12/2026)
+- `lot.mjs` et `verif.sh` rejoués : chiffres du rédacteur confirmés (183 questions, 146 QCM, 0 signalée, plus longue 21,9 %, stratégie 32,4 %, « vrai » 12 sur 27), structure identique à `main`, code 0 (100 tests unitaires, 6 e2e).
+- Lecture des 183 questions : doutes transmis au testeur sur `buganda/martyrs`, `kongo/fleuve`, `kongo/pourquoi-bapteme`, `cites-swahilies/religion`, `mali/chameaux`, `kanem-bornou/pays`, `zimbabwe-civilisation/pays` et `caton`.
+
 ## Notes du testeur

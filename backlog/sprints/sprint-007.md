@@ -10,6 +10,7 @@
   - push sur `main` à la fin du sprint, `npm test` vert.
 - Annoncé au cadrage, sans objection : une seule boucle de correction par ticket ; « Koguryo » partout (121).
 - Ajouté en route, avec l'accord de l'utilisateur : **028** (les serveurs de test n'ouvrent plus d'onglet, `dev-moteur`, `standard`, S), après le 607.
+- Ajouté en route, à la demande de l'utilisateur (27/12/2026) : **124** (séance « À revoir » vide, `dev-moteur`, `standard`, S). Lancé pendant que le 108c5 attend une réponse sur sa branche.
 - Validation : fusion automatique sur `main` si `done` sans réserve.
 
 ## Budget au cadrage

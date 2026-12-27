@@ -1,7 +1,7 @@
 ---
 id: 108c7
 titre: Questions du Moyen Âge, lot 7 — Afrique (10 salles)
-statut: review
+statut: done
 executant: redacteur
 complexite: haute
 ux: non
@@ -44,7 +44,7 @@ Salles du tronc : `mali`. Les autres sont des annexes.
 - [x] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
 - [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
 - [x] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
-- [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
+- [x] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
 Dernier moteur : redacteur (Opus) | Heure : 2026-12-27 | En cours : terminé
@@ -215,3 +215,11 @@ Dernier moteur : redacteur (Opus) | Heure : 2026-12-27 | En cours : terminé
 - Critères : tous ✅ sauf la relecture factuelle ❌ (1 leurre). `lot.mjs` : structure OK, 0 signalée, plus longue 20,5 %, plus courte 10,3 % (au plus 3 par salle), stratégie 33,4 %, « vrai » 12 sur 27, « pourquoi » 2 dans `mali` et 1 par annexe. 0 salle sous le seuil ; `eclairs` par salle face à `main` : aucune baisse.
 - Diff : conforme (10 chapitres et le ticket).
 - Préférences de style : aucune.
+
+### Verdict du 2026-12-27 (troisième passage, commit 5969ee5, reprise autorisée par l'utilisateur) : VALIDÉ
+- Correction contrôlée : le diff de `front` depuis 2af915b ne contient que la ligne `mali/pourquoi-chefs`. Les quatre options ont été relues face à toutes les cartes de `mali` : une seule bonne réponse, écrite sur `charte`. « Pour changer de religion » est faux (la carte parle de règles pour la société ; la carte `islam` ne parle ni de Soundiata ni d'une réunion) et ne souffle pas la question `religion`, qui porte sur les paysans au XIVe siècle.
+- Les 182 autres questions sont inchangées depuis la seconde revue ; leurres reparcourus une nouvelle fois, validations maintenues, aucun doute. Limite : les faits hors cartes, sauf Kenyon et les martyrs, sont relus de mémoire.
+- Tests : `BROWSER=none verif.sh` (à la place de `npm test` et `npm run data`) → code 0 : lint 0 erreur et 19 avertissements, 100 tests unitaires, build, e2e 6 réussis (29,4 s), 49 s au total. `biais`, `questions-cartes`, `eclairs` → code 0.
+- Critères : tous ✅. `lot.mjs` : structure OK, 0 signalée, plus longue 20,5 %, plus courte 10,3 % (au plus 3 par salle), stratégie 33,4 %, « vrai » 12 sur 27, « pourquoi » 2 dans `mali` et 1 par annexe. 0 salle sous le seuil ; `eclairs` par salle face à `main` : aucune baisse.
+- Diff : conforme (10 chapitres et le ticket).
+- Aucune réserve. Les cartes à corriger plus tard, déjà listées, ne rendent aucune question fausse.

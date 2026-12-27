@@ -130,4 +130,8 @@ Dernier moteur : agent `redacteur` (Opus) | En cours : terminé
 - `mississippiens`, carte `monks` : préciser « en terre » face à Cholula, en brique crue ; `fin` : l'effet des épidémies varie selon les régions.
 - `pueblos-ancestraux` : villages des falaises en 1190 dans `chronologie`, « au XIIIe siècle » dans `mesaverde`.
 
+### Vérifications du chef de projet (27/12/2026)
+- `lot.mjs` et `verif.sh` rejoués : chiffres du rédacteur confirmés (159 questions, 128 QCM, 0 signalée, plus longue 17,2 %, stratégie 33,4 %, « vrai » 10 sur 22), structure identique à `main`, code 0 (100 tests unitaires, 6 e2e).
+- Lecture des 159 questions : doutes transmis au testeur sur `tiwanaku/akapana` (leurre Kalasasaya, monument du même site), `tiwanaku/fin`, `chimu/peril`, `maya/jeu`, `maya/caracol`, `mississippiens/record` et `cuivre`, `tainos/epidemies`.
+
 ## Notes du testeur

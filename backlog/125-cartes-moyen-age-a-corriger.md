@@ -59,6 +59,15 @@ Erreurs et formulations trop affirmatives vues par les rédacteurs et les testeu
 - `khmer` : fondation d'Angkor en 889 dans la fiche, « vers 900 » sur la carte `angkor`.
 - `pagan`, carte `ecriture` : origine môn donnée comme sûre → « sans doute ».
 - Orthographes à unifier : « Angkor Wat » / « Angkor Vat », « Dai Viet » / « Đại Việt ».
+**Lot 108c6**
+- `sultanat-de-malacca`, carte `portugais`, `recap` et fiche : Johor fondé par le sultan ; en général attribué à son fils, vers 1528.
+- `sultanat-de-malacca`, carte `fondation` : ne dit pas que Malacca est en Malaisie ; carte `detroit` : « doivent passer », alors que `srivijaya` cite aussi le détroit de la Sonde.
+- `sultanat-de-delhi`, carte `fondation` : Aibak « premier sultan » sans réserve ; titre discuté, il gouverne surtout depuis Lahore.
+- `maoris`, carte `mousquets` : `fin: 1842`, mais le texte dit « jusqu'à la fin des années 1830 ».
+- `maoris`, carte `waitangi` : une quarantaine de chefs signent le 6 février 1840, plus de 500 dans les mois suivants.
+- `majapahit`, cartes `declin` et `chronologie` : 1527, une date parmi d'autres (1478).
+- `vijayanagara`, carte `capitale` : « Vers 1500 », mais Domingo Paes vient vers 1520.
+
 ## Spec (à compléter au cadrage)
 ## Critères d'acceptation
 ## Notes du développeur

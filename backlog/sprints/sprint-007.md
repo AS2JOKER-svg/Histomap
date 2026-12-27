@@ -103,3 +103,10 @@
 - Incident : le testeur a envoyé 34 requêtes à Wikipédia, dont 11 en se présentant comme un navigateur après avoir été limité (titres d'articles seulement). Signalé à l'utilisateur ; règle ajoutée aux consignes des agents.
 - Tests : vert (100 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : fe01ef0.
 - 8 points de cartes ajoutés à l'idée 125.
+
+### 108c6 — Questions du Moyen Âge, lot 6 : Inde, Insulinde et Océanie (`redacteur` sur Opus, sans relais)
+- 9 salles, 150 → 154 questions (4 `id` ajoutés). Questions signalées : 38 → 0 ; bonne réponse la plus longue : 51 % → 17 % ; « vrai » : 15 → 9 sur 19. Aucun `id` perdu, cartes inchangées.
+- 1re revue (Opus, 154 questions relues) : **renvoyé**, 6 corrections (3 listes d'ordre qui citaient un nom demandé ailleurs, 1 leurre défendable, 1 absurde, 1 cause absente de la carte) et 4 retouches ; le rédacteur a corrigé 9 autres questions. 2e revue : **validé sans réserve**.
+- Une vingtaine de questions gardent leur `id` mais demandent un autre fait de la même salle, souvent parce que le nom de la salle donnait la réponse (liste dans le ticket).
+- Tests : vert (100 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : 16bcf51.
+- 7 points de cartes ajoutés à l'idée 125.

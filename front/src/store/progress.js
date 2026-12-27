@@ -22,7 +22,7 @@
 import { create } from 'zustand'
 import { persist, createJSONStorage } from 'zustand/middleware'
 import PARCOURS from '../data/parcours.json'
-import { createParcours, estTronc, etapeAccessible } from '../lib/aventure'
+import { createParcours, estTronc, etapeAccessible, sansErreursDisparues } from '../lib/aventure'
 import * as prog from '../lib/progression'
 import { noteQuiz } from '../lib/questions'
 import { fusionner } from '../lib/reprise'
@@ -108,6 +108,16 @@ export const useProgress = create(
           }
         })
         return get().seanceARevoir()
+      },
+      /**
+       * Retire des listes « À revoir » d'une salle les cartes et questions disparues du chapitre.
+       * Sans effet (ni écriture) si rien ne change ; ni XP, ni série, ni aRevoirJour.
+       */
+      oublierErreursDisparues(civId, idsCartes, idsQuestions) {
+        const { chapters, quizzes } = get()
+        const apres = sansErreursDisparues({ chapters, quizzes }, civId, idsCartes, idsQuestions)
+        if (apres.chapters === chapters && apres.quizzes === quizzes) return
+        set(apres)
       },
       choisirTitre(id) {
         set((s) => ({ aventure: { ...s.aventure, titreAffiche: id } }))

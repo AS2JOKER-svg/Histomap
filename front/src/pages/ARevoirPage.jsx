@@ -45,17 +45,21 @@ function Seance({ refCiv, cartesIds, questionsIds }) {
   const depuisProfil = useLocation().state?.depuis === 'profil'
   const retour = depuisProfil ? '/profil/a-revoir' : '/'
   const terminer = useProgress((s) => s.terminerARevoir)
-  // Liste figée au début de la séance (le store change à la fin)
-  // Séance courte : au plus 6 cartes et 6 questions (le reste attend la séance suivante)
-  const [ids] = useState(() => ({ cartes: cartesIds.slice(0, REVISION.parSeance), questions: questionsIds.slice(0, REVISION.parSeance) }))
-  const byId = useMemo(() => Object.fromEntries(chapterCards(refCiv).map((c) => [c.id, c])), [refCiv])
+  const oublier = useProgress((s) => s.oublierErreursDisparues)
+  const cartesChapitre = useMemo(() => chapterCards(refCiv), [refCiv])
+  const byId = useMemo(() => Object.fromEntries(cartesChapitre.map((c) => [c.id, c])), [cartesChapitre])
+  const pool = useMemo(() => Object.fromEntries(questionPool(refCiv).map((q) => [q.id, q])), [refCiv])
+  // Liste figée au début de la séance (le store change à l'ouverture et à la fin)
+  // Séance courte : au plus 6 cartes et 6 questions, après avoir écarté les id disparus
+  const [ids] = useState(() => ({
+    cartes: cartesIds.filter((id) => byId[id]).slice(0, REVISION.parSeance),
+    questions: questionsIds.filter((id) => pool[id]).slice(0, REVISION.parSeance),
+  }))
   const cartes = useMemo(() => [...ids.cartes.map((id) => byId[id]).filter(Boolean), byId.recap].filter(Boolean), [ids, byId])
-  const questions = useMemo(() => {
-    const pool = Object.fromEntries(questionPool(refCiv).map((q) => [q.id, q]))
-    return ids.questions.map((id) => pool[id] && prepareQuestion(pool[id], 1)).filter(Boolean)
-  }, [ids, refCiv])
-  const sources = useMemo(() => sourcesDe(chapterCards(refCiv)), [refCiv])
+  const questions = useMemo(() => ids.questions.map((id) => pool[id] && prepareQuestion(pool[id], 1)).filter(Boolean), [ids, pool])
+  const sources = useMemo(() => sourcesDe(cartesChapitre), [cartesChapitre])
   const aDesCartes = cartes.length > 1
+  const vide = !aDesCartes && !questions.length
   const [phase, setPhase] = useState(aDesCartes ? 'cartes' : 'questions')
   const [pos, setPos] = useState(0)
   const [cartesOk, setCartesOk] = useState([])
@@ -65,12 +69,19 @@ function Seance({ refCiv, cartesIds, questionsIds }) {
   const { faire, ecran } = useApresCelebrations(evenements ?? [])
 
   useEffect(() => {
+    oublier(civ.id, Object.keys(byId), Object.keys(pool))
+  }, [oublier, civ.id, byId, pool])
+
+  useEffect(() => {
+    if (vide) return
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     return () => {
       document.body.style.overflow = prev
     }
-  }, [])
+  }, [vide])
+
+  if (vide) return <Navigate to="/profil/a-revoir" replace />
 
   const finir = (okQ = questionsOk) => {
     setEvenements(terminer(civ.id, cartesOk, okQ))

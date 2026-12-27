@@ -91,6 +91,28 @@ test('premier lancement : bienvenue, fil rouge, 2 cartes, 2 questions, puis la c
 })
 
 /**
+ * Ticket 124 : une salle dont la seule erreur est un id disparu du chapitre ne doit pas ouvrir de séance
+ * vide : retour à Profil › À revoir, message vide, erreur retirée du stockage sans XP ni jour compté.
+ */
+async function aRevoirQuestionDisparue(page) {
+  const avant = await page.evaluate(() => {
+    const p = JSON.parse(localStorage.getItem('histomap_progress'))
+    p.state.quizzes['hominides-est'] = { attempts: 1, best: 0, failed: ['carte-chronologie-annee--400'], asked: [], history: [], current: null, lastAt: Date.now() }
+    localStorage.setItem('histomap_progress', JSON.stringify(p))
+    return { xp: p.state.aventure.xp, aRevoirJour: p.state.aventure.aRevoirJour }
+  })
+  await page.reload()
+  await page.goto('#/aventure/a-revoir/hominides-est')
+  await expect(page).toHaveURL(/#\/profil\/a-revoir$/)
+  await expect(page.getByText('Rien à revoir pour l’instant.')).toBeVisible()
+  const apres = await page.evaluate(() => {
+    const p = JSON.parse(localStorage.getItem('histomap_progress'))
+    return { failed: p.state.quizzes['hominides-est']?.failed, xp: p.state.aventure.xp, aRevoirJour: p.state.aventure.aRevoirJour }
+  })
+  expect(apres).toEqual({ failed: [], xp: avant.xp, aRevoirJour: avant.aRevoirJour })
+}
+
+/**
  * Ticket 101 : séance « À revoir » d'une seule question (id stable, ordre des options fixe d'un chargement à
  * l'autre). On essaie les options jusqu'à une erreur, sur un petit écran : la bonne réponse (la 3e) doit rester
  * entièrement visible au-dessus de la correction. Puis : « Revoir la carte » au clavier, sans que Entrée
@@ -162,6 +184,7 @@ test('une salle : « Jouer », « Commencer », puis « Compris » sur 3 cartes 
     await expect(titre).toHaveText(new RegExp(` · carte ${carte} / ${total}$`))
   }
 
+  await aRevoirQuestionDisparue(page)
   await revoirLaCarteAuClavier(page)
 })
 

@@ -1,7 +1,7 @@
 ---
 id: 108c5
 titre: Questions du Moyen Âge, lot 5 — Chine, Japon, Corée et Asie du Sud-Est continentale (8 salles)
-statut: ready
+statut: review
 executant: redacteur
 complexite: haute
 ux: non
@@ -171,6 +171,11 @@ Dernier moteur : agent redacteur (Opus) | Heure : - | En cours : terminé
 - **Relecture** : les 7 chapitres modifiés relus en entier, dans les deux sens ; `champa` contrôlé, inchangé. Aucun `id` changé ; seul champ `carte` changé : `japon-feodal/yoritomo`. Leurres nouveaux écartés de mémoire, sans source ouverte.
 - **Chiffres du lot** : 144 questions, 117 QCM, 0 signalée ; la plus longue 21,4 % (strictement 15,4 %) ; strictement la plus courte 18,8 %, au plus 4 sur 16 ; stratégie 31,2 % ; écart visible 0 ; 9 « vrai » sur 19. Ces chiffres et les textes ci-dessus remplacent ceux des sections précédentes.
 - **Commandes** : `lot.mjs` → « structure : OK » ; `verif.sh` → code 0 (lint 0 erreur et 19 avertissements, validateurs, 99 tests unitaires, build, e2e 6 réussis en 19,1 s, relancé après les deux derniers leurres) ; `npm run biais` → code 0 ; `npm run questions-cartes` → code 0, 0 salle sous le seuil.
+
+### Correction après la seconde revue (2026-12-27)
+- `japon-feodal/yoritomo` : `carte: 'yoritomo'` (comme sur `main`) et énoncé « Qui devient shōgun à la fin du XIIe siècle ? » ; choix, réponse et `id` inchangés. Avec la carte `shogun` (`tier: 1`), la question sortait d'Approfondir.
+- `npm run eclairs` → code 0 : `japon-feodal` revient à 4 questions en Approfondir, 54 salles à 4 pour le site, Découvrir 3 / 3 partout.
+- `npm run data` → code 0, 0 erreur, 0 alerte (3775 questions, 100 tests unitaires) ; `npm run biais` → code 0 ; `lot.mjs` sur les 8 salles → « structure : OK », 0 signalée, chiffres du lot inchangés. Suite complète non relancée ici : le chef de projet la lance.
 
 ## Notes du testeur
 

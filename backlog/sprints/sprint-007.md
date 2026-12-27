@@ -117,3 +117,31 @@
 - Décision de l'utilisateur (27/12/2026), pour le lot 8 seulement : si un deuxième renvoi vient uniquement d'un texte proposé par le testeur, correction et nouveau contrôle sans arrêt. Pour toute autre raison, arrêt comme d'habitude.
 - Tests : vert (100 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : 0231c16.
 - 8 points de cartes ajoutés à l'idée 125.
+
+### 108c8 — Questions du Moyen Âge, lot 8 : Amériques (`redacteur` sur Opus, sans relais)
+- 9 salles, 155 → 159 questions (4 `id` ajoutés). Questions signalées : 34 → 0 ; bonne réponse la plus longue : 52 % → 17 % ; « vrai » : 15 → 10 sur 22. Aucun `id` perdu, cartes inchangées.
+- 1re revue (Opus, 159 questions relues, quelques sources ouvertes) : **renvoyé**, 2 corrections (superlatif faux sur le Monks Mound, cause débattue de la chute de la population taïno) et 4 retouches. Le rédacteur a corrigé 5 autres questions. 2e revue : **validé sans réserve** ; l'exception accordée pour ce lot n'a pas servi.
+- Tests : vert (100 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : a10c167.
+- 8 points de cartes ajoutés à l'idée 125, dont un fait faux (« le plus grand ouvrage de terre des Amériques »), à corriger en premier.
+
+## Bilan (27/12/2026)
+- **Les 14 tickets du sprint sont faits** et fusionnés sur `main` : 027, 607, 028, 120, 121, 124, 108c1 à 108c8.
+- Pour le joueur :
+  - les questions des 74 salles du Moyen Âge ne se devinent plus à la longueur de la réponse, et chaque salle a au moins une question « pourquoi » (1 257 → 1 325 questions) ;
+  - sur téléphone, la carte du monde remplit l'écran et le curseur d'année reste visible ;
+  - dans le quiz express, la question suivante est visible sans défiler ;
+  - une séance « À revoir » ne s'ouvre plus vide quand une question a disparu du jeu ;
+  - erreurs corrigées dans les cartes et les fiches de l'Antiquité.
+- Pour le développement : les tests n'ouvrent plus d'onglet dans le navigateur (028) ; les tests des biais ne dépendent plus de vraies questions (027).
+- Chiffres des 74 salles : questions signalées 216 → 0 ; bonne réponse la plus longue, ex æquo compris, 48 % → 21 % ; « vrai » 128 → 82 sur 177. Tests unitaires 98 → 100, 6 parcours e2e.
+- Revues : 027, 028, 120 et 124 validés du premier coup ; 607, 121 et les 8 lots renvoyés une fois. Deuxième renvoi pour 108c5 et 108c7, une ligne chacun, les deux fois à cause d'un texte proposé par le testeur ; reprise avec l'accord de l'utilisateur.
+- À retenir pour 108d et 108e :
+  - un texte de remplacement proposé par le testeur est relu comme une question neuve, par lui et par le chef de projet, avant d'être transmis ;
+  - causes de renvoi les plus fréquentes : leurre vrai en partie, nom demandé ailleurs cité dans une liste d'ordre, réponse déduite et non écrite sur la carte, superlatif ;
+  - relier une question d'Approfondir à une carte de Découvrir la sort d'Approfondir : comparer `eclairs` salle par salle.
+- Moteurs : `agy-neon` (027, 028, 120, 121, 124) et `agy-carbon` (607) ; agents Claude Code pour les corrections et les 8 lots. Aucun moteur en pause.
+- Incident : 34 requêtes à Wikipédia par un testeur au 108c5, dont 11 en se présentant comme un navigateur après avoir été limité ; règle ajoutée aux consignes. Au 108c6, au 108c7 et au 108c8, les sites qui ont refusé l'accès n'ont pas été relancés.
+- Non vérifié : faits relus surtout de mémoire et face aux cartes (sources ouvertes pour quelques points seulement) ; vrai téléphone, Safari, lecteur d'écran.
+- Idées créées : **122** (quiz express), **615** (carte sur téléphone), **123** (fiches de l'Antiquité), **125** (cartes et fiches du Moyen Âge).
+- `npm test` complet sur `main` après la dernière fusion : vert (100 tests unitaires, 6 e2e, 0 erreur de lint, contenu valide).
+- Push de `main` : accordé par l'utilisateur au cadrage (« push à la fin, `npm test` vert »).

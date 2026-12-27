@@ -78,6 +78,16 @@ Erreurs et formulations trop affirmatives vues par les rédacteurs et les testeu
 - `ghana-med`, carte `almoravides` : `vainqueur: 'Almoravides'`, alors que le texte dit la conquête discutée.
 - `zimbabwe-civilisation`, carte `population` : 10 000 à 18 000 habitants ; des travaux récents proposent moins.
 
+**Lot 108c8**
+- **À corriger en premier (fait faux)** : « le plus grand ouvrage de terre des Amériques » pour le Monks Mound ; le plateau d'Aguada Fénix, au Mexique, est bien plus vaste. `mississippiens`, carte `monks` ; `front/content/discoveries/cahokia.json` ; `front/content/civs/mississippiens.json`. Par exemple : « le plus grand tertre bâti par les Mississippiens ».
+- `mississippiens`, carte `fin` : l'effet des épidémies varie selon les régions.
+- `tainos`, carte `conquete` : « surtout les épidémies » à nuancer, le poids de chaque cause est débattu ; carte `antilles` : les Bahamas ne sont pas dans les Grandes Antilles.
+- `tolteques`, carte `obsidienne` : ajouter « sans doute » pour l'origine de la turquoise.
+- `maya`, carte `tikal-calakmul` : vainqueur de 562 discuté (Caracol ou Calakmul).
+- `tiwanaku`, carte `altitude` : « villes de l'Antiquité » → « du monde ancien » ; 10 000 à 40 000 habitants sur la carte, 10 000 à 30 000 dans la fiche.
+- `huari`, carte `huarmey` : tombe découverte en 2012, la fiche `tombe-de-huarmey` dit 2013 (année de l'annonce).
+- `pueblos-ancestraux` : villages des falaises en 1190 dans `chronologie`, « au XIIIe siècle » dans `mesaverde`.
+
 ## Spec (à compléter au cadrage)
 ## Critères d'acceptation
 ## Notes du développeur

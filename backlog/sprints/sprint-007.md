@@ -89,3 +89,10 @@
 - 7 questions gardent leur `id` mais demandent un autre fait de la même salle (liste dans le ticket).
 - Tests : vert (99 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : 8bc73d1.
 - 6 points de cartes ajoutés à l'idée 125.
+
+### 124 — « À revoir » : une question disparue du jeu n'est plus comptée (relais : `agy-neon`)
+- Ajouté au sprint par l'utilisateur le 27/12/2026. `agy-claude` sauté (0 %), `agy-neon` du premier coup (5 étapes).
+- Fait : à l'ouverture d'une séance, les questions et cartes qui n'existent plus sortent de la liste, avant la coupe à 6. S'il ne reste rien : retour à « À revoir », sans XP. Forme de la sauvegarde inchangée.
+- Limite connue : les compteurs (carte, Profil) peuvent inclure une question disparue jusqu'à la première ouverture de la séance.
+- Revue (Sonnet) : **validé sans réserve** au 1er passage ; tous les `id` des 214 salles sont reconnus, aucun retrait à tort.
+- Tests : vert (100 tests unitaires, 6 e2e), relancés par le chef de projet. Fusion identique à la branche testée : tests non relancés. Fusion : 0b9d110.

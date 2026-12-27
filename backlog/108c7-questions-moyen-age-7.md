@@ -1,7 +1,7 @@
 ---
 id: 108c7
 titre: Questions du Moyen Âge, lot 7 — Afrique (10 salles)
-statut: ready
+statut: en-cours
 executant: redacteur
 complexite: haute
 ux: non

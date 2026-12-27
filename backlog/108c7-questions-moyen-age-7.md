@@ -1,7 +1,7 @@
 ---
 id: 108c7
 titre: Questions du Moyen Âge, lot 7 — Afrique (10 salles)
-statut: ready
+statut: review
 executant: redacteur
 complexite: haute
 ux: non
@@ -158,6 +158,10 @@ Dernier moteur : redacteur (Opus) | Heure : 2026-12-27 | En cours : terminé
 - **Chiffres du lot** : 183 questions, 146 QCM, 0 signalée ; la plus longue 20,5 % (strictement 9,6 %) ; strictement la plus courte 10,3 %, au plus 3 dans une salle ; stratégie 33,4 % ; écart visible 0 ; 12 « vrai » sur 27 ; « pourquoi » inchangés.
 - **Commandes** : `lot.mjs` → « structure : OK » ; `npm run data` → code 0, 0 erreur, 0 alerte (3787 questions, 100 tests unitaires) ; `biais`, `questions-cartes`, `eclairs` → code 0, 0 salle sous le seuil ; `eclairs` par salle face à `main` : mêmes chiffres qu'au premier passage, aucune baisse ; `verif.sh` (mêmes étapes que `npm test`, non lancé lui-même) → code 0 : lint 0 erreur et 19 avertissements, validateurs, 100 tests unitaires, build, e2e 6 réussis en 21,6 s.
 - Nouveaux leurres (hors textes du testeur) vérifiés de mémoire, sans source ouverte.
+
+### Correction après le second verdict (2026-12-27, reprise acceptée par l'utilisateur)
+- `mali/pourquoi-chefs` : leurre « Pour déclarer une guerre » → « Pour changer de religion » ; énoncé, réponse, autres choix, `carte` et `id` inchangés. Relu face à la carte `islam` et à `religion` : rien de contredit, rien de soufflé (`religion` porte sur les paysans au XIVe siècle).
+- `lot.mjs` sur les 10 salles : « structure : OK », chiffres inchangés (0 signalée, plus longue 20,5 %, plus courte 10,3 %, stratégie 33,4 %). `npm run data` → code 0, 0 erreur, 0 alerte ; `biais` → code 0. `verif.sh` non relancé ici : le chef de projet lance la suite complète.
 
 ## Notes du testeur
 ### Verdict du 2026-12-27 : RENVOYÉ

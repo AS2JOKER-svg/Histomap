@@ -159,7 +159,7 @@ export default {
     { id: 'bambouk', carte: 'or', type: 'mcq', prompt: 'Quelles régions riches en or le Mali contrôle-t-il ?', options: ['Le Bambouk et le Bouré', 'Le Fezzan et la Nubie', 'Le Kanem et le Darfour', 'Le Hoggar et le Tibesti'], answer: 0 },
     { id: 'disparition', carte: 'fin', type: 'mcq', prompt: 'Quand l’Empire du Mali disparaît-il ?', options: ['Au XVIIe siècle', 'Au XIVe siècle', 'Au XVe siècle', 'Au XIXe siècle'], answer: 0 },
     { id: 'pourquoi-retour', carte: 'soundiata', type: 'mcq', prompt: 'Selon l’épopée, pourquoi le futur fondateur du Mali revient-il d’exil ?', options: ['Pour libérer son peuple', 'Pour chercher un trésor', 'Pour épouser une princesse', 'Pour soigner sa mère'], answer: 0 },
-    { id: 'pourquoi-chefs', carte: 'charte', type: 'mcq', prompt: 'Selon la tradition, pourquoi le fondateur du Mali réunit-il les chefs ?', options: ['Pour organiser la société', 'Pour préparer un pèlerinage', 'Pour déclarer une guerre', 'Pour bâtir une mosquée'], answer: 0 },
+    { id: 'pourquoi-chefs', carte: 'charte', type: 'mcq', prompt: 'Selon la tradition, pourquoi le fondateur du Mali réunit-il les chefs ?', options: ['Pour organiser la société', 'Pour préparer un pèlerinage', 'Pour changer de religion', 'Pour bâtir une mosquée'], answer: 0 },
   ],
 
   recap: [

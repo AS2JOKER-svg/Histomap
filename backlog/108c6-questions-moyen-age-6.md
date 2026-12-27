@@ -122,4 +122,8 @@ Dernier moteur : redacteur (Opus) | Heure : 2026-12-27 | En cours : terminé
 - `majapahit`, cartes `declin` et `chronologie` : 1527 est une date parmi d'autres (1478 est aussi citée).
 - `vijayanagara`, carte `capitale` : « Vers 1500 », mais Domingo Paes visite la ville vers 1520.
 
+### Vérifications du chef de projet (27/12/2026)
+- `lot.mjs` et `verif.sh` rejoués : chiffres du rédacteur confirmés (154 questions, 126 QCM, 0 signalée, plus longue 15,9 %, stratégie 32,3 %, « vrai » 9 sur 19), structure identique à `main`, code 0 (100 tests unitaires, 6 e2e).
+- Lecture des 154 questions : doutes transmis au testeur sur `maoris/pa` (leurre « maison de réunion » : le mot désigne aussi un village d'aujourd'hui autour de sa maison commune), `maoris/pays` (« occupent »), `rapa-nui/regard` (« soleil levant »), `rapa-nui/palmiers` (« neiges abondantes »), `majapahit/pourquoi-religions` et `sultanat-de-delhi/capitale`.
+
 ## Notes du testeur

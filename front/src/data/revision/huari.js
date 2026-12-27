@@ -141,7 +141,7 @@ export default {
     { id: 'ordre', carte: 'chronologie', type: 'order', prompt: 'Remets dans l’ordre.', items: ['Début de l’expansion huari', 'La région de Nazca passe sous influence huari', 'Désagrégation de l’Empire huari', 'Début de l’expansion inca'] },
     { id: 'enclos', carte: 'capitale', type: 'mcq', prompt: 'De quoi la capitale huari est-elle formée ?', options: ['D’enclos aux hauts murs de pierre', 'De pyramides de briques crues', 'De maisons de bois bâties sur pilotis', 'De tentes de nomades'], answer: 0 },
     { id: 'population-mal-connue', carte: 'capitale', type: 'tf', prompt: 'Le nombre d’habitants de la capitale huari est connu avec précision.', answer: false, explanation: 'Il est mal connu : de 10 000 à plusieurs dizaines de milliers d’habitants selon les estimations.' },
-    { id: 'pourquoi-centres', carte: 'pikillacta', type: 'mcq', prompt: 'Pourquoi les Huaris bâtissent-ils des centres loin de leur capitale ?', options: ['Pour contrôler les régions soumises', 'Pour commercer avec les Aztèques', 'Pour observer les étoiles', 'Pour exploiter des mines d’or'], answer: 0 },
+    { id: 'pourquoi-centres', carte: 'pikillacta', type: 'mcq', prompt: 'Pourquoi les Huaris ont-ils sans doute bâti des centres loin de leur capitale ?', options: ['Pour contrôler les régions soumises', 'Pour commercer avec les Aztèques', 'Pour observer les étoiles', 'Pour exploiter des mines d’or'], answer: 0 },
   ],
 
   recap: [

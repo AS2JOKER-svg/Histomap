@@ -1,7 +1,7 @@
 ---
 id: 108c8
 titre: Questions du Moyen Âge, lot 8 — Amériques (9 salles)
-statut: ready
+statut: review
 executant: redacteur
 complexite: haute
 ux: non
@@ -133,6 +133,28 @@ Dernier moteur : agent `redacteur` (Opus) | En cours : terminé
 ### Vérifications du chef de projet (27/12/2026)
 - `lot.mjs` et `verif.sh` rejoués : chiffres du rédacteur confirmés (159 questions, 128 QCM, 0 signalée, plus longue 17,2 %, stratégie 33,4 %, « vrai » 10 sur 22), structure identique à `main`, code 0 (100 tests unitaires, 6 e2e).
 - Lecture des 159 questions : doutes transmis au testeur sur `tiwanaku/akapana` (leurre Kalasasaya, monument du même site), `tiwanaku/fin`, `chimu/peril`, `maya/jeu`, `maya/caracol`, `mississippiens/record` et `cuivre`, `tainos/epidemies`.
+
+### Corrections après le premier verdict (2026-12-27)
+11 questions changées, aucun `id` ni champ `carte` touché. Ces textes et ces chiffres remplacent ceux des sections précédentes.
+- **Points bloquants (2)**
+  - `mississippiens/record` : « Le Monks Mound est le plus grand tertre bâti par les Mississippiens. » (vrai). Texte du chef de projet : « au nord du Mexique » peut se lire « dans le nord du Mexique ». Ne donne ni la ville (`cahokia`, `stlouis`), ni la hauteur (`monks`).
+  - `tainos/epidemies` : énoncé et explication du testeur, choix inchangés.
+- **Retouches (4)**
+  - `maya/caracol`, `tolteques/turquoise`, `tiwanaku/fin` : textes du testeur.
+  - `chimu/peril` : **écart**. « Un volcan tout proche » est gardé, « Les bombes d’une guerre » retiré. « Le gel et la neige » n'est pas repris : absurde sur une côte désertique au niveau de la mer (même défaut que la neige à l'île de Pâques, 108c6). « Les incendies de forêt » est retiré aussi : pas de forêt dans ce désert, et des feux de végétation ont été signalés sur le site (de mémoire). À la place : « Les glaciers des Andes » et « Les chutes de rochers ».
+- **Contrôle des 9 chapitres : 5 autres questions corrigées**
+  - Superlatif : `chimu/record`, « des Amériques » → « de l’Amérique précolombienne » (portée plus prudente). `tiwanaku/dieu`, « du plus célèbre monument » → « d’un célèbre monument ».
+  - Leurre vrai en partie : `tiwanaku/dieu`, « Une coupe dans chaque main » → « Un masque dans chaque main » (des statues de Tiwanaku tiennent un gobelet).
+  - Cause ou origine trop sûre : `pueblos-ancestraux/secheresse` (« a sans doute poussé »), `huari/pourquoi-centres` (« ont-ils sans doute bâti »), `mississippiens/cuivre` (« une partie du cuivre » : du cuivre des Appalaches est aussi attesté).
+  - Gardés après examen : `huari/premier` (« Beaucoup de chercheurs considèrent »), `mississippiens/cahokia`, `pueblos-ancestraux/cliff`.
+- **Réponses soufflées** : `souffle.mjs` relancé sur les 8 chapitres modifiés, puis tri à la main ; il ne reste que des mots communs et les indices faibles déjà listés.
+- **Chiffres du lot** : 159 questions, 128 QCM, 0 signalée ; la plus longue 17,2 % (strictement 15,6 %) ; strictement la plus courte 10,9 %, au plus 3 dans une salle ; stratégie 33,4 % ; écart visible 0 ; 10 « vrai » sur 22 ; « pourquoi » inchangés.
+- **Commandes** : `lot.mjs` → « structure : OK » ; `npm run data` → code 0, 0 erreur, 0 alerte (3791 questions, 100 tests unitaires) ; `biais`, `questions-cartes`, `eclairs` → code 0, 0 salle sous le seuil ; `eclairs` par salle face à `main` : mêmes chiffres qu'au premier passage, aucune baisse ; `verif.sh` (mêmes étapes que `npm test`, non lancé lui-même) → code 0 : lint 0 erreur et 19 avertissements, validateurs, 100 tests unitaires, build, e2e 6 réussis en 18,7 s.
+- Changements hors textes du testeur vérifiés de mémoire, sans source ouverte.
+- **Cartes et fiches à corriger, en plus (signalées par le testeur)**
+  - « Le plus grand ouvrage de terre des Amériques » est faux (Aguada Fénix, au Mexique, est bien plus vaste) : `mississippiens`, carte `monks` ; `discoveries/cahokia.json` ; `civs/mississippiens.json`. Écrire par exemple « le plus grand tertre bâti par les Mississippiens ».
+  - `tainos`, carte `conquete` : « surtout les épidémies » à nuancer, le poids de chaque cause est débattu.
+  - `tolteques`, carte `obsidienne` : ajouter « sans doute » pour l'origine de la turquoise.
 
 ## Notes du testeur
 ### Verdict du 2026-12-27 : RENVOYÉ

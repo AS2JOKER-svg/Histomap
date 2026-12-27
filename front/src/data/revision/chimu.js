@@ -145,7 +145,7 @@ export default {
     { id: 'pays', carte: 'chimor', type: 'mcq', prompt: 'Dans quel pays actuel se trouvait le royaume chimú ?', options: ['Le Pérou', 'Le Chili', 'Le Mexique', 'L’Argentine'], answer: 0 },
     { id: 'capitale', carte: 'chanchan', type: 'mcq', prompt: 'Quelle est la capitale des Chimús ?', options: ['Chan Chan', 'Machu Picchu', 'Tiwanaku', 'Cuzco'], answer: 0 },
     { id: 'terre', carte: 'chanchan', type: 'mcq', prompt: 'Que représentent les reliefs des murs de la capitale chimú ?', options: ['Des poissons et des oiseaux', 'Des rois et des guerriers', 'Des lamas et des jaguars', 'Des fleurs et des arbres'], answer: 0 },
-    { id: 'record', carte: 'chanchan', type: 'tf', prompt: 'La capitale chimú est la plus grande ville en terre crue des Amériques.', answer: true },
+    { id: 'record', carte: 'chanchan', type: 'tf', prompt: 'La capitale chimú est la plus grande ville en terre crue de l’Amérique précolombienne.', answer: true },
     { id: 'avant', carte: 'chimor', type: 'mcq', prompt: 'Quel peuple vivait avant les Chimús sur la même côte ?', options: ['Les Mochicas', 'Les Toltèques', 'Les Nazcas', 'Les Mayas'], answer: 0 },
     { id: 'fondateur', carte: 'chimor', type: 'mcq', prompt: 'Selon la tradition, comment le fondateur Tacaynamo arrive-t-il ?', options: ['Par la mer, sur un radeau', 'Par les Andes, à dos de lama', 'Par un fleuve, en pirogue', 'Par le désert, à pied'], answer: 0 },
     { id: 'palais', carte: 'palais', type: 'mcq', prompt: 'Que fait sans doute construire chaque nouveau roi dans la capitale chimú ?', options: ['Son propre palais', 'Un temple au Soleil', 'Un nouveau port', 'Une pyramide de pierre'], answer: 0 },
@@ -158,7 +158,7 @@ export default {
     { id: 'spondyle', carte: 'spondyle', type: 'mcq', prompt: 'Qu’est-ce que le spondyle ?', options: ['Un coquillage rouge', 'Un dieu de la mer', 'Une arme de jet', 'Une étoffe de laine fine'], answer: 0 },
     { id: 'ceramique', carte: 'ceramique', type: 'mcq', prompt: 'De quelle couleur est la céramique typique des Chimús ?', options: ['Noire', 'Bleue', 'Blanche', 'Verte'], answer: 0 },
     { id: 'ordre', carte: 'chronologie', type: 'order', prompt: 'Remets dans l’ordre.', items: ['Débuts de la capitale chimú', 'Conquête de Lambayeque', 'Sacrifices de Huanchaquito', 'Fin de l’indépendance du royaume'] },
-    { id: 'peril', carte: 'unesco', type: 'mcq', prompt: 'Qu’est-ce qui menace aujourd’hui les murs de l’ancienne capitale chimú ?', options: ['La pluie et le vent', 'Un volcan tout proche', 'Les incendies de forêt', 'Les bombes d’une guerre'], answer: 0 },
+    { id: 'peril', carte: 'unesco', type: 'mcq', prompt: 'Qu’est-ce qui menace aujourd’hui les murs de l’ancienne capitale chimú ?', options: ['La pluie et le vent', 'Un volcan tout proche', 'Les glaciers des Andes', 'Les chutes de rochers'], answer: 0 },
   ],
 
   recap: [

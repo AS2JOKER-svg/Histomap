@@ -147,7 +147,7 @@ export default {
     { id: 'periode', carte: 'cites', type: 'mcq', prompt: 'Quelle période correspond à l’époque classique maya ?', options: ['Vers 250 – 900', 'Vers 900 – 1500', 'Vers 1500 – 1700', 'Vers 50 – 250'], answer: 0 },
     { id: 'pays', carte: 'cites', type: 'mcq', prompt: 'Dans lequel de ces pays actuels trouve-t-on des cités mayas de l’époque classique ?', options: ['Le Guatemala', 'Le Costa Rica', 'Le Nicaragua', 'Le Panama'], answer: 0 },
     { id: 'rivale', carte: 'tikal-calakmul', type: 'mcq', prompt: 'Quelle cité est la grande rivale de Tikal ?', options: ['Calakmul', 'Palenque', 'Mayapán', 'Chichén Itzá'], answer: 0 },
-    { id: 'caracol', carte: 'tikal-calakmul', type: 'mcq', prompt: 'Quelle cité bat Tikal en 562 ?', options: ['Caracol', 'Palenque', 'Mayapán', 'Yaxchilán'], answer: 0 },
+    { id: 'caracol', carte: 'tikal-calakmul', type: 'mcq', prompt: 'Quelle cité contribue à la défaite de Tikal en 562 ?', options: ['Caracol', 'Palenque', 'Mayapán', 'Yaxchilán'], answer: 0 },
     { id: 'pakal', carte: 'pakal', type: 'mcq', prompt: 'De quelle cité Pakal le Grand est-il roi ?', options: ['Palenque', 'Yaxchilán', 'Calakmul', 'Bonampak'], answer: 0 },
     { id: 'masque', carte: 'pakal', type: 'mcq', prompt: 'En quelle matière est le masque funéraire de Pakal ?', options: ['En jade', 'En or', 'En argent', 'En bois'], answer: 0 },
     { id: 'ecriture', carte: 'ecriture', type: 'tf', prompt: 'Aujourd’hui encore, personne ne sait lire l’écriture maya.', answer: false, explanation: 'Elle est en grande partie déchiffrée depuis la seconde moitié du XXe siècle.' },

@@ -1,7 +1,7 @@
 ---
 id: 108c8
 titre: Questions du Moyen Âge, lot 8 — Amériques (9 salles)
-statut: en-cours
+statut: review
 executant: redacteur
 complexite: haute
 ux: non
@@ -35,30 +35,99 @@ Salles du tronc : `maya`. Les autres sont des annexes.
 - Hors périmètre : cartes, fiches, autres salles, code.
 
 ## Critères d'acceptation
-- [ ] `npm run biais` : au plus 5 questions encore signalées sur les 9 salles, chacune justifiée dans les notes ; 0 leurre suspect ; 0 réponse dans l'énoncé.
-- [ ] Bonne réponse la plus longue (ex æquo compris) : moins de 30 % des QCM du lot (avant : 52 %).
-- [ ] Bonne réponse strictement la plus courte : au plus 30 % des QCM du lot, et pas plus de la moitié dans une salle.
-- [ ] Pas d'indice de longueur : écarter l'option la plus longue et la plus courte, puis tirer au sort, donne au plus 35 % de bonnes réponses sur les QCM du lot (chiffre et méthode dans les notes).
-- [ ] Vrai / faux du lot : entre 40 % et 60 % de « vrai ».
-- [ ] « Pourquoi » : au moins 1 par annexe et 2 par salle du tronc.
-- [ ] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
-- [ ] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
-- [ ] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
+- [x] `npm run biais` : au plus 5 questions encore signalées sur les 9 salles, chacune justifiée dans les notes ; 0 leurre suspect ; 0 réponse dans l'énoncé.
+- [x] Bonne réponse la plus longue (ex æquo compris) : moins de 30 % des QCM du lot (avant : 52 %).
+- [x] Bonne réponse strictement la plus courte : au plus 30 % des QCM du lot, et pas plus de la moitié dans une salle.
+- [x] Pas d'indice de longueur : écarter l'option la plus longue et la plus courte, puis tirer au sort, donne au plus 35 % de bonnes réponses sur les QCM du lot (chiffre et méthode dans les notes).
+- [x] Vrai / faux du lot : entre 40 % et 60 % de « vrai ».
+- [x] « Pourquoi » : au moins 1 par annexe et 2 par salle du tronc.
+- [x] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
+- [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
+- [x] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
 - [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 1
-- [ ] Étape 1 : `maya.js`
-- [ ] Étape 2 : `tolteques.js`
-- [ ] Étape 3 : `pueblos-ancestraux.js`
-- [ ] Étape 4 : `mississippiens.js`
-- [ ] Étape 5 : `tainos.js`
-- [ ] Étape 6 : `tiwanaku.js`
-- [ ] Étape 7 : `huari.js`
-- [ ] Étape 8 : `chimu.js`
-- [ ] Étape 9 : `muiscas.js`
-- [ ] Étape 10 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte ; longueurs dans les deux sens et réponses soufflées
-- [ ] Étape 11 : comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
+Dernier moteur : agent `redacteur` (Opus) | En cours : terminé
+- [x] Étape 1 : `maya.js`
+- [x] Étape 2 : `tolteques.js`
+- [x] Étape 3 : `pueblos-ancestraux.js`
+- [x] Étape 4 : `mississippiens.js`
+- [x] Étape 5 : `tainos.js`
+- [x] Étape 6 : `tiwanaku.js`
+- [x] Étape 7 : `huari.js`
+- [x] Étape 8 : `chimu.js`
+- [x] Étape 9 : `muiscas.js`
+- [x] Étape 10 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte ; longueurs dans les deux sens et réponses soufflées
+- [x] Étape 11 : comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
 
 ## Notes du développeur
+- **Agent** : `redacteur` (Opus). **Fichiers** : les 9 chapitres et ce ticket. `cards` et `recap` identiques à `main`. Les 9 salles ont été rédigées ensemble, puis commitées une par une (`wip`).
+
+### Chiffres avant → après (lot)
+- Questions : 155 → **159** (124 → 128 QCM, 22 vrai / faux, 9 questions d'ordre). Total du site : 3787 → 3791.
+- Signalées par `biais` : 34 → **0** ; leurres suspects : 3 → **0** ; réponse dans l'énoncé : 0 → **0**. Aucune question à justifier.
+- Bonne réponse la plus longue, ex æquo compris : 51,6 % → **17,2 %** ; strictement : 41,9 % → **15,6 %**.
+- Bonne réponse strictement la plus courte : 9,7 % → **10,9 %** ; au plus 3 QCM dans une salle (3 sur 16 à Tiwanaku).
+- Stratégie « écarter la plus longue et la plus courte, puis tirer au sort » : **33,4 %** (avant : 21,4 %). Toutes les options de longueur maximale ou minimale sont écartées ; 25 % compté quand il ne reste rien (`lot.mjs`, scratchpad).
+- Écart visible (au moins 4 caractères et 15 %) : 36 questions → **0**.
+- Vrai / faux : 15 → **10 « vrai » sur 22 (45 %)**. Passées à « faux » : `maya/ecriture`, `tolteques/turquoise`, `pueblos-ancestraux/routes`, `mississippiens/epidemies`, `tainos/femmes`, `chimu/artisans`. Passée à « vrai » : `tolteques/cortes`.
+- « Pourquoi » comptés par `biais` : 2 dans `maya`, 3 dans `mississippiens`, 2 dans `huari`, 1 dans chacune des 6 autres salles. Chaque salle atteint son minimum avec des cartes `tier: 1` (`mississippiens/woodhenge`, en `tier: 2`, est en plus).
+
+### `id` ajoutés (4 QCM), aucun retiré
+`maya/consequence-tikal` (carte `tikal-calakmul`), `tolteques/role-atlantes` (`atlantes`), `huari/pourquoi-centres` (`pikillacta`), `muiscas/pourquoi-echanges` (`sel`). Dans `mississippiens`, deux questions existantes deviennent des questions de cause ou de rôle (`mais`, `sommet`), sans nouvel `id`.
+
+### Champ `carte` changé
+- `maya` : `rivale` et `caracol` → `tikal-calakmul`, `ordre` → `pakal`, `tikal-calakmul`, `chronologie`. `tolteques` : `atlantes` → `atlantes`, `ordre` → `chronologie`, `chute`, `modele`. `pueblos-ancestraux` : `mesaverde` → `mesaverde`, `ordre` → `chronologie`, `chaco`, `mesaverde`. Toutes en `tier: 1`.
+- `tiwanaku/ordre` et `huari/ordre` → `chronologie` (`tier: 2` ; les anciennes listes citaient déjà une carte `tier: 2`).
+- Questions `eclairs` par salle, Découvrir / Approfondir, `main` → branche : `maya` 15/3 → 16/3, `tolteques` 12/4 → 13/4, `tiwanaku` 14/5 → 14/6, `huari` 14/5 → 15/5, `muiscas` 12/4 → 13/4, les 4 autres identiques. Aucune baisse.
+
+### Même `id`, fait demandé différent (à regarder de près)
+- `maya/pays` : un pays où il y a des cités mayas (aucune carte n'écrit que Tikal est au Guatemala). `ecriture` : son déchiffrement (`glyphes` et `landa` donnaient l'existence d'une écriture).
+- `tolteques/topiltzin` : la promesse de revenir.
+- `mississippiens/fleuve` : le début de la culture, vers 800 (le fleuve est dans le nom de la salle). `tertres` : leur forme (« ouvrage de terre » dans `record` donnait la matière). `sommet` : le rôle des tertres.
+- `tainos/travail` : le métal extrait de force (d'autres travaux forcés ont existé). `epidemies` : « la chute de la population », et non « la disparition » ; l'explication cite la violence, le travail forcé et les descendants d'aujourd'hui.
+- `tiwanaku/champs` : même réponse, en « pourquoi ».
+- `huari/quipus` : à quoi ressemble un quipu (l'ancien énoncé et `quipus-incas` se donnaient la réponse). `fin` : la conséquence de la chute (la date était dans `periode`).
+- `chimu/terre` : les reliefs des murs (« terre crue » est dans `record`).
+- `muiscas/bacata` : la résidence du chef du nord, Hunza (« Bacatá » et « Bogotá » se devinaient l'un l'autre). `radeau` : « Un chef sur un radeau ».
+- Faits qui ne sont plus demandés : Tikal au Guatemala, le Mississippi, Bacatá comme résidence du zipa, la date de la fin de Huari (elle reste dans `periode`).
+
+### Réponses soufflées corrigées (principales)
+- Noms retirés des autres questions : Calakmul et Caracol (`maya`) ; Tula (`tolteques`) ; Chaco et Mesa Verde (`pueblos-ancestraux`) ; Cahokia (`mississippiens`) ; Colomb, « cacique », « manioc » (`tainos`) ; Titicaca et la Porte du Soleil (`tiwanaku`) ; Tiwanaku (`huari`) ; Chan Chan, Cuzco et les Incas (`chimu`) ; le zipa, le zaque, le sel et la cérémonie de Guatavita (`muiscas`).
+- Listes d'ordre : plus de Caracol ni Calakmul, de Tula, de Chaco ni Mesa Verde, de Cahokia, de Colomb ni Enriquillo, de Chavín ni des Incas (`tiwanaku`), de la tombe de Huarmey ni de Pachacútec (`huari`), de Chan Chan ni des Incas (`chimu`), de Bogotá ni du zaque (`muiscas`).
+
+### Leurres défendables évités (principaux)
+- `maya` : ni épidémie, ni séisme, ni éruption, ni invasion toltèque (`effondrement`) ; pas de retour d'un dieu ni de solstice (`2012`) ; « surtout » dans `jeu` (variantes avec les mains ou un bâton) ; ni Mayapán ni Uxmal (`chichen`) ; ni catéchisme traduit ni couvent bâti (`landa`).
+- `tolteques` : pas de Teotihuacan (`capitale`), de Monte Albán ni de cité maya (`avant`), de Mayas ni de Mixtèques (`azteques`), de dieux ni de prêtres (`atlantes`).
+- `pueblos-ancestraux` : pas de Mexique (`pays`), de rouge ni d'orange (`poterie`), de motif religieux (`secheresse`), de Navajos (`descendants`), de Grand Canyon (`mesaverde`).
+- `mississippiens` : ni cônes ni serpents (`tertres`), pas de serpent ailé (`homme-oiseau`), pas d'Appalaches (`cuivre`).
+- `tainos` : ni famine, ni violences, ni travail forcé (`epidemies`) ; pas de Petites Antilles (`region`) ; ni patate douce ni maïs (`manioc`) ; pas de Montesinos (`lascasas`).
+- `tiwanaku` : pas de sel, de poissons ni d'irrigation (`champs`), d'Inti (`viracocha`), de 100 000 à 400 000 habitants (`habitants`). `huari` : ni céramique, ni métal, ni mosaïque (`textiles`).
+- `chimu` : pas de capture du roi (`ruse`), de sable, de séismes ni de crues (`peril`). `muiscas` : ni charbon (`sel`), ni cacao, ni coca (`pourquoi-echanges`), ni Belalcázar, ni Federmann (`conquistador`).
+
+### Points moins sûrs
+- `maya/caracol` : la carte attribue la victoire de 562 à Caracol ; des spécialistes l'attribuent plutôt à Calakmul, qui n'est pas dans les choix.
+- `tolteques/turquoise` : des analyses récentes discutent l'origine de turquoises mésoaméricaines ; la question suit la carte.
+- `tolteques/ordre` : « Des rois se disent descendants des Toltèques » n'a pas de date sur la carte `modele`, mais le fait vient après l'abandon.
+- `mississippiens/record` : suit la carte ; Cholula est plus volumineuse, mais en brique crue. `epidemies` : l'explication dit « contribuent à », plus prudente que la carte.
+- `tainos/hatuey` : ses choix sont des îles des Caraïbes, ce qui aide un peu pour `region` (déjà le cas sur `main`).
+- `tolteques/ordres` : « ordres de combattants » peut aider pour `atlantes`, indice faible.
+- Leurres et faits hors cartes vérifiés de mémoire et par lecture des salles voisines, sans source ouverte.
+
+### Commandes
+- `npm run data` → code 0, 0 erreur, 0 alerte (214 chapitres, 2978 cartes, 3791 questions, 100 tests unitaires).
+- `verif.sh` (scratchpad ; mêmes étapes que `npm test`, qui n'a pas été lancé lui-même) → code 0 : lint 0 erreur et 19 avertissements, validateurs, 100 tests unitaires, build, e2e 6 réussis en 18,9 s.
+- `npm run biais`, `questions-cartes`, `eclairs` → code 0. 0 salle sous le seuil ; Découvrir 214 salles à 3 ; Approfondir : 30 salles à 5, 54 à 4, 67 à 3, 46 à 2, 14 à 1, 3 à 0.
+- Comparaison des `id`, `cards` et `recap` avec `main` : `lot.mjs` (scratchpad), « structure : OK ». Réponses soufflées : `souffle.mjs` (scratchpad), tri à la main.
+- **Sources** : les cartes et les fiches des 9 salles, les cartes des salles voisines (`azteque`, `inca`, `teotihuacan`, `mochicas`, `nazca`, `chavin`, `caral-supe`, `zapoteques`, `olmeques`, `mapuches`).
+
+### Cartes et fiches à corriger (signalé, non corrigé ; de mémoire, à vérifier)
+- `tiwanaku`, carte `altitude` : « l'une des plus hautes villes de l'Antiquité », pour une ville à son apogée vers 500 – 1000 ; écrire « du monde ancien ».
+- `tainos`, carte `antilles` : les Bahamas sont citées parmi les Grandes Antilles ; la carte `carte` les distingue bien.
+- `huari`, carte `huarmey` : tombe découverte « en 2012 » ; la fiche `tombe-de-huarmey` dit 2013, année de l'annonce. Choisir une formulation commune.
+- `tiwanaku` : 10 000 à 40 000 habitants sur la carte `altitude`, 10 000 à 30 000 dans la fiche.
+- `maya`, carte `tikal-calakmul` : le vainqueur de 562 est discuté (Caracol ou Calakmul).
+- `mississippiens`, carte `monks` : préciser « en terre » face à Cholula, en brique crue ; `fin` : l'effet des épidémies varie selon les régions.
+- `pueblos-ancestraux` : villages des falaises en 1190 dans `chronologie`, « au XIIIe siècle » dans `mesaverde`.
+
 ## Notes du testeur

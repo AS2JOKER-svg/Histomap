@@ -1,7 +1,7 @@
 ---
 id: 108c8
 titre: Questions du Moyen Âge, lot 8 — Amériques (9 salles)
-statut: review
+statut: done
 executant: redacteur
 complexite: haute
 ux: non
@@ -44,7 +44,7 @@ Salles du tronc : `maya`. Les autres sont des annexes.
 - [x] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
 - [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
 - [x] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
-- [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
+- [x] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
 Dernier moteur : agent `redacteur` (Opus) | En cours : terminé
@@ -188,3 +188,17 @@ Dernier moteur : agent `redacteur` (Opus) | En cours : terminé
   - Mêmes `id`, fait changé : tous acceptables, aucun fait majeur perdu.
 - Cartes et fiches à corriger, hors ticket : liste du rédacteur approuvée. À ajouter : « le plus grand ouvrage de terre des Amériques » est faux aussi dans la carte `monks`, dans `discoveries/cahokia.json` et dans `civs/mississippiens.json` (écrire « au nord du Mexique ») ; `tainos`, carte `conquete` : « surtout les épidémies » à nuancer ; `tolteques`, carte `obsidienne` : « sans doute » pour l'origine de la turquoise.
 - Limites : UNESCO, Britannica (403) et Nature (503) n'ont pas répondu, sans nouvel essai. Le reste est vérifié face aux cartes et de mémoire.
+
+### Verdict du 2026-12-27 (seconde revue, commit 31cb5e7) : VALIDÉ, sans réserve
+- Tests : `BROWSER=none verif.sh` (mêmes étapes que `npm test`, non lancé lui-même) → code 0 : lint 0 erreur (19 avertissements), validateurs, 100 tests unitaires, build, e2e 6 réussis. `npm run data` → code 0, 0 erreur, 0 alerte. `biais`, `questions-cartes`, `eclairs` → code 0.
+- Critères : tous vérifiés ✅ (`lot.mjs` : 0 signalée ; plus longue 17,2 % ; plus courte 10,9 %, au plus 3 dans une salle ; stratégie 33,4 % ; « vrai » 10 sur 22 ; « pourquoi » au minimum demandé partout ; « structure : OK »). 0 salle sous le seuil ; `eclairs` par salle face à `main` : aucune baisse, mêmes chiffres qu'au premier passage.
+- Diff : conforme (11 questions dans 8 chapitres, et le ticket) ; `id`, `carte`, `cards` et `recap` intacts.
+- Relecture factuelle : les 11 questions changées relues comme neuves face à tout leur chapitre, 0 erreur ; les 148 autres ont été relues au premier passage.
+  - `mississippiens/record` : exact, découle de la carte `monks`, ne souffle ni la ville ni la hauteur.
+  - `chimu/peril` : écart accepté. Ni volcan, ni glacier, ni falaise au-dessus de Chan Chan ; les autres menaces réelles (séismes, nappe d'eau, sable) ne sont pas dans les choix.
+  - `chimu/record` : exact et plus prudent, découle de la carte `chanchan`.
+  - `mississippiens/cuivre`, `huari/pourquoi-centres`, `pueblos-ancestraux/secheresse` : nuances justes, réponse toujours sur la carte.
+  - `tiwanaku/dieu` : le nouveau leurre n'est pas défendable ; celui de la coupe l'était un peu (statues au gobelet).
+  - `tainos/epidemies`, `maya/caracol`, `tolteques/turquoise`, `tiwanaku/fin` (textes du testeur) : une seule bonne réponse, rien de soufflé.
+- Faits des textes ajoutés par le rédacteur et le chef de projet : vérifiés face aux cartes et de mémoire, sans nouvelle source ouverte.
+- Style, hors réserve : `mississippiens/woodhenge`, « À quoi servait… » suivi de « De calendrier solaire » est un peu familier (déjà le cas sur `main`).

@@ -1,7 +1,7 @@
 ---
 id: 108c6
 titre: Questions du Moyen Âge, lot 6 — Inde, Insulinde et Océanie (9 salles)
-statut: en-cours
+statut: review
 executant: redacteur
 complexite: haute
 ux: non
@@ -35,30 +35,91 @@ Salles du tronc : . Les autres sont des annexes.
 - Hors périmètre : cartes, fiches, autres salles, code.
 
 ## Critères d'acceptation
-- [ ] `npm run biais` : au plus 5 questions encore signalées sur les 9 salles, chacune justifiée dans les notes ; 0 leurre suspect ; 0 réponse dans l'énoncé.
-- [ ] Bonne réponse la plus longue (ex æquo compris) : moins de 30 % des QCM du lot (avant : 51 %).
-- [ ] Bonne réponse strictement la plus courte : au plus 30 % des QCM du lot, et pas plus de la moitié dans une salle.
-- [ ] Pas d'indice de longueur : écarter l'option la plus longue et la plus courte, puis tirer au sort, donne au plus 35 % de bonnes réponses sur les QCM du lot (chiffre et méthode dans les notes).
-- [ ] Vrai / faux du lot : entre 40 % et 60 % de « vrai ».
-- [ ] « Pourquoi » : au moins 1 par annexe et 2 par salle du tronc.
-- [ ] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
-- [ ] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
-- [ ] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
+- [x] `npm run biais` : au plus 5 questions encore signalées sur les 9 salles, chacune justifiée dans les notes ; 0 leurre suspect ; 0 réponse dans l'énoncé.
+- [x] Bonne réponse la plus longue (ex æquo compris) : moins de 30 % des QCM du lot (avant : 51 %).
+- [x] Bonne réponse strictement la plus courte : au plus 30 % des QCM du lot, et pas plus de la moitié dans une salle.
+- [x] Pas d'indice de longueur : écarter l'option la plus longue et la plus courte, puis tirer au sort, donne au plus 35 % de bonnes réponses sur les QCM du lot (chiffre et méthode dans les notes).
+- [x] Vrai / faux du lot : entre 40 % et 60 % de « vrai ».
+- [x] « Pourquoi » : au moins 1 par annexe et 2 par salle du tronc.
+- [x] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
+- [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
+- [x] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
 - [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 1
-- [ ] Étape 1 : `chola.js`
-- [ ] Étape 2 : `sultanat-de-delhi.js`
-- [ ] Étape 3 : `vijayanagara.js`
-- [ ] Étape 4 : `srivijaya.js`
-- [ ] Étape 5 : `majapahit.js`
-- [ ] Étape 6 : `sultanat-de-malacca.js`
-- [ ] Étape 7 : `maoris.js`
-- [ ] Étape 8 : `tui-tonga.js`
-- [ ] Étape 9 : `rapa-nui.js`
-- [ ] Étape 10 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte ; longueurs dans les deux sens et réponses soufflées
-- [ ] Étape 11 : comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
+Dernier moteur : redacteur (Opus) | Heure : 2026-12-27 | En cours : terminé
+- [x] Étape 1 : `chola.js`
+- [x] Étape 2 : `sultanat-de-delhi.js`
+- [x] Étape 3 : `vijayanagara.js`
+- [x] Étape 4 : `srivijaya.js`
+- [x] Étape 5 : `majapahit.js`
+- [x] Étape 6 : `sultanat-de-malacca.js`
+- [x] Étape 7 : `maoris.js`
+- [x] Étape 8 : `tui-tonga.js`
+- [x] Étape 9 : `rapa-nui.js`
+- [x] Étape 10 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte ; longueurs dans les deux sens et réponses soufflées
+- [x] Étape 11 : comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
 
 ## Notes du développeur
+- **Agent** : `redacteur` (Opus). **Fichiers** : les 9 chapitres et ce ticket. `cards` et `recap` identiques à `main`. Un seul commit pour les 9 salles (pas de commit `wip` salle par salle).
+
+### Chiffres avant → après (lot)
+- Questions : 150 → **154** (122 → 126 QCM, 19 vrai / faux, 9 questions d'ordre). 145 questions existantes modifiées (parfois l'apostrophe seule). Total du site : 3775 → 3779.
+- Signalées par `biais` : 38 → **0** ; leurres suspects : 7 → **0** ; réponse dans l'énoncé : 4 → **0**. Aucune question à justifier.
+- Bonne réponse la plus longue, ex æquo compris : 50,8 % → **15,9 %** ; strictement : 40,2 % → **12,7 %**.
+- Bonne réponse strictement la plus courte : 7,4 % → **13,5 %** ; au plus 4 QCM sur 14 dans une salle (`vijayanagara`).
+- Stratégie « écarter la plus longue et la plus courte, puis tirer au sort » : **32,3 %** (avant : 21,1 %, la bonne réponse étant souvent la plus longue). Toutes les options de longueur maximale ou minimale sont écartées ; 25 % compté quand il ne reste rien (`lot.mjs`, scratchpad).
+- Écart visible (au moins 4 caractères et 15 %) : 33 questions → **0**.
+- Vrai / faux : 15 → **9 « vrai » sur 19 (47 %)**. Passées à « faux » : `chola/marine`, `sultanat-de-delhi/daulatabad`, `srivijaya/taxes`, `majapahit/ruse`, `maoris/haka`, `tui-tonga/sacre`, `rapa-nui/patate`. Passée à « vrai » : `tui-tonga/colonise`.
+- « Pourquoi » comptés par `biais` : 2 dans `chola` et `tui-tonga`, 1 dans chacune des 7 autres salles, tous sur une carte `tier: 1`.
+
+### `id` ajoutés (4 QCM), aucun retiré
+`chola/pourquoi-flotte` (carte `srivijaya`), `vijayanagara/pourquoi-guerres` (`rivaux`), `majapahit/pourquoi-religions` (`religions`), `maoris/consequence-moas` (`moas`).
+
+### Champ `carte` changé (toutes les cartes ajoutées sont en `tier: 1`)
+`chola/rajaraja` (+ `temple`), `chola/lanka` (+ `rajendra`), et les questions d'ordre de `chola` (+ `srivijaya`), `sultanat-de-delhi` (+ `panipat`), `vijayanagara` (+ `talikota`), `majapahit` (+ `apogee`), `maoris` (+ `waitangi`), `tui-tonga` (+ `guerres`), `rapa-nui` (+ `paques`).
+
+### Même `id`, fait demandé différent (à regarder de près)
+- `chola/gange` : pourquoi Rajendra Ier fonde une capitale (le nom « Gangaikonda Cholapuram » donnait sa traduction) ; compte comme « pourquoi ». `chola/marine` : le résultat du raid (l'expédition navale est dans trois autres questions). `chola/nataraja` : ce que fait le dieu (« Shiva » donnait `shiva`).
+- `sultanat-de-delhi/capitale` : le pays de Muhammad de Ghor (« Delhi » est dans le nom de la salle et dans presque tous les énoncés). `langue` : la langue d'Amir Khusrau, seule écrite sur la carte `khusrau`. `razia` : qui règne de 1236 à 1240, sans « seule femme ».
+- `vijayanagara/raichur` : le lieu de la victoire de 1520 (la carte ne parle pas d'une forteresse prise).
+- `majapahit/pays` : le pays qui a repris la formule comme devise (`devise` donnait l'Indonésie). `poeme` : il énumère des terres (la carte ne dit pas qu'il décrit la cour). `bali` : le refuge de la noblesse (« hindoue » donnait la moitié de `religions`).
+- `sultanat-de-malacca/pays` : où la ville est fondée (aucune carte ne dit que Malacca est en Malaisie ; c'est dans l'explication, d'après la fiche). `malais` : la langue du commerce (« Malaisie » et « malais » donnaient `pays`).
+- `maoris/mousquets` : l'arme qui donne son nom aux guerres (texte de la carte `chronologie`). `cook` : « arrive », car aucune carte ne parle d'un tour des îles.
+- `tui-tonga/pays` : la constitution de 1875 (« Tonga » est dans le nom de la salle). `titre` : le sens de « tuʻi ». `origine` : le père du premier Tuʻi Tonga. `kava` : d'où on le tire. `colonise` : le protectorat de 1900 à 1970.
+- `rapa-nui/roggeveen` : qui donne le nom européen (l'ancienne question et `nom` se donnaient la réponse) ; le jour de Pâques est dans l'explication de `nom`. `isolee` : la distance, au lieu de « l'une des plus isolées ».
+
+### Réponses soufflées corrigées (principales)
+- Listes d'ordre : Thanjavur et Srivijaya (`chola`) ; Razia, Tamerlan et Panipat (`sultanat-de-delhi`) ; Talikota et les sultanats (`vijayanagara`) ; les Chola, Majapahit et Cœdès (`srivijaya`) ; le Nagarakertagama (`majapahit`) ; Parameswara, la Chine et les Portugais (`sultanat-de-malacca`) ; Cook et Waitangi (`maoris`) ; Tasman et George Tupou Ier (`tui-tonga`) ; les Polynésiens, Roggeveen et le Chili (`rapa-nui`).
+- Énoncés : « tamoule » (`chola/ramayana`), Krishnadevaraya (`poete`, `raichur`), « moine » et « bouddhiste » (`srivijaya`), Sumatra (`atisha`), Java et les Mongols (`majapahit/mongols`, `ruse`), les Portugais (`albuquerque`, `epices`), « chinois » (`zhenghe`), la Nouvelle-Zélande (`date`, `aotearoa`, `cook`), Waitangi (`versions`).
+
+### Leurres défendables évités (principaux)
+- `chola` : ni Uraiyur, ni Madurai, ni Gangaikonda Cholapuram ; `pandya` : pas de Hoysala ; `pourquoi-flotte` : ni butin, ni prestige.
+- `sultanat-de-delhi` : pas d'Iltutmish (`premier`), pas de sanskrit ni de persan (`hindoustani`), pas de Nader Shah (`tamerlan`), pas de refus des marchands ni de manque de métal (`monnaie`).
+- `vijayanagara` : ni Orissa ni Ceylan (`rivaux`), pas de sage (`fondateurs`), pas de Raichur (`talikota`), pas de motif religieux ni de diamants (`pourquoi-guerres`).
+- `srivijaya` : pas de détroit de la Sonde, pas d'hindouisme, aucun savant qui a préparé l'identification. `majapahit/religions` : pas d'islam (tombes musulmanes près de la capitale).
+- `sultanat-de-malacca` : pas d'hindouisme ni de bouddhisme (`religion`), pas de Siam (`chine`), pas de Magellan (`albuquerque`). `maoris` : ni `hapū`, ni `whānau`, ni Hawaiki ; `date` : ni le Xe ni le XIVe siècle, dates d'anciennes hypothèses. `rapa-nui` : ni Incas ni Mélanésiens (`habitants`), pas de sécheresse (`palmiers`), pas de navigateurs (`moai`).
+
+### Points moins sûrs
+- `sultanat-de-delhi/premier` et `esclave` : la carte donne Aibak comme premier sultan ; des historiens réservent ce titre à Iltutmish, qui n'est pas dans les choix.
+- `majapahit/pourquoi-religions` : la carte dit que les deux religions sont « souvent vues comme deux chemins vers la même vérité », sans écrire « parce que ».
+- `maoris/consequence-moas` : la carte dit la chasse puis la disparition ; le feu et les animaux introduits, cités par des chercheurs, ne sont pas dans les choix.
+- `srivijaya/majapahit` parle de Palembang vers 1377 : un joueur peut en déduire la réponse de `disparition` (déjà le cas sur `main`).
+- Leurres et faits hors cartes vérifiés de mémoire et par recherche dans les autres salles, sans source ouverte.
+
+### Commandes
+- `npm run data` → code 0, 0 erreur, 0 alerte (214 chapitres, 2978 cartes, 3779 questions, 100 tests unitaires).
+- `verif.sh` (scratchpad ; mêmes étapes que `npm test`, qui n'a pas été lancé lui-même) → code 0 : lint 0 erreur et 19 avertissements, validateurs, 100 tests unitaires, build, e2e 6 réussis en 28,8 s.
+- `npm run biais`, `questions-cartes`, `eclairs` → code 0. 0 salle sous le seuil ; Découvrir 214 salles à 3 ; Approfondir : même répartition que `main` (30 salles à 5, 54 à 4, 67 à 3, 46 à 2, 14 à 1, 3 à 0).
+- Comparaison des `id`, `cards` et `recap` avec `main` : `lot.mjs` (scratchpad), « structure : OK ».
+- **Sources** : les cartes des 9 salles, la fiche de Malacca, les cartes des autres salles sur les mêmes sujets (`moghols`, `timourides`, `chine-mod`, `singapour`, `anuradhapura`, `gupta`, `lapita`).
+
+### Cartes et fiches à corriger (signalé, non corrigé ; de mémoire, à vérifier)
+- `sultanat-de-malacca`, carte `portugais`, `recap` et fiche : « Le sultan se réfugie plus au sud et fonde le sultanat de Johor » ; la fondation est en général attribuée à son fils, vers 1528. `johor` dit seulement « est fondé plus au sud ».
+- `sultanat-de-malacca` : aucune carte ne dit que Malacca est en Malaisie ; l'ajouter à `fondation` permettrait de reposer la question. Carte `detroit` : les navires « doivent passer » par Malacca, alors que la carte `carte` de `srivijaya` cite aussi le détroit de la Sonde.
+- `sultanat-de-delhi`, carte `fondation` : Aibak « premier sultan de Delhi », sans réserve ; il a surtout gouverné depuis Lahore, et son titre est discuté.
+- `maoris`, carte `mousquets` : `fin: 1842`, mais le texte dit « jusqu'à la fin des années 1830 ».
+- `majapahit`, cartes `declin` et `chronologie` : 1527 est une date parmi d'autres (1478 est aussi citée).
+- `vijayanagara`, carte `capitale` : « Vers 1500 », mais Domingo Paes visite la ville vers 1520.
+
 ## Notes du testeur

@@ -1,7 +1,7 @@
 ---
 id: 108c6
 titre: Questions du Moyen Âge, lot 6 — Inde, Insulinde et Océanie (9 salles)
-statut: review
+statut: done
 executant: redacteur
 complexite: haute
 ux: non
@@ -44,7 +44,7 @@ Salles du tronc : . Les autres sont des annexes.
 - [x] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
 - [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
 - [x] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
-- [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
+- [x] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
 Dernier moteur : redacteur (Opus) | Heure : 2026-12-27 | En cours : terminé
@@ -185,3 +185,16 @@ Dernier moteur : redacteur (Opus) | Heure : 2026-12-27 | En cours : terminé
   - Questions au même `id` et au fait changé : toutes justes, une seule réponse. Faits qui ne sont plus demandés : Malacca en Malaisie (gardé dans l'explication), l'origine des langues nationales de Malaisie et d'Indonésie, Bali hindoue, le persan comme langue de gouvernement. Pertes acceptables.
 - Sources : cartes et fiches du jeu ; « A Forgotten Empire » (Project Gutenberg) pour Paes ; Te Aka Māori Dictionary pour « pā » (village fortifié, fort). Te Ara a refusé l'accès (403), sans nouvel essai. Le reste est vérifié de mémoire, dont l'orientation des plateformes de Rapa Nui et le sens actuel de « pā ».
 - Cartes à corriger (non bloquant) : les signalements du rédacteur me paraissent fondés (de mémoire). J'ajoute `maoris`, carte `waitangi` : le 6 février 1840, une quarantaine de chefs signent ; les plus de 500 signatures sont réunies dans les mois suivants (de mémoire, à vérifier). `waitangi` et `versions` restent justes.
+
+### Verdict du 2026-12-27 (seconde revue, commit 4851a83) : VALIDÉ
+- Tests : `BROWSER=none verif.sh` (mêmes étapes que `npm test`, non lancé lui-même) → code 0 : lint 0 erreur et 19 avertissements, validateurs, 100 tests unitaires, build, e2e 6 réussis, 36 s. `npm run data` → code 0, 0 erreur, 0 alerte (3779 questions). `biais`, `questions-cartes`, `eclairs` → code 0.
+- Critères : tous vérifiés ✅
+  - `lot.mjs` : « structure : OK » ; 0 question signalée ; plus longue 17,5 % (strictement 12,7 %) ; plus courte 13,5 %, au plus 4 sur 14 ; stratégie 31,7 % ; écart visible 0 ; « vrai » 9 sur 19 ; « pourquoi » 2 dans `chola` et `tui-tonga`, 1 dans les 7 autres salles
+  - `questions-cartes` : 0 salle sous le seuil ; `eclairs` par salle face à `main` : +1 en Découvrir pour `chola`, `vijayanagara`, `majapahit`, `maoris`, les 5 autres identiques, aucune question perdue
+- Diff : conforme (9 chapitres et le ticket) ; 19 questions changées, comme annoncé.
+- Relecture factuelle (contenu) : les 19 questions relues comme neuves face à leur carte, puis les 9 chapitres dans les deux sens ; 0 erreur, une seule bonne réponse, aucune réponse soufflée. Les 6 points bloquants et les 4 retouches sont faits. Nouveaux leurres vérifiés de mémoire.
+- Points regardés de près :
+  - `chola/chine` : la dynastie Tang finit en 907 ; « au XIe siècle » l'exclut, une seule réponse.
+  - `majapahit/pourquoi-religions` : écart accepté et meilleur que mon texte (« Java » est la réponse d'`ile`) ; les deux religions viennent de l'Inde, le leurre est faux.
+  - `rapa-nui/patate` : l'énoncé ne dit pas que Rapa Nui est en Polynésie ni qui l'a peuplée ; il ne donne pas `habitants`.
+- Aucune réserve. Les cartes signalées dans les notes restent à corriger dans un autre ticket ; aucune question n'en devient fausse.

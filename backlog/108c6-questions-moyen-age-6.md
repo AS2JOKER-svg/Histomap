@@ -1,7 +1,7 @@
 ---
 id: 108c6
 titre: Questions du Moyen Âge, lot 6 — Inde, Insulinde et Océanie (9 salles)
-statut: ready
+statut: review
 executant: redacteur
 complexite: haute
 ux: non
@@ -121,10 +121,36 @@ Dernier moteur : redacteur (Opus) | Heure : 2026-12-27 | En cours : terminé
 - `maoris`, carte `mousquets` : `fin: 1842`, mais le texte dit « jusqu'à la fin des années 1830 ».
 - `majapahit`, cartes `declin` et `chronologie` : 1527 est une date parmi d'autres (1478 est aussi citée).
 - `vijayanagara`, carte `capitale` : « Vers 1500 », mais Domingo Paes visite la ville vers 1520.
+- `maoris`, carte `waitangi` : plus de 500 chefs signent « le 6 février 1840 » (voir « Corrections après le premier verdict »).
 
 ### Vérifications du chef de projet (27/12/2026)
 - `lot.mjs` et `verif.sh` rejoués : chiffres du rédacteur confirmés (154 questions, 126 QCM, 0 signalée, plus longue 15,9 %, stratégie 32,3 %, « vrai » 9 sur 19), structure identique à `main`, code 0 (100 tests unitaires, 6 e2e).
 - Lecture des 154 questions : doutes transmis au testeur sur `maoris/pa` (leurre « maison de réunion » : le mot désigne aussi un village d'aujourd'hui autour de sa maison commune), `maoris/pays` (« occupent »), `rapa-nui/regard` (« soleil levant »), `rapa-nui/palmiers` (« neiges abondantes »), `majapahit/pourquoi-religions` et `sultanat-de-delhi/capitale`.
+
+### Corrections après le premier verdict (2026-12-27)
+19 questions changées, aucun `id` touché.
+- **Points bloquants (6)** : `chola/ordre`, `vijayanagara/ordre`, `majapahit/ordre`, `vijayanagara/paes`, `rapa-nui/palmiers` : textes attendus. `majapahit/pourquoi-religions` : texte attendu, sauf un leurre. Écart : « Elles sont nées à Java même » → « Elles sont nées dans l’archipel », car « Java » est la réponse d'`ile`.
+- **Retouches (4)** : `maoris/pa`, `rapa-nui/regard`, `maoris/pays`, `majapahit/religions`, textes attendus.
+- **Contrôle des 9 chapitres : 9 autres questions corrigées**
+  - Leurre absurde pour le lieu ou l'époque :
+    - `chola/chine` : Shang (IIe millénaire avant notre ère) → Tang.
+    - `sultanat-de-delhi/monnaie` : « Des pirates volent les pièces » (Delhi est loin de la mer) → « Des voleurs vident le trésor ».
+    - `vijayanagara/rivaux` : Birmanie et Népal, qui ne sont pas des voisins → Cachemire et Bengale.
+    - `srivijaya/detroit` : Gibraltar, exclu par l'énoncé → Bab-el-Mandeb.
+    - `majapahit/epices` : fourrures, laine et vin → « Celui du sel et des chevaux », « Celui de l’ivoire et du jade ».
+    - `sultanat-de-malacca/epices` : fourrures, laine, sel → ivoire, tapis, thé.
+    - `maoris/pounamu` : « Des roues de chariot » → « Des dalles de tombeau ».
+    - `tui-tonga/pirogues` : « Des canots en peau de phoque » → « De grands radeaux de bambou ».
+  - Réponse trahie par sa grammaire : `rapa-nui/rongorongo`, seul pluriel des quatre choix → deux leurres au pluriel.
+- **Réponses soufflées** : `souffle.mjs` (scratchpad) cherche les mots de chaque bonne réponse dans les énoncés, choix, explications et listes d'ordre du chapitre ; tri à la main. Il ne reste que des homonymies ou des mots communs, dont :
+  - `srivijaya/detroit` et `malacca` ont la même réponse, sans que l'une donne l'autre ; « mer de Chine » et « Chine des Ming » (`sultanat-de-malacca`) ;
+  - `rapa-nui/patate` dit « En Polynésie », sans parler de Rapa Nui : laissé.
+- **« Pourquoi »** : les autres causes sont énoncées par leur carte. Rien d'autre à changer.
+- **Champ `carte`** : changé pour `chola/ordre` et `vijayanagara/ordre` (cartes `tier: 1`). Questions `eclairs` par salle, Découvrir / Approfondir, `main` → branche : `chola` 14/5 → 15/5, `vijayanagara` 13/3 → 14/3, `majapahit` 13/3 → 14/3, `maoris` 14/2 → 15/2, les 5 autres identiques.
+- **Chiffres du lot** : 154 questions, 126 QCM, 0 signalée ; la plus longue 17,5 % (strictement 12,7 %) ; strictement la plus courte 13,5 %, au plus 4 sur 14 ; stratégie 31,7 % ; écart visible 0 ; 9 « vrai » sur 19. Ces chiffres et les textes ci-dessus remplacent ceux des sections précédentes.
+- **Commandes** : `lot.mjs` → « structure : OK » ; `npm run data` → code 0, 0 erreur, 0 alerte (3779 questions, 100 tests unitaires) ; `biais`, `questions-cartes`, `eclairs` → code 0, 0 salle sous le seuil, répartition d'Approfondir du site inchangée ; `verif.sh` (mêmes étapes que `npm test`, non lancé lui-même) → code 0 : lint 0 erreur et 19 avertissements, validateurs, 100 tests unitaires, build, e2e 6 réussis en 27,7 s.
+- Nouveaux leurres vérifiés de mémoire, sans source ouverte.
+- **Carte à corriger, en plus** : `maoris`, carte `waitangi` : « Le 6 février 1840, plus de 500 chefs […] signent » ; une quarantaine de chefs signent ce jour-là, les plus de 500 signatures sont réunies dans les mois suivants (signalé par le testeur, de mémoire, à vérifier). `waitangi` et `versions` restent justes.
 
 ## Notes du testeur
 

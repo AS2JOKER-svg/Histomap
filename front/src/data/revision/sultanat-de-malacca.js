@@ -154,7 +154,7 @@ export default {
     { id: 'malais', carte: 'malais', type: 'tf', prompt: 'La langue parlée à Malacca devient celle du commerce dans toute la région.', answer: true },
     { id: 'portugais', carte: 'chronologie', type: 'mcq', prompt: 'Qui prend Malacca en 1511 ?', options: ['Les Portugais', 'Les Hollandais', 'Les Espagnols', 'Les Anglais'], answer: 0 },
     { id: 'albuquerque', carte: 'portugais', type: 'mcq', prompt: 'Quel chef s’empare de Malacca en 1511 ?', options: ['Albuquerque', 'Pizarro', 'Vasco de Gama', 'Cortés'], answer: 0 },
-    { id: 'epices', carte: 'portugais', type: 'mcq', prompt: 'Quel commerce les conquérants de 1511 veulent-ils contrôler en prenant Malacca ?', options: ['Celui des épices', 'Celui des fourrures', 'Celui de la laine', 'Celui du sel'], answer: 0 },
+    { id: 'epices', carte: 'portugais', type: 'mcq', prompt: 'Quel commerce les conquérants de 1511 veulent-ils contrôler en prenant Malacca ?', options: ['Celui des épices', 'Celui de l’ivoire', 'Celui des tapis', 'Celui du thé'], answer: 0 },
     { id: 'venise', carte: 'venise', type: 'mcq', prompt: 'Selon Tomé Pires, quelle ville le maître de Malacca tient-il « à la gorge » ?', options: ['Venise', 'Gênes', 'Séville', 'Lisbonne'], answer: 0 },
     { id: 'bendahara', carte: 'bendahara', type: 'mcq', prompt: 'Comment s’appelle le Premier ministre du sultan de Malacca ?', options: ['Le bendahara', 'Le shōgun', 'Le mandarin', 'Le peshwa'], answer: 0 },
     { id: 'johor', carte: 'portugais', type: 'mcq', prompt: 'Après la prise de Malacca en 1511, quel sultanat est fondé plus au sud ?', options: ['Johor', 'Brunei', 'Aceh', 'Ternate'], answer: 0 },

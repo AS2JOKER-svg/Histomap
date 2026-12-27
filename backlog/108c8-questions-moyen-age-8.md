@@ -1,7 +1,7 @@
 ---
 id: 108c8
 titre: Questions du Moyen Âge, lot 8 — Amériques (9 salles)
-statut: ready
+statut: en-cours
 executant: redacteur
 complexite: haute
 ux: non

@@ -1,7 +1,7 @@
 ---
 id: 108c5
 titre: Questions du Moyen Âge, lot 5 — Chine, Japon, Corée et Asie du Sud-Est continentale (8 salles)
-statut: review
+statut: done
 executant: redacteur
 complexite: haute
 ux: non
@@ -43,7 +43,7 @@ Salles du tronc : `chine-tang-song`, `japon-feodal`, `khmer`. Les autres sont de
 - [x] « Pourquoi » : au moins 1 par annexe et 2 par salle du tronc.
 - [x] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
 - [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
-- [ ] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
+- [x] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
 - [x] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
@@ -230,3 +230,10 @@ Dernier moteur : agent redacteur (Opus) | Heure : - | En cours : terminé
   - `japon-feodal/shogun-def` : « l'armée et le pays » reprend « chef militaire » et « vrai pouvoir » de la carte.
 - Mon point sur la carte `kamikaze` et le `recap` de `japon-feodal` est bien dans « Cartes et fiches à corriger ».
 - Aucune autre réserve : ce point corrigé et `eclairs` revenu à 54 salles à 4, le ticket peut passer `done`.
+
+### Verdict du 2026-12-27 (troisième revue, commit af1ebe2) : VALIDÉ, sans réserve
+- Tests : `BROWSER=none verif.sh` (mêmes étapes que `npm test`, qui n'a pas été lancé lui-même) → code 0 : lint 0 erreur et 19 avertissements, validateurs, 100 tests unitaires, build, 6 e2e réussis en 31,2 s (47 s en tout).
+- Critères : tous ✅. `lot.mjs` : 0 question signalée, chiffres de la seconde revue inchangés, « structure : OK ». `eclairs` : `japon-feodal` à 4 en Approfondir, 54 salles à 4, comme sur `main`. `questions-cartes` : 0 salle sous le seuil. `biais` → code 0.
+- Diff : depuis 9097b88, une seule ligne change dans `front/src/data/revision` (`japon-feodal/yoritomo`) ; le reste vient de `main` (ticket 124) ou de ce ticket. Face à `main` : les 8 chapitres et le ticket, rien d'autre.
+- Relecture factuelle (contenu) : `japon-feodal/yoritomo` relue avec toute la salle, 0 erreur. La réponse se lit sur la carte `yoritomo` (« Premier shōgun de Kamakura », 1147 – 1199) ; Yoshitsune n'a jamais été shōgun, Takauji le devient au XIVe siècle, Tokimune est régent au XIIIe. Elle ne souffle rien aux autres questions et n'en reçoit rien.
+- Les 143 autres questions sont identiques à celles de la seconde revue : ma validation tient. Limite inchangée : relecture en partie de mémoire, sans doute restant sur une question.

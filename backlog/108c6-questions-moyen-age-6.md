@@ -1,7 +1,7 @@
 ---
 id: 108c6
 titre: Questions du Moyen Âge, lot 6 — Inde, Insulinde et Océanie (9 salles)
-statut: ready
+statut: en-cours
 executant: redacteur
 complexite: haute
 ux: non

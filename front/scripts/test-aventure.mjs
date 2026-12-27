@@ -27,6 +27,7 @@ import {
   ouverture,
   revisionDue,
   salleEnCours,
+  sansErreursDisparues,
   seuilsEtoiles,
   titresObtenus,
 } from '../src/lib/aventure.js'
@@ -224,6 +225,43 @@ test('« À revoir » due (≥ 5 erreurs ou 3 jours, une par jour) ; « Jouer »
   const enCours = avec([['hominides-est', { enCours: 'decouvrir' }]])
   assert.equal(salleEnCours(P, enCours), 'hominides-est')
   assert.equal(etapeSuivante(P, enCours, 'hominides-est'), 'decouvrir')
+})
+
+test('« À revoir » : sansErreursDisparues retire une question ou carte disparue sur chavin sans toucher au reste', () => {
+  const ch = HANDWRITTEN.chavin
+  const idsCartes = ch.cards.map((c) => c.id)
+  const idsQuestions = reservoirSalle(ch, { niveaux: [1, 2] }).map((q) => q.id)
+  const disparue = 'carte-chronologie-annee--400'
+  assert.ok(!idsQuestions.includes(disparue))
+  const [c1, c2] = idsCartes
+  const [q1, q2] = idsQuestions
+  const chapters = {
+    chavin: { rounds: 2, finishedAt: 1000, toReview: [c2, 'carte-disparue', c1], current: { round: 1, pos: 0 } },
+    rome: { rounds: 1, finishedAt: 2000, toReview: ['x'], current: null },
+  }
+  const quizzes = {
+    chavin: { attempts: 2, best: 15, lastScore: 14, lastAt: 3000, failed: [q2, disparue, q1], asked: [q1, disparue], history: [{ at: 3000, score: 14 }], current: null },
+    rome: { attempts: 1, best: 18, failed: ['q-rome'], asked: ['q-rome'], history: [], current: null },
+  }
+  const apres = sansErreursDisparues({ chapters, quizzes }, 'chavin', idsCartes, idsQuestions)
+  assert.deepEqual(apres.chapters.chavin, { ...chapters.chavin, toReview: [c2, c1] })
+  assert.deepEqual(apres.quizzes.chavin, { ...quizzes.chavin, failed: [q2, q1] })
+  assert.strictEqual(apres.chapters.rome, chapters.rome)
+  assert.strictEqual(apres.quizzes.rome, quizzes.rome)
+  // rien à retirer → mêmes objets
+  const identique = sansErreursDisparues(apres, 'chavin', idsCartes, idsQuestions)
+  assert.strictEqual(identique.chapters, apres.chapters)
+  assert.strictEqual(identique.quizzes, apres.quizzes)
+  // listes connues vides ou absentes → rien n'est retiré
+  for (const [cartesConnues, questionsConnues] of [[[], []], [undefined, undefined]]) {
+    const intact = sansErreursDisparues({ chapters, quizzes }, 'chavin', cartesConnues, questionsConnues)
+    assert.strictEqual(intact.chapters, chapters)
+    assert.strictEqual(intact.quizzes, quizzes)
+  }
+  // une seule liste connue vide : seule l'autre est nettoyée
+  const partiel = sansErreursDisparues({ chapters, quizzes }, 'chavin', [], idsQuestions)
+  assert.strictEqual(partiel.chapters, chapters)
+  assert.deepEqual(partiel.quizzes.chavin.failed, [q2, q1])
 })
 
 test('avancement d’un monde', () => {

@@ -1,7 +1,7 @@
 ---
 id: 124
 titre: « À revoir » — une question disparue du jeu reste comptée et peut ouvrir une séance vide
-statut: en-cours
+statut: review
 executant: dev-moteur
 complexite: standard
 ux: non
@@ -33,19 +33,33 @@ Le chapitre n'est chargé qu'à l'ouverture de la séance : c'est là qu'on nett
 Hors périmètre : les compteurs (carte du parcours, Profil) avant la première ouverture de la séance, qui ne peuvent pas connaître les questions sans charger le chapitre ; `reprise.js` ; les règles d'XP et de déclenchement de la bulle ; textes et apparence.
 
 ## Critères d'acceptation
-- [ ] Séance dont la seule erreur est un `id` disparu : retour à « À revoir », la salle n'y est plus, aucun XP ni jour de séance compté.
+- [x] Séance dont la seule erreur est un `id` disparu : retour à « À revoir », la salle n'y est plus, aucun XP ni jour de séance compté.
 - [ ] Séance avec un `id` disparu et de vraies erreurs : seules les vraies sont posées, jusqu'à 6 ; le disparu est retiré du stockage.
-- [ ] Aucune vraie erreur ni aucun autre champ de la progression n'est perdu ; chapitre absent → rien n'est retiré.
-- [ ] Le test e2e échoue sans le correctif de `ARevoirPage.jsx` (essai noté) et réussit avec.
-- [ ] 6 parcours e2e (aucun de plus) ; `npm test` vert ; seuls les fichiers de la liste changent.
+- [x] Aucune vraie erreur ni aucun autre champ de la progression n'est perdu ; chapitre absent → rien n'est retiré.
+- [x] Le test e2e échoue sans le correctif de `ARevoirPage.jsx` (essai noté) et réussit avec.
+- [x] 6 parcours e2e (aucun de plus) ; `npm test` vert ; seuls les fichiers de la liste changent.
 
 ## Journal de relais
-Dernier moteur : — | Heure : — | En cours : —
-- [ ] Étape 1 : `front/src/lib/aventure.js` (fonction pure) et son test unitaire dans `front/scripts/test-aventure.mjs`
-- [ ] Étape 2 : `front/src/store/progress.js` (action)
-- [ ] Étape 3 : `front/src/pages/ARevoirPage.jsx`
-- [ ] Étape 4 : `front/tests/e2e/parcours.spec.js`
-- [ ] Étape 5 : `npm test`, Notes du développeur, statut `review`
+Dernier moteur : agy-neon | Heure : 09:54 | En cours : terminé
+- [x] Étape 1 : `front/src/lib/aventure.js` (fonction pure) et son test unitaire dans `front/scripts/test-aventure.mjs`
+- [x] Étape 2 : `front/src/store/progress.js` (action)
+- [x] Étape 3 : `front/src/pages/ARevoirPage.jsx`
+- [x] Étape 4 : `front/tests/e2e/parcours.spec.js`
+- [x] Étape 5 : `npm test`, Notes du développeur, statut `review`
 
 ## Notes du développeur
+- **Moteur** : `agy-neon` a réalisé les étapes 1 à 5.
+- **Fichiers touchés** :
+  - `front/src/lib/aventure.js` : ajout de `sansErreursDisparues({ chapters, quizzes }, civId, idsCartes, idsQuestions)` (et helpers internes `ensembleConnu`, `filtrerErreurs`) dans la section « À revoir ». Préserve l'ordre et tous les autres champs/salles, renvoie les mêmes objets si rien ne change, ne retire rien si une liste d'`id` connus est vide ou absente.
+  - `front/src/store/progress.js` : ajout de l'action `oublierErreursDisparues(civId, idsCartes, idsQuestions)` sans écriture (ni `set`) si rien ne change, sans XP, sans série, sans `aRevoirJour`, sans changement de `VERSION` (reste `5`).
+  - `front/src/pages/ARevoirPage.jsx` : dans `Seance`, filtrage des `id` absents (`chapterCards(refCiv)` et `questionPool(refCiv)`) avant la coupe à `REVISION.parSeance` (6), liste figée via `useState`, nettoyage via `useEffect` appelant `oublierErreursDisparues` avec tous les `id` connus même si la séance est vide, et retour anticipé `<Navigate to="/profil/a-revoir" replace />` après tous les hooks si `vide`.
+  - `front/scripts/test-aventure.mjs` : test unitaire de `sansErreursDisparues` sur `HANDWRITTEN.chavin` (`reservoirSalle` niveaux 1 et 2, `carte-chronologie-annee--400` absente).
+  - `front/tests/e2e/parcours.spec.js` : ajout de `aRevoirQuestionDisparue` dans le parcours existant qui appelle `revoirLaCarteAuClavier` (sans nouveau parcours : toujours 6 tests e2e).
+- **Commandes lancées et résultats exacts** :
+  1. `npm run test:cible` (après étape 1) : `eslint` 0 erreur (19 warnings préexistants) ; `test-aventure.mjs` : 100 tests réussis.
+  2. `npm run test:cible` (après étapes 2 et 4, **sans** le correctif de `ARevoirPage.jsx`) : `eslint` 0 erreur ; `validate` + 100 tests unitaires OK ; `playwright test` : **1 failed / 5 passed** (`tests/e2e/parcours.spec.js:171` bloqué sur `#/aventure/a-revoir/hominides-est` au lieu de `#/profil/a-revoir` à `aRevoirQuestionDisparue`).
+  3. `npm test` (après étape 3, complet depuis la racine) : `eslint .` 0 erreur (19 warnings préexistants, 0 dans les fichiers touchés) ; `validate-content.mjs` + `validate-revision.mjs` OK ; `test-aventure.mjs` : **100 tests réussis** ; `vite build` OK (8,15 s) ; `playwright test` : **6 passed** (30,1 s).
+- **Points d'attention / reste à vérifier** :
+  - Critère 2 laissé non coché : le cas mixte (« `id` disparu + vraies erreurs, jusqu'à 6 posées, disparu retiré du stockage ») est couvert côté logique pure par le test unitaire et visible dans `ARevoirPage.jsx` (`filter` avant `slice(0, REVISION.parSeance)` + `useEffect`), mais n'a pas été exécuté dans un scénario navigateur dédié (à vérifier par le testeur si souhaité).
+  - Vérification `git diff main --stat` laissée à `relais.sh` / Claude Code (opérations git non autorisées dans ce relais).
 ## Notes du testeur

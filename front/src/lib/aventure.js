@@ -312,6 +312,33 @@ export function revisionDue(aRevoir = [], revisionFaite = false) {
   return aRevoir.filter((r) => r.nb >= REVISION.seuil || r.jours >= REVISION.jours).sort((a, b) => b.nb - a.nb)[0] ?? null
 }
 
+const ensembleConnu = (ids) => {
+  const set = ids instanceof Set ? ids : ids ? new Set(ids) : null
+  return set?.size ? set : null
+}
+
+const filtrerErreurs = (table, civId, cle, idsConnus) => {
+  const entree = table?.[civId]
+  const liste = entree?.[cle]
+  const connus = ensembleConnu(idsConnus)
+  if (!connus || !Array.isArray(liste) || !liste.length) return table
+  const apres = liste.filter((id) => connus.has(id))
+  if (apres.length === liste.length) return table
+  return { ...table, [civId]: { ...entree, [cle]: apres } }
+}
+
+/**
+ * Retire des listes « À revoir » d'une salle (`toReview` et `failed`) les `id` qui ne font plus partie
+ * du chapitre, en gardant l'ordre et tous les autres champs intacts. Une liste d'`id` connus vide ou absente
+ * laisse la liste correspondante inchangée ; si rien ne part, les mêmes objets `chapters` et `quizzes` sont rendus.
+ */
+export function sansErreursDisparues({ chapters = {}, quizzes = {} } = {}, civId, idsCartes, idsQuestions) {
+  return {
+    chapters: filtrerErreurs(chapters, civId, 'toReview', idsCartes),
+    quizzes: filtrerErreurs(quizzes, civId, 'failed', idsQuestions),
+  }
+}
+
 // ── Noms sur la carte du parcours ────────────────────────────────────────────
 
 /** Nom court d'une salle (content/parcours.json → courts), sinon son nom. */

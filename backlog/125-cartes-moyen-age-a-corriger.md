@@ -68,6 +68,16 @@ Erreurs et formulations trop affirmatives vues par les rédacteurs et les testeu
 - `majapahit`, cartes `declin` et `chronologie` : 1527, une date parmi d'autres (1478).
 - `vijayanagara`, carte `capitale` : « Vers 1500 », mais Domingo Paes vient vers 1520.
 
+**Lot 108c7**
+- Ibn Battuta : mort « vers 1377 » dans `mali`, « vers 1369 » dans `cites-swahilies` ; une seule date.
+- `kongo` : premier contact avec les Portugais en 1483 dans la fiche, en 1482 sur les cartes `contact` et `diogo-cao`.
+- `buganda`, carte `matoke` et fiche : « banane plantain » ; c'est surtout une banane à cuire des hauts plateaux.
+- `buganda`, carte `martyrs` : « une trentaine de jeunes pages » → « une trentaine de personnes, surtout de jeunes pages ».
+- `kanem-bornou`, carte `islam`, titre : « Afrique noire » → « au sud du Sahara ».
+- `royaume-du-benin`, carte `portugais` : 1486 sans réserve (1485 ou 1486).
+- `ghana-med`, carte `almoravides` : `vainqueur: 'Almoravides'`, alors que le texte dit la conquête discutée.
+- `zimbabwe-civilisation`, carte `population` : 10 000 à 18 000 habitants ; des travaux récents proposent moins.
+
 ## Spec (à compléter au cadrage)
 ## Critères d'acceptation
 ## Notes du développeur

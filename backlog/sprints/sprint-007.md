@@ -110,3 +110,10 @@
 - Une vingtaine de questions gardent leur `id` mais demandent un autre fait de la même salle, souvent parce que le nom de la salle donnait la réponse (liste dans le ticket).
 - Tests : vert (100 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : 16bcf51.
 - 7 points de cartes ajoutés à l'idée 125.
+
+### 108c7 — Questions du Moyen Âge, lot 7 : Afrique (`redacteur` sur Opus, sans relais)
+- 10 salles, 175 → 183 questions (8 `id` ajoutés). Questions signalées : 28 → 0 ; bonne réponse la plus longue : 49 % → 21 % ; « vrai » : 17 → 12 sur 27. Aucun `id` perdu, cartes inchangées.
+- 1re revue (Opus, 183 questions relues) : **renvoyé**, 3 corrections (leurres vrais en partie) et 4 retouches ; le rédacteur a corrigé 14 autres questions. 2e revue : **renvoyé** pour un seul leurre, venu d'un texte proposé par le testeur (`mali/pourquoi-chefs`). Arrêt, puis reprise avec l'accord de l'utilisateur. 3e contrôle : **validé sans réserve**.
+- Décision de l'utilisateur (27/12/2026), pour le lot 8 seulement : si un deuxième renvoi vient uniquement d'un texte proposé par le testeur, correction et nouveau contrôle sans arrêt. Pour toute autre raison, arrêt comme d'habitude.
+- Tests : vert (100 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : 0231c16.
+- 8 points de cartes ajoutés à l'idée 125.

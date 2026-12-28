@@ -1,7 +1,7 @@
 ---
 id: 108e1
 titre: Questions du Contemporain, lot 1 — Europe de l'Ouest et du Nord (8 salles)
-statut: ready
+statut: en-cours
 executant: redacteur
 complexite: haute
 ux: non

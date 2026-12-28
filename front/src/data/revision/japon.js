@@ -173,7 +173,7 @@ export default {
     { id: 'economie', carte: 'miracle', type: 'tf', prompt: 'À la fin des années 1960, le Japon devient la deuxième économie du monde.', answer: true },
     { id: 'fukushima', carte: 'tsunami', type: 'mcq', prompt: 'Quelle centrale nucléaire est endommagée par le tsunami de 2011 ?', options: ['Fukushima', 'Tchernobyl', 'Three Mile Island', 'Flamanville'], answer: 0 },
     { id: 'tezuka', carte: 'culture', type: 'mcq', prompt: 'Quel auteur de manga crée « Astro Boy » ?', options: ['Osamu Tezuka', 'Hayao Miyazaki', 'Akira Toriyama', 'Eiichirō Oda'], answer: 0 },
-    { id: 'ordre', carte: ['ouverture', 'meiji', 'expansion', 'atome'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Ouverture forcée des ports du Japon', 'Restauration Meiji', 'Annexion de la Corée', 'Invasion de la Mandchourie', 'Capitulation du Japon'] },
+    { id: 'ordre', carte: ['ouverture', 'meiji', 'expansion', 'atome'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Ouverture forcée des ports du Japon', 'Restauration Meiji', 'Annexion de la Corée', 'Invasion japonaise de la Mandchourie', 'Capitulation du Japon'] },
   ],
 
   recap: [

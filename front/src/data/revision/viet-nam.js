@@ -164,7 +164,7 @@ export default {
     { id: 'effet-doi-moi', carte: 'doi-moi', type: 'mcq', prompt: 'Quelle est la conséquence des réformes lancées par le Parti communiste en 1986 ?', options: ['Le pays connaît une forte croissance', 'Le Parti communiste perd le pouvoir', 'Les entreprises privées disparaissent', 'Le pays se coupe de ses voisins'], answer: 0 },
     { id: 'chine', carte: 'chine', type: 'mcq', prompt: 'Quel pays attaque le nord du Viêt Nam en 1979 ?', options: ['La Chine', 'Le Laos', 'La Thaïlande', 'Les États-Unis'], answer: 0 },
     { id: 'ecriture', carte: 'quoc-ngu', type: 'mcq', prompt: 'Avec quel alphabet le vietnamien s’écrit-il aujourd’hui ?', options: ['L’alphabet latin', 'Les caractères chinois', 'L’alphabet cyrillique', 'L’alphabet arabe'], answer: 0 },
-    { id: 'ordre', carte: ['conquete', 'chronologie', 'indochine-guerre', 'reunification', 'doi-moi'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Une flotte européenne attaque le Viêt Nam', 'Indépendance proclamée', 'Accords de Genève', 'Les chars du Nord entrent dans Saïgon', 'Ouverture de l’économie au marché'] },
+    { id: 'ordre', carte: ['conquete', 'chronologie', 'indochine-guerre', 'reunification', 'doi-moi'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Une flotte européenne attaque l’empire des Nguyễn', 'Indépendance proclamée', 'Accords de Genève', 'Les chars du Nord entrent dans Saïgon', 'Ouverture de l’économie au marché'] },
   ],
 
   recap: [

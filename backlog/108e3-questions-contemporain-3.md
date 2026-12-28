@@ -1,7 +1,7 @@
 ---
 id: 108e3
 titre: Questions du Contemporain, lot 3 — Asie (9 salles)
-statut: ready
+statut: review
 executant: redacteur
 complexite: haute
 ux: non
@@ -98,13 +98,13 @@ Dernier moteur : - | Heure : - | En cours : terminé
 - **Agent** : `redacteur` (Opus). **Fichiers** : les 9 chapitres et ce ticket. `cards` et `recap` identiques à `main`. Un commit `wip` toutes les trois salles.
 
 ### Chiffres avant → après (lot)
-- Questions : 157 → **166** (127 → 135 QCM, 21 → 22 vrai / faux, 9 questions d'ordre) ; 110 modifiées, 47 inchangées, 9 ajoutées. Total du site : 3856 → 3865.
+- Questions : 157 → **166** (127 → 135 QCM, 21 → 22 vrai / faux, 9 questions d'ordre) ; 111 modifiées, 46 inchangées, 9 ajoutées. Total du site : 3856 → 3865.
 - Signalées par `biais` : 22 → **0** ; leurre suspect 2 → **0** ; réponse dans l'énoncé 2 → **0**. Aucune question à justifier.
 - Bonne réponse la plus longue, ex æquo compris : 47,2 % → **27,4 %** (37 sur 135, dont 18 questions aux quatre options de même longueur) ; strictement : 28,3 % → **10,4 %**.
 - Bonne réponse strictement la plus courte : 13,4 % → **16,3 %** (au plus 4 sur 13, `thailande`).
 - Stratégie « écarter la plus longue et la plus courte, puis tirer au sort » : 21,1 % → **26,5 %**. Toutes les options de longueur maximale ou minimale sont écartées ; 25 % compté quand il ne reste rien (`lot.mjs`, scratchpad).
 - Écart visible (au moins 4 caractères et 15 %) : 22 → **0**.
-- Vrai / faux : 13 « vrai » sur 21 → **12 sur 22 (54,5 %)**. Passées à « faux » : `japon/tokyo`, `inde-contemp/couronne`, `pakistan-bangladesh/deux-parties`, `indonesie/havelaar`, `thailande/colonise`. Passées à « vrai » : `chine-contemp/grand-bond` et `tiananmen`, `inde-contemp/partition`.
+- Vrai / faux : 13 « vrai » sur 21 → **11 sur 22 (50 %)**. Passées à « faux » : `chine-contemp/traites`, `japon/tokyo`, `inde-contemp/couronne`, `pakistan-bangladesh/deux-parties`, `indonesie/havelaar`, `thailande/colonise`. Passées à « vrai » : `chine-contemp/grand-bond` et `tiananmen`, `inde-contemp/partition`.
 - « Pourquoi » : 0 → **13** (2 par salle du tronc, 2 pour `indonesie`, 1 pour chaque autre annexe), toutes sur des cartes `tier: 1`.
 
 ### `id` ajoutés (9 QCM), aucun retiré
@@ -120,7 +120,7 @@ Quatre questions existantes deviennent des « pourquoi » : `pakistan-bangladesh
 - `chine-contemp/nankin` : demandait quelle armée commet le massacre, avec « L'armée communiste chinoise » comme leurre. L'énoncé nomme maintenant l'armée japonaise et demande la ville.
 - `chine-contemp/grand-bond` : le « faux » disait que le Grand Bond apporte la prospérité, ce qui était le discours du pouvoir. Devient un « vrai » sur la famine.
 - `coree-contemp/bilan-guerre` : QCM sur un nombre de morts débattu, avec des leurres minimisants. Devient un vrai / faux, « vrai » : une grande partie des morts sont des civils.
-- `inde-contemp/partition` : le « faux » disait « sans violence ». Devient un « vrai » sur les 15 millions de personnes qui doivent fuir ; l'explication donne le bilan de la carte.
+- `inde-contemp/partition` : le « faux » disait « sans violence ». Devient un « vrai » sur les millions de personnes qui doivent fuir ; l'explication donne les chiffres de la carte.
 - `inde-contemp/compagnie` : demande qui conquiert l'Inde (une entreprise de commerce), car le nom complet était soufflé par d'autres questions.
 - `singapour/eau` : « Le sable » et « La main-d'œuvre » étaient défendables (Singapour en importe). Demande maintenant comment l'île lutte contre le manque d'eau.
 - `singapour/port-finance` et `indonesie/cultures` : la raison, ou l'usage, au lieu de la liste. `pakistan-bangladesh/pourquoi` : la raison, au lieu de « pour qui ».
@@ -178,6 +178,13 @@ Quatre questions existantes deviennent des « pourquoi » : `pakistan-bangladesh
 - `inde-contemp/raison-trains` : un leurre changé (« les artisans indiens » → « les paysans pauvres »), pour garder 10,4 % de bonnes réponses strictement les plus longues.
 - Chiffres du lot (`lot.mjs`) : 0 signalée ; plus longue 27,4 % ; plus courte 16,3 % ; stratégie 26,5 % ; « structure : OK ».
 - `npm run data` → code 0, 0 erreur, 0 alerte ; `biais`, `eclairs` → code 0, `eclairs` identique ; `verif.sh` → code 0 (lint 0 erreur et 19 avertissements, 100 tests unitaires, build, 6 e2e réussis en 31,0 s).
+
+### Corrections après revue
+- Bloquantes, appliquées telles que demandées : `viet-nam/ordre` (1er élément, « l'empire des Nguyễn » se lit sur la carte `conquete`), `coree-contemp/ordre` (4e élément), `coree-contemp/occupants`, `inde-contemp/partition`.
+- Conseillées, appliquées : `chine-contemp/traites` (« faux »), `coree-contemp/capitales` (1919 → 1961), `indonesie/reconnaissance` (1947 → 1952).
+- Mêmes défauts cherchés dans les 166 questions. Un cas net corrigé, `japon/ordre` : « Invasion de la Mandchourie » peut aussi désigner l'invasion russe de 1900 (de mémoire), antérieure à l'annexion de la Corée ; devient « Invasion japonaise de la Mandchourie ». Aucune autre réponse soufflée par une liste d'ordre. Aucune autre question sur un chiffre débattu (`indonesie/iles` et `singapour/logement` demandent un ordre de grandeur).
+- Chiffres finaux (`lot.mjs`) : 166 questions, 0 signalée ; plus longue 27,4 %, strictement 10,4 % ; plus courte 16,3 % ; stratégie 26,5 % ; « vrai » 11 sur 22 (50 %) ; « structure : OK ».
+- `npm run data` → code 0, 0 erreur, 0 alerte ; `biais`, `eclairs`, `questions-cartes` → code 0, aucune des 9 salles signalée, `eclairs` et `questions-cartes` identiques à avant les corrections ; `verif.sh` → code 0 (lint 0 erreur et 19 avertissements, 100 tests unitaires, build, 6 e2e réussis en 40,7 s).
 
 ## Notes du testeur
 

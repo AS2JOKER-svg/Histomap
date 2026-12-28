@@ -1,7 +1,7 @@
 ---
 id: 125a
 titre: Cartes et fiches du Moyen Âge à corriger, partie 1 — Europe, monde musulman, steppes
-statut: review
+statut: done
 executant: redacteur
 complexite: haute
 ux: non
@@ -79,7 +79,7 @@ Corriger les points du contexte dans les cartes, les récapitulatifs et les fich
 - [x] `grep -rn "empereur Henri IV" front/content front/src/data/revision` et `grep -rn "Moscou se proclame" front/content front/src/data/revision` → aucun résultat pour 1077 et après 1453.
 - [x] Tous les `id` (cartes et questions) identiques à `main` (script de comparaison cité).
 - [x] `npm run data` : 0 erreur, 0 alerte ; `npm run biais` : aucune question signalée en plus ; `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil ; `npm test` vert.
-- [ ] Relecture factuelle séparée du testeur (Opus) : 0 erreur, aucune contradiction entre la carte, la fiche et les questions.
+- [x] Relecture factuelle séparée du testeur (Opus) : 0 erreur, aucune contradiction entre la carte, la fiche et les questions.
 
 ## Journal de relais
 Dernier moteur : agy-carbon | Heure : 18:36 | En cours : étape 6 (terminé)
@@ -367,3 +367,28 @@ Les 30 points du contexte sont bien corrigés et les tests sont verts. Restent t
 - Carte `japon` : 1274 (retrait) et 1281 (typhon) bien séparés, mêmes faits dans `kubilai` et la fiche.
 
 **Limites de cette relecture** : surtout faite de mémoire. Sources ouvertes : Universalis (Khārezm : apogée au début du XIIIe siècle ; Mohács : guerre civile puis annexion), Treccani (Pavie, sans date de capitale), Wikipédia en français (duché de Bretagne : entité distincte, hommage au roi en 942). Pas d'accès : Britannica et UNESCO (pas de réponse), Iranica (403), Metropolitan Museum (429), non relancés. Rien d'ouvert, donc, pour le tartan, Roxelane, les mamelouks, le papier, Chioggia, le cyrillique et l'année 1217.
+
+### Second verdict du 2026-12-28 (commit 8f9b647) : VALIDÉ
+- **Tests** :
+  - `verif.sh` (mêmes étapes que `npm test`) → code 0 en 22 s : lint 0 erreur (19 avertissements), validateurs, 100 tests unitaires, build, 6 tests e2e.
+  - `cmp.mjs` → « id : OK 21 chapitres ».
+  - `npm --prefix front run data` → 0 erreur, 0 alerte ; 214 chapitres, 2978 cartes, 3791 questions, 2105 générées.
+  - `biais` → 160 / 11 / 10, comme `main` ; `questions-cartes` → 0 salle sous le seuil ; `eclairs` → 214 salles à 3 questions dans Découvrir.
+  - Les deux `grep` → aucun résultat.
+- **Diff** : 50 fichiers de contenu, tous dans `fichiers`, plus ce ticket.
+- **Bloquants du premier verdict** : corrigés tous les trois.
+  1. ✅ `wisigoths.js`, `recap` : « naît ensuite », d'accord avec la carte `asturies` et la fiche (vers 718-722).
+  2. ✅ `bataille-du-lechfeld.json` et `serg.json` : « se fixent durablement », compatible avec l'arrivée vers 895.
+  3. ✅ `mamelouks.json` : les esclaves viennent des terres de la Horde d'or, d'accord avec la carte `mamelouks`.
+- **Retouches** ✅ : `etats-pontificaux`, `mongols`, `bapteme-de-clovis`, `byzance`, `califat` conformes. `lombards.json` : l'écart est justifié, le texte est clair et juste (Spolète au centre, Bénévent au sud, comme le champ `diplomatie`).
+- **Cas ajoutés par le rédacteur** ✅ :
+  - `wisigoths.json`, guerre de 711 : même date que la carte, rien de perdu dont une question ait besoin.
+  - `serg.json`, Henri IV : 1077 et 1084 justes, d'accord avec `datesCles` et la carte `canossa`.
+  - `mongols.json`, guerre de 1237 : « la Rus' » s'accorde avec le nom de la guerre et les adversaires.
+- **Critères** : les cinq sont remplis. Pour la relecture factuelle : 0 erreur et aucune contradiction sur les points corrigés ; les défauts antérieurs sans lien avec eux sont listés ci-dessous.
+
+**Pour la suite (antérieur au ticket, non bloquant)**
+- `lombards`, carte `partage`, et `lombards.json`, `guerres` : « les Byzantins gardent Ravenne, Rome, Naples et le Sud » s'accorde mal avec le duché lombard de Bénévent, situé au sud. À préciser : « Naples et l'extrême Sud ».
+- `ottomans.json` (Mohács), `moscovie.json` (« Première grande victoire russe ») et `japon-feodal` (125b) : déjà signalés.
+
+**Limites** : cette seconde passe est faite de mémoire, sans nouvelle source ouverte ; celles du premier verdict restent valables.

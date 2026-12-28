@@ -20,3 +20,11 @@
 - 35 salles, 609 questions (487 QCM) ; 85 signalées ; bonne réponse la plus longue, ex æquo compris : 50 % des QCM ; « vrai » : 63 sur 87 ; environ 39 questions « pourquoi » manquantes.
 
 ## Comptes rendus des tickets
+
+### 125a — Cartes et fiches du Moyen Âge, partie 1 (relais : `agy-carbon`, puis `redacteur` sur Opus)
+- Relais : `agy-claude` sauté (0 %), `agy-carbon` du premier coup (6 étapes). Retouches et corrections par l'agent `redacteur`.
+- Fait : les 30 points signalés, dans 50 fichiers (21 chapitres, 17 fiches, 12 fiches liées). Par exemple : Henri IV roi et non empereur à Canossa, le légat (et non le pape) en 1054, Koulikovo qui n'est plus « la première » victoire, le partage de la Hongrie après 1541. Aucun `id` changé.
+- Formulations discutées vérifiées sur le web par le chef de projet avant le lancement (Chioggia, Japon 1274, papier, Pavie, Prague, Khwarezm…). `agy-carbon` citait des sources qu'il n'avait pas pu ouvrir : marquées « citées de mémoire, non ouvertes ».
+- 1re revue (Opus) : **renvoyé**, 3 contradictions entre fiche et carte (deux existaient avant) et 6 retouches. 2e revue : **validé sans réserve**.
+- Tests : vert (100 tests unitaires, 6 e2e), rejoués par le chef de projet avant chaque revue. Fusion identique à la branche testée : tests non relancés. Fusion : 0c910ed.
+- Quatre points hors fichiers reportés dans le 125b (`moscovie`, `ottomans`, `lombards`, `japon-feodal`).

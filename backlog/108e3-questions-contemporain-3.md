@@ -1,7 +1,7 @@
 ---
 id: 108e3
 titre: Questions du Contemporain, lot 3 — Asie (9 salles)
-statut: review
+statut: done
 executant: redacteur
 complexite: haute
 ux: non
@@ -78,7 +78,7 @@ Salles du tronc : `chine-contemp`, `japon`, `inde-contemp`. Les autres sont des 
 - [x] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
 - [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
 - [x] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
-- [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
+- [x] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
 Dernier moteur : - | Heure : - | En cours : terminé
@@ -211,3 +211,10 @@ Quatre questions existantes deviennent des « pourquoi » : `pakistan-bangladesh
   3. `indonesie/reconnaissance` — 1947 est l'année de la signature définitive de l'accord de Linggadjati (année de mémoire), qui reconnaît une autorité de fait à la République (source lue) — remplacer « 1947 » par « 1952 ».
 - Points tranchés, rien à changer : `chine-contemp/tiananmen` en « vrai » (mots de la carte, bilan présenté comme inconnu) ; `nankin` ; `raison-opium` ; `coree-contemp/capitales` pour 1948 ; `inde-contemp/raison-trains` (« surtout », mot de la carte, et aucun leurre militaire) ; `viet-nam/agent-orange` ; `viet-cong` (leurres faciles, mais tous faux) ; `thailande/nom` (1939 seule date possible parmi les options ; dans `ordre`, tous les changements de nom tombent entre les éléments voisins).
 - Cartes à corriger dans un autre ticket : les 5 des notes du développeur sont fondées ; aucune de plus.
+
+### Verdict du 2026-12-28 (deuxième revue) : VALIDÉ
+- Tests : `npm run data` → code 0, 0 erreur, 0 alerte (214 chapitres, 2978 cartes, 3865 questions, 100 tests unitaires) ; `biais`, `eclairs`, `questions-cartes` → code 0 ; `verif.sh` → code 0 (lint 0 erreur et 19 avertissements, contenu et deux validateurs, 100 tests unitaires, build, 6 e2e réussis en 30,7 s).
+- Critères : 0 question signalée sur les 9 salles ✅ ; plus longue 27,4 %, strictement 10,4 % ✅ ; plus courte 16,3 %, au plus 4 sur 13 ✅ ; stratégie 26,5 % ✅ ; « vrai » 11 sur 22 (50 %) ✅ ; « pourquoi » inchangés ✅ ; `id`, `cards`, `recap` conformes à `main` ✅ ; `eclairs` et `questions-cartes` identiques à la première revue, 0 salle sous le seuil ✅. Chiffres recalculés avec un script séparé.
+- Diff : conforme (9 chapitres et le ticket). Le commit de corrections ne change que 8 lignes de questions, toutes annoncées.
+- Relecture factuelle (contenu) : les 4 corrections et les 3 retouches sont appliquées, 0 erreur restante. Les 8 questions modifiées ont été relues face à leur carte et à leur chapitre : une seule bonne réponse, ordre unique, aucune réponse soufflée.
+- Nouveautés relues : « selon les estimations » dans `inde-contemp/partition`, plus prudent ; `japon/ordre`, « Invasion japonaise de la Mandchourie », nom usuel de l'événement de 1931 (de mémoire), qui écarte les invasions russe de 1900 et soviétique de 1945.

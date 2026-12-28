@@ -1,7 +1,7 @@
 ---
 id: 126
 titre: Cartes et fiches des Temps modernes à corriger (signalées pendant le 108d)
-statut: ready
+statut: review
 executant: redacteur
 complexite: standard
 ux: non
@@ -138,6 +138,14 @@ Ces textes remplacent ceux décrits plus haut pour les mêmes endroits.
 - Critères `grep` et `id` cochés : vérifiés par le chef de projet, relancés après les retouches (0 occurrence des 7 motifs dans `front/content` et `front/src/data/revision` ; `ids.mjs` : 18 fichiers, `id` identiques à `main`).
 - Vérifications après retouches : `verif.sh` (équivalent complet de `npm test`) code 0 : lint 0 erreur (19 avertissements déjà connus), deux validateurs OK, 100 tests unitaires, build OK, 6 e2e réussis ; puis `npm run data` code 0, 0 erreur, 0 alerte. Chiffres inchangés : 214 chapitres, 2978 cartes, 3856 questions.
 - Point à regarder par le testeur : la date d’installation des villageois sur les places de Chavín (« vers 200 av. J.-C. ») suit la fiche ; la chronologie de la fin du site reste discutée.
+
+### Corrections après revue (agent `redacteur`, Claude Code)
+Textes du testeur appliqués mot pour mot ; ils remplacent les précédents aux mêmes endroits.
+- Bloquant 1, Chavín : `chavin.js` (carte `fin`, dernière ligne du `recap`) et `chavin.json` (date clé −200) ; la date d’installation des villageois est donnée comme discutée.
+- Bloquant 2, `kongo-mod.json` : fondation de Luanda en 1576 (au lieu de 1575), comme la carte `chronologie` et la question `luanda`. Recherche par script dans `front/content` et `front/src/data/revision` : plus aucune fondation de Luanda en 1575. Le `resume` « colonie portugaise d’Angola, fondée en 1575 » est gardé, comme le testeur l’admet.
+- Même passe : `songhai-mod.json` (`quotidien`), `empire-durrani.json` (date clé 1799), `ottomans.json` (`reperes.regimes.precision`). `kongo-mod.json`, `songhai-mod.json` et `ottomans.json`, notés plus haut « sans modification », sont donc maintenant modifiés.
+- Vérifications : `ids.mjs` OK (21 fichiers) ; `verif.sh` code 0 (lint 0 erreur et 19 avertissements, deux validateurs OK, 100 tests unitaires, build OK, 6 e2e réussis) ; puis `npm run data` code 0, 0 erreur, 0 alerte. Chiffres inchangés : 214 chapitres, 2978 cartes, 3856 questions.
+- Points « Autre ticket » du testeur : non traités (hors demande).
 
 ## Notes du testeur
 ### Verdict du 2026-12-28 : RENVOYÉ

@@ -77,7 +77,7 @@ export default {
       kicker: 'Fin',
       title: 'Un déclin progressif',
       body:
-        "Après son apogée, vers 500 av. J.-C., le temple perd peu à peu son prestige. Vers 200 av. J.-C., des villageois s'installent sur ses places. On ignore la cause exacte de ce déclin : crise religieuse, rivalités entre régions… Des cultures régionales prennent le relais, comme Paracas puis Nazca.",
+        "Après son apogée, vers 500 av. J.-C., le temple perd peu à peu son prestige. Des villageois s'installent sur ses places, à une date discutée, au plus tard vers 200 av. J.-C. On ignore la cause exacte de ce déclin : crise religieuse, rivalités entre régions… Des cultures régionales prennent le relais, comme Paracas puis Nazca.",
     },
 
     // ── Niveau 2 ──
@@ -143,6 +143,6 @@ export default {
     'Vers 900 av. J.-C. : grand temple de Chavín de Huántar, dans les Andes du Pérou',
     'Un centre de pèlerinage, pas un empire conquérant',
     'Galeries obscures, Lanzón, art du jaguar : le premier grand style partagé des Andes',
-    'Apogée vers 500 av. J.-C., puis déclin progressif jusque vers 200 av. J.-C. ; relais pris par Paracas puis Nazca',
+    'Déclin progressif après 500 av. J.-C. ; relais pris par Paracas puis Nazca',
   ],
 }

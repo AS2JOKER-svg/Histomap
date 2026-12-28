@@ -151,7 +151,7 @@ export default {
     { id: 'navarin', carte: 'independance', type: 'mcq', prompt: 'Quelle bataille navale de 1827 aide les Grecs à gagner leur indépendance ?', options: ['Navarin', 'Trafalgar', 'Salamine', 'Lépante'], answer: 0 },
     { id: 'allies', carte: 'independance', type: 'tf', prompt: 'La France, le Royaume-Uni et la Russie aident les Grecs à obtenir leur indépendance.', answer: true },
     { id: 'byron', carte: 'byron', type: 'mcq', prompt: 'Quel poète meurt à Missolonghi en soutenant les insurgés grecs ?', options: ['Lord Byron', 'John Keats', 'Percy Shelley', 'Victor Hugo'], answer: 0 },
-    { id: 'othon', carte: 'othon', type: 'mcq', prompt: 'D’où vient Othon, premier roi de la Grèce moderne ?', options: ['De Bavière', 'D’Angleterre', 'D’Autriche', 'De Russie'], answer: 0 },
+    { id: 'othon', carte: 'othon', type: 'mcq', prompt: 'D’où vient Othon, premier roi de la Grèce moderne ?', options: ['De Bavière', 'D’Angleterre', 'De Belgique', 'De Russie'], answer: 0 },
     { id: 'idee', carte: 'grande-idee', type: 'mcq', prompt: 'Quel est le but de la « Grande Idée » ?', options: ['Unir tous les Grecs dans un seul État', 'Fonder une république sans roi ni reine', 'Reconstruire les temples antiques', 'Rapprocher la Grèce de la Russie'], answer: 0 },
     { id: 'jeux', carte: 'jeux', type: 'mcq', prompt: 'Où ont lieu les premiers Jeux olympiques modernes, en 1896 ?', options: ['À Athènes', 'À Olympie', 'À Stockholm', 'À Paris'], answer: 0 },
     { id: 'venizelos', carte: 'venizelos', type: 'mcq', prompt: 'Quel Premier ministre agrandit la Grèce pendant les guerres balkaniques ?', options: ['Venizélos', 'Kapodistrias', 'Caramanlis', 'Papandréou'], answer: 0 },

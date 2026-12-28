@@ -151,7 +151,7 @@ export default {
     { id: 'schuman', carte: 'paix', type: 'mcq', prompt: 'Qui prononce la déclaration du 9 mai 1950 ?', options: ['Robert Schuman', 'Jean Monnet', 'Konrad Adenauer', 'Charles de Gaulle'], answer: 0 },
     { id: 'ceca', carte: 'fondateurs', type: 'mcq', prompt: 'Que mettent en commun les pays de la CECA, créée en 1951 ?', options: ['Le charbon et l’acier', 'Le blé et le vin', 'Le pétrole et l’électricité', 'Les ports et les navires'], answer: 0 },
     { id: 'six', carte: 'fondateurs', type: 'mcq', prompt: 'Combien de pays fondent la CECA ?', options: ['6', '4', '9', '12'], answer: 0 },
-    { id: 'fondateur', carte: 'fondateurs', type: 'mcq', prompt: 'Lequel de ces pays fait partie des fondateurs ?', options: ['La Belgique', 'Le Royaume-Uni', "L'Espagne", 'La Suède'], answer: 0 },
+    { id: 'fondateur', carte: 'fondateurs', type: 'mcq', prompt: 'Lequel de ces pays fait partie des fondateurs de la CECA ?', options: ['La Belgique', 'Le Royaume-Uni', 'L’Espagne', 'La Suède'], answer: 0 },
     { id: 'rome', carte: 'traites', type: 'mcq', prompt: 'Quel traité crée la CEE en 1957 ?', options: ['Le traité de Rome', 'Le traité de Paris', 'Le traité de Lisbonne', 'Le traité de Versailles'], answer: 0 },
     { id: 'maastricht', carte: 'traites', type: 'mcq', prompt: 'Quel traité donne naissance à l’Union européenne en 1992 ?', options: ['Le traité de Maastricht', 'Le traité d’Amsterdam', 'Le traité de Lisbonne', 'Le traité de Nice'], answer: 0 },
     { id: 'ru', carte: 'elargissements', type: 'mcq', prompt: 'En quelle année le Royaume-Uni entre-t-il dans la Communauté européenne ?', options: ['1973', '1957', '1995', '2004'], answer: 0 },

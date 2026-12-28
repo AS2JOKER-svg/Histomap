@@ -42,8 +42,8 @@ Corriger les six points de l'Antiquité et les six reports du 125. Aucun `id` re
 
 ## Critères d'acceptation
 - [x] Les 12 points sont traités un par un dans les notes : texte avant, texte après, source (ou « non corrigé » et pourquoi).
-- [ ] `grep -rn "moissonneuse tirée\|d.Afrique noire" front/content front/src/data/revision` → aucun résultat.
-- [ ] Tous les `id` identiques à `main` ; `npm run data` : 0 erreur, 0 alerte ; `npm run biais` : aucune question signalée en plus ; `npm test` vert.
+- [x] `grep -rn "moissonneuse tirée\|d.Afrique noire" front/content front/src/data/revision` → aucun résultat.
+- [x] Tous les `id` identiques à `main` ; `npm run data` : 0 erreur, 0 alerte ; `npm run biais` : aucune question signalée en plus ; `npm test` vert.
 - [ ] Relecture factuelle séparée du testeur (Opus) : 0 erreur.
 
 ## Journal de relais
@@ -58,7 +58,8 @@ Dernier moteur : agy-neon | Heure : 19:46 | En cours : terminé (review)
 ## Notes du développeur
 
 ### Moteur et étapes
-- `agy-neon` (Gemini Neon High) : étapes 1 à 6 (totalité du ticket).
+- `agy-neon` (Gemini Neon High) : étapes 1 à 6 (les 12 points).
+- Agent `redacteur` (Claude Code, Opus), après relecture du diff par le chef de projet : retouche du texte des points 3 (`essentiel[1]`) et 6 (`datesCles[2].info`), sans nouvelle recherche de source.
 
 ### Fichiers touchés (13 fichiers de contenu + ticket)
 - `front/src/data/revision/celtes.js`
@@ -95,7 +96,8 @@ Dernier moteur : agy-neon | Heure : 19:46 | En cours : terminé (review)
 
 3. **`front/content/people/seondeok-de-silla.json`, `essentiel[1]`**
    - Avant : `« Elle fait construire l’observatoire de Cheomseongdae et une grande pagode à neuf étages, aujourd’hui disparue. »`
-   - Après : `« D’après les sources coréennes, la tour de Cheomseongdae est construite sous son règne : elle servait sans doute à observer le ciel, même si son usage exact reste discuté. Une grande pagode à neuf étages, aujourd’hui disparue, est aussi élevée à cette époque. »`
+   - Après : `« Sous son règne sont élevées une grande pagode à neuf étages, aujourd’hui disparue, et la tour de Cheomseongdae, sans doute un observatoire, dont l’usage exact reste discuté. »`
+   - Retouche (`redacteur`, Claude Code) : la version d’`agy-neon` faisait deux longues phrases ; ramenée à une seule. Nuances gardées : observatoire probable, usage exact discuté ; « d’après les sources coréennes » retiré pour la longueur (la carte `seondeok` ne le dit pas non plus).
    - Source : résumé de recherche lu (World History Encyclopedia, études sur le *Samguk Yusa* : construction attribuée au règne de Seondeok, mais usage exact débattu entre observatoire, gnomon et monument rituel/symbolique) et cohérence avec la carte `seondeok` de `front/src/data/revision/trois-royaumes-coree.js`.
 
 4. **`front/content/civs/xiongnu.json`, `reperes.langues.precision`**
@@ -112,7 +114,8 @@ Dernier moteur : agy-neon | Heure : 19:46 | En cours : terminé (review)
    - Avant (`essentiel[4]`) : `« Le centre décline vers −200 ; il est inscrit au patrimoine mondial de l’UNESCO depuis 1985. »`
    - Après (`essentiel[4]`) : `« Le centre décline peu à peu jusque vers −200 ; il est inscrit au patrimoine mondial de l’UNESCO depuis 1985. »`
    - Avant (`datesCles[2]`) : `"evenement": "Déclin de Chavín"`, `"info": "Le centre perd son rôle ; des habitations s’installent sur les places du temple."`
-   - Après (`datesCles[2]`) : `"evenement": "Fin du centre religieux"`, `"info": "Après un long déclin entre −500 et −200 environ, le centre perd son rôle et des habitations s’installent sur les places du temple."`
+   - Après (`datesCles[2]`) : `"evenement": "Fin du centre religieux"`, `"info": "Au terme d’un déclin progressif, le centre perd son rôle ; des habitations s’installent sur les places du temple."`
+   - Retouche (`redacteur`, Claude Code) : la version d’`agy-neon` faisait commencer le déclin en −500, date de l’apogée dans la même fiche (`datesCles[1]`, `reperes.apogee`).
    - Source : résumé de recherche lu (travaux archéologiques de S. Kembel, Stanford, Smarthistory, Wikipédia : abandon progressif des places rituelles entre ~500 et ~200 av. J.-C.) et cohérence avec les cartes `fin` et `chronologie` de `front/src/data/revision/chavin.js`.
 
 7. **`front/src/data/revision/ottomans.js`, cartes `mohacs` et `soliman`**
@@ -152,19 +155,23 @@ Dernier moteur : agy-neon | Heure : 19:46 | En cours : terminé (review)
     - Source : résumé de recherche lu (travaux de D. Conrad et H. Fisher, *History in Africa*, 1982-1983 ; UNESCO : la conquête almoravide du Ghana en 1076 est largement débattue) et cohérence avec `front/content/civs/ghana-med.json`.
 
 ### Commandes lancées et résultats exacts
+Après les retouches des points 3 et 6 (`redacteur`, Claude Code) :
+- `npm run data` → code 0, 0 erreur, 0 alerte (214 civilisations, 811 fiches liées, 214 chapitres, 2978 cartes, 3791 questions, 100 tests Aventure réussis).
+- `npm test` → code 0 : ESLint 0 erreur (19 avertissements), build vert, Playwright `6 passed (19.2s)`.
+- `grep -rnE "moissonneuse tirée|d.Afrique noire" front/content front/src/data/revision` → aucun résultat.
+- `git diff main -- front` : aucune ligne `id` ajoutée ni retirée.
+- `npm run biais` → 160 `nettementPlusLongue`, 11 `reponseDansEnonce`, 10 `leurreSuspect` (inchangé).
+
+Pendant le relais (`agy-neon`) :
 - `npm run data` → **OK (code 0)** : 0 erreur, 0 alerte (`5 époques, 214 civilisations, 811 fiches liées, 5 dossier(s) de guerre` ; `214 chapitres, 2978 cartes, 3791 questions` ; `100 tests Aventure réussis`).
 - `npm test` → **OK (code 0)** :
   - `eslint .` : 0 erreur (19 avertissements préexistants hors périmètre dans des fichiers `.jsx`).
   - `npm run data` + `vite build` : vert (`✓ built in 5.04s`).
   - `playwright test` : `6 passed (16.9s)`.
 
-### Points d'attention et vérifications laissées à Claude Code / testeur
-- **Critères laissés non cochés** (commandes non autorisées en mode relais) :
-  - `grep -rn "moissonneuse tirée\|d.Afrique noire" front/content front/src/data/revision` → à lancer par Claude Code (sur nos fichiers modifiés, aucune occurrence ne subsiste).
-  - Comparaison des `id` contre `main` (`git diff main | grep "^-.*id:"`) et `npm run biais` (plus rapports `questions-cartes`, `eclairs`, `links` si souhaités) → à lancer par Claude Code.
-  - Relecture factuelle séparée → à faire par le testeur (Opus).
-- **Point d'attention factuel** :
-  - Sur `seondeok-de-silla.json`, la nouvelle formulation en deux phrases reste claire et alignée sur `trois-royaumes-coree.js`, tout en attribuant aussi prudemment la construction au règne d’après les sources coréennes ; à confirmer à la relecture Opus (longueur un peu supérieure à l’original pour intégrer les deux nuances demandées par la spec).
-  - Sur `ottomans.js`, la carte `soliman` a également été harmonisée (`de la Hongrie` → `d'une grande partie de la Hongrie`) pour ne pas contredire la carte `mohacs` juste en dessous.
+### Points d'attention pour le testeur
+- `ottomans.js` : la carte `soliman` a aussi été harmonisée (`de la Hongrie` → `d'une grande partie de la Hongrie`) pour ne pas contredire la carte `mohacs`.
+- `egypte.json` : la note de Toutânkhamon parle de règnes brefs avant lui, mais Akhénaton finit en −1336 et Toutânkhamon commence en −1336 : la liste ne laisse pas d'intervalle (dates inchangées, comme demandé par la spec).
+- `chavin.js` (hors périmètre, non modifié) : la carte `chronologie` place l'apogée vers −500, et la carte `fin` et le récapitulatif placent le déclin « entre 500 et 200 av. J.-C. ». Pas de contradiction stricte (fourchette d'estimations), mais la même date sert pour l'apogée et le début de la fourchette.
 
 ## Notes du testeur

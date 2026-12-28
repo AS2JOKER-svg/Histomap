@@ -40,6 +40,10 @@ Salles du tronc : `chine-mod`, `japon-mod`, `songhai-mod`. Les autres sont des a
   - nom propre inventé comme leurre (compagnie, ville, traité) : tout leurre est un vrai nom, faux pour la question ;
   - élément d'une liste d'ordre qui cite la réponse d'une autre question du chapitre, même si `main` le faisait déjà : contrôler chaque liste ;
   - question plus affirmative que la carte (« roi de Hongrie » pour « d'une partie de la Hongrie », « ses plus célèbres victoires »).
+- **Pièges trouvés au lot 108d2** :
+  - élément d'une liste d'ordre qui s'est produit plusieurs fois à des dates différentes (deux batailles du même lieu, ville prise deux fois) : préciser lequel, ou en choisir un autre ;
+  - traduction ou surnom dont un leurre est un second sens réel ;
+  - mot ambigu (« religion » pour une branche de l'islam).
 - **Sources en ligne** : client générique, sans se faire passer pour un navigateur ; un site qui refuse ou limite l'accès n'est pas relancé. Aucun texte copié.
 - **Sujets sensibles du lot** : traite et esclavage (Ashanti, Kongo, Oyo, Merina, Maroc) : dire ce que dit la carte, sans minimiser la demande européenne ni réduire ces royaumes à la traite ; guerres d’Imjin (Japon, Corée, Chine) : ton neutre dans les trois salles.
 - Cas normaux (nom propre long) : ils peuvent rester, listés avec leur raison dans les notes.

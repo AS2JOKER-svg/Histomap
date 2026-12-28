@@ -51,3 +51,11 @@
 - 1re revue (Opus) : **renvoyé** pour deux noms de compagnies sans doute inventés (`provinces-unies/voc`) et une liste d'ordre qui citait la réponse d'une autre question (`france-mod/religion-ordre`), plus 2 retouches. 0 réponse fausse sur 165. 2e revue : **validé sans réserve**.
 - Tests : vert (100 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : 313fdec.
 - Cartes à corriger dans un autre ticket : `suede-empire/charles12` (« Roi à 15 ans » : 14 ans à son avènement) ; `espagne/siecle-or` (phrase ambiguë sur Les Ménines).
+
+### 108d2 — Questions des Temps modernes, lot 2 : Europe de l'Est, Empire ottoman, Perse et Inde (`redacteur` sur Opus, sans relais)
+- 9 salles, 160 → 172 questions (12 « pourquoi » ajoutés, aucun `id` retiré). Bonne réponse la plus longue : 46,9 → 22,1 % des QCM ; strictement la plus courte : 10,7 % ; questions signalées : 24 → 0 ; « vrai » : 12 sur 23.
+- Rédacteur coupé une fois par la limite de 5 h de Claude, repris à 21 h 10 sans perte.
+- Un leurre repris avant la revue (`empire-durrani/fragilite-roi`).
+- 1re revue (Opus) : **renvoyé** pour 4 questions ambiguës (listes d'ordre dont un événement s'est produit deux fois, « baba », « la religion » pour une branche de l'islam), plus 2 retouches. Trois autres listes d'ordre corrigées par le rédacteur. 2e revue : **validé sans réserve**.
+- Tests : vert (100 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : 0132f58.
+- Cartes à corriger dans un autre ticket : `hetmanat-cosaque/soulevement` (alliance de Crimée « jusqu'en 1651 » → « par moments », rupture en 1654) ; `empire-durrani/chronologie` (« Les Sikhs prennent Lahore » → « Ranjit Singh prend Lahore ») ; `ottomans/selim` (califat : « selon la tradition »).

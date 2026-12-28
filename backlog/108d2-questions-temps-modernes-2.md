@@ -90,7 +90,7 @@ Dernier moteur : redacteur (Opus) | Terminé
 
 ### Champ `carte` changé
 - `pologne-lituanie/election` : `sobieski` → `liberte-doree`. `hetmanat-cosaque/pays` : `chronologie` → `cosaques`.
-- Questions `ordre` : `prusse` → `silesie`, `etapes` ; `pologne-lituanie` : `vienne` → `sobieski` ; `russie-tsars` → `troubles`, `chronologie` ; `ottomans` : `lepante` → `tulipes` (`tier: 2` toutes les deux, la question reste donc dans Approfondir) ; `moghols` → `etapes`, `taj` ; `empire-marathe` → `chronologie`, `peshwas`, `britanniques`.
+- Questions `ordre` : `prusse` → `frederic2`, `etapes` ; `hetmanat-cosaque` → `khmelnytsky`, `chronologie` ; `empire-durrani` → `chronologie`, `panipat`, `fin` ; `pologne-lituanie` : `vienne` → `sobieski` ; `russie-tsars` → `troubles`, `chronologie` ; `ottomans` : `lepante` → `tulipes` (`tier: 2` toutes les deux, la question reste donc dans Approfondir) ; `moghols` → `etapes`, `taj` ; `empire-marathe` → `chronologie`, `peshwas`, `britanniques`.
 - `eclairs`, questions lisibles en Découvrir / Approfondir, `main` → branche : `prusse` 15/4 → 16/4, `pologne-lituanie` 14/4 → 15/4, `russie-tsars` 14/2 → 16/2, `hetmanat-cosaque` 14/2 → 15/2, `ottomans` 13/4 → 15/4, `safavides` 16/4 → 17/4, `empire-durrani` 15/3 → 16/3, `moghols` 14/5 → 16/5, `empire-marathe` 13/3 → 14/3. Aucune baisse.
 
 ### Erreurs de `main` corrigées dans des questions
@@ -141,9 +141,10 @@ Dernier moteur : redacteur (Opus) | Terminé
 - Cherchés sans résultat utile : accord de Pereïaslav, khanat de Crimée (alliance de 1648), Timur Shah, Mehmed Agha, Saddozaï.
 - Tout le reste (leurres, dates hors cartes, noms absents des cartes) est vérifié **de mémoire**.
 
-### Cartes à vérifier (signalé, non corrigé ; de mémoire)
-- `hetmanat-cosaque`, carte `soulevement` : « Khanat de Crimée (jusqu’en 1651) ». L'alliance, rompue à Berestetchko en 1651, reprend ensuite et dure jusque vers 1653-1654. À vérifier ; « (par moments) » serait plus sûr.
-- `ottomans`, carte `selim` : « les sultans portent désormais le titre de calife ». Beaucoup d'historiens pensent que ce titre n'est mis en avant que bien plus tard ; une formule comme « selon la tradition » serait plus prudente. La question `calife` suit la carte.
+### Cartes à corriger plus tard (signalé, non corrigé)
+- `hetmanat-cosaque`, carte `soulevement` : « Khanat de Crimée (jusqu’en 1651) » est une erreur. Écrire « par moments » : les Tatars combattent encore avec les Cosaques en 1652, et l'union n'est rompue par traité qu'en 1654 (vérifié en ligne par le testeur).
+- `empire-durrani`, carte `chronologie` : 1799, « Les Sikhs prennent Lahore » → « Ranjit Singh prend Lahore » ; des chefs sikhs tenaient déjà la ville depuis 1765 (vérifié en ligne par le testeur).
+- `ottomans`, carte `selim` : le titre de calife est à présenter « selon la tradition ». La question `calife` suit la carte.
 
 ### Retouche avant revue (demandée par le chef de projet)
 Les chiffres ci-dessus sont à jour. Une seule question changée, aucun `id` ni champ `carte` touché.
@@ -152,4 +153,38 @@ Les chiffres ci-dessus sont à jour. Une seule question changée, aucun `id` ni 
 - « Il gouverne depuis l’Inde », proposé, n'est pas retenu : les rois passaient l'hiver à Peshawar, alors aux portes de l'Inde (de mémoire).
 - `lot.mjs` → « structure : OK », 0 signalée ; `npm run data` → code 0, 0 erreur, 0 alerte ; `npm test` (avec `BROWSER=none`) → code 0 : lint 0 erreur et 19 avertissements, 100 tests unitaires, build, e2e 6 réussis (20,4 s).
 
+### Corrections après revue
+8 questions changées, aucun `id` touché. Ces textes remplacent ceux des sections précédentes.
+- **Demandées par le testeur (6), relues face à leur chapitre et appliquées telles quelles** : `empire-durrani/ordre` (dernier élément « Fin de l’empire durrani », cartes `chronologie`, `panipat`, `fin`), `empire-durrani/baba` (« Le juste »), `empire-marathe/ordre` (« Un Premier ministre marathe atteint Delhi »), `safavides/chiite` (« la forme de l’islam »), `prusse/ordre` (« Avènement de Frédéric II », cartes `frederic2`, `etapes`), `safavides/armeniens` (« près de sa capitale »).
+- **Mêmes défauts cherchés dans les 9 salles, 3 autres cas corrigés**, tous dans des listes d'ordre :
+  - `ottomans/ordre` : « Bataille de Mohács » → « Victoire ottomane de Mohács ». Une autre bataille de Mohács, en 1687, est une défaite ottomane, et elle suit le second siège de Vienne (1683) : l'ordre pouvait changer (vérifié en ligne).
+  - `empire-durrani/ordre` : « Bataille de Panipat » → « Troisième bataille de Panipat », nom exact de la carte (les deux premières datent de 1526 et 1556).
+  - `hetmanat-cosaque/ordre` : « Grand soulèvement des Cosaques » → « Fondation de l’État cosaque », cartes `khmelnytsky`, `chronologie` ; il y a eu plusieurs soulèvements cosaques.
+- **Examinés et gardés** : « Prise de Constantinople » (aussi en 1204), « Accord de Pereïaslav » (un autre en 1659), « Changement de capitale » de l'empire durrani (repli sur Hérat vers 1818), de mémoire : l'autre date laisserait le même ordre. Traductions et surnoms (`chah`, `durrani`, `legislateur`, `surnom`, `moitie`, `qizilbash`, `titre`, `chef`) : aucun autre leurre n'est un second sens connu. « Religion » : aucun autre emploi pour une branche de l'islam.
+- **Chiffres du lot** : inchangés (172 questions, 140 QCM, 0 signalée ; plus longue 22,1 %, strictement 11,4 % ; plus courte 10,7 % ; stratégie 30,5 % ; écart visible 0 ; 12 « vrai » sur 23).
+- **Commandes** : `lot.mjs` → « structure : OK » ; `souffle.mjs` → rien de nouveau à corriger dans les questions changées ; `npm run data` → code 0, 0 erreur, 0 alerte ; `npm test` (avec `BROWSER=none`) → code 0 : lint 0 erreur et 19 avertissements, 100 tests unitaires, build, e2e 6 réussis (17,2 s) ; `biais`, `eclairs`, `questions-cartes` → code 0, 0 salle sous le seuil ; `eclairs` par salle : mêmes chiffres qu'à la première revue, aucune baisse face à `main`.
+- **Source ouverte en plus** : introductions de « Bataille de Mohács », « Bataille de Mohács (1687) » et « Deuxième bataille de Panipat » (Wikipédia en français, API, client générique).
+
 ## Notes du testeur
+
+### Verdict du 2026-12-28 : RENVOYÉ
+- Tests : `npm run data` → code 0, 0 erreur, 0 alerte (214 chapitres, 2978 cartes, 3814 questions) ; `npm test` (`BROWSER=none`) → code 0 : lint 0 erreur et 19 avertissements, 100 tests unitaires, build, e2e 6 réussis, 34 s ; `biais`, `eclairs`, `questions-cartes` → code 0.
+- Critères : `biais` sur les 9 salles : 0 signalée, 0 leurre suspect, 0 réponse dans l'énoncé ✅ ; bonne réponse la plus longue 22,1 % (strictement 11,4 %) ✅ ; strictement la plus courte 10,7 %, au plus 4 sur 15 dans une salle ✅ ; stratégie 30,5 % ✅ ; « vrai » 12 sur 23 (52 %) ✅ ; « pourquoi » 2 par salle du tronc, au moins 1 par annexe ✅ ; `id`, `cards`, `recap` identiques à `main`, 12 `id` ajoutés ✅ (`lot.mjs`, « structure : OK » ; longueurs et vrai / faux recalculés par un second script) ; aucune salle sous le seuil, Découvrir en hausse et Approfondir inchangé dans les 9 salles ✅ ; relecture factuelle ❌ (4 questions).
+- Diff : conforme (les 9 chapitres et le ticket).
+- Relecture factuelle (contenu) : 172 questions relues face à leur carte, 4 à corriger.
+- Corrections demandées (bloquantes) :
+  1. `empire-durrani/ordre` — « Les Sikhs prennent Lahore » peut désigner deux événements : des chefs sikhs prennent la ville dès avril 1765, donc avant le changement de capitale (1776) ; en 1799, Ranjit Singh la prend à d'autres Sikhs, les Bhangi (vérifié en ligne, Wikipédia en anglais « Bhangi Misl » et « Lahore »). Déjà dans `main` — attendu : remplacer cet élément par « Fin de l’empire durrani », en dernier, et `carte: ['chronologie', 'panipat', 'fin']`.
+  2. `empire-durrani/baba` — le leurre « Le sage » est défendable : « baba » veut dire père, grand-père, mais aussi vieil homme sage (vérifié en ligne, Wikipédia en anglais « Baba (honorific) ») — attendu : « Le juste » à la place de « Le sage ».
+  3. `empire-marathe/ordre` — « Arrivée de cavaliers marathes à Delhi » peut désigner 1737 ou février 1771, après Panipat (1761) (1771 vérifié en ligne, « Capture of Delhi (1771) ») — attendu : « Un Premier ministre marathe atteint Delhi », même place, champ `carte` inchangé.
+  4. `safavides/chiite` — « suivent déjà la religion qu’elle va imposer » : sunnites et chiites sont tous musulmans, la phrase peut donc être jugée vraie, et elle présente le chiisme comme une religion à part — attendu : « Avant la dynastie safavide, la plupart des habitants de l’Iran suivent déjà la forme de l’islam qu’elle va imposer. », réponse FAUX, explication inchangée.
+- Contrôle des textes proposés : lisibles sur les cartes indiquées, aucune réponse d'une autre question du chapitre soufflée ; « Le juste » laisse les chiffres de longueur du lot inchangés.
+- Remarques non bloquantes :
+  - `prusse/ordre` : « Frédéric II attaque l’Autriche » désigne d'abord 1740, mais il entre aussi en Bohême en 1778, après le premier partage (vérifié en ligne). Plus net : « Avènement de Frédéric II », avec `carte: ['frederic2', 'etapes']`.
+  - `ottomans/ordre` : une autre bataille a lieu près de Mohács en 1687 (de mémoire) ; le nom seul désigne couramment celle de 1526, on peut garder.
+  - `safavides/armeniens` : « près d’Ispahan » aide pour `capitale`. Possible : « Quels chrétiens Abbas Ier déporte-t-il, puis installe-t-il près de sa capitale ? ».
+  - `empire-durrani/fragilite-roi` : validée. Réponse fidèle à la carte, trois leurres faux et sans réponse soufflée ; « à cinquante ans » est le moins crédible des trois.
+- Avis sur les cartes (hors périmètre, à traiter par un ticket) :
+  - `hetmanat-cosaque/soulevement` : **vraie erreur**. Les Tatars de Crimée combattent encore avec les Cosaques à Batih en juin 1652, et l'union n'est rompue par traité qu'en juin 1654 (vérifié en ligne). « Khanat de Crimée (par moments) » convient. Aucune question du lot n'en dépend.
+  - `ottomans/selim` : **remarque**. Le titre est parfois employé dès Selim Ier, mais sa transmission en 1517 relève d'une tradition tardive, mise en doute (vérifié en ligne) ; « selon la tradition » serait plus prudent. La question `calife` garde une seule bonne réponse.
+  - `empire-durrani/chronologie`, signalée ici : « 1799 : Les Sikhs prennent Lahore » est inexact pour la raison du point 1 ; « Ranjit Singh prend Lahore » serait juste.
+- Limites : en ligne, seuls les points marqués « vérifié en ligne » (Wikipédia, API, client générique) ; tout le reste est vérifié face aux cartes et de mémoire.

@@ -162,7 +162,7 @@ export default {
     { id: 'kant', carte: 'kant', type: 'mcq', prompt: 'Quel philosophe définit les Lumières par la devise « Ose te servir de ta propre intelligence ! » ?', options: ['Emmanuel Kant', 'Jean-Jacques Rousseau', 'Montesquieu', 'John Locke'], answer: 0 },
     { id: 'patate', carte: 'pomme-de-terre', type: 'mcq', prompt: 'Quelle culture Frédéric II encourage-t-il pour mieux nourrir le royaume ?', options: ['La pomme de terre', 'La patate douce', 'Le topinambour', 'Le maïs'], answer: 0 },
     { id: 'accord-empereur', carte: 'couronnement', type: 'mcq', prompt: 'Pourquoi l’empereur accepte-t-il que l’électeur de Brandebourg devienne roi ?', options: ['Il reçoit des soldats pour sa guerre', 'Il reçoit une province sur la Baltique', 'Il veut un allié contre les Ottomans', 'Il vient de perdre une guerre contre lui'], answer: 0 },
-    { id: 'ordre', carte: ['silesie', 'etapes'], type: 'order', prompt: "Remets dans l'ordre.", items: ['Couronnement de Frédéric Ier', 'Frédéric II attaque l’Autriche', 'Paix d’Hubertusbourg', 'Premier partage de la Pologne'] },
+    { id: 'ordre', carte: ['frederic2', 'etapes'], type: 'order', prompt: "Remets dans l'ordre.", items: ['Couronnement de Frédéric Ier', 'Avènement de Frédéric II', 'Paix d’Hubertusbourg', 'Premier partage de la Pologne'] },
     { id: 'armee-etat', carte: 'armee', type: 'mcq', prompt: 'Selon une formule attribuée à Mirabeau, qu’est-ce que la Prusse ?', options: ['Une armée qui possède un État', 'Un État qui vit de ses marchands', 'Une république de marins', 'Un royaume de philosophes'], answer: 0 },
   ],
 

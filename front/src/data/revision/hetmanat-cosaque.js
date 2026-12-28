@@ -161,7 +161,7 @@ export default {
     { id: 'radas', carte: 'rada', type: 'tf', prompt: 'Chez les Cosaques, la charge de chef se transmet en principe de père en fils.', answer: false, explanation: 'Les Cosaques élisent leur chef et leurs officiers lors d’assemblées, les radas.' },
     { id: 'repine', carte: 'lettre', type: 'mcq', prompt: 'Quel peintre représente les Cosaques écrivant une lettre au sultan ?', options: ['Ilia Répine', 'Marc Chagall', 'Ivan Aïvazovski', 'Andreï Roublev'], answer: 0 },
     { id: 'sens-pereiaslav', carte: 'pereiaslav', type: 'mcq', prompt: 'Pourquoi le sens de l’accord de Pereïaslav est-il encore discuté ?', options: ['Certains y voient une alliance, d’autres une soumission', 'Certains le croient signé à Kiev, d’autres à Moscou', 'Certains l’attribuent à la Pologne, d’autres à la Suède', 'Certains le datent du XVe siècle, d’autres du XVIIIe'], answer: 0 },
-    { id: 'ordre', carte: 'chronologie', type: 'order', prompt: "Remets dans l'ordre.", items: ['Grand soulèvement des Cosaques', 'Accord de Pereïaslav', 'Défaite de Mazepa', 'Suppression de l’État cosaque'] },
+    { id: 'ordre', carte: ['khmelnytsky', 'chronologie'], type: 'order', prompt: "Remets dans l'ordre.", items: ['Fondation de l’État cosaque', 'Accord de Pereïaslav', 'Défaite de Mazepa', 'Suppression de l’État cosaque'] },
   ],
 
   recap: [

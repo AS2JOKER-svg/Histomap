@@ -38,7 +38,7 @@ export default {
       kicker: "Âge d'or",
       value: '≈ 200 000',
       label: 'habitants à Tenochtitlan vers 1519',
-      caption: "Plus que Paris ou Séville à la même époque ! Reliée aux rives par de longues chaussées, la ville est sillonnée de canaux, avec un immense marché à Tlatelolco.",
+      caption: "Bien plus que Séville à la même époque ! Reliée aux rives par de longues chaussées, la ville est sillonnée de canaux, avec un immense marché à Tlatelolco.",
     },
     {
       id: 'chinampas',
@@ -86,7 +86,7 @@ export default {
       kicker: 'Fin',
       title: 'Une arme invisible',
       body:
-        "Plus que les chevaux et les armes à feu, ce sont les maladies venues d'Europe qui ravagent les Aztèques. La variole, contre laquelle ils n'ont aucune défense, tue une grande partie de la population de Tenochtitlan en 1520.",
+        "Avec les combats et le siège, les maladies venues d'Europe ravagent les Aztèques. La variole, contre laquelle ils n'ont aucune défense, tue une grande partie de la population de Tenochtitlan en 1520.",
     },
 
     // ── Niveau 2 ──

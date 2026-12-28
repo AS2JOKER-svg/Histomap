@@ -56,7 +56,7 @@ export default {
       kicker: 'Âge d’or',
       title: 'Tombouctou, cité des livres',
       body:
-        "Au XVIe siècle, des milliers d'élèves étudient le droit, la grammaire ou l'astronomie auprès des savants de la mosquée de Sankoré. Vers 1510, le voyageur Léon l'Africain note qu'à Tombouctou, le commerce des livres manuscrits rapporte plus que toute autre marchandise.",
+        "Au XVIe siècle, des milliers d'élèves étudient le droit, la grammaire ou l'astronomie auprès des savants de la mosquée de Sankoré. Passé à Tombouctou vers 1510, le voyageur Léon l'Africain raconte dans son livre (1526) que le commerce des livres manuscrits y rapporte plus que toute autre marchandise.",
     },
     {
       id: 'chronologie',

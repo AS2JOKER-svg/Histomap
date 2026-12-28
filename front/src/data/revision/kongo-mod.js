@@ -20,7 +20,7 @@ export default {
       title: 'Un christianisme choisi',
       body:
         "Le Kongo n'est pas conquis : ce sont ses rois qui adoptent le christianisme, dès 1491. La foi nouvelle se mêle aux croyances anciennes : la croix devient un symbole de protection, et les saints sont rapprochés des esprits traditionnels.",
-      highlight: { value: '1491', label: 'baptême du premier roi du Kongo' },
+      highlight: { value: '1491', label: 'premier baptême d’un roi du Kongo' },
     },
     {
       id: 'carte',
@@ -120,7 +120,7 @@ export default {
       kicker: 'Monde',
       title: 'Un ambassadeur à Rome',
       body:
-        "En 1608, le roi du Kongo envoie un ambassadeur, Antonio Manuel ne Vunda, auprès du pape. Il meurt à Rome peu après son arrivée ; son buste orne encore la basilique Sainte-Marie-Majeure.",
+        "Envoyé par le roi du Kongo vers 1604, l'ambassadeur Antonio Manuel ne Vunda arrive auprès du pape en janvier 1608. Il meurt à Rome peu après ; son buste orne encore la basilique Sainte-Marie-Majeure.",
     },
     {
       id: 'nzimbu',

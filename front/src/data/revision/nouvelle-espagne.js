@@ -91,7 +91,7 @@ export default {
       allies: ['Pouvoir espagnol'],
       vainqueur: 'Indépendantistes',
       consequences:
-        "Le 16 septembre 1810, le prêtre Miguel Hidalgo appelle au soulèvement. Après onze ans de guerre, l'Espagne reconnaît en 1821 l'indépendance du Mexique.",
+        "Le 16 septembre 1810, le prêtre Miguel Hidalgo appelle au soulèvement. Après onze ans de guerre, le Mexique devient indépendant en 1821 ; l'Espagne ne le reconnaît qu'en 1836.",
     },
 
     // ── Niveau 2 ──
@@ -131,7 +131,7 @@ export default {
       kicker: 'Savoirs',
       title: 'Imprimerie et université',
       body:
-        "La première imprimerie des Amériques s'installe à Mexico en 1539, et l'université y ouvre ses portes en 1551.",
+        "La première imprimerie des Amériques s'installe à Mexico en 1539 ; l'université, fondée en 1551, y ouvre ses portes en 1553.",
     },
     {
       id: 'cuisine',

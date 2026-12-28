@@ -55,7 +55,7 @@
       "evenement": "Kaboul capitale",
       "info": "Timur Shah transfère la capitale de Kandahar à Kaboul."
     },
-    { "annee": 1799, "evenement": "Lahore aux Sikhs", "info": "Ranjit Singh prend Lahore et fonde l’Empire sikh." },
+    { "annee": 1799, "evenement": "Ranjit Singh prend Lahore", "info": "Ce chef sikh en fait sa capitale et bâtit un empire, en partie aux dépens des Afghans." },
     {
       "annee": 1809,
       "evenement": "Traité avec les Britanniques",
@@ -87,7 +87,7 @@
       "fin": 1826,
       "resume": "Les fils de Timur Shah se disputent le trône ; l’empire perd ses provinces de l’Inde.",
       "evenements": [
-        { "annee": 1799, "evenement": "Les Sikhs prennent Lahore" },
+        { "annee": 1799, "evenement": "Ranjit Singh prend Lahore" },
         { "annee": 1809, "evenement": "Traité avec les Britanniques" }
       ]
     }

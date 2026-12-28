@@ -237,7 +237,7 @@
   "documentaires": [],
   "reperes": {
     "capitale": { "valeur": "Istanbul", "precision": "l’ancienne Constantinople, prise en 1453" },
-    "regimes": { "valeur": "Sultanat", "precision": "le sultan, aussi calife, gouverne avec le grand vizir et le Divan" },
+    "regimes": { "valeur": "Sultanat", "precision": "le sultan gouverne avec le grand vizir et le Divan" },
     "langues": {
       "valeur": "Turc ottoman",
       "precision": "écrit en caractères arabes ; arabe, persan, grec, slave, arménien dans l’empire"

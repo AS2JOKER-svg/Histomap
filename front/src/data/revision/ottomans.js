@@ -27,9 +27,9 @@ export default {
       tier: 1,
       type: 'text',
       kicker: 'Expansion',
-      title: 'Selim Ier, calife',
+      title: 'Selim Ier et les villes saintes',
       body:
-        "En 1516-1517, Selim Ier bat les Mamelouks et conquiert la Syrie et l'Égypte. Il devient le protecteur des villes saintes de La Mecque et de Médine, et les sultans portent désormais le titre de calife, chef des musulmans sunnites.",
+        "En 1516-1517, Selim Ier bat les Mamelouks et conquiert la Syrie et l'Égypte. Il protège désormais La Mecque et Médine. Selon une tradition plus tardive, il devient aussi calife, c'est-à-dire chef des musulmans sunnites. Les sultans utilisent surtout ce titre à partir du XVIIIe siècle.",
     },
     {
       id: 'soliman',
@@ -148,7 +148,7 @@ export default {
     { id: 'capitale', carte: 'origines', type: 'mcq', prompt: 'Quelle ville est la capitale de l’Empire ottoman à son apogée ?', options: ['Istanbul', 'Thessalonique', 'Le Caire', 'Damas'], answer: 0 },
     { id: 'byzance', carte: 'origines', type: 'tf', prompt: 'L’Empire byzantin survit encore un siècle à la prise de Constantinople.', answer: false, explanation: 'La prise de la ville, en 1453, met fin à l’Empire byzantin.' },
     { id: 'selim', carte: 'selim', type: 'mcq', prompt: 'Quelles régions Selim Ier conquiert-il en 1516-1517 ?', options: ['La Syrie et l’Égypte', 'La Hongrie et l’Autriche', 'La Tunisie et le Maroc', 'La Perse et l’Inde'], answer: 0 },
-    { id: 'calife', carte: 'selim', type: 'mcq', prompt: 'Quel titre religieux portent les sultans après Selim Ier ?', options: ['Calife', 'Patriarche', 'Mollah', 'Mufti'], answer: 0 },
+    { id: 'calife', carte: 'selim', type: 'mcq', prompt: 'Quel titre religieux une tradition attribue-t-elle aux sultans ottomans depuis Selim Ier ?', options: ['Calife', 'Patriarche', 'Mollah', 'Mufti'], answer: 0 },
     { id: 'legislateur', carte: 'soliman', type: 'mcq', prompt: 'Quel surnom les Turcs donnent-ils à Soliman ?', options: ['Le Législateur', 'Le Conquérant', 'Le Navigateur', 'Le Terrible'], answer: 0 },
     { id: 'allie', carte: 'soliman', type: 'mcq', prompt: 'Avec quel roi de France Soliman s’allie-t-il ?', options: ['François Ier', 'Charles VIII', 'Louis XII', 'Henri IV'], answer: 0 },
     { id: 'mohacs', carte: 'mohacs', type: 'mcq', prompt: 'Quel royaume est vaincu à Mohács en 1526 ?', options: ['La Hongrie', 'La Bulgarie', 'La Pologne', 'La Serbie'], answer: 0 },

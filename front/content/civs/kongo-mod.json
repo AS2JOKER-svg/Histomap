@@ -173,7 +173,7 @@
       "fin": 1665,
       "resume": "Le royaume se relève de l’invasion des Jaga, mais affronte la colonie portugaise d’Angola, fondée en 1575. Garcia II s’allie un temps aux Hollandais.",
       "evenements": [
-        { "annee": 1575, "evenement": "Fondation de Luanda par les Portugais" },
+        { "annee": 1576, "evenement": "Fondation de Luanda par les Portugais" },
         { "annee": 1665, "evenement": "Bataille d’Ambuila", "ref": "bataille-d-ambuila" }
       ]
     },

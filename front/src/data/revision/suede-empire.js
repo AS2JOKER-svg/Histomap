@@ -73,7 +73,7 @@ export default {
       nom: 'Charles XII',
       role: 'Roi de Suède',
       dates: 'règne 1697 – 1718',
-      description: "Roi à 15 ans, il doit affronter une coalition de ses voisins. Brillant chef de guerre, il bat les Russes à Narva en 1700, mais il est écrasé à Poltava en 1709. Il passe ensuite cinq ans réfugié chez les Ottomans, puis est tué en 1718 au siège d'une forteresse en Norvège.",
+      description: "Roi à 14 ans, il doit affronter une coalition de ses voisins. Brillant chef de guerre, il bat les Russes à Narva en 1700, mais il est écrasé à Poltava en 1709. Il passe ensuite cinq ans réfugié chez les Ottomans, puis est tué en 1718 au siège d'une forteresse en Norvège.",
     },
     {
       id: 'poltava',

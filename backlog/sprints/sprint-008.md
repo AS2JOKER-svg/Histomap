@@ -28,3 +28,12 @@
 - 1re revue (Opus) : **renvoyé**, 3 contradictions entre fiche et carte (deux existaient avant) et 6 retouches. 2e revue : **validé sans réserve**.
 - Tests : vert (100 tests unitaires, 6 e2e), rejoués par le chef de projet avant chaque revue. Fusion identique à la branche testée : tests non relancés. Fusion : 0c910ed.
 - Quatre points hors fichiers reportés dans le 125b (`moscovie`, `ottomans`, `lombards`, `japon-feodal`).
+
+### 125b — Cartes et fiches du Moyen Âge, partie 2 (relais : `agy-carbon`, puis `redacteur` sur Opus)
+- Relais : `agy-claude` sauté (0 %), `agy-carbon` du premier coup (8 étapes). Retouches et correction par l'agent `redacteur`.
+- Fait : les points signalés en Asie, en Océanie, en Afrique et aux Amériques, plus 4 reports du 125a, dans 58 fichiers. Par exemple : Monks Mound (fait faux), traité de Waitangi (une quarantaine de chefs le 6 février, puis environ 500), Johor fondé par un fils du sultan, Kongo en 1482, Grand Zimbabwe (10 000 habitants au plus selon une étude de 2017). « Angkor Vat » et « Đại Việt » partout. Aucun `id` changé.
+- Écart avec le cadrage : Ibn Battuta meurt en « 1368 ou 1377 » (les sources se partagent), et non « vers 1377 ». Son quiz express affiche encore « 1304 → 1377 » : le champ `mort` n'accepte qu'une année.
+- Une question générée en moins (2 105 → 2 104) : le vrai / faux sur le vainqueur de la guerre du Ghana, conquête discutée.
+- 1re revue (Opus) : **renvoyé** pour une explication restée à l'ancienne version (`tolteques/turquoise`), plus 2 retouches. 2e revue : **validé sans réserve**.
+- Tests : vert (100 tests unitaires, 6 e2e), rejoués par le chef de projet avant chaque revue. Fusion identique à la branche testée : tests non relancés. Fusion : de40afb.
+- Six points hors fichiers ajoutés au 123.

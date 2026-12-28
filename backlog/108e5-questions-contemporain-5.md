@@ -61,6 +61,12 @@ Salles du tronc : `afrique-sud`. Les autres sont des annexes.
   - question ou vrai / faux dont le cœur est un chiffre débattu : poser le fait, mettre le chiffre dans l'explication, « selon les estimations » ;
   - occupation ou présence militaire non datée ; date de naissance d'un État que certains placent ailleurs, prise comme leurre ;
   - sujet douloureux : affirmer le fait plutôt que son contraire (Tian'anmen).
+- **Pièges trouvés au lot 108e4** :
+  - lieu ou personne qui a connu le même événement la même année (Midway, bombardée aussi le 7 décembre 1941 ; une autre crête près d'Ypres en 1917) ;
+  - énoncé, leurre ou élément d'ordre qui contient la réponse d'une autre question du chapitre (« Guadalupe Hidalgo », « L'empereur Pierre II », « Une guerre contre le Mexique ») ;
+  - leurre d'un autre siècle que la question ;
+  - peuple ou armée qui a aussi pris part aux combats (des Chiliens en Patagonie) ;
+  - sujet douloureux : pas de « pourquoi » dont les leurres reprendraient les justifications de l'époque (pensionnats).
 - **Sources en ligne** : client générique, sans se faire passer pour un navigateur ; un site qui refuse ou limite l'accès n'est pas relancé. Aucun texte copié.
 - **Limite de 2020** (décision du cadrage) : les cartes et les fiches s'arrêtent en 2020. Aucune question ne doit être fausse ou périmée aujourd'hui : pas de « actuel », « aujourd'hui », « toujours au pouvoir », « le dernier », « le plus récent » pour un fait qui a pu changer depuis ; dater l'énoncé (« en 2020 », « en 1990 »). Vaut aussi pour les « record », « seul » et « premier » contemporains. Ne rien ajouter sur la période 2021-2025 (ticket 110).
 - **Sujets sensibles** (décision du cadrage), dans ce lot : traite et esclavage (y compris dans les royaumes africains), colonisation, guerre d'Algérie, État indépendant du Congo, guerre du Biafra, conflits du Congo, révolte des Mau Mau, apartheid, occupation italienne de l'Éthiopie, jihad de Sokoto, portraits de Samori et de Chaka.

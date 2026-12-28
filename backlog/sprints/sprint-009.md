@@ -47,3 +47,9 @@
 - 1re revue (Opus) : **renvoyé** pour 4 questions (élément d'ordre à double sens au Viêt Nam, réponse soufflée et date imprécise en Corée, chiffre débattu pour la Partition de l'Inde), plus 3 retouches. Une liste d'ordre de plus corrigée par le rédacteur (`japon/ordre`). 2e revue : **validé sans réserve**.
 - Tests : vert (100 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : 7c8f609.
 - Cinq cartes à corriger : idée 127.
+
+### 108e4 — Questions du Contemporain, lot 4 : Amériques et Océanie (`redacteur` sur Opus, sans relais)
+- 9 salles, 150 → 158 questions (8 `id` ajoutés, aucun retiré ; 11 questions « pourquoi »). Bonne réponse la plus longue : 54,8 → 29,1 % des QCM ; strictement la plus courte : 12,7 % ; questions signalées : 17 → 0 ; « vrai » : 8 sur 15.
+- 1re revue (Opus) : **renvoyé** pour 6 questions, plus 2 retouches. Par exemple : une autre bonne réponse possible (Midway, bombardée aussi le 7 décembre 1941) et des réponses soufflées par un autre énoncé. Neuf réponses fausses de plus changées par le rédacteur, qui a cherché les mêmes défauts dans tout le lot. 2e revue : **validé sans réserve**.
+- Tests : vert (100 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : 4591e30.
+- Sept cartes à corriger ou à dater : idée 127.

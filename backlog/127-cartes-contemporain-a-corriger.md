@@ -8,7 +8,7 @@ ux: non
 contenu: oui
 taille: M
 phase: 1
-fichiers: [front/src/data/revision/union-europeenne.js, front/src/data/revision/espagne-contemp.js, front/src/data/revision/grece-moderne.js, front/src/data/revision/iran.js, front/src/data/revision/autriche-hongrie.js, front/src/data/revision/turquie.js, front/src/data/revision/viet-nam.js, front/src/data/revision/japon.js, front/src/data/revision/singapour.js, front/src/data/revision/chine-contemp.js, front/src/data/revision/indonesie.js, front/src/data/revision/suede-empire.js, front/content/people/christine-de-suede.json, front/content/civs/kongo-mod.json]
+fichiers: [front/src/data/revision/union-europeenne.js, front/src/data/revision/espagne-contemp.js, front/src/data/revision/grece-moderne.js, front/src/data/revision/iran.js, front/src/data/revision/autriche-hongrie.js, front/src/data/revision/turquie.js, front/src/data/revision/viet-nam.js, front/src/data/revision/japon.js, front/src/data/revision/singapour.js, front/src/data/revision/chine-contemp.js, front/src/data/revision/indonesie.js, front/src/data/revision/canada.js, front/src/data/revision/etats-unis.js, front/src/data/revision/argentine.js, front/src/data/revision/mexique.js, front/src/data/revision/bresil.js, front/src/data/revision/suede-empire.js, front/content/people/christine-de-suede.json, front/content/civs/kongo-mod.json]
 ---
 ## Contexte
 Erreurs et formulations trop affirmatives vues par les rédacteurs et les testeurs des lots 108e (sprint 009), non corrigées car les cartes étaient hors périmètre. Détails, sources et textes proposés : notes des tickets 108e1 à 108e5.
@@ -32,6 +32,14 @@ Erreurs et formulations trop affirmatives vues par les rédacteurs et les testeu
 - `singapour`, carte `sook-ching` : dire que le bilan est débattu.
 - `chine-contemp`, carte `carte` : Tibet, 1950-1951.
 - `indonesie`, carte `kartini` : « fête nationale » est ambigu.
+
+**Lot 108e4** (signalées par le rédacteur ou le testeur, textes dans les notes du 108e4)
+- `canada`, carte `confederation` : trois colonies s'unissent et forment quatre provinces, pas « quatre d'entre elles ».
+- `canada`, carte `pensionnats` : le dernier pensionnat ferme en 1997, pas en 1996 (testeur).
+- `etats-unis`, carte `ouest` : le Texas est annexé en 1845, avant la guerre contre le Mexique (de mémoire).
+- `argentine`, carte `malouines` : dire que l'Argentine revendique les îles.
+- `mexique`, carte `juarez` : « Indien zapotèque » est vieilli.
+- `mexique`, carte `alena` (2024) et `bresil`, carte `lula` (2023) : au-delà de la limite de 2020, à voir avec le 110.
 
 **Reports du 126 (Temps modernes)**
 - Christine de Suède, « reine à six ans » : elle en a cinq, presque six (`suede-empire.js`, `people/christine-de-suede.json`).

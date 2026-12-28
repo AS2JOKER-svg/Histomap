@@ -150,7 +150,7 @@ export default {
     { id: 'annee', carte: 'partition', type: 'mcq', prompt: 'En quelle année le Pakistan est-il créé ?', options: ['1947', '1937', '1958', '1971'], answer: 0 },
     { id: 'pourquoi', carte: 'partition', type: 'mcq', prompt: 'Pourquoi le Pakistan est-il créé ?', options: ['Pour donner un État aux musulmans de l’Inde', 'Pour donner un État aux sikhs de l’Inde', 'Pour donner un État aux bouddhistes de l’Inde', 'Pour garder une colonie britannique en Asie'], answer: 0 },
     { id: 'jinnah', carte: 'jinnah', type: 'mcq', prompt: 'Qui est le fondateur du Pakistan ?', options: ['Mohammed Ali Jinnah', 'Zulfikar Ali Bhutto', 'Muhammad Zia-ul-Haq', 'Mujibur Rahman'], answer: 0 },
-    { id: 'deux-parties', carte: 'carte', type: 'tf', prompt: 'À sa création, le Pakistan forme un seul territoire, d’un seul tenant.', answer: false, explanation: 'Il est fait de deux parties séparées par l’Inde.' },
+    { id: 'deux-parties', carte: 'carte', type: 'tf', prompt: 'À sa création, le Pakistan est un pays d’un seul tenant.', answer: false, explanation: 'Il est fait de deux parties séparées par l’Inde.' },
     { id: 'cachemire', carte: 'cachemire', type: 'mcq', prompt: 'Quelle région l’Inde et le Pakistan se disputent-ils ?', options: ['Le Cachemire', 'Le Baloutchistan', 'Le Rajasthan', 'Le Tibet'], answer: 0 },
     { id: 'bangladesh', carte: 'liberation', type: 'mcq', prompt: 'En quelle année le Bangladesh devient-il indépendant ?', options: ['1971', '1947', '1952', '1988'], answer: 0 },
     { id: 'aide', carte: 'liberation', type: 'mcq', prompt: 'Quel pays aide le Bangladesh à obtenir son indépendance ?', options: ['L’Inde', 'La Chine', 'Les États-Unis', 'Le Royaume-Uni'], answer: 0 },
@@ -160,7 +160,7 @@ export default {
     { id: 'malala', carte: 'malala', type: 'mcq', prompt: 'Pour quelle cause Malala Yousafzai reçoit-elle le prix Nobel de la paix ?', options: ['L’éducation des filles', 'La protection des forêts', 'La lutte contre la faim', 'Le désarmement nucléaire'], answer: 0 },
     { id: 'textile', carte: 'bangladesh', type: 'mcq', prompt: 'Quelle industrie porte la croissance du Bangladesh ?', options: ['Le textile', 'Le pétrole', 'L’automobile', 'L’aéronautique'], answer: 0 },
     { id: 'yunus', carte: 'yunus', type: 'mcq', prompt: 'Qu’a développé l’économiste Muhammad Yunus au Bangladesh ?', options: ['Le microcrédit', 'La vaccination', 'La réforme agraire', 'L’école obligatoire'], answer: 0 },
-    { id: 'ordre', carte: ['chronologie', 'benazir'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Partition et naissance du Pakistan', 'Indépendance du Bangladesh', 'Une femme devient Première ministre du Pakistan pour la première fois', 'Essais nucléaires pakistanais'] },
+    { id: 'ordre', carte: ['chronologie', 'benazir'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Partition et naissance du Pakistan', 'Indépendance du Bangladesh', 'Une femme dirige pour la première fois le gouvernement pakistanais', 'Essais nucléaires pakistanais'] },
     { id: 'coups-etat', carte: 'militaires', type: 'tf', prompt: 'Depuis sa création, le Pakistan a toujours été gouverné par des civils élus.', answer: false, explanation: 'Des coups d’État militaires ont lieu en 1958, 1977 et 1999.' },
   ],
 

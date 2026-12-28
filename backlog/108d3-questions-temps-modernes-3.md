@@ -1,7 +1,7 @@
 ---
 id: 108d3
 titre: Questions des Temps modernes, lot 3 — Asie de l’Est et Afrique (9 salles)
-statut: ready
+statut: en-cours
 executant: redacteur
 complexite: haute
 ux: non
@@ -63,10 +63,10 @@ Salles du tronc : `chine-mod`, `japon-mod`, `songhai-mod`. Les autres sont des a
 - [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 1
-- [ ] Étape 1 : `chine-mod.js`
-- [ ] Étape 2 : `japon-mod.js`
-- [ ] Étape 3 : `joseon.js`
+Dernier moteur : redacteur (Opus) | En cours : étape 4
+- [x] Étape 1 : `chine-mod.js`
+- [x] Étape 2 : `japon-mod.js`
+- [x] Étape 3 : `joseon.js`
 - [ ] Étape 4 : `songhai-mod.js`
 - [ ] Étape 5 : `maroc-saadiens-alaouites.js`
 - [ ] Étape 6 : `ashanti.js`

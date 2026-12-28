@@ -1,7 +1,7 @@
 ---
 id: 108e2
 titre: Questions du Contemporain, lot 2 — Europe de l'Est et Moyen-Orient (9 salles)
-statut: review
+statut: done
 executant: redacteur
 complexite: haute
 ux: non
@@ -75,7 +75,7 @@ Salles du tronc : `russie`. Les autres sont des annexes.
 - [x] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
 - [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
 - [x] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
-- [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
+- [x] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
 Dernier moteur : agent `redacteur` (Opus) | En cours : terminé
@@ -173,3 +173,27 @@ Dernier moteur : agent `redacteur` (Opus) | En cours : terminé
 - `npm run data` → code 0, 0 erreur, 0 alerte ; `biais`, `eclairs` → code 0, `eclairs` identique ; `npm run lint` et `npm run test:e2e` lancés ensemble (`BROWSER=none`) → codes 0 et 0 : 0 erreur et 19 avertissements, 6 e2e réussis (15,2 s).
 
 ## Notes du testeur
+### Verdict du 2026-12-28 : VALIDÉ
+- Tests : `npm run data` → code 0, 0 erreur, 0 alerte (3856 questions, 100 tests unitaires) ; `npm run lint` et `npm run test:e2e` lancés ensemble (équivalent de `npm test`) → codes 0 et 0 : 0 erreur, 19 avertissements, build, 6 e2e réussis (20,6 s) ; `biais`, `questions-cartes`, `eclairs` → code 0. `git status` propre après les commandes.
+- Critères (chiffres recalculés par un script séparé, identiques à `lot.mjs`) :
+  - questions signalées ✅ 0 sur les 9 salles, 0 leurre suspect, 0 réponse dans l'énoncé
+  - bonne réponse la plus longue, ex æquo compris ✅ 25,7 % (35/136), strictement 12,5 %
+  - strictement la plus courte ✅ 11,8 % (16/136), au plus 3 sur 15 par salle
+  - stratégie « écarter les extrêmes » ✅ 33,8 % (46/136), sous la limite de 35 % ; marge d'une question seulement : toute retouche de longueur demande un nouveau calcul
+  - vrai / faux ✅ 11 « vrai » sur 21 (52,4 %)
+  - « pourquoi » ✅ 2 pour `russie`, 1 par annexe, toutes sur des cartes `tier: 1`
+  - structure ✅ aucun `id` perdu ni en double, 10 ajoutés (ceux des notes), `cards` et `recap` identiques à `main`
+  - `questions-cartes` et `eclairs` ✅ 0 salle sous le seuil ; rapports comparés à ceux d'une copie de `main` : aucune baisse, Approfondir identique
+  - relecture factuelle ✅ 0 erreur, une seule bonne réponse par question
+- Diff : conforme (9 chapitres et ce ticket).
+- Relecture factuelle (contenu) : 166 questions relues face à leur carte et à leur chapitre, 0 erreur.
+- Sujets sensibles, relus à part :
+  - `turquie/armeniens` : le mot est celui de la carte ; l'explication dit qui le reconnaît et que l'État turc le refuse. Les Assyriens et les Grecs, aussi victimes, ne sont pas dans les leurres. Accepté.
+  - `pologne-contemp/auschwitz` et `juifs` : responsabilité nazie explicite, plus aucun leurre falsificateur ou minimisant ; un seul des quatre camps est un camp d'extermination. Le chiffre de 3 millions est consensuel et suit la carte. Accepté.
+  - `israel-palestine/refugies`, `nakba`, `ordre` : mots de la carte (« fuient ou sont expulsés »), nom attribué aux Palestiniens, faits des deux côtés, aucun camp désigné seul responsable. `jerusalem` : les trois leurres sont des lieux chrétiens. Accepté.
+  - `ukraine/reconnue` : fait de la carte ; la région n'est pas nommée, `crimee` n'est pas soufflée. Holodomor : la qualification n'est pas tranchée. Accepté.
+  - `iran/amini` : fait de 2022 daté, écrit sur la carte, inchangé par rapport à `main` ; ni faux ni périmé, le ticket n'ajoute rien sur 2021-2025. Accepté.
+  - Question kurde : aucune question. Égypte 2011 : faits de la carte.
+- Vérifié en ligne (Wikipédia, client générique) : droits des Saoudiennes en 2018, opération Tempête à Białystok et Cracovie (pas de soulèvement de ces villes), Suez 1956 (Gaza et le Sinaï occupés, pas la Cisjordanie), mort d'Ali Khamenei le 28 février 2026. Le site a ensuite refusé les requêtes, non relancé. Tout le reste est vérifié **de mémoire**.
+- Corrections bloquantes : aucune. Retouches non bloquantes : aucune.
+- Cartes à corriger dans un autre ticket : les quatre signalées par le rédacteur (`iran/regime`, `autriche-hongrie/empire`, `turquie/chypre-kurdes`, `turquie/otan`), confirmées ; et `iran/carte`, incomplète : les traités de 1813 et 1828 font aussi perdre la Géorgie orientale et le Daghestan (de mémoire). Texte proposé pour la fin de la légende : « la Perse perd ses territoires du Caucase : l'Arménie et l'Azerbaïdjan actuels, et une partie de la Géorgie. »

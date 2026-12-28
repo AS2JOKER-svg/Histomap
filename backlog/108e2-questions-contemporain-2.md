@@ -1,7 +1,7 @@
 ---
 id: 108e2
 titre: Questions du Contemporain, lot 2 — Europe de l'Est et Moyen-Orient (9 salles)
-statut: ready
+statut: en-cours
 executant: redacteur
 complexite: haute
 ux: non
@@ -78,16 +78,16 @@ Salles du tronc : `russie`. Les autres sont des annexes.
 - [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 1
-- [ ] Étape 1 : `russie.js`
-- [ ] Étape 2 : `ukraine.js`
-- [ ] Étape 3 : `pologne-contemp.js`
-- [ ] Étape 4 : `autriche-hongrie.js`
-- [ ] Étape 5 : `turquie.js`
-- [ ] Étape 6 : `israel-palestine.js`
-- [ ] Étape 7 : `arabie-saoudite.js`
-- [ ] Étape 8 : `iran.js`
-- [ ] Étape 9 : `egypte-contemp.js`
+Dernier moteur : agent `redacteur` (Opus) | En cours : étape 10
+- [x] Étape 1 : `russie.js`
+- [x] Étape 2 : `ukraine.js`
+- [x] Étape 3 : `pologne-contemp.js`
+- [x] Étape 4 : `autriche-hongrie.js`
+- [x] Étape 5 : `turquie.js`
+- [x] Étape 6 : `israel-palestine.js`
+- [x] Étape 7 : `arabie-saoudite.js`
+- [x] Étape 8 : `iran.js`
+- [x] Étape 9 : `egypte-contemp.js`
 - [ ] Étape 10 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte ; longueurs dans les deux sens, réponses soufflées, limite de 2020, sujets sensibles
 - [ ] Étape 11 : comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
 

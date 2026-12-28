@@ -74,9 +74,9 @@ Dernier moteur : redacteur (Opus) | Heure : - | En cours : terminé
 ### Chiffres avant → après (lot)
 - Questions : 154 → **165** (122 → 133 QCM, 23 vrai / faux, 9 questions d'ordre). Total du site : 3791 → 3802.
 - Signalées par `biais` : 22 → **0** ; leurres suspects : 1 → **0** ; réponse dans l'énoncé : 2 → **0**. Aucune question à justifier.
-- Bonne réponse la plus longue, ex æquo compris : 51,6 % → **18,8 %** ; strictement : 41,8 % → **10,5 %**.
+- Bonne réponse la plus longue, ex æquo compris : 51,6 % → **19,5 %** ; strictement : 41,8 % → **12,0 %**.
 - Bonne réponse strictement la plus courte : 10,7 % → **10,5 %** ; au plus 3 dans une salle (`provinces-unies` 3 sur 15, `danemark-norvege` 3 sur 14).
-- Stratégie « écarter la plus longue et la plus courte, puis tirer au sort » : 19,3 % → **32,5 %**. Toutes les options de longueur maximale ou minimale sont écartées ; 25 % compté quand il ne reste rien (`lot.mjs`, scratchpad).
+- Stratégie « écarter la plus longue et la plus courte, puis tirer au sort » : 19,3 % → **32,1 %**. Toutes les options de longueur maximale ou minimale sont écartées ; 25 % compté quand il ne reste rien (`lot.mjs`, scratchpad).
 - Écart visible (au moins 4 caractères et 15 %) : 20 questions → **0**.
 - Vrai / faux : 16 → **11 « vrai » sur 23 (48 %)**. Passées à « faux » : `espagne/inquisition`, `monarchie-habsbourg/karlowitz`, `angleterre-mod/marie-stuart`, `suede-empire/protestants`, `danemark-norvege/traite`.
 - « Pourquoi » comptés par `biais` : 2 dans `espagne`, 2 dans `italie-renaissance`, 3 dans `france-mod` (dont `revocation`, en `tier: 2`), 1 dans chacune des 6 annexes. Le minimum est atteint partout avec des cartes `tier: 1`.
@@ -93,7 +93,8 @@ Dernier moteur : redacteur (Opus) | Heure : - | En cours : terminé
 - `espagne/inquisition` : sa cible à la création, en 1478.
 - `portugal/cour` : le Brésil, et non plus Rio de Janeiro.
 - `france-mod/revocation` : la conséquence (l'exil des protestants) ; Louis XIV passe dans l'explication.
-- `monarchie-habsbourg/mohacs` : roi de Hongrie seulement (« Bohême » donnait la réponse de `pays`).
+- `monarchie-habsbourg/mohacs` : même réponse, demandée par la mort de Louis II et non plus par l’avènement de Ferdinand Ier (« Bohême » donnait la réponse de `pays`).
+- `provinces-unies/ruyter` : même réponse, mais le pays combattu, et non plus la flotte vaincue lors de ses « plus célèbres victoires ».
 - `angleterre-mod/marie-stuart` : la succession d'Élisabeth ; l'exécution passe dans l'explication. `bill` : ce qu'il faut au roi pour lever des impôts.
 - `danemark-norvege/pays` : la nature du lien (l'ancien énoncé et `capitale` se répondaient). `religion` : quelle forme de protestantisme. `rival` : qui bat le royaume en 1658.
 
@@ -120,13 +121,11 @@ Dernier moteur : redacteur (Opus) | Heure : - | En cours : terminé
 - `espagne/escorial` : l'énoncé d'`armada` nomme Philippe II ; indice faible, déjà présent sur `main`.
 - `espagne/velazquez` : la carte `siecle-or` cite « le Greco et Velázquez » pour Les Ménines ; Le Greco n'est pas dans les choix.
 - `espagne/raison-deportation` : la question suit la carte ; à relire pour le ton et les leurres.
-- `monarchie-habsbourg/mohacs` : la royauté de Ferdinand en Hongrie est contestée et partielle (la carte dit « une partie »).
-- `provinces-unies/new-york` : « La Nouvelle-Rotterdam » est un nom inventé pour servir de leurre.
-- `provinces-unies/ruyter` : « plus célèbres victoires » est gardé de `main` ; Ruyter a aussi combattu d'autres flottes.
+- `provinces-unies/ruyter` : Ruyter a aussi combattu la France, l'Espagne, le Portugal et la Suède (de mémoire) ; aucun de ces pays n'est dans les choix.
 
 ### Commandes
 - `npm run data` → code 0, 0 erreur, 0 alerte (214 chapitres, 2978 cartes, 3802 questions, 100 tests unitaires).
-- `npm test` (avec `BROWSER=none`) → code 0 : lint 0 erreur et 19 avertissements, validateurs, 100 tests unitaires, build, e2e 6 réussis en 19,3 s.
+- `npm test` (avec `BROWSER=none`) → code 0 : lint 0 erreur et 19 avertissements, validateurs, 100 tests unitaires, build, e2e 6 réussis (relancé après les retouches : code 0, mêmes résultats).
 - `biais`, `eclairs`, `questions-cartes` → code 0 ; 0 salle sous le seuil ; Découvrir 214 salles à 3 ; Approfondir : 30 salles à 5, 54 à 4, 67 à 3, 46 à 2, 14 à 1, 3 à 0 (comme `main`).
 - Comparaison des `id`, `cards` et `recap` avec `main` : `lot.mjs`, « structure : OK ». Réponses soufflées : `souffle.mjs`, tri à la main.
 
@@ -137,5 +136,12 @@ Dernier moteur : redacteur (Opus) | Heure : - | En cours : terminé
 ### Cartes à corriger (signalé, non corrigé)
 - `suede-empire`, carte `charles12` : « Roi à 15 ans ». Il a 14 ans à la mort de son père, en avril 1697 (article Wikipédia lu) ; écrire « Roi à 14 ans ».
 - `espagne`, carte `siecle-or` : « le Greco et Velázquez peignent des chefs-d'œuvre comme Les Ménines » laisse croire que le tableau peut être du Greco ; préciser qu'il est de Velázquez.
+
+### Retouches avant revue (demandées par le chef de projet)
+Les chiffres et les listes ci-dessus sont à jour. Aucun `id` ni champ `carte` touché.
+- `monarchie-habsbourg/mohacs` : « À quelle bataille le roi Louis II de Hongrie meurt-il en 1526 ? » (l'ancien énoncé disait plus que la carte, « une partie de la Hongrie »).
+- `provinces-unies/new-york` : « La Nouvelle-Rotterdam », nom inventé contraire à nos règles, est remplacé par « La Nouvelle-Suède », vraie colonie suédoise d'Amérique du Nord (de mémoire).
+- `provinces-unies/ruyter` : « Dans les guerres navales contre quel pays Michiel de Ruyter devient-il un héros ? » ; leurres : le Danemark, la Pologne, la Russie.
+- `lot.mjs` → « structure : OK » ; `souffle.mjs` → rien sur ces trois questions ; `npm run data` → code 0, 0 erreur, 0 alerte ; `npm test` → code 0 ; `eclairs` et `questions-cartes` inchangés.
 
 ## Notes du testeur

@@ -154,7 +154,7 @@ export default {
     { id: 'independance', carte: 'quatre-vingts', type: 'mcq', prompt: "En quelle année l'Espagne reconnaît-elle l'indépendance des Provinces-Unies ?", options: ['1648', '1621', '1659', '1713'], answer: 0 },
     { id: 'voc', carte: 'voc', type: 'mcq', prompt: 'Que désigne le sigle néerlandais VOC ?', options: ['La Compagnie des Indes orientales', 'La Compagnie des Indes occidentales', 'La Compagnie du commerce d’Afrique', 'La Compagnie des marchands de Delft'], answer: 0 },
     { id: 'batavia', carte: 'voc', type: 'mcq', prompt: 'Quelle grande ville actuelle a été fondée sous le nom de Batavia ?', options: ['Jakarta', 'Singapour', 'Manille', 'Le Cap'], answer: 0 },
-    { id: 'new-york', carte: 'fin', type: 'mcq', prompt: 'Quel était le nom néerlandais de New York ?', options: ['La Nouvelle-Amsterdam', 'La Nouvelle-Rotterdam', 'La Nouvelle-Zélande', 'La Nouvelle-Écosse'], answer: 0 },
+    { id: 'new-york', carte: 'fin', type: 'mcq', prompt: 'Quel était le nom néerlandais de New York ?', options: ['La Nouvelle-Amsterdam', 'La Nouvelle-Zélande', 'La Nouvelle-Écosse', 'La Nouvelle-Suède'], answer: 0 },
     { id: 'religion', carte: 'tolerance', type: 'mcq', prompt: 'Quelle est la religion officielle des Provinces-Unies ?', options: ['Le calvinisme', 'Le catholicisme', "L'anglicanisme", 'Le luthéranisme'], answer: 0 },
     { id: 'tolerance', carte: 'tolerance', type: 'tf', prompt: 'Les Provinces-Unies accueillent des Juifs chassés de la péninsule Ibérique.', answer: true },
     { id: 'ronde', carte: 'or', type: 'mcq', prompt: 'Quel peintre réalise La Ronde de nuit ?', options: ['Rembrandt', 'Frans Hals', 'Jan Steen', 'Vermeer'], answer: 0 },
@@ -163,7 +163,7 @@ export default {
     { id: 'digues', carte: 'rampjaar', type: 'tf', prompt: "En 1672, les Hollandais ouvrent leurs digues pour arrêter l'invasion française.", answer: true },
     { id: 'roi', carte: 'pouvoir', type: 'tf', prompt: 'Les Provinces-Unies sont gouvernées par un roi tout-puissant.', answer: false, explanation: "C'est une république : les États généraux décident, le stathouder commande l'armée." },
     { id: 'huygens', carte: 'sciences', type: 'mcq', prompt: "Quel savant invente l'horloge à pendule ?", options: ['Christiaan Huygens', 'Antoni van Leeuwenhoek', 'Baruch Spinoza', 'Isaac Newton'], answer: 0 },
-    { id: 'ruyter', carte: 'ruyter', type: 'mcq', prompt: 'Contre quelle flotte Michiel de Ruyter remporte-t-il ses plus célèbres victoires ?', options: ['La flotte anglaise', 'La flotte espagnole', 'La flotte portugaise', 'La flotte russe'], answer: 0 },
+    { id: 'ruyter', carte: 'ruyter', type: 'mcq', prompt: 'Dans les guerres navales contre quel pays Michiel de Ruyter devient-il un héros ?', options: ['L’Angleterre', 'Le Danemark', 'La Pologne', 'La Russie'], answer: 0 },
     { id: 'ordre', carte: ['quatre-vingts', 'voc', 'rampjaar'], type: 'order', prompt: "Remets dans l'ordre.", items: ['Début de la révolte contre l’Espagne', 'Fondation de la VOC', 'Indépendance reconnue au traité de Münster', "L'« année du désastre » face à Louis XIV"] },
   ],
 

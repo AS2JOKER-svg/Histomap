@@ -149,7 +149,7 @@ export default {
 
   quiz: [
     { id: 'capitale', carte: 'mariages', type: 'mcq', prompt: 'Quelle est la capitale de la monarchie des Habsbourg ?', options: ['Vienne', 'Munich', 'Berlin', 'Salzbourg'], answer: 0 },
-    { id: 'mohacs', carte: 'mohacs', type: 'mcq', prompt: 'Après quelle bataille Ferdinand Ier devient-il roi de Hongrie, en 1526 ?', options: ['Mohács', 'Nicopolis', 'Lépante', 'Pavie'], answer: 0 },
+    { id: 'mohacs', carte: 'mohacs', type: 'mcq', prompt: 'À quelle bataille le roi Louis II de Hongrie meurt-il en 1526 ?', options: ['Mohács', 'Nicopolis', 'Lépante', 'Pavie'], answer: 0 },
     { id: 'mariages', carte: 'mariages', type: 'mcq', prompt: 'Comment les Habsbourg agrandissent-ils surtout leur domaine ?', options: ['Par des mariages', 'Par des croisades', 'Par des colonies', 'Par l’achat de terres'], answer: 0 },
     { id: 'pays', carte: 'mariages', type: 'mcq', prompt: 'Lequel de ces pays fait partie de la monarchie des Habsbourg ?', options: ['La Bohême', 'La Prusse', 'La Suède', 'L’Écosse'], answer: 0 },
     { id: 'ottomans', carte: 'vienne1529', type: 'mcq', prompt: 'Qui assiège Vienne en 1529 et en 1683 ?', options: ['Les Ottomans', 'Les Prussiens', 'Les Suédois', 'Les Russes'], answer: 0 },

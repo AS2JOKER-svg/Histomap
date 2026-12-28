@@ -78,9 +78,9 @@ Dernier moteur : redacteur (Opus) | Terminé
 ### Chiffres avant → après (lot)
 - Questions : 160 → **172** (128 → 140 QCM, 23 vrai / faux, 9 questions d'ordre). Total du site : 3802 → 3814.
 - Signalées par `biais` : 24 → **0** ; leurres suspects : 4 → **0** ; réponse dans l'énoncé : 1 → **0**. Aucune question à justifier.
-- Bonne réponse la plus longue, ex æquo compris : 46,9 % → **22,9 %** ; strictement : 33,6 % → **12,1 %**.
+- Bonne réponse la plus longue, ex æquo compris : 46,9 % → **22,1 %** ; strictement : 33,6 % → **11,4 %**.
 - Bonne réponse strictement la plus courte : 10,9 % → **10,7 %** ; au plus 4 sur 15 dans une salle (`russie-tsars`).
-- Stratégie « écarter la plus longue et la plus courte, puis tirer au sort » : 24,8 % → **30,2 %**. Toutes les options de longueur maximale ou minimale sont écartées ; 25 % compté quand il ne reste rien (`lot.mjs`, scratchpad).
+- Stratégie « écarter la plus longue et la plus courte, puis tirer au sort » : 24,8 % → **30,5 %**. Toutes les options de longueur maximale ou minimale sont écartées ; 25 % compté quand il ne reste rien (`lot.mjs`, scratchpad).
 - Écart visible (au moins 4 caractères et 15 %) : 24 questions → **0**.
 - Vrai / faux : 19 → **12 « vrai » sur 23 (52 %)**. Passées à « faux » : `pologne-lituanie/election` et `kosciuszko`, `russie-tsars/serfs`, `hetmanat-cosaque/radas`, `ottomans/byzance`, `safavides/chiite`, `moghols/impot`.
 - « Pourquoi » comptés par `biais` : 2 dans `russie-tsars`, `ottomans` et `moghols`, 3 dans `safavides`, 1 dans chacune des 5 autres annexes, toutes sur des cartes `tier: 1`.
@@ -144,5 +144,12 @@ Dernier moteur : redacteur (Opus) | Terminé
 ### Cartes à vérifier (signalé, non corrigé ; de mémoire)
 - `hetmanat-cosaque`, carte `soulevement` : « Khanat de Crimée (jusqu’en 1651) ». L'alliance, rompue à Berestetchko en 1651, reprend ensuite et dure jusque vers 1653-1654. À vérifier ; « (par moments) » serait plus sûr.
 - `ottomans`, carte `selim` : « les sultans portent désormais le titre de calife ». Beaucoup d'historiens pensent que ce titre n'est mis en avant que bien plus tard ; une formule comme « selon la tradition » serait plus prudente. La question `calife` suit la carte.
+
+### Retouche avant revue (demandée par le chef de projet)
+Les chiffres ci-dessus sont à jour. Une seule question changée, aucun `id` ni champ `carte` touché.
+- `empire-durrani/fragilite-roi` : même énoncé, même réponse ; les trois leurres sont remplacés par « Il est nommé par l’empereur moghol », « Il doit obéir au tsar de Russie » et « Il doit céder le trône à cinquante ans ». Tous trois sont faux de 1747 à 1826 (de mémoire).
+- Raisons : « Il n’a pas d’armée à lui » est défendable (contingents des tribus) ; « Il verse un tribut au roi de Perse » l'est aussi, car Hérat a payé un tribut à la Perse au début du XIXe siècle (de mémoire) ; « Il n’est élu que pour dix ans » est faux, mais soufflait la réponse de `jirga` (roi élu).
+- « Il gouverne depuis l’Inde », proposé, n'est pas retenu : les rois passaient l'hiver à Peshawar, alors aux portes de l'Inde (de mémoire).
+- `lot.mjs` → « structure : OK », 0 signalée ; `npm run data` → code 0, 0 erreur, 0 alerte ; `npm test` (avec `BROWSER=none`) → code 0 : lint 0 erreur et 19 avertissements, 100 tests unitaires, build, e2e 6 réussis (20,4 s).
 
 ## Notes du testeur

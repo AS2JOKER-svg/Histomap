@@ -163,7 +163,7 @@ export default {
     { id: 'providence', carte: 'modele', type: 'mcq', prompt: 'Quel nom donne-t-on au système de protection sociale des pays nordiques ?', options: ['L’État-providence', 'L’État de droit', 'L’État fédéral', 'L’État laïque'], answer: 0 },
     { id: 'amundsen', carte: 'amundsen', type: 'mcq', prompt: 'Quel explorateur atteint le premier le pôle Sud, en 1911 ?', options: ['Roald Amundsen', 'Robert Scott', 'Fridtjof Nansen', 'Ernest Shackleton'], answer: 0 },
     { id: 'andersen', carte: 'cinq', type: 'mcq', prompt: 'Qui a écrit le conte La Petite Sirène ?', options: ['Andersen', 'Perrault', 'Ibsen', 'Kierkegaard'], answer: 0 },
-    { id: 'ordre', carte: 'chronologie', type: 'order', prompt: 'Remets dans l’ordre.', items: ['Guerre des Duchés', 'Indépendance de la Norvège', 'Indépendance de la Finlande', 'Indépendance de l’Islande'] },
+    { id: 'ordre', carte: ['chronologie', 'nobel'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Guerre des Duchés', 'Première remise des prix Nobel', 'Indépendance de la Finlande', 'Indépendance de l’Islande'] },
   ],
 
   recap: [

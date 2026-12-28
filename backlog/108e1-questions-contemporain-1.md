@@ -1,7 +1,7 @@
 ---
 id: 108e1
 titre: Questions du Contemporain, lot 1 — Europe de l'Ouest et du Nord (8 salles)
-statut: ready
+statut: review
 executant: redacteur
 complexite: haute
 ux: non
@@ -151,6 +151,16 @@ Dernier moteur : agent redacteur (Opus) | Heure : - | En cours : terminé
 - `union-europeenne/schuman` : « Il préside ensuite la première assemblée européenne » est inexact. La première, celle de la CECA (1952), est présidée par Paul-Henri Spaak ; Schuman est le premier président de l'Assemblée parlementaire européenne, qui lui succède (sources lues ; 1958, de mémoire). Texte proposé : « En 1958, il devient le premier président de l'Assemblée parlementaire européenne, ancêtre du Parlement. »
 - `espagne-contemp/mayo` : l'ordre des phrases fait croire que Joseph est déjà roi le 2 mai 1808 ; il le devient après le soulèvement (source lue). Texte proposé : « Le 2 mai 1808, Madrid, la capitale, se soulève contre les troupes françaises. Napoléon impose ensuite son frère Joseph comme roi d'Espagne : c'est le début d'une longue guerre d'indépendance. »
 - `grece-moderne/jeux` : « la délégation grecque ouvre toujours le défilé » : de mémoire, exception à Athènes en 2004, à vérifier. Aucune question ne porte dessus.
+
+### Corrections après revue
+Ces textes et ces chiffres remplacent ceux des sections précédentes. Aucun `id` ajouté ni retiré.
+- Les 4 corrections du testeur, texte pour texte : `grece-moderne/capitale` (demande maintenant l'année de la reconnaissance de l'indépendance ; même `id`, même carte, fait différent), `grece-moderne/effet-chute`, `italie-contemp/ordre`, `allemagne/cristal`.
+- **Réponse non écrite sur sa carte**, cherchée dans les 153 questions (`lisible-e1.mjs`, scratchpad, puis tri à la main) : aucun autre cas. Les écarts restants sont des reformulations (« chômage de masse » pour « millions de chômeurs »).
+- **Élément d'ordre à double sens**, cherché dans les 8 listes : 1 autre cas net, corrigé. `pays-nordiques/ordre` : « Indépendance de la Norvège » vaut pour 1905, mais aussi pour la tentative de 1814 (source lue), qui changerait l'ordre. Remplacée par « Première remise des prix Nobel » (1901) ; champ `carte` : `chronologie` → `chronologie`, `nobel` (deux cartes `tier: 1`).
+  - Gardés, car l'ordre ne change pas : la bataille de la Somme (1916, 1918, 1940), la guerre des Duchés (1848 et 1864). « Naissance de la République italienne » est gardée aussi : c'est le titre de la carte, malgré l'État napoléonien du même nom (1802).
+- **Chiffres du lot** : 153 questions, 124 QCM, 0 signalée ; plus longue 28,2 % (strictement 11,3 %) ; strictement la plus courte 12,9 % ; stratégie 29,2 % ; écart visible 0 ; 11 « vrai » sur 21 ; « structure : OK ».
+- **Commandes** : `npm run data` → code 0, 0 erreur, 0 alerte ; `biais`, `eclairs`, `questions-cartes` → code 0, 0 salle sous le seuil, `eclairs` identique à celui d'avant les corrections ; `npm run lint` et `npm run test:e2e` lancés ensemble (`BROWSER=none`) → codes 0 et 0 : 0 erreur et 19 avertissements, 6 e2e réussis (24,0 s).
+- **Source ajoutée** (phrases filtrées, Wikipédia en anglais) : « Norway in 1814 ».
 
 ## Notes du testeur
 ### Verdict du 2026-12-28 : RENVOYÉ

@@ -166,7 +166,7 @@ export default {
     { id: 'cee', carte: 'miracle', type: 'tf', prompt: "L'Italie fait partie des six pays fondateurs de la CEE en 1957.", answer: true },
     { id: 'montessori', carte: 'montessori', type: 'mcq', prompt: 'Dans quel domaine Maria Montessori est-elle célèbre ?', options: ['L’éducation des enfants', 'La physique nucléaire', 'La peinture moderne', 'La haute couture'], answer: 0 },
     { id: 'falcone', carte: 'plomb', type: 'mcq', prompt: 'Quel est le grand combat du juge Falcone, jusqu’à sa mort en 1992 ?', options: ['La lutte contre la mafia', 'La lutte contre le chômage', 'La lutte contre les Brigades rouges', 'Le retour de la monarchie'], answer: 0 },
-    { id: 'ordre', carte: ['etapes', 'fascisme', 'republique'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Expédition des Mille', 'Prise de Rome', 'Mussolini devient chef du gouvernement', 'Naissance de la République italienne'] },
+    { id: 'ordre', carte: ['etapes', 'fascisme', 'republique'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Expédition des Mille', 'Rome devient la capitale du royaume', 'Mussolini devient chef du gouvernement', 'Naissance de la République italienne'] },
   ],
 
   recap: [

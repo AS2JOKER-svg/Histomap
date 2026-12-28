@@ -145,7 +145,7 @@ export default {
   ],
 
   quiz: [
-    { id: 'capitale', carte: 'chronologie', type: 'mcq', prompt: 'Quelle ville est la capitale de la Grèce en 1896 ?', options: ['Athènes', 'Thessalonique', 'Corinthe', 'Sparte'], answer: 0 },
+    { id: 'capitale', carte: 'chronologie', type: 'mcq', prompt: 'En quelle année l’indépendance de la Grèce est-elle reconnue ?', options: ['1830', '1815', '1848', '1878'], answer: 0 },
     { id: 'contre', carte: 'independance', type: 'mcq', prompt: 'Contre quel empire les Grecs se soulèvent-ils en 1821 ?', options: ['L’Empire ottoman', 'L’Empire russe', 'L’Empire autrichien', 'L’Empire britannique'], answer: 0 },
     { id: 'fete', carte: 'soulevement', type: 'mcq', prompt: 'Quel jour la Grèce célèbre-t-elle sa fête nationale ?', options: ['Le 25 mars', 'Le 4 juillet', 'Le 1er mai', 'Le 11 novembre'], answer: 0 },
     { id: 'navarin', carte: 'independance', type: 'mcq', prompt: 'Quelle bataille navale de 1827 aide les Grecs à gagner leur indépendance ?', options: ['Navarin', 'Trafalgar', 'Salamine', 'Lépante'], answer: 0 },
@@ -159,7 +159,7 @@ export default {
     { id: 'occupation', carte: 'guerres', type: 'mcq', prompt: 'Quel pays occupe la Grèce avec l’Italie et la Bulgarie de 1941 à 1944 ?', options: ['L’Allemagne', 'La Turquie', 'La Hongrie', 'L’URSS'], answer: 0 },
     { id: 'civile', carte: 'guerres', type: 'tf', prompt: 'Après la Seconde Guerre mondiale, les communistes remportent la guerre civile grecque.', answer: false, explanation: 'La guerre civile (1946-1949) se termine par la victoire du gouvernement.' },
     { id: 'colonels', carte: 'democratie', type: 'mcq', prompt: 'Comment surnomme-t-on les militaires qui dirigent la Grèce de 1967 à 1974 ?', options: ['Les colonels', 'Les maréchaux', 'Les capitaines', 'Les amiraux'], answer: 0 },
-    { id: 'effet-chute', carte: 'democratie', type: 'mcq', prompt: 'Quelle est la conséquence de la chute de la dictature militaire, en 1974 ?', options: ['Un référendum abolit la monarchie', 'Le roi Constantin reprend son trône', 'Une nouvelle guerre civile commence', 'La Grèce devient une alliée de l’URSS'], answer: 0 },
+    { id: 'effet-chute', carte: 'democratie', type: 'mcq', prompt: 'Quelle est la conséquence de la chute de la dictature militaire, en 1974 ?', options: ['Un référendum écarte la monarchie', 'Le roi Constantin reprend son trône', 'Une nouvelle guerre civile commence', 'La Grèce devient une alliée de l’URSS'], answer: 0 },
     { id: 'europe', carte: 'chronologie', type: 'mcq', prompt: 'En quelle année la Grèce entre-t-elle dans la Communauté européenne ?', options: ['1981', '1957', '1830', '2004'], answer: 0 },
     { id: 'ordre', carte: 'chronologie', type: 'order', prompt: 'Remets dans l’ordre.', items: ['Début de la guerre d’indépendance', 'Indépendance reconnue', 'Échange de populations', 'Entrée dans la Communauté européenne'] },
   ],

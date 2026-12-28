@@ -44,3 +44,10 @@
 - Revue (Opus) : **validé sans réserve** du premier coup.
 - Tests : vert (100 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : 94b4d76.
 - Remarque non bloquante : `chavin.json`, date clé −200, sans la mention « date approximative » ; dans `chavin.js`, apogée « vers −500 » et déclin « entre 500 et 200 av. J.-C. » se touchent. À mettre dans un ticket `idee` au bilan.
+
+### 108d1 — Questions des Temps modernes, lot 1 : Europe de l'Ouest et du Nord (`redacteur` sur Opus, sans relais)
+- 9 salles, 154 → 165 questions (11 « pourquoi » ajoutés, aucun `id` retiré). Bonne réponse la plus longue : 51,6 → 19,5 % des QCM ; strictement la plus courte : 10,5 % ; questions signalées : 22 → 0 ; « vrai » : 11 sur 23.
+- Trois questions reprises avant la revue (Mohács, New York, Ruyter).
+- 1re revue (Opus) : **renvoyé** pour deux noms de compagnies sans doute inventés (`provinces-unies/voc`) et une liste d'ordre qui citait la réponse d'une autre question (`france-mod/religion-ordre`), plus 2 retouches. 0 réponse fausse sur 165. 2e revue : **validé sans réserve**.
+- Tests : vert (100 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : 313fdec.
+- Cartes à corriger dans un autre ticket : `suede-empire/charles12` (« Roi à 15 ans » : 14 ans à son avènement) ; `espagne/siecle-or` (phrase ambiguë sur Les Ménines).

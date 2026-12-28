@@ -36,6 +36,10 @@ Salles du tronc : `azteque`, `inca`, `usa-moderne`. Les autres sont des annexes.
   - réponse qui se déduit, mais que la carte n'écrit pas ;
   - superlatif (« le plus grand », « le premier ») plus large que ce que dit la carte ;
   - relier une question d'Approfondir à une carte de Découvrir la sort d'Approfondir : comparer `npm run eclairs` salle par salle avec `main`.
+- **Pièges trouvés au lot 108d1** :
+  - nom propre inventé comme leurre (compagnie, ville, traité) : tout leurre est un vrai nom, faux pour la question ;
+  - élément d'une liste d'ordre qui cite la réponse d'une autre question du chapitre, même si `main` le faisait déjà : contrôler chaque liste ;
+  - question plus affirmative que la carte (« roi de Hongrie » pour « d'une partie de la Hongrie », « ses plus célèbres victoires »).
 - **Sources en ligne** : client générique, sans se faire passer pour un navigateur ; un site qui refuse ou limite l'accès n'est pas relancé. Aucun texte copié.
 - **Sujets sensibles du lot** : conquête, épidémies, esclavage et sacrifices humains : aucune cause unique donnée comme sûre, aucun chiffre débattu sans « selon les estimations » ; peuples autochtones toujours vivants (Mapuches, Haudenosaunee, Nahuas, Quechuas) : ne jamais les dire disparus.
 - Cas normaux (nom propre long) : ils peuvent rester, listés avec leur raison dans les notes.

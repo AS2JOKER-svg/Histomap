@@ -29,7 +29,7 @@ export default {
       kicker: 'Territoire',
       title: 'Au carrefour des mers',
       body:
-        "Située à la pointe sud de la péninsule malaise, Singapour contrôle le détroit de Malacca, passage obligé entre l'océan Indien et la mer de Chine. En 1867, elle devient une colonie de la Couronne britannique, avec Penang et Malacca (les « Établissements des Détroits »).",
+        "Située à la pointe sud de la péninsule malaise, Singapour contrôle le détroit de Malacca, principal passage entre l'océan Indien et la mer de Chine. En 1867, elle devient une colonie de la Couronne britannique, avec Penang et Malacca (les « Établissements des Détroits »).",
     },
     {
       id: 'peuples',

@@ -147,7 +147,7 @@ export default {
       kicker: 'Culture',
       title: 'Un calendrier et un champion',
       body:
-        "L'Éthiopie a son propre calendrier, de 13 mois, en retard de 7 à 8 ans sur le nôtre. Le café serait originaire de ses hauts plateaux. En 1960, à Rome, le coureur Abebe Bikila remporte le marathon olympique pieds nus : c'est le premier champion olympique d'Afrique noire.",
+        "L'Éthiopie a son propre calendrier, de 13 mois, en retard de 7 à 8 ans sur le nôtre. Le café serait originaire de ses hauts plateaux. En 1960, à Rome, le coureur Abebe Bikila remporte le marathon olympique pieds nus : c'est le premier Africain noir champion olympique.",
     },
   ],
 

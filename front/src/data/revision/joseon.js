@@ -162,7 +162,7 @@ export default {
     { id: 'ganghwa', carte: 'fin', type: 'mcq', prompt: 'Quel pays force la Corée à ouvrir ses ports en 1876 ?', options: ['Le Japon', 'La France', 'Les États-Unis', 'La Russie'], answer: 0 },
     { id: 'hwaseong', carte: 'jeongjo', type: 'tf', prompt: 'La forteresse de Hwaseong est construite à la fin du XVIIIe siècle.', answer: true },
     { id: 'raison-alphabet', carte: 'hangeul', type: 'mcq', prompt: 'Pourquoi un alphabet coréen est-il créé en 1443 ?', options: ['Le chinois écrit est très difficile', 'La Chine interdit ses caractères', 'Les moines ne savent pas le chinois', 'Le Japon impose sa propre écriture'], answer: 0 },
-    { id: 'ordre', carte: ['fondation', 'hangeul', 'imjin', 'mandchous', 'fin'], type: 'order', prompt: "Remets dans l'ordre.", items: ['Fondation de Joseon', 'Promulgation de l’alphabet coréen', "Guerre d'Imjin", 'Soumission du roi Injo', 'Traité de Ganghwa'] },
+    { id: 'ordre', carte: ['fondation', 'hangeul', 'imjin', 'mandchous', 'fin'], type: 'order', prompt: "Remets dans l'ordre.", items: ['Fondation de Joseon', 'Promulgation de l’alphabet coréen', "Guerre d'Imjin", 'Soumission du roi Injo', 'Ouverture forcée des ports coréens'] },
   ],
 
   recap: [

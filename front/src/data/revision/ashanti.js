@@ -150,7 +150,7 @@ export default {
     { id: 'feyiase', carte: 'feyiase', type: 'mcq', prompt: 'Quel royaume les Ashanti battent-ils à Feyiase ?', options: ['Le Denkyira', 'Le Dahomey', 'Le Gonja', 'L’Empire d’Oyo'], answer: 0 },
     { id: 'annee', carte: 'feyiase', type: 'mcq', prompt: 'En quelle année a lieu la bataille de Feyiase ?', options: ['1701', '1744', '1665', '1902'], answer: 0 },
     { id: 'opoku', carte: 'opoku-ware', type: 'mcq', prompt: 'Quel grand conquérant est roi des Ashanti vers 1720-1750 ?', options: ['Opoku Ware Ier', 'Kofi Karikari', 'Osei Bonsu', 'Prempeh Ier'], answer: 0 },
-    { id: 'monnaie', carte: 'or', type: 'mcq', prompt: 'Quelle matière sert de monnaie dans l’Empire ashanti ?', options: ['L’or en poudre', 'Le sel en barres', 'Le cuivre en fil', 'Le fer en lingots'], answer: 0 },
+    { id: 'monnaie', carte: 'or', type: 'mcq', prompt: 'Quelle matière sert de monnaie dans l’Empire ashanti ?', options: ['L’or en poudre', 'Le sel en barres', 'Le cuivre en fil', 'Le cacao en fèves'], answer: 0 },
     { id: 'poids', carte: 'or', type: 'tf', prompt: 'Les petits poids en laiton des Ashanti sont tous de simples cubes sans décor.', answer: false, explanation: 'Ils sont sculptés en formes géométriques ou en animaux.' },
     { id: 'cote', carte: 'or', type: 'mcq', prompt: 'Quel nom les Européens donnent-ils à la région des Ashanti ?', options: ["La Côte de l'Or", "La Côte d'Ivoire", 'La Côte des Esclaves', 'La Côte du Poivre'], answer: 0 },
     { id: 'elmina', carte: 'traite', type: 'mcq', prompt: 'Quel fort de la côte est tenu par les Néerlandais au XVIIIe siècle ?', options: ['Elmina', 'Cape Coast', 'Ouidah', 'Luanda'], answer: 0 },

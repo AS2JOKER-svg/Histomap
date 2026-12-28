@@ -162,4 +162,50 @@ Une seule question changée, aucun `id` ni champ `carte` touché. Les chiffres d
 - « Tanger » gardé : ce traité de 1844 met fin à la guerre franco-marocaine, sans protectorat. « Bardo » (1881) concerne la Tunisie, « Francfort » (1871) la France et l'Allemagne. Dates vérifiées de mémoire.
 - `lot.mjs` → « structure : OK », 0 signalée ; `npm run data` → code 0, 0 erreur, 0 alerte ; `npm test` (avec `BROWSER=none`) → code 0 : lint 0 erreur et 19 avertissements, 100 tests unitaires, build, e2e 6 réussis (21,2 s).
 
+### Corrections après revue
+5 questions changées, aucun `id` ni champ `carte` touché. Ces textes remplacent ceux des sections précédentes.
+- **Demandées par le testeur (4), relues face à leur chapitre et appliquées telles quelles** : `japon-mod/ordre` (« Signature du traité de Kanagawa »), `ashanti/monnaie` (« Le cacao en fèves »), `kongo-mod/lettres` (explication : « certains enlèvent même des habitants libres »), `japon-mod/samourais-paix` (« Les moines l’exigent »).
+- **Même défaut cherché dans les 8 autres listes d'ordre, 1 autre cas corrigé** : `joseon/ordre`, « Traité de Ganghwa » → « Ouverture forcée des ports coréens » (1876, même carte `fin`). La paix de 1627 avec les Mandchous a aussi été jurée à Ganghwa, avant la soumission de 1637 : l'ordre pouvait changer (de mémoire). « Forcée » écarte l'ouverture de ports aux Japonais au XVe siècle. Le pays demandé par `ganghwa` n'est pas nommé.
+- **Examinés et gardés**, car l'autre date laisserait le même ordre (de mémoire) : « Fondation de Joseon » (l'ancien Joseon est bien antérieur), « Soumission du roi Injo » (accord de 1627), « Début de la dynastie Qing » (proclamée en 1636), « Soumission du Dagbon », « Réunification de l’Imerina » (déjà réunie au XVIIe siècle), « Traité d’alliance de Radama Ier » (renouvelé en 1820).
+- « Les Saadiens prennent Fès » gardé : ils la reprennent en 1554, avant 1578. La ville change encore de mains entre princes saadiens après 1603, mais l'élément reprend le libellé exact de la carte `chronologie`, daté de 1549.
+- `japon-mod/perry` gardé : la date de 1853 écarte les navires portugais du XVIe siècle.
+- **Chiffres du lot** : inchangés (171 questions, 137 QCM, 0 signalée ; plus longue 25,5 %, strictement 9,5 % ; plus courte 8,0 % ; stratégie 31,8 % ; écart visible 0 ; 12 « vrai » sur 25).
+- **Commandes** : `lot.mjs` → « structure : OK » ; `souffle.mjs` → rien de nouveau à corriger dans les questions changées ; `npm run data` → code 0, 0 erreur, 0 alerte ; `npm test` (avec `BROWSER=none`) → code 0 : lint 0 erreur et 19 avertissements, 100 tests unitaires, build, e2e 6 réussis (18,7 s). `eclairs`, `biais` et `questions-cartes` non relancés : aucune carte liée n'a changé.
+- **Cartes à corriger plus tard, avec l'avis du testeur** (remplace la liste plus haut) :
+  - `kongo-mod/christianisme` : vraie erreur de formulation. Écrire « premier baptême d'un roi du Kongo » ; Nzinga a Nkuwu, baptisé le 3 mai 1491, n'est pas le premier roi.
+  - `royaume-merina/reines` : vraie erreur. Écrire « Après 1863 » ; Radama II règne de 1861 à 1863.
+  - `songhai-mod/sankore` : date imprécise. Vers 1510 est la visite de Léon l'Africain ; le livre est daté de 1526 et publié en 1550.
+  - `joseon/carte` : remarque. « Cinq siècles » est trop large, la frontière nord se fixe au XVe siècle ; les cartes montrées (1600 et 1880) restent justes.
+  - `kongo-mod/ambassade` : l'ambassadeur part vers 1604 et arrive à Rome en 1608 (de mémoire). La question `rome` reste juste.
+
 ## Notes du testeur
+
+### Verdict du 2026-12-28 : RENVOYÉ
+- Tests : `npm run data` → code 0, 0 erreur, 0 alerte (214 chapitres, 2978 cartes, 3826 questions) ; `npm test` → code 0 : lint 0 erreur et 19 avertissements, 100 tests unitaires, build, e2e 6 réussis (19,0 s) ; `biais`, `eclairs`, `questions-cartes` → code 0.
+- Critères :
+  - Signalées, leurres suspects, réponse dans l'énoncé ✅ (0 / 0 / 0, `lot.mjs` ; les 9 salles absentes des listes de `biais`)
+  - Plus longue, ex æquo compris ✅ (35 / 137 = 25,5 %, calcul séparé)
+  - Strictement la plus courte ✅ (11 / 137 = 8,0 % ; au plus 3 / 14, `ashanti`)
+  - Stratégie « écarter les extrêmes » ✅ (31,8 %, calcul séparé)
+  - Vrai / faux ✅ (12 « vrai » sur 25)
+  - « Pourquoi » ✅ (2 par salle du tronc, au moins 1 par annexe, toutes avec une carte `tier: 1`)
+  - `id`, `cards`, `recap` ✅ (« structure : OK », 12 ajouts, aucun retrait)
+  - `data` et `npm test` ✅
+  - `eclairs`, `questions-cartes` ✅ (rapports comparés ligne à ligne à `main` : seules les 9 salles changent, toutes en hausse en Découvrir, Approfondir identique, 0 salle sous le seuil)
+  - Relecture factuelle ❌ (1 élément d'ordre à corriger)
+- Longueur : 9,5 % et 8,0 % sous la fourchette de rédaction ; pas d'indice exploitable vu, écarts toujours faibles.
+- Diff : conforme (9 chapitres et ce ticket).
+- Relecture factuelle (contenu) : 171 questions relues face à leur carte, 1 erreur bloquante, 3 remarques.
+- Corrections demandées :
+  1. `japon-mod/ordre` — « Arrivée des « navires noirs » » — au Japon, ce nom désigne aussi les navires portugais du XVIe siècle, venus avant l'unification de 1590 ; la carte `unification`, liée à la question, cite les Portugais de 1543. L'élément peut donc se placer en tête de liste (règle « événement survenu plusieurs fois »). `main` précisait « de Perry » — attendu : « Signature du traité de Kanagawa » (1854, carte `fin` déjà liée, un seul événement, place inchangée, ne nomme pas le pays demandé par `perry`).
+- Remarques non bloquantes, à prendre dans le même passage :
+  1. `ashanti/monnaie` — « Le fer en lingots » : selon Reindorf (1895), des morceaux de fer servaient de monnaie dans la région avant l'or, donc avant l'empire. Le leurre reste faux pour l'empire, mais il est proche du vrai. Proposé : « Le cacao en fèves » (17 caractères, comme l'actuel).
+  2. `kongo-mod/lettres`, explication — la carte dit que « certains » marchands enlèvent des habitants. Proposé : « Des marchands portugais achètent de plus en plus de captifs, et certains enlèvent même des habitants libres. »
+  3. `japon-mod/samourais-paix` — le leurre « Les Hollandais l’exigent » rappelle la réponse de `dejima`. Proposé : « Les moines l’exigent ».
+- Cartes signalées (hors périmètre, à traiter dans un autre ticket) :
+  - `kongo-mod/christianisme` : vraie erreur de formulation. Nzinga a Nkuwu, baptisé le 3 mai 1491, n'est pas le premier roi. Écrire « premier baptême d'un roi du Kongo ».
+  - `royaume-merina/reines` : vraie erreur. Radama II règne de 1861 à 1863. Écrire « Après 1863 ».
+  - `songhai-mod/sankore` : date imprécise à corriger. Vers 1510 est la visite ; le livre est daté de 1526 et publié en 1550.
+  - `joseon/carte` : remarque. « Cinq siècles » est trop large, la frontière nord se fixe au XVe siècle ; les cartes montrées (1600 et 1880) restent justes.
+  - En plus, `kongo-mod/ambassade` : l'ambassadeur part vers 1604 et arrive à Rome en 1608 (de mémoire). La question `rome` reste juste.
+- Sources : vérifié en ligne (Wikipédia en anglais, API, phrases filtrées) : navires noirs, Léon l'Africain, Radama II, baptême de 1491, Mbwila, Askia Mohammed et Anfao, forts de Ouidah, conquête du Bono. Monnaie de fer : texte de Reindorf sur archive.org. Wikipédia a ensuite limité l'accès et Britannica n'a pas répondu : non relancés. Tout le reste est vérifié de mémoire et face aux cartes.

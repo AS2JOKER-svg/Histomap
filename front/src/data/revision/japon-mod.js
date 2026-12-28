@@ -166,8 +166,8 @@ export default {
     { id: 'haiku', carte: 'basho', type: 'mcq', prompt: 'Quel poète du XVIIe siècle est un maître du haïku ?', options: ['Matsuo Bashō', 'Yosa Buson', 'Kobayashi Issa', 'Masaoka Shiki'], answer: 0 },
     { id: 'perry', carte: 'fin', type: 'mcq', prompt: 'Quel pays force le Japon à s’ouvrir avec les « navires noirs » de 1853 ?', options: ['Les États-Unis', 'Le Royaume-Uni', 'La France', 'Les Pays-Bas'], answer: 0 },
     { id: 'raison-sankin', carte: 'sankin', type: 'mcq', prompt: 'Pourquoi le shogun impose-t-il le sankin-kōtai aux seigneurs ?', options: ['Pour les empêcher de se révolter', 'Pour leur faire garder l’empereur', 'Pour préparer la conquête de la Chine', 'Pour peupler les îles du Nord'], answer: 0 },
-    { id: 'samourais-paix', carte: 'societe', type: 'mcq', prompt: 'Pourquoi beaucoup de samouraïs deviennent-ils des administrateurs ?', options: ['Le pays vit en paix', 'L’empereur l’a ordonné', 'Les Hollandais l’exigent', 'Les paysans font la guerre'], answer: 0 },
-    { id: 'ordre', carte: ['unification', 'sakoku', 'fin'], type: 'order', prompt: "Remets dans l'ordre.", items: ['Hideyoshi achève l’unification du Japon', 'Ieyasu devient shogun', 'Interdiction de partir à l’étranger', 'Arrivée des « navires noirs »', 'Restauration Meiji'] },
+    { id: 'samourais-paix', carte: 'societe', type: 'mcq', prompt: 'Pourquoi beaucoup de samouraïs deviennent-ils des administrateurs ?', options: ['Le pays vit en paix', 'L’empereur l’a ordonné', 'Les moines l’exigent', 'Les paysans font la guerre'], answer: 0 },
+    { id: 'ordre', carte: ['unification', 'sakoku', 'fin'], type: 'order', prompt: "Remets dans l'ordre.", items: ['Hideyoshi achève l’unification du Japon', 'Ieyasu devient shogun', 'Interdiction de partir à l’étranger', 'Signature du traité de Kanagawa', 'Restauration Meiji'] },
   ],
 
   recap: [

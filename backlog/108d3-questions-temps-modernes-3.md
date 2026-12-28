@@ -1,7 +1,7 @@
 ---
 id: 108d3
 titre: Questions des Temps modernes, lot 3 — Asie de l’Est et Afrique (9 salles)
-statut: review
+statut: done
 executant: redacteur
 complexite: haute
 ux: non
@@ -60,7 +60,7 @@ Salles du tronc : `chine-mod`, `japon-mod`, `songhai-mod`. Les autres sont des a
 - [x] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
 - [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
 - [x] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
-- [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
+- [x] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
 Dernier moteur : redacteur (Opus) | En cours : terminé
@@ -209,3 +209,13 @@ Une seule question changée, aucun `id` ni champ `carte` touché. Les chiffres d
   - `joseon/carte` : remarque. « Cinq siècles » est trop large, la frontière nord se fixe au XVe siècle ; les cartes montrées (1600 et 1880) restent justes.
   - En plus, `kongo-mod/ambassade` : l'ambassadeur part vers 1604 et arrive à Rome en 1608 (de mémoire). La question `rome` reste juste.
 - Sources : vérifié en ligne (Wikipédia en anglais, API, phrases filtrées) : navires noirs, Léon l'Africain, Radama II, baptême de 1491, Mbwila, Askia Mohammed et Anfao, forts de Ouidah, conquête du Bono. Monnaie de fer : texte de Reindorf sur archive.org. Wikipédia a ensuite limité l'accès et Britannica n'a pas répondu : non relancés. Tout le reste est vérifié de mémoire et face aux cartes.
+
+### Verdict du 2026-12-28 (2e revue) : VALIDÉ
+- Tests : `npm run data` → code 0, 0 erreur, 0 alerte (214 chapitres, 2978 cartes, 3826 questions) ; `npm test` → code 0 : lint 0 erreur et 19 avertissements, 100 tests unitaires, build, e2e 6 réussis (20,6 s). `biais`, `eclairs` et `questions-cartes` non relancés : aucun `id` ni champ `carte` n'a changé depuis la 1re revue.
+- Critères : tous ✅. Chiffres recalculés, inchangés : 0 signalée ; plus longue 25,5 % ; strictement la plus courte 8,0 % (au plus 3 / 14) ; stratégie 31,8 % ; 12 « vrai » sur 25 ; « structure : OK ».
+- Diff `5d96a90..3e46349` : conforme, 5 textes dans 4 chapitres, et ce ticket.
+- Relecture factuelle (contenu) : 5 textes relus face à leur carte et à leur chapitre entier, 0 erreur, aucune réponse soufflée. Avec la 1re revue, les 171 questions sont relues.
+  - `japon-mod/ordre` : Kanagawa, 1854, sur la carte `fin` ; un seul ordre possible. `ashanti/monnaie`, `kongo-mod/lettres` et `japon-mod/samourais-paix` : conformes.
+  - `joseon/ordre` : « Ouverture forcée des ports coréens », 1876, sur la carte `fin` ; bon changement, un seul ordre possible, le pays demandé par `ganghwa` n'est pas nommé. Paix de 1627 à Ganghwa : de mémoire.
+  - `maroc-saadiens-alaouites/ordre`, « Les Saadiens prennent Fès » : pas de problème. C'est le libellé de la carte, daté de 1549 ; la reprise de 1554 ne change pas l'ordre, et les luttes d'après 1603 opposent des princes saadiens entre eux (de mémoire).
+- Corrections demandées : aucune. Les cartes signalées restent à traiter dans un autre ticket.

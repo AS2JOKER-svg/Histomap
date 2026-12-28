@@ -143,7 +143,7 @@ export default {
   ],
 
   quiz: [
-    { id: 'fondateur', carte: ['askia', 'coup'], type: 'mcq', prompt: 'Quel général fonde une nouvelle dynastie songhaï après la mort de Sonni Ali ?', options: ['Askia Mohammed', 'Askia Daoud', 'Askia Ishaq II', 'Askia Ismaïl'], answer: 0 },
+    { id: 'fondateur', carte: ['askia', 'coup'], type: 'mcq', prompt: 'Quel général fonde une nouvelle dynastie songhaï après la mort de Sonni Ali ?', options: ['Askia Mohammed', 'Askia Daoud', 'Askia Moussa', 'Askia Ismaïl'], answer: 0 },
     { id: 'date', carte: 'coup', type: 'mcq', prompt: 'En quelle année une nouvelle dynastie prend-elle le pouvoir dans l’Empire songhaï ?', options: ['1493', '1528', '1549', '1464'], answer: 0 },
     { id: 'anfao', carte: 'coup', type: 'mcq', prompt: 'Quel souverain est battu à Anfao par un général qui prend sa place ?', options: ['Sonni Baro', 'Sonni Souleymane', 'Askia Moussa', 'Ishaq II'], answer: 0 },
     { id: 'fleuve', carte: 'carte', type: 'mcq', prompt: "Le long de quel fleuve s'étend l'empire ?", options: ['Le Niger', 'Le Nil', 'Le Congo', 'Le Zambèze'], answer: 0 },

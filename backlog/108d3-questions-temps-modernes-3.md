@@ -63,16 +63,16 @@ Salles du tronc : `chine-mod`, `japon-mod`, `songhai-mod`. Les autres sont des a
 - [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
-Dernier moteur : redacteur (Opus) | En cours : étape 7
+Dernier moteur : redacteur (Opus) | En cours : étape 10
 - [x] Étape 1 : `chine-mod.js`
 - [x] Étape 2 : `japon-mod.js`
 - [x] Étape 3 : `joseon.js`
 - [x] Étape 4 : `songhai-mod.js`
 - [x] Étape 5 : `maroc-saadiens-alaouites.js`
 - [x] Étape 6 : `ashanti.js`
-- [ ] Étape 7 : `kongo-mod.js`
-- [ ] Étape 8 : `oyo.js`
-- [ ] Étape 9 : `royaume-merina.js`
+- [x] Étape 7 : `kongo-mod.js`
+- [x] Étape 8 : `oyo.js`
+- [x] Étape 9 : `royaume-merina.js`
 - [ ] Étape 10 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte ; longueurs dans les deux sens et réponses soufflées
 - [ ] Étape 11 : comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
 

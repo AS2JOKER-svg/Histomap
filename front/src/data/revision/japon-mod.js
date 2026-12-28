@@ -148,7 +148,7 @@ export default {
   ],
 
   quiz: [
-    { id: 'sekigahara', carte: 'sekigahara', type: 'mcq', prompt: 'Quelle bataille Tokugawa Ieyasu remporte-t-il en 1600 ?', options: ['Sekigahara', 'Nagashino', 'Dan-no-ura', 'Osaka'], answer: 0 },
+    { id: 'sekigahara', carte: 'sekigahara', type: 'mcq', prompt: 'Quelle bataille Tokugawa Ieyasu remporte-t-il en 1600 ?', options: ['Sekigahara', 'Nagashino', 'Okehazama', 'Osaka'], answer: 0 },
     { id: 'shogun', carte: 'ieyasu', type: 'mcq', prompt: "En quelle année Ieyasu reçoit-il le titre de shogun ?", options: ['1603', '1590', '1615', '1639'], answer: 0 },
     { id: 'capitale', carte: 'paix', type: 'mcq', prompt: 'Depuis quelle ville le shogun gouverne-t-il ?', options: ['Edo', 'Kyoto', 'Nagasaki', 'Osaka'], answer: 0 },
     { id: 'tokyo', carte: 'edo', type: 'mcq', prompt: "Quel est le nom actuel d'Edo ?", options: ['Tokyo', 'Kyoto', 'Nagoya', 'Osaka'], answer: 0 },

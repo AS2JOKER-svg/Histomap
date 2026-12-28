@@ -145,10 +145,10 @@ export default {
 
   quiz: [
     { id: 'fondation', carte: 'fondation', type: 'mcq', prompt: 'En quelle année la dynastie Joseon est-elle fondée ?', options: ['1392', '1446', '1592', '1897'], answer: 0 },
-    { id: 'fondateur', carte: 'fondation', type: 'mcq', prompt: 'Quel général fonde la dynastie Joseon ?', options: ['Yi Seong-gye', 'Yi Sun-sin', 'Wang Geon', 'Gang Gam-chan'], answer: 0 },
+    { id: 'fondateur', carte: 'fondation', type: 'mcq', prompt: 'Quel général fonde la dynastie Joseon ?', options: ['Yi Seong-gye', 'Yi Sun-sin', 'Wang Geon', 'Choe Yeong'], answer: 0 },
     { id: 'capitale', carte: 'fondation', type: 'mcq', prompt: 'Quelle ville actuelle était Hanyang, la capitale de Joseon ?', options: ['Séoul', 'Pyongyang', 'Busan', 'Kaesong'], answer: 0 },
     { id: 'doctrine', carte: 'confucianisme', type: 'mcq', prompt: "Quelle doctrine devient celle de l'État sous Joseon ?", options: ['Le néo-confucianisme', 'Le bouddhisme tibétain', 'Le christianisme', 'Le shintoïsme'], answer: 0 },
-    { id: 'hangeul', carte: 'lettres', type: 'mcq', prompt: "Comment s'appelle l'alphabet coréen ?", options: ['Le hangeul', 'Les kanjis', 'Les hiragana', 'Le pinyin'], answer: 0 },
+    { id: 'hangeul', carte: 'lettres', type: 'mcq', prompt: "Comment s'appelle l'alphabet coréen ?", options: ['Le hangeul', 'Les kanas', 'Le kanji', 'Le pinyin'], answer: 0 },
     { id: 'sejong', carte: 'sejong', type: 'mcq', prompt: "Sous quel roi l'alphabet coréen est-il créé ?", options: ['Sejong', 'Taejo', 'Yeongjo', 'Injo'], answer: 0 },
     { id: 'empereur', carte: 'sejong', type: 'tf', prompt: 'Sejong portait le titre d’empereur.', answer: false, explanation: "Il était roi : les souverains de Joseon ne prennent le titre d'empereur qu'en 1897." },
     { id: 'chinois', carte: 'hangeul', type: 'tf', prompt: 'Dès 1446, les lettrés coréens cessent d’écrire en chinois.', answer: false, explanation: 'Ils continuent au contraire longtemps d’écrire en chinois, malgré le nouvel alphabet.' },

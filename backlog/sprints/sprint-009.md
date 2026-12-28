@@ -20,3 +20,9 @@
 - 45 salles, 771 questions (628 QCM) ; 90 signalées ; bonne réponse la plus longue, ex æquo compris : 51 % des QCM ; « vrai » : 73 sur 98 ; environ 51 questions « pourquoi » manquantes.
 
 ## Comptes rendus des tickets
+
+### 108e1 — Questions du Contemporain, lot 1 : Europe de l'Ouest et du Nord (`redacteur` sur Opus, sans relais)
+- 8 salles, 141 → 153 questions (12 « pourquoi » ajoutés, aucun `id` retiré). Bonne réponse la plus longue : 52,7 → 28,2 % des QCM ; strictement la plus courte : 12,9 % ; questions signalées : 11 → 0 ; « vrai » : 11 sur 21.
+- 1re revue (Opus) : **renvoyé** pour une question dont la réponse n'est écrite sur aucune carte (`grece-moderne/capitale`), plus 3 retouches. Une liste d'ordre de plus corrigée par le rédacteur (`pays-nordiques/ordre`). 2e revue : **validé sans réserve**.
+- Tests : vert (100 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : 8a61f2b.
+- Quatre cartes à corriger : idée 127.

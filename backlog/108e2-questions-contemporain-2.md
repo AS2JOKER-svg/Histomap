@@ -49,6 +49,10 @@ Salles du tronc : `russie`. Les autres sont des annexes.
   - traité ou accord cité comme leurre alors qu'il porte sur le même sujet la même année ;
   - explication qui généralise (« des marchands enlèvent » quand la carte dit « certains »).
 - **Pièges trouvés au lot 108d4** : pays ou ville qui a vraiment tenu ce rôle à un autre moment (autre colonisateur, ancienne capitale) : dater l'énoncé ou changer le leurre.
+- **Pièges trouvés au lot 108e1** :
+  - réponse qu'aucune carte n'écrit, même si elle est évidente (la capitale d'un pays) : garder l'`id` et demander un fait écrit sur la carte ;
+  - élément d'une liste d'ordre qui peut désigner deux dates (« Prise de Rome », « Indépendance de la Norvège ») ;
+  - leurre d'une tout autre époque (la Saint-Barthélemy pour 1938).
 - **Sources en ligne** : client générique, sans se faire passer pour un navigateur ; un site qui refuse ou limite l'accès n'est pas relancé. Aucun texte copié.
 - **Limite de 2020** (décision du cadrage) : les cartes et les fiches s'arrêtent en 2020. Aucune question ne doit être fausse ou périmée aujourd'hui : pas de « actuel », « aujourd'hui », « toujours au pouvoir », « le dernier », « le plus récent » pour un fait qui a pu changer depuis ; dater l'énoncé (« en 2020 », « en 1990 »). Vaut aussi pour les « record », « seul » et « premier » contemporains. Ne rien ajouter sur la période 2021-2025 (ticket 110).
 - **Sujets sensibles** (décision du cadrage), dans ce lot : Holodomor (les historiens débattent de la qualification de génocide : ne pas la trancher), répression stalinienne, Crimée et Donbass depuis 2014, Shoah en Pologne, génocide arménien, question kurde, conflit israélo-palestinien (mots neutres, récits des deux côtés, aucun camp seul responsable), révolution iranienne, Printemps arabe.

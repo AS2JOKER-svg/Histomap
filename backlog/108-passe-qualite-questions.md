@@ -25,6 +25,8 @@ Corriger ce que signale le rapport du ticket 107 (`front/reports/biais-questions
 
 **108d découpé au sprint 008** (28/12/2026) en 4 lots, 108d1 à 108d4 (35 salles), avec les questions « pourquoi » du 109.
 
+**108d fait** (sprint 008, 28/12/2026) : 35 salles, 85 questions signalées → 0, bonne réponse la plus longue 50 % → 22 %, « vrai » 63 → 43 sur 87. Reste 108e (Contemporain, 45 salles). Leçons : bilan de `backlog/sprints/sprint-008.md` ; specs et notes des 108d3 et 108d4 à reprendre comme modèle.
+
 ## Spec
 Pour chaque question signalée des chapitres de l'époque :
 - bonne réponse nettement la plus longue → raccourcir la bonne réponse ou allonger les leurres, à sens égal ;

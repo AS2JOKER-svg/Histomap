@@ -70,3 +70,10 @@
 | 27/12/2026 | 108c6 | `redacteur` sur Opus, sans relais | environ 225 000 tokens ; testeur (Opus) environ 166 000, toutes revues comprises | renvoyé une fois, puis validé sans réserve |
 | 27/12/2026 | 108c7 | `redacteur` sur Opus, sans relais | environ 257 000 tokens ; testeur (Opus) environ 177 000, toutes revues comprises | renvoyé deux fois (la 2e pour un leurre), reprise accordée par l’utilisateur, puis validé sans réserve |
 | 27/12/2026 | 108c8 | `redacteur` sur Opus, sans relais | environ 299 000 tokens ; testeur (Opus) environ 141 000, toutes revues comprises | renvoyé une fois, puis validé sans réserve |
+| 28/12/2026 | 125a | relais → `agy-carbon`, puis `redacteur` sur Opus (retouches et corrections) | réserve Gemini : 53 % → 33 % sur la semaine **pour les 3 tickets du relais de ce sprint** ; `redacteur` environ 284 000 tokens, testeur (Opus) environ 211 000 | renvoyé une fois, puis validé sans réserve |
+| 28/12/2026 | 125b | relais → `agy-carbon`, puis `redacteur` sur Opus (retouches et corrections) | `redacteur` environ 337 000 tokens ; testeur (Opus) environ 355 000, toutes revues comprises | renvoyé une fois, puis validé sans réserve |
+| 28/12/2026 | 123 | relais → `agy-neon`, puis `redacteur` sur Opus (2 textes) | `redacteur` environ 52 000 tokens ; testeur (Opus) environ 117 000 | validé sans réserve du premier coup |
+| 28/12/2026 | 108d1 | `redacteur` sur Opus, sans relais | environ 239 000 tokens ; testeur (Opus) environ 148 000, toutes revues comprises | renvoyé une fois, puis validé sans réserve |
+| 28/12/2026 | 108d2 | `redacteur` sur Opus, sans relais | environ 255 000 tokens ; testeur (Opus) environ 132 000, toutes revues comprises | coupé une fois par la limite Claude de 5 h, repris sans perte ; renvoyé une fois, puis validé sans réserve |
+| 28/12/2026 | 108d3 | `redacteur` sur Opus, sans relais | environ 234 000 tokens ; testeur (Opus) environ 171 000, toutes revues comprises | renvoyé une fois, puis validé sans réserve |
+| 28/12/2026 | 108d4 | `redacteur` sur Opus, sans relais | environ 199 000 tokens ; testeur (Opus) environ 112 000 | validé sans réserve du premier coup |

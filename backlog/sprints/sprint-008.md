@@ -66,3 +66,27 @@
 - 1re revue (Opus) : **renvoyé** pour un élément de liste d'ordre (`japon-mod/ordre`, « navires noirs »), plus 3 retouches. Une liste de plus corrigée par le rédacteur (`joseon/ordre`). 2e revue : **validé sans réserve**.
 - Tests : vert (100 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : 7caa586.
 - Cartes à corriger dans un autre ticket : `kongo-mod/christianisme` (« premier baptême d'un roi du Kongo ») et `royaume-merina/reines` (Radama II, 1861-1863, oublié), vraies erreurs ; `songhai-mod/sankore` (visite vers 1510, livre de 1526) ; `kongo-mod/ambassade` (départ vers 1604, arrivée en 1608) ; `joseon/carte` (remarque).
+
+### 108d4 — Questions des Temps modernes, lot 4 : Amériques (`redacteur` sur Opus, sans relais)
+- 8 salles, 136 → 144 questions (8 « pourquoi » ajoutés, aucun `id` retiré). Bonne réponse la plus longue : 49,1 → 20,8 % des QCM ; strictement la plus courte : 12,5 % ; questions signalées : 25 → 0 ; « vrai » : 8 sur 16.
+- Trois questions précisées avant la revue (`bresil-colonial/colonisateur`, `inca/capitale`, `mapuches/biobio`).
+- Revue (Opus) : **validé sans réserve** du premier coup, 144 questions relues, 0 erreur.
+- Tests : vert (100 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : fbb4b50.
+- Remarque non bloquante : `bresil-colonial/ordre`, ajouter `cabral` au champ `carte`. Cartes à corriger : voir l'idée 126.
+
+## Bilan (28/12/2026)
+- **Les 7 tickets du sprint sont faits** et fusionnés sur `main` : 125a, 125b, 123, 108d1 à 108d4.
+- Pour le joueur :
+  - les questions des 35 salles des Temps modernes ne se devinent plus à la longueur de la réponse, et chaque salle a au moins une question « pourquoi » (609 → 652 questions) ;
+  - erreurs et formulations trop affirmatives corrigées dans les cartes et les fiches du Moyen Âge et de l'Antiquité.
+- Chiffres des 35 salles : questions signalées 85 → 0 ; bonne réponse la plus longue, ex æquo compris, 50 % → 22 % ; « vrai » 63 → 43 sur 87 ; 43 `id` ajoutés, aucun retiré. Tout le jeu : 3 834 questions, 86 réponses nettement trop longues (160 avant le sprint).
+- Revues : 123 et 108d4 validés du premier coup ; les 5 autres renvoyés une fois. Aucun deuxième renvoi : l'exception accordée au cadrage n'a pas servi.
+- À retenir pour 108e :
+  - causes de renvoi du sprint : élément d'une liste d'ordre qui cite une réponse ou désigne deux événements, nom inventé comme leurre, second sens réel d'un mot, explication restée à l'ancienne version ;
+  - la relecture du chef de projet avant la revue a évité des renvois (un à trois points par lot) ;
+  - sauvegarder toutes les trois salles : la limite Claude de 5 h a coupé un rédacteur, sans perte.
+- Moteurs : `agy-carbon` (125a, 125b) et `agy-neon` (123) ; agents Claude Code pour les retouches et les 4 lots. Aucun moteur en pause. Réserve Gemini : 53 % → 33 % sur la semaine.
+- Non vérifié : une grande partie des faits l'est de mémoire et face aux cartes, car plusieurs sites refusent ou limitent l'accès ; listes dans les notes de chaque ticket.
+- Idée créée : **126** (cartes et fiches des Temps modernes à corriger, dont 6 vraies erreurs). L'idée 125 est close.
+- `npm test` complet sur `main` après la dernière fusion : vert (100 tests unitaires, 6 e2e, 0 erreur de lint, contenu valide).
+- Push de `main` : accordé par l'utilisateur au cadrage (« go pour tout », `npm test` vert).

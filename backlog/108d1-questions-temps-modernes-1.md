@@ -1,7 +1,7 @@
 ---
 id: 108d1
 titre: Questions des Temps modernes, lot 1 — Europe de l’Ouest et du Nord (9 salles)
-statut: review
+statut: done
 executant: redacteur
 complexite: haute
 ux: non
@@ -52,7 +52,7 @@ Salles du tronc : `espagne`, `italie-renaissance`, `france-mod`. Les autres sont
 - [x] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
 - [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
 - [x] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
-- [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
+- [x] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
 Dernier moteur : redacteur (Opus) | Heure : - | En cours : terminé
@@ -182,3 +182,12 @@ Les chiffres et les listes ci-dessus sont à jour. Aucun `id` ni champ `carte` t
   - `suede-empire/charles12`, « Roi à 15 ans » : vraie erreur, mineure. Né en juin 1682, il a 14 ans à la mort de son père, le 5 avril 1697 ; 15 ans est son âge à la fin de la régence, en novembre 1697, et au couronnement, en décembre. Écrire « Roi à 14 ans ».
   - `espagne/siecle-or` : pas une erreur, mais une phrase ambiguë (Le Greco est mort en 1614, Les Ménines datent de 1656). Écrire par exemple « le Greco peint de grands tableaux religieux et Velázquez réalise Les Ménines (1656) ».
 - Sources : Wikipédia en français (API, client générique) pour Charles XII, Les Ménines, le traité de Roskilde, la Nouvelle-Suède, Ruyter, Charles VIII, la mère de Marie de Bourgogne, la Compagnie de la Nouvelle-France, la bataille des Trois Rois. La Compagnie de la baie du Massachusetts et tout le reste : de mémoire et face aux cartes.
+
+### Verdict du 2026-12-28 (seconde revue, commit ece56c1) : VALIDÉ, sans réserve
+- Tests : `npm run data` → code 0, 0 erreur, 0 alerte (3802 questions). `BROWSER=none npm test` → code 0 : lint 0 erreur et 19 avertissements, validateurs, 100 tests unitaires, build, e2e 6 réussis (16,1 s). `eclairs` → code 0. `biais` et `questions-cartes` non relancés : signaux recalculés par `lot.mjs`, seuils contrôlés par `npm run data`.
+- Critères ✅ : `lot.mjs` → 0 signalée ; plus longue 19,5 % (strictement 12,0 %) ; plus courte 10,5 %, au plus 3 dans une salle ; stratégie 32,1 % ; « vrai » 11 sur 23 ; « pourquoi » au minimum demandé partout ; « structure : OK ». `eclairs` par salle : mêmes chiffres qu'à la première revue, aucune baisse face à `main`.
+- Diff `c204d87..ece56c1` : conforme (5 questions dans 4 chapitres, et le ticket) ; aucun `id`, `cards` ni `recap` touché.
+- Relecture factuelle : les 5 questions changées relues comme neuves face à tout leur chapitre, 0 erreur ; les 160 autres ont été relues à la première revue.
+  - `provinces-unies/voc`, `france-mod/religion-ordre`, `france-mod/ravaillac`, `portugal/ordre` : textes attendus, appliqués tels quels ; dates sur les cartes indiquées, une seule bonne réponse, rien de soufflé.
+  - `monarchie-habsbourg/ordre` (ajout du rédacteur) : 1618 sur `trente`, 1699 sur `vienne1683`, 1740 et 1804 sur `chronologie`, toutes en `tier: 1` ; un seul ordre possible ; ne cite plus Vienne ni aucune autre réponse du chapitre.
+- Restent à traiter hors ticket : les cartes `suede-empire/charles12` et `espagne/siecle-or` (voir le premier verdict).

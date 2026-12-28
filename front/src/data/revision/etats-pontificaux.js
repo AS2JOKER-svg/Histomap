@@ -38,7 +38,7 @@ export default {
       kicker: 'Pouvoir',
       title: 'Papes et empereurs',
       body:
-        "En 800, le pape couronne Charlemagne empereur. Ensuite, papes et empereurs s'affrontent pour savoir qui nomme les évêques : en 1077, le roi de Germanie Henri IV (couronné empereur en 1084) doit s'humilier devant le pape à Canossa.",
+        "En 800, le pape couronne Charlemagne empereur. Ensuite, papes et empereurs s'affrontent pour savoir qui nomme les évêques : en 1077, le roi de Germanie Henri IV, futur empereur, doit s'humilier devant le pape à Canossa.",
     },
     {
       id: 'avignon',

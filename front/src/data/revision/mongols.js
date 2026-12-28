@@ -29,7 +29,7 @@ export default {
       kicker: 'Apogée',
       value: '≈ 24 M km²',
       label: "le plus grand empire d'un seul tenant de l'histoire",
-      caption: "Vers 1280, il s'étend de la Corée à l'Europe de l'Est (bas Danube) et de la Sibérie au golfe Persique.",
+      caption: "Vers 1280, il s'étend de la Corée à l'Europe de l'Est et de la Sibérie au golfe Persique.",
     },
     {
       id: 'conquetes',
@@ -73,7 +73,7 @@ export default {
       nom: 'Kubilaï Khan',
       role: 'Grand Khan, empereur de Chine',
       dates: 'règne 1260 – 1294',
-      description: "Petit-fils de Gengis Khan, il conquiert toute la Chine (1279) et fonde la dynastie Yuan, avec Pékin pour capitale. Ses deux invasions du Japon échouent : retrait en 1274 (après des tempêtes, selon la tradition) et typhon dévastateur en 1281.",
+      description: "Petit-fils de Gengis Khan, il conquiert toute la Chine (1279) et fonde la dynastie Yuan, avec Pékin pour capitale. Ses deux invasions du Japon échouent : la flotte se retire en 1274, et celle de 1281 est détruite par un typhon.",
     },
     {
       id: 'pax',
@@ -122,7 +122,7 @@ export default {
       adversaires: ['Samouraïs japonais'],
       allies: ['Flottes mongoles et coréennes'],
       vainqueur: 'Le Japon',
-      consequences: "En 1274, la flotte se retire (après des tempêtes, selon la tradition) ; en 1281, un typhon détruit la seconde flotte d'invasion. Les Japonais parlent de kamikaze, « vents divins ».",
+      consequences: "En 1274, la flotte se retire, après des tempêtes selon la tradition. En 1281, un typhon détruit la seconde flotte d'invasion. Les Japonais parlent de kamikaze, « vents divins ».",
     },
     {
       id: 'peste',
@@ -156,7 +156,7 @@ export default {
     { id: 'pourquoi-routes', carte: 'pax', type: 'mcq', prompt: 'Pourquoi marchands et idées circulent-ils mieux entre la Chine et l’Europe au temps de l’Empire mongol ?', options: ['Les Mongols rendent les routes sûres', 'Un long canal relie la Chine à l’Europe', 'Le khan et le pape signent une alliance', 'Les Européens ont conquis l’Asie centrale'], answer: 0 },
     { id: 'ordre', carte: ['temujin', 'conquetes', 'fin'], type: 'order', prompt: 'Remets dans l’ordre ces moments de l’histoire de l’Empire mongol.', items: ['Proclamation de Gengis Khan', 'Mort de Gengis Khan', 'Victoires en Pologne et en Hongrie', 'Sac de Bagdad par les Mongols', 'Mongols chassés de Chine'] },
     { id: 'kubilai', carte: 'kubilai', type: 'mcq', prompt: 'Quelle dynastie Kubilaï fonde-t-il en Chine ?', options: ['Les Yuan', 'Les Ming', 'Les Song', 'Les Tang'], answer: 0 },
-    { id: 'kamikaze', carte: 'japon', type: 'mcq', prompt: 'Que signifie « kamikaze », nom donné au Japon aux tempêtes qui frappent les flottes mongoles ?', options: ['Vents divins', 'Dragons des mers', 'Colère du ciel', 'Eaux sacrées'], answer: 0 },
+    { id: 'kamikaze', carte: 'japon', type: 'mcq', prompt: 'Que signifie le mot japonais « kamikaze », lié aux invasions mongoles ?', options: ['Vents divins', 'Dragons des mers', 'Colère du ciel', 'Eaux sacrées'], answer: 0 },
     { id: 'marco-polo', carte: 'pax', type: 'mcq', prompt: 'Quel voyageur séjourne à la cour de Kubilaï et en tire un livre célèbre ?', options: ['Marco Polo', 'Ibn Battuta', 'Ibn Khaldoun', 'Guillaume de Rubrouck'], answer: 0 },
     { id: 'horde', carte: 'khanats', type: 'mcq', prompt: 'Quel khanat mongol domine la Russie ?', options: ['La Horde d’or', 'L’Ilkhanat', 'Le khanat de Djaghataï', 'Le khanat d’Ögödei'], answer: 0 },
     { id: 'ilkhanat', carte: 'khanats', type: 'mcq', prompt: 'Où se trouve l’Ilkhanat ?', options: ['En Perse', 'En Inde', 'En Corée', 'En Égypte'], answer: 0 },

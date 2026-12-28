@@ -117,7 +117,7 @@ export default {
       kicker: 'Héritage',
       title: 'Cyrille, Méthode et le monde slave',
       body:
-        "En 863, les missionnaires Cyrille et Méthode évangélisent les Slaves et créent un premier alphabet ; leurs disciples forment ensuite le cyrillique à partir du grec. En 988, le prince Vladimir convertit la Rus' de Kiev à l'orthodoxie.",
+        "En 863, les missionnaires Cyrille et Méthode évangélisent les Slaves et créent un premier alphabet ; leurs disciples forment ensuite le cyrillique, surtout à partir du grec. En 988, le prince Vladimir convertit la Rus' de Kiev au christianisme byzantin.",
     },
     {
       id: 'manzikert',
@@ -158,7 +158,7 @@ export default {
     { id: 'dernier', carte: 'chute', type: 'mcq', prompt: 'Qui est le dernier empereur byzantin ?', options: ['Constantin XI', 'Alexis Comnène', 'Michel VIII', 'Jean VIII'], answer: 0 },
     { id: 'bulgaroctone', carte: 'basile', type: 'mcq', prompt: 'Que signifie le surnom de Basile II, « Bulgaroctone » ?', options: ['Le tueur de Bulgares', 'Le roi des Bulgares', 'L’allié des Bulgares', 'Le protecteur des Bulgares'], answer: 0 },
     { id: 'icones', carte: 'icones', type: 'mcq', prompt: 'Comment appelle-t-on ceux qui veulent détruire les images saintes ?', options: ['Les iconoclastes', 'Les iconophiles', 'Les iconodules', 'Les manichéens'], answer: 0 },
-    { id: 'cyrillique', carte: 'slaves', type: 'mcq', prompt: 'Quels missionnaires créent un premier alphabet pour évangéliser les Slaves ?', options: ['Cyrille et Méthode', 'Pierre et Paul', 'Basile et Grégoire', 'Benoît et Scholastique'], answer: 0 },
+    { id: 'cyrillique', carte: 'slaves', type: 'mcq', prompt: 'Quels missionnaires créent un premier alphabet pour les Slaves ?', options: ['Cyrille et Méthode', 'Pierre et Paul', 'Basile et Grégoire', 'Benoît et Scholastique'], answer: 0 },
     { id: 'manzikert', carte: 'manzikert', type: 'mcq', prompt: 'Contre qui les Byzantins perdent-ils à Manzikert en 1071 ?', options: ['Les Seldjoukides', 'Les Fatimides d’Égypte', 'Les Petchénègues', 'Les Normands'], answer: 0 },
     { id: 'ordre', carte: ['origine', 'sainte-sophie', 'schisme', 'sac-1204', 'chute'], type: 'order', prompt: 'Remets dans l’ordre ces moments de l’Empire byzantin.', items: ['Fondation d’une nouvelle capitale', 'Inauguration de Sainte-Sophie', 'Grande rupture entre chrétiens', 'Pillage de la capitale', 'Fin de l’Empire'] },
     { id: 'troisieme-rome', carte: 'heritage', type: 'mcq', prompt: 'Quelle ville est présentée comme la « troisième Rome » après 1453 ?', options: ['Moscou', 'Florence', 'Cracovie', 'Vilnius'], answer: 0 },

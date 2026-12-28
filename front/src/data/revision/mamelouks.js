@@ -10,7 +10,7 @@ export default {
       kicker: 'Origines',
       title: 'Des esclaves devenus sultans',
       body:
-        "Les mamelouks sont des esclaves achetés enfants dans les steppes du nord de la mer Noire et d'Asie (puis au Caucase), convertis à l'islam et formés pour devenir des soldats d'élite. En 1250, après avoir capturé le roi de France Louis IX lors de la septième croisade, ils prennent le pouvoir en Égypte.",
+        "Les mamelouks sont des esclaves achetés enfants, souvent dans les grandes steppes au nord de la mer Noire, convertis à l'islam et formés pour devenir des soldats d'élite. En 1250, après avoir capturé le roi de France Louis IX lors de la septième croisade, ils prennent le pouvoir en Égypte.",
       highlight: { value: '1250', label: 'les mamelouks au pouvoir' },
     },
     {

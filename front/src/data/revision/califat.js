@@ -114,7 +114,7 @@ export default {
       kicker: 'Découvertes',
       title: 'Le papier arrive en Méditerranée',
       body:
-        "Inventé en Chine, le papier gagne Samarcande puis est fabriqué à Bagdad dès la fin du VIIIe siècle (le récit qui relie son arrivée aux prisonniers de Talas, en 751, est discuté). Moins cher que le parchemin, il favorise l'essor des livres et des bibliothèques.",
+        "Inventé en Chine, le papier gagne Samarcande, puis Bagdad, où l'on en fabrique dès la fin du VIIIe siècle. Moins cher que le parchemin, il permet la multiplication des livres et des bibliothèques.",
     },
     {
       id: 'avicenne',
@@ -162,7 +162,7 @@ export default {
     { id: 'charlemagne', carte: 'haroun', type: 'mcq', prompt: 'Quel cadeau Haroun al-Rachid offre-t-il à Charlemagne ?', options: ['Un éléphant', 'Un cheval', 'Un trône d’ivoire', 'Une couronne d’or'], answer: 0 },
     { id: 'avicenne', carte: 'avicenne', type: 'mcq', prompt: 'Quel ouvrage d’Avicenne est utilisé dans les universités européennes jusqu’au XVIIe siècle ?', options: ['Le Canon de la médecine', 'Le Guide des égarés', 'Le Traité d’optique', 'Le Livre des routes et des royaumes'], answer: 0 },
     { id: 'karbala', carte: 'karbala', type: 'mcq', prompt: 'Quel petit-fils du Prophète est tué à Karbala en 680 ?', options: ['Husayn', 'Yazid', 'Hassan', 'Mu’awiya'], answer: 0 },
-    { id: 'talas', carte: 'papier', type: 'mcq', prompt: 'Quelle invention chinoise se diffuse à Samarcande puis à Bagdad au VIIIe siècle ?', options: ['Le papier', 'La poudre', 'La boussole', 'La porcelaine'], answer: 0 },
+    { id: 'talas', carte: 'papier', type: 'mcq', prompt: 'Quelle invention chinoise est fabriquée à Bagdad dès la fin du VIIIe siècle ?', options: ['Le papier', 'La poudre', 'La boussole', 'La porcelaine'], answer: 0 },
     { id: '1258', carte: 'bagdad-1258', type: 'mcq', prompt: 'Qui saccage Bagdad en 1258 ?', options: ['Les Mongols', 'Les Berbères', 'Les Mamelouks', 'Les Byzantins'], answer: 0 },
     { id: 'consequence-1258', carte: 'bagdad-1258', type: 'mcq', prompt: 'Quelle conséquence le sac de Bagdad de 1258 a-t-il ?', options: ['Il met fin au califat de la ville', 'Il livre la ville aux Byzantins', 'Il chasse les musulmans de l’Irak', 'Il pousse le calife à se réfugier en Inde'], answer: 0, explanation: 'Le calife est exécuté et les bibliothèques de la ville sont détruites.' },
     { id: 'fatimides', carte: 'fragmentation', type: 'tf', prompt: 'Les Fatimides, installés au Caire, sont une dynastie sunnite.', answer: false, explanation: 'Ils sont chiites et ont leur propre calife, rival de celui de Bagdad.' },

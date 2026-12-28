@@ -5,7 +5,7 @@
   "fin": 1281,
   "dates": "1274 et 1281",
   "lieu": "Baie de Hakata (Kyushu, Japon)",
-  "description": "[[kubilai-khan|Kubilaï Khan]] envoie deux flottes contre le Japon, repoussées avec l’aide des samouraïs et, surtout en 1281, d’un typhon.",
+  "description": "[[kubilai-khan|Kubilaï Khan]] envoie deux flottes contre le Japon. Les samouraïs résistent les deux fois et, en 1281, un typhon détruit la flotte d’invasion.",
   "sections": [
     {
       "titre": "Déroulement",
@@ -13,7 +13,7 @@
     },
     {
       "titre": "Conséquences",
-      "texte": "Les Japonais voient dans ces tempêtes des « vents divins » (kamikaze). Les dépenses de la défense affaiblissent toutefois le shogunat de Kamakura."
+      "texte": "Les Japonais voient dans ces tempêtes des « vents divins » (kamikaze). Les dépenses de la défense affaiblissent le shogunat de Kamakura."
     }
   ],
   "liens": [{ "ref": "kubilai-khan", "relation": "L’empereur qui envoie les flottes" }],

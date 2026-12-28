@@ -94,7 +94,7 @@ export default {
       allies: ['Royaume de Hongrie (Louis II)'],
       vainqueur: 'Ottomans (Soliman)',
       consequences:
-        "L'armée hongroise est écrasée et le roi Louis II meurt en fuyant. Le royaume se déchire, puis finit partagé en trois après la prise de Buda en 1541 : Ottomans, Habsbourg et Transylvanie.",
+        "L'armée hongroise est écrasée et le roi Louis II meurt en fuyant. Après la prise de Buda (1541), le royaume est partagé en trois : Ottomans, Habsbourg et Transylvanie.",
     },
 
     // ── Niveau 2 ──
@@ -159,7 +159,7 @@ export default {
     { id: 'hunyadi', carte: 'belgrade', type: 'mcq', prompt: 'Qui repousse les Ottomans devant Belgrade en 1456 ?', options: ['Jean Hunyadi', 'Matthias Corvin', 'Louis le Grand', 'Béla IV'], answer: 0 },
     { id: 'matthias', carte: 'matthias', type: 'mcq', prompt: 'Quel roi fait de Buda un foyer de la Renaissance ?', options: ['Matthias Corvin', 'Louis le Grand', 'André II', 'Charles Robert d’Anjou'], answer: 0 },
     { id: 'mohacs', carte: 'mohacs', type: 'mcq', prompt: 'À quelle bataille le roi Louis II meurt-il en 1526 ?', options: ['Mohács', 'Varna', 'Lépante', 'Nicopolis'], answer: 0 },
-    { id: 'consequence-1526', carte: 'mohacs', type: 'mcq', prompt: 'Quelle conséquence durable la défaite de 1526 entraîne-t-elle pour le royaume de Hongrie ?', options: ['Il finit divisé en trois', 'Il s’unit à la Lituanie', 'Il devient une république', 'Il est rattaché à Venise'], answer: 0, explanation: 'Après la prise de Buda en 1541, le royaume est partagé entre les Ottomans, les Habsbourg et la Transylvanie.' },
+    { id: 'consequence-1526', carte: 'mohacs', type: 'mcq', prompt: 'Quelle conséquence durable la défaite de 1526 a-t-elle pour le royaume de Hongrie ?', options: ['Il est partagé en trois', 'Il s’unit à la Lituanie', 'Il devient une république', 'Il est rattaché à Venise'], answer: 0, explanation: 'Après la prise de Buda en 1541, le royaume est partagé entre les Ottomans, les Habsbourg et la Transylvanie.' },
     { id: 'soliman', carte: 'mohacs', type: 'mcq', prompt: 'Quel sultan ottoman écrase l’armée hongroise en 1526 ?', options: ['Soliman le Magnifique', 'Mehmed le Conquérant', 'Bayezid la Foudre', 'Murad Ier'], answer: 0 },
     { id: 'langue', carte: 'langue', type: 'tf', prompt: 'Le hongrois est une langue slave, comme le polonais.', answer: false, explanation: 'Il appartient à la famille des langues ouraliennes, comme le finnois et l’estonien.' },
     { id: 'ordre', carte: ['chronologie', 'etienne', 'bulle', 'mohacs'], type: 'order', prompt: 'Remets dans l’ordre ces moments du royaume de Hongrie.', items: ['Couronnement du premier roi', 'Un texte limite le pouvoir du roi', 'Siège de Belgrade', 'Mort du roi Louis II'] },

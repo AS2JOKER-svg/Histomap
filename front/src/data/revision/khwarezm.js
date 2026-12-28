@@ -18,9 +18,9 @@ export default {
       tier: 1,
       type: 'map',
       kicker: 'Territoire',
-      title: 'De la mer d’Aral au golfe Persique',
+      title: 'Un empire en pleine expansion',
       years: [1200],
-      caption: 'Étendu dans les années 1210 à l’Iran et à la Transoxiane, l’empire domine l’Asie centrale à la veille de l’invasion mongole (carte de l’an 1200).',
+      caption: 'La carte montre l’an 1200. L’empire grandit encore jusque vers 1217 : il domine alors l’Asie centrale et l’Iran.',
     },
     {
       id: 'expansion',
@@ -91,9 +91,9 @@ export default {
       tier: 1,
       type: 'text',
       kicker: 'Fin',
-      title: 'L’Asie centrale sous le choc mongol',
+      title: 'L’Asie centrale aux mains des Mongols',
       body:
-        "L'invasion du Khwarezm est l'une des premières grandes campagnes de Gengis Khan hors de l'Asie de l'Est, après la conquête des Qara Khitai (1218). L'Asie centrale passe sous domination mongole ; la région mettra des siècles à se relever.",
+        "L'invasion du Khwarezm est l'une des premières grandes campagnes de Gengis Khan hors de l'Asie de l'Est. L'Asie centrale passe sous domination mongole ; la région mettra des siècles à se relever.",
     },
 
     // ── Niveau 2 ──

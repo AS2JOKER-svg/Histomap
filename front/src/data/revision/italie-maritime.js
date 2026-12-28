@@ -83,7 +83,7 @@ export default {
       adversaires: ['République de Gênes', 'Royaume de Hongrie', 'Seigneurie de Padoue'],
       allies: ['République de Venise'],
       vainqueur: 'Venise',
-      consequences: "La flotte génoise prend Chioggia, aux portes de Venise, mais est assiégée et capitule en 1380. À la paix de Turin (1381), Venise doit confirmer la Dalmatie à la Hongrie (cédée dès 1358), mais Gênes, épuisée, ne la menace plus dans l'Adriatique.",
+      consequences: "Les Génois prennent Chioggia, aux portes de Venise, mais y sont assiégés et capitulent en 1380. Venise l'emporte sur Gênes, épuisée, mais reconnaît que la Dalmatie, cédée en 1358, reste à la Hongrie.",
     },
     {
       id: 'marco-polo',

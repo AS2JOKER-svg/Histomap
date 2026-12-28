@@ -72,7 +72,7 @@ export default {
         { year: 1077, label: 'Henri IV s’humilie devant le pape à Canossa' },
         { year: 1122, label: 'Concordat de Worms : fin de la querelle des investitures' },
         { year: 1356, label: 'La Bulle d’or fixe l’élection de l’empereur' },
-        { year: 1438, label: 'Un Habsbourg est élu roi ; couronnés empereurs dès 1452 (Frédéric III), les Habsbourg garderont le trône presque sans interruption' },
+        { year: 1438, label: 'Un Habsbourg est élu roi ; sa famille gardera le trône presque sans interruption' },
       ],
     },
     {

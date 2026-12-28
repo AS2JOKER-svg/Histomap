@@ -48,7 +48,7 @@ export default {
       role: 'Roi de Bohême et empereur',
       dates: '1316 – 1378',
       description:
-        "Roi de Bohême et empereur, il fait de Prague la capitale du Saint-Empire. Il y fonde en 1348 la première université d'Europe centrale et fait construire le célèbre pont Charles.",
+        "Roi de Bohême et empereur, il fait de Prague sa capitale et le cœur du Saint-Empire. Il y fonde en 1348 la première université d'Europe centrale et fait construire le célèbre pont Charles.",
     },
     {
       id: 'hus',
@@ -80,7 +80,7 @@ export default {
       type: 'war',
       nom: 'Croisades hussites',
       annee: 1420,
-      adversaires: ['Croisés du Saint-Empire (empereur Sigismond)'],
+      adversaires: ['Croisés du Saint-Empire (roi Sigismond)'],
       allies: ['Hussites de Bohême (Jan Žižka)'],
       vainqueur: 'Les hussites repoussent cinq croisades',
       consequences:
@@ -170,7 +170,7 @@ export default {
   recap: [
     'Vers 870, les Přemyslides fondent l’État tchèque autour de Prague',
     'Un royaume riche de son argent, au sein du Saint-Empire',
-    'Charles IV fait de Prague la capitale de l’Empire ; université (1348)',
+    'Charles IV fait de Prague sa résidence et le cœur de l’Empire ; université (1348)',
     'Jan Hus et les guerres hussites ; en 1526, la couronne passe aux Habsbourg',
   ],
 }

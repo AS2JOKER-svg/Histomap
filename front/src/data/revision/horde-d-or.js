@@ -69,7 +69,7 @@ export default {
       allies: ['Troupes de Mamaï'],
       vainqueur: 'Moscou',
       consequences:
-        "Première grande victoire russe sur la Horde. Elle ne libère pas encore Moscou : deux ans plus tard, le khan Tokhtamych brûle la ville et rétablit le tribut.",
+        "Grande victoire russe sur la Horde, après un succès sur la rivière Voja en 1378. Elle ne libère pas encore Moscou : deux ans plus tard, le khan Tokhtamych brûle la ville et rétablit le tribut.",
     },
     {
       id: 'chronologie',

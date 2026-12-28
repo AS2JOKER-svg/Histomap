@@ -11,7 +11,7 @@
   "row": 2,
   "isRiver": false,
   "capitale": "Karakorum",
-  "description": "Uni par Gengis Khan en 1206, le peuple mongol conquiert en un demi-siècle le plus grand empire continu de l’histoire, de la Corée à la Hongrie, avant qu’il ne se divise en quatre khanats.",
+  "description": "Uni par Gengis Khan en 1206, le peuple mongol conquiert en un demi-siècle le plus grand empire continu de l’histoire, de la Corée à l’Europe de l’Est, avant qu’il ne se divise en quatre khanats.",
   "territories": ["Mongol Empire", "Great Khanate", "Chagatai Khanate", "Ilkhanate", "Khanate of the Golden Horde"],
   "datesCles": [
     {
@@ -215,11 +215,11 @@
     {
       "nom": "Campagne de la Rus' et de l'Europe",
       "annee": 1237,
-      "adversaires": ["Principautés russes", "Royaume de Hongrie", "Pologne"],
+      "adversaires": ["Principautés de la Rus'", "Royaume de Hongrie", "Pologne"],
       "allies": [],
       "morts": "Très lourdes ; de nombreuses villes sont détruites",
       "vainqueur": "Mongols (Batu Khan et Subötaï)",
-      "consequences": "Les armées européennes sont écrasées à Legnica et Mohi (1241). Les Mongols se retirent en 1242, peut-être à cause de la mort du grand khan Ögödei ; la Russie reste sous leur domination.",
+      "consequences": "Les armées européennes sont écrasées à Legnica et Mohi (1241). Les Mongols se retirent en 1242, peut-être à cause de la mort du grand khan Ögödei ; la Rus' reste sous leur domination.",
       "wikiUrl": "https://fr.wikipedia.org/wiki/Invasion_mongole_de_l'Europe"
     }
   ],

@@ -29,7 +29,7 @@ export default {
       kicker: 'Pouvoir',
       title: 'Un souverain élu',
       body:
-        "Le pape, élu par les cardinaux, est à la fois le chef de l'Église catholique et le souverain de son État. Il gouverne avec une administration de clercs.",
+        "Le pape, élu par les cardinaux à partir de 1059, est à la fois le chef de l'Église catholique et le souverain de son État. Il gouverne avec une administration de clercs.",
     },
     {
       id: 'empereurs',
@@ -38,7 +38,7 @@ export default {
       kicker: 'Pouvoir',
       title: 'Papes et empereurs',
       body:
-        "En 800, le pape couronne Charlemagne empereur. Ensuite, papes et empereurs s'affrontent pour savoir qui nomme les évêques : en 1077, l'empereur Henri IV doit s'humilier devant le pape à Canossa.",
+        "En 800, le pape couronne Charlemagne empereur. Ensuite, papes et empereurs s'affrontent pour savoir qui nomme les évêques : en 1077, le roi de Germanie Henri IV, futur empereur, doit s'humilier devant le pape à Canossa.",
     },
     {
       id: 'avignon',
@@ -150,7 +150,7 @@ export default {
     { id: 'chef', carte: 'pape', type: 'mcq', prompt: 'Au Moyen Âge, quelles sont les deux fonctions du pape ?', options: ['Chef de l’Église et chef d’État', 'Chef de l’Église et empereur', 'Chef des moines et roi des Francs', 'Chef des armées et roi de Naples'], answer: 0 },
     { id: 'capitale', carte: 'prise', type: 'mcq', prompt: 'Quelle est la capitale des États pontificaux jusqu’en 1870 ?', options: ['Rome', 'Pise', 'Ravenne', 'Bologne'], answer: 0 },
     { id: 'pepin', carte: 'donation', type: 'mcq', prompt: 'Quel roi des Francs donne des terres au pape en 754-756 ?', options: ['Pépin le Bref', 'Clovis', 'Dagobert Ier', 'Louis le Pieux'], answer: 0 },
-    { id: 'election', carte: 'pape', type: 'mcq', prompt: 'Par qui le pape est-il élu ?', options: ['Les cardinaux', 'Les moines', 'Les chevaliers', 'Les rois d’Europe'], answer: 0 },
+    { id: 'election', carte: 'pape', type: 'mcq', prompt: 'Par qui le pape est-il élu à partir de 1059 ?', options: ['Les cardinaux', 'Les moines', 'Les chevaliers', 'Les rois d’Europe'], answer: 0 },
     { id: 'charlemagne', carte: 'empereurs', type: 'mcq', prompt: 'Qui le pape couronne-t-il empereur en 800 ?', options: ['Charlemagne', 'Otton Ier', 'Hugues Capet', 'Louis le Pieux'], answer: 0 },
     { id: 'canossa', carte: 'empereurs', type: 'mcq', prompt: 'Quel roi de Germanie s’humilie devant le pape à Canossa en 1077 ?', options: ['Henri IV', 'Otton III', 'Conrad II', 'Frédéric Ier'], answer: 0, explanation: 'Il n’est pas encore empereur : il ne sera couronné qu’en 1084.' },
     { id: 'pourquoi-conflit', carte: 'empereurs', type: 'mcq', prompt: 'Pourquoi papes et empereurs s’affrontent-ils au XIe siècle ?', options: ['Pour nommer les évêques', 'Pour gouverner l’Espagne', 'Pour la langue de la messe', 'Pour fixer la date de Pâques'], answer: 0, explanation: 'Les évêques sont puissants : chacun veut les choisir.' },
@@ -167,7 +167,7 @@ export default {
 
   recap: [
     '754-756 : la donation de Pépin le Bref crée les États pontificaux',
-    'Le pape, souverain élu, affronte les empereurs (Canossa, 1077)',
+    'Le pape, souverain élu, affronte rois et empereurs (Canossa, 1077)',
     'Avignon et le grand schisme ; la Renaissance romaine (Jules II, Michel-Ange)',
     '1870 : prise de Rome par l’Italie ; 1929 : création du Vatican',
   ],

@@ -16,7 +16,7 @@
     {
       "annee": 955,
       "evenement": "Bataille du Lechfeld",
-      "info": "Otton Ier écrase les Hongrois près d’Augsbourg et met fin à leurs raids.",
+      "info": "Otton Ier écrase les Hongrois près d’Augsbourg et met fin à leurs raids en Europe de l’Ouest.",
       "ref": "bataille-du-lechfeld"
     },
     {
@@ -87,7 +87,7 @@
       "debut": 1056,
       "fin": 1105,
       "dynastie": "saliens",
-      "note": "humilié à Canossa",
+      "note": "humilié à Canossa (1077), couronné empereur en 1084",
       "cle": true
     },
     {
@@ -220,7 +220,7 @@
       "debut": 1440,
       "fin": 1493,
       "dynastie": "habsbourg",
-      "note": "dernier empereur couronné à Rome",
+      "note": "premier Habsbourg empereur (1452), dernier couronné à Rome",
       "cle": true
     }
   ],
@@ -263,7 +263,7 @@
       "allies": [],
       "morts": "Inconnues",
       "vainqueur": "Otton Ier",
-      "consequences": "Les Hongrois cessent leurs raids en Europe de l’Ouest et s’installent dans la plaine du Danube. Otton gagne un immense prestige.",
+      "consequences": "Les Hongrois cessent leurs raids en Europe de l’Ouest et se fixent durablement dans la plaine du Danube. Otton gagne un immense prestige.",
       "wikiUrl": "https://fr.wikipedia.org/wiki/Bataille_du_Lechfeld"
     },
     {

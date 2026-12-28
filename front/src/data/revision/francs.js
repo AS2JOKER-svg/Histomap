@@ -20,7 +20,7 @@ export default {
       kicker: 'Croyances',
       title: 'Le baptême de Reims',
       body:
-        "Clovis se fait baptiser à Reims par l'évêque Remi, selon la tradition vers 496 (la date exacte est discutée). Il choisit le christianisme catholique, celui des Gallo-Romains, alors que les autres rois germaniques sont ariens. L'Église devient son alliée.",
+        "Clovis se fait baptiser à Reims par l'évêque Remi, selon la tradition vers 496 (la date exacte est discutée). Il choisit le christianisme catholique, celui des Gallo-Romains, alors que la plupart des autres rois germaniques sont ariens ou païens. L'Église devient son alliée.",
       highlight: { value: '≈ 496', label: 'baptême de Clovis à Reims' },
     },
     {

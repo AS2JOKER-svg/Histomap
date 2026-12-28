@@ -18,9 +18,9 @@ export default {
       tier: 1,
       type: 'map',
       kicker: 'Territoire',
-      title: 'L’empire vers 1200',
+      title: 'Un empire en pleine expansion',
       years: [1200],
-      caption: 'De la mer d’Aral au golfe Persique, l’empire domine l’Asie centrale et l’Iran à la veille de l’invasion mongole.',
+      caption: 'La carte montre l’an 1200. L’empire grandit encore jusque vers 1217 : il domine alors l’Asie centrale et l’Iran.',
     },
     {
       id: 'expansion',
@@ -91,9 +91,9 @@ export default {
       tier: 1,
       type: 'text',
       kicker: 'Fin',
-      title: 'La première conquête mongole',
+      title: 'L’Asie centrale aux mains des Mongols',
       body:
-        "L'invasion du Khwarezm est la première grande campagne de Gengis Khan hors de l'Asie de l'Est. L'Asie centrale passe sous domination mongole ; la région mettra des siècles à se relever.",
+        "L'invasion du Khwarezm est l'une des premières grandes campagnes de Gengis Khan hors de l'Asie de l'Est. L'Asie centrale passe sous domination mongole ; la région mettra des siècles à se relever.",
     },
 
     // ── Niveau 2 ──
@@ -168,7 +168,7 @@ export default {
 
   recap: [
     'Des gouverneurs des Seldjoukides deviennent maîtres d’un immense empire',
-    'Muhammad II domine l’Asie centrale et l’Iran vers 1210',
+    'Muhammad II domine l’Asie centrale et l’Iran dans les années 1210',
     '1218 : l’incident d’Otrar provoque la vengeance de Gengis Khan',
     '1219-1221 : invasion mongole ; Jalal ad-Din résiste jusqu’en 1231',
   ],

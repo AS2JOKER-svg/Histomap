@@ -94,7 +94,7 @@ export default {
       kicker: 'Héritage',
       title: 'Les héritiers des Goths',
       body:
-        "Seul un petit royaume chrétien survit au nord, dans les Asturies. Ses rois, puis ceux de Castille, se présenteront comme les héritiers des rois wisigoths.",
+        "Vers 718-722, un petit royaume chrétien se forme au nord, dans les montagnes des Asturies. Ses rois, puis ceux de Castille, se présenteront comme les héritiers des rois wisigoths.",
     },
 
     // ── Niveau 2 ──
@@ -169,6 +169,6 @@ export default {
     '418 : les Wisigoths fondent un royaume autour de Toulouse',
     '507 : battus par Clovis à Vouillé, ils se replient en Espagne, autour de Tolède',
     'Conversion au catholicisme (587-589) ; Isidore de Séville',
-    '711 : le royaume s’effondre face aux armées musulmanes ; les Asturies résistent',
+    '711 : le royaume s’effondre face aux armées musulmanes ; un royaume chrétien naît ensuite dans les Asturies',
   ],
 }

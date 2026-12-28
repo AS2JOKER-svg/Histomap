@@ -16,7 +16,7 @@
   "description": "L’État tchèque, d’abord duché puis royaume au sein du Saint-Empire, qui devient au XIVe siècle le cœur de l’Empire sous Charles IV, puis le berceau de la réforme de Jan Hus, avant de passer aux Habsbourg en 1526.",
   "territories": [],
   "reperes": {
-    "capitale": { "valeur": "Prague", "precision": "capitale du Saint-Empire sous Charles IV" },
+    "capitale": { "valeur": "Prague", "precision": "résidence impériale et cœur du Saint-Empire sous Charles IV" },
     "regimes": {
       "valeur": "Duché, puis royaume (1198)",
       "precision": "au sein du Saint-Empire ; le roi de Bohême est l’un des sept princes-électeurs"
@@ -38,7 +38,7 @@
   "essentiel": [
     "Vers 870, le duc Bořivoj Ier, de la dynastie des Přemyslides, unit les tribus tchèques autour de Prague et se convertit au christianisme.",
     "Le duc Venceslas, assassiné par son frère en 935, devient le saint patron des Tchèques ; la Bohême devient un royaume héréditaire en 1198.",
-    "Grâce à ses mines d’argent, la Bohême s’enrichit ; sous [[charles-iv|Charles IV]], roi et empereur, Prague devient la capitale du Saint-Empire et reçoit la première université d’Europe centrale (1348).",
+    "Grâce à ses mines d’argent, la Bohême s’enrichit ; sous [[charles-iv|Charles IV]], roi et empereur, Prague devient sa résidence impériale, le cœur du Saint-Empire, et reçoit la première université d’Europe centrale (1348).",
     "Le prédicateur [[jan-hus|Jan Hus]] critique l’Église ; son exécution en 1415 déclenche les guerres hussites, pendant lesquelles les Tchèques repoussent cinq croisades.",
     "En 1526, le roi Louis II meurt à Mohács ; la couronne de Bohême passe aux Habsbourg."
   ],
@@ -106,7 +106,7 @@
       "nom": "Les Luxembourg",
       "debut": 1310,
       "fin": 1419,
-      "resume": "Charles IV fait de Prague la capitale du Saint-Empire.",
+      "resume": "Charles IV fait de Prague sa résidence et le cœur du Saint-Empire.",
       "evenements": [{ "annee": 1348, "evenement": "Université de Prague" }, { "annee": 1415, "evenement": "Mort de Jan Hus" }]
     },
     {
@@ -194,7 +194,7 @@
     {
       "nom": "Charles IV",
       "role": "Roi et empereur",
-      "description": "Le souverain qui fait de Prague la capitale de l’Empire.",
+      "description": "Le souverain qui fait de Prague sa résidence et le cœur de l’Empire.",
       "dates": "1316 → 1378",
       "wikiUrl": "https://fr.wikipedia.org/wiki/Charles_IV_(empereur_du_Saint-Empire)",
       "ref": "charles-iv"
@@ -229,7 +229,7 @@
     {
       "nom": "Croisades hussites",
       "annee": 1420,
-      "adversaires": ["Croisés du Saint-Empire (empereur Sigismond)"],
+      "adversaires": ["Croisés du Saint-Empire (roi Sigismond)"],
       "allies": [],
       "morts": "Inconnues",
       "vainqueur": "Les hussites repoussent cinq croisades",

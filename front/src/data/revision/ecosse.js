@@ -140,7 +140,7 @@ export default {
       kicker: 'Société',
       title: 'Les clans des Highlands',
       body:
-        "Dans les montagnes du nord, les Highlands, la société est organisée en clans dirigés par des chefs, et l'on parle gaélique. Chaque clan porte un tissu à carreaux, le tartan.",
+        "Dans les montagnes du nord, les Highlands, la société est organisée en clans dirigés par des chefs, et l'on parle gaélique. On y porte un tissu à carreaux, le tartan. L'idée d'un motif propre à chaque clan date surtout du XIXe siècle.",
     },
   ],
 

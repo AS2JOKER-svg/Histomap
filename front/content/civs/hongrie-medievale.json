@@ -36,11 +36,11 @@
     }
   },
   "essentiel": [
-    "Venus des steppes, les Hongrois (Magyars) s’installent dans la plaine du Danube vers 895 ; leurs raids terrorisent l’Europe jusqu’à leur défaite au Lechfeld (955).",
+    "Venus des steppes, les Hongrois (Magyars) s’installent dans la plaine du Danube vers 895 ; leurs raids terrorisent l’Europe de l’Ouest jusqu’à leur défaite au Lechfeld (955).",
     "En l’an 1000, [[etienne-ier-de-hongrie|Étienne Ier]] est couronné roi : il convertit son peuple au christianisme et organise le royaume.",
     "En 1241, l’invasion mongole et la défaite de [[bataille-de-mohi|Mohi]] ravagent le pays ; le roi Béla IV le reconstruit et le couvre de châteaux de pierre.",
     "Riche de ses mines d’or, la Hongrie devient une grande puissance ; le roi [[matthias-corvin|Matthias Corvin]] fait de Buda un foyer de la Renaissance.",
-    "En 1526, l’armée ottomane écrase les Hongrois à [[bataille-de-mohacs|Mohács]] : le roi Louis II meurt, et le pays est partagé entre Ottomans et Habsbourg."
+    "En 1526, l’armée ottomane écrase les Hongrois à [[bataille-de-mohacs|Mohács]] : le roi Louis II meurt. Après la prise de Buda (1541), le pays est partagé entre Ottomans, Habsbourg et Transylvanie."
   ],
   "datesCles": [
     {
@@ -232,7 +232,7 @@
       "allies": [],
       "morts": "Plusieurs milliers de soldats hongrois et le roi Louis II",
       "vainqueur": "Ottomans (Soliman)",
-      "consequences": "Le roi Louis II meurt en fuyant. Le royaume est partagé entre les Ottomans, les Habsbourg et la principauté de Transylvanie.",
+      "consequences": "Le roi Louis II meurt en fuyant. Après la prise de Buda par les Ottomans (1541), le royaume est partagé en trois : Ottomans, Habsbourg et Transylvanie.",
       "wikiUrl": "https://fr.wikipedia.org/wiki/Bataille_de_Moh%C3%A1cs"
     }
   ],

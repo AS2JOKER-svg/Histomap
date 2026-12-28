@@ -48,7 +48,7 @@ export default {
       kicker: 'Arts',
       title: 'Des monastères peints',
       body:
-        "Les rois serbes bâtissent de grands monastères, comme Studenica ou Sopoćani, dont les fresques comptent parmi les chefs-d'œuvre de l'art médiéval.",
+        "Les souverains serbes bâtissent de grands monastères, comme Studenica ou Sopoćani, dont les fresques comptent parmi les chefs-d'œuvre de l'art médiéval.",
     },
     {
       id: 'dusan',

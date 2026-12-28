@@ -19,7 +19,7 @@
     "capitale": { "valeur": "Rome", "precision": "Avignon de 1309 à 1377" },
     "regimes": {
       "valeur": "Monarchie élective",
-      "precision": "le pape, élu par les cardinaux, est à la fois chef de l’Église catholique et souverain"
+      "precision": "le pape, élu par les cardinaux à partir de 1059, est à la fois chef de l’Église catholique et souverain"
     },
     "langues": { "valeur": "Latin et italien" },
     "religion": { "valeur": "Catholicisme" },
@@ -54,7 +54,7 @@
     {
       "annee": 1077,
       "evenement": "Pénitence de Canossa",
-      "info": "L’empereur Henri IV s’humilie devant le pape Grégoire VII.",
+      "info": "Le roi Henri IV, futur empereur, s’humilie devant le pape Grégoire VII.",
       "ref": "penitence-de-canossa"
     },
     {
@@ -147,7 +147,7 @@
       "debut": 1073,
       "fin": 1085,
       "dynastie": "papes",
-      "note": "affronte l’empereur Henri IV",
+      "note": "affronte le roi Henri IV",
       "cle": true
     },
     {

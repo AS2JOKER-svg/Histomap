@@ -1,7 +1,7 @@
 ---
 id: 108d4
 titre: Questions des Temps modernes, lot 4 — Amériques (8 salles)
-statut: ready
+statut: en-cours
 executant: redacteur
 complexite: haute
 ux: non
@@ -67,10 +67,10 @@ Salles du tronc : `azteque`, `inca`, `usa-moderne`. Les autres sont des annexes.
 - [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 1
-- [ ] Étape 1 : `azteque.js`
-- [ ] Étape 2 : `nouvelle-espagne.js`
-- [ ] Étape 3 : `bresil-colonial.js`
+Dernier moteur : redacteur (Opus) | Heure : 28/12/2026 | En cours : étape 4
+- [x] Étape 1 : `azteque.js`
+- [x] Étape 2 : `nouvelle-espagne.js`
+- [x] Étape 3 : `bresil-colonial.js`
 - [ ] Étape 4 : `nouvelle-france.js`
 - [ ] Étape 5 : `inca.js`
 - [ ] Étape 6 : `confederation-iroquoise.js`

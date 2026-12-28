@@ -1,7 +1,7 @@
 ---
 id: 108e4
 titre: Questions du Contemporain, lot 4 — Amériques et Océanie (9 salles)
-statut: review
+statut: ready
 executant: redacteur
 complexite: haute
 ux: non
@@ -181,3 +181,36 @@ Dernier moteur : - | Heure : - | En cours : terminé, en revue
 - `mexique/alena` (2024) et `bresil/lula` (2023) dépassent la limite de 2020 : à voir avec le ticket 110.
 
 ## Notes du testeur
+
+### Verdict du 2026-12-29 : RENVOYÉ
+- Tests : `npm run data` → code 0, 0 erreur, 0 alerte (214 chapitres, 2978 cartes, 3873 questions, 100 tests unitaires) ; `npm run biais`, `questions-cartes`, `eclairs` → code 0 ; `verif.sh` (script relu : mêmes étapes que `npm test`) → code 0 : lint 0 erreur et 19 avertissements, deux validateurs, 100 tests unitaires, build, 6 e2e réussis. `npm test` lui-même n'a pas été lancé.
+- Critères :
+  - Signalées ✅ (0 sur les 9 salles, 0 leurre suspect, 0 réponse dans l'énoncé)
+  - Plus longue ✅ (39 sur 134, 29,1 %, recalcul séparé) ; strictement la plus courte ✅ (13,4 %, au plus 5 sur 17) ; stratégie ✅ (28,5 %)
+  - Vrai / faux ✅ (8 sur 15) ; « pourquoi » ✅ (2 par salle du tronc, 1 par annexe, toutes `tier: 1`)
+  - `id`, `cards`, `recap` ✅ (recalcul séparé : seul `quiz` change, 0 `id` perdu, 8 ajoutés, 0 doublon)
+  - `questions-cartes`, `eclairs` ✅ (rapports refaits sur une copie de `main` : 0 salle sous le seuil, aucune baisse, Approfondir identique)
+  - Relecture factuelle ❌ (6 corrections ci-dessous)
+- Diff : conforme (9 chapitres et le ticket).
+- Relecture factuelle (contenu) : 158 questions relues, 6 à corriger. Neutralité et sujets sensibles : conformes.
+- Corrections demandées (bloquantes) :
+  1. `canada/vimy` — le leurre « Ypres » est défendable : à l'automne 1917, les Canadiens prennent aussi la crête de Passchendaele, dans le saillant d'Ypres (source lue) — remplacer « Ypres » par « Reims ».
+  2. `etats-unis/pearl` — le leurre « Aux îles Midway » est vrai en partie : le discours de Roosevelt du 8 décembre 1941 cite l'attaque de Midway (source lue) — remplacer par « À San Francisco ».
+  3. `australie/gallipoli` — l'énoncé « débarquent-ils en 1915 » souffle la réponse de `raison-anzac` (« un débarquement de 1915 ») — énoncé : « Où les soldats de l’ANZAC combattent-ils l’armée ottomane en 1915 ? » ; et remplacer « À Ostende » (hors de l'Empire ottoman) par « À Jérusalem ».
+  4. `bresil/isabelle` — le leurre « L’empereur Pierre II » souffle la réponse de `regime` (« Un empire ») — remplacer par « Le ministre Rio Branco ».
+  5. `mexique/ordre` — « Traité de Guadalupe Hidalgo » cite le nom demandé dans `hidalgo`, juste après « Cri de Dolores » (déjà sur `main`) — remplacer par « Début de la guerre américano-mexicaine » (1846, carte `guerre-usa`, même place dans l'ordre).
+  6. `royaume-hawai/cook` — leurres d'une autre époque pour 1778 (Gama 1498, Magellan 1521, Tasman 1642) — options : « James Cook » / « Samuel Wallis » / « Vitus Bering » / « Nicolas Baudin ».
+- Retouches non bloquantes :
+  - `haiti/napoleon` : en 1802, le Portugal a une reine et un régent, pas de roi — « Le roi du Danemark » au lieu de « Le roi du Portugal ».
+  - `etats-unis/raison-secession` : énoncé plus neutre — « Pourquoi le Nord combat-il le Sud à partir de 1861 ? ».
+- Les 8 textes ont été essayés ensemble sur une copie : `npm run data` à 0 erreur, 0 question signalée, plus longue 29,1 %, plus courte 13,4 %, stratégie 28,9 %.
+- Points tranchés, à garder tels quels :
+  - `etats-unis/raison-secession` : l'explication est juste et nécessaire ; la réponse, elle, est sur la carte.
+  - `cuba/embargo` : « faux » sans ambiguïté ; des mesures partielles datent de 1960, l'embargo général de février 1962 (proclamation 3447, source lue). `cuba/libertes` : mots de la carte, explication équilibrée.
+  - `argentine/malouines` et `disparus` : deux noms, deux revendications, deux chiffres attribués.
+  - `royaume-hawai/renversement` et `raison-reine` : conformes à la carte, et la contrainte est dite.
+  - `australie/ordre` : 1967 ou 2023, l'élément reste le dernier.
+  - `haiti/premiere` : « unique » est admis pour un État né d'une révolte d'esclaves (de mémoire).
+  - `canada/avant` : la Nouvelle-Hollande (New York) est prise en 1664, donc exclue par la date ; la Floride est cédée en 1763, pas conquise (de mémoire).
+- Cartes à corriger dans un autre ticket : les cinq signalées par le rédacteur (d'accord), plus `canada/pensionnats` : « Jusqu'en 1996 », alors que le dernier pensionnat financé par l'État fédéral ferme en 1997 (source lue).
+- Sources : Wikipédia (« Battle of Passchendaele », « Overthrow of the Hawaiian Kingdom », « Canadian Indian residential school system », « Maria I of Portugal », « United States embargo against Cuba », « Samuel Wallis », « 1967 Australian referendum ») et archives.gov (discours du 8 décembre 1941, proclamation 3447). Plusieurs autres pages ont refusé l'accès et n'ont pas été relancées. Tout le reste est vérifié de mémoire.

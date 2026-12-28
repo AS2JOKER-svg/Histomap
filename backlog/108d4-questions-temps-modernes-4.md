@@ -44,6 +44,10 @@ Salles du tronc : `azteque`, `inca`, `usa-moderne`. Les autres sont des annexes.
   - élément d'une liste d'ordre qui s'est produit plusieurs fois à des dates différentes (deux batailles du même lieu, ville prise deux fois) : préciser lequel, ou en choisir un autre ;
   - traduction ou surnom dont un leurre est un second sens réel ;
   - mot ambigu (« religion » pour une branche de l'islam).
+- **Pièges trouvés au lot 108d3** :
+  - nom d'un élément d'ordre qui désigne deux événements ou deux objets d'époques différentes (« navires noirs », « traité de Ganghwa ») ;
+  - traité ou accord cité comme leurre alors qu'il porte sur le même sujet la même année ;
+  - explication qui généralise (« des marchands enlèvent » quand la carte dit « certains »).
 - **Sources en ligne** : client générique, sans se faire passer pour un navigateur ; un site qui refuse ou limite l'accès n'est pas relancé. Aucun texte copié.
 - **Sujets sensibles du lot** : conquête, épidémies, esclavage et sacrifices humains : aucune cause unique donnée comme sûre, aucun chiffre débattu sans « selon les estimations » ; peuples autochtones toujours vivants (Mapuches, Haudenosaunee, Nahuas, Quechuas) : ne jamais les dire disparus.
 - Cas normaux (nom propre long) : ils peuvent rester, listés avec leur raison dans les notes.

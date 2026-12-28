@@ -59,3 +59,10 @@
 - 1re revue (Opus) : **renvoyé** pour 4 questions ambiguës (listes d'ordre dont un événement s'est produit deux fois, « baba », « la religion » pour une branche de l'islam), plus 2 retouches. Trois autres listes d'ordre corrigées par le rédacteur. 2e revue : **validé sans réserve**.
 - Tests : vert (100 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : 0132f58.
 - Cartes à corriger dans un autre ticket : `hetmanat-cosaque/soulevement` (alliance de Crimée « jusqu'en 1651 » → « par moments », rupture en 1654) ; `empire-durrani/chronologie` (« Les Sikhs prennent Lahore » → « Ranjit Singh prend Lahore ») ; `ottomans/selim` (califat : « selon la tradition »).
+
+### 108d3 — Questions des Temps modernes, lot 3 : Asie de l'Est et Afrique (`redacteur` sur Opus, sans relais)
+- 9 salles, 159 → 171 questions (12 « pourquoi » ajoutés, aucun `id` retiré). Bonne réponse la plus longue : 52,0 → 25,5 % des QCM ; strictement la plus courte : 8,0 % ; questions signalées : 14 → 0 ; « vrai » : 12 sur 25.
+- Un leurre repris avant la revue (`maroc-saadiens-alaouites/fes` : un accord sur la zone espagnole est signé à Madrid en 1912).
+- 1re revue (Opus) : **renvoyé** pour un élément de liste d'ordre (`japon-mod/ordre`, « navires noirs »), plus 3 retouches. Une liste de plus corrigée par le rédacteur (`joseon/ordre`). 2e revue : **validé sans réserve**.
+- Tests : vert (100 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : 7caa586.
+- Cartes à corriger dans un autre ticket : `kongo-mod/christianisme` (« premier baptême d'un roi du Kongo ») et `royaume-merina/reines` (Radama II, 1861-1863, oublié), vraies erreurs ; `songhai-mod/sankore` (visite vers 1510, livre de 1526) ; `kongo-mod/ambassade` (départ vers 1604, arrivée en 1608) ; `joseon/carte` (remarque).

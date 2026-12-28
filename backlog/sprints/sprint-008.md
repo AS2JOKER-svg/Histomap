@@ -37,3 +37,10 @@
 - 1re revue (Opus) : **renvoyé** pour une explication restée à l'ancienne version (`tolteques/turquoise`), plus 2 retouches. 2e revue : **validé sans réserve**.
 - Tests : vert (100 tests unitaires, 6 e2e), rejoués par le chef de projet avant chaque revue. Fusion identique à la branche testée : tests non relancés. Fusion : de40afb.
 - Six points hors fichiers ajoutés au 123.
+
+### 123 — Fiches de l'Antiquité et reports du 125 (relais : `agy-neon`, puis `redacteur` sur Opus)
+- Relais : `agy-claude` sauté (0 %), `agy-neon` du premier coup (6 étapes). Deux textes repris par l'agent `redacteur` : Chavín (apogée et début du déclin à la même date) et Seondeok (trop long).
+- Fait : 12 petits points dans 13 fichiers. Par exemple : la moissonneuse gauloise est poussée, et non tirée ; la Hongrie est partagée après la prise de Buda (1541), et non conquise dès 1526 ; Abebe Bikila est « le premier Africain noir champion olympique ».
+- Revue (Opus) : **validé sans réserve** du premier coup.
+- Tests : vert (100 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : 94b4d76.
+- Remarque non bloquante : `chavin.json`, date clé −200, sans la mention « date approximative » ; dans `chavin.js`, apogée « vers −500 » et déclin « entre 500 et 200 av. J.-C. » se touchent. À mettre dans un ticket `idee` au bilan.

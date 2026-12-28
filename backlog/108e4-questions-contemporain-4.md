@@ -1,7 +1,7 @@
 ---
 id: 108e4
 titre: Questions du Contemporain, lot 4 — Amériques et Océanie (9 salles)
-statut: review
+statut: done
 executant: redacteur
 complexite: haute
 ux: non
@@ -83,7 +83,7 @@ Salles du tronc : `etats-unis`, `mexique`. Les autres sont des annexes.
 - [x] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
 - [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
 - [x] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
-- [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
+- [x] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
 Dernier moteur : - | Heure : - | En cours : terminé, en revue
@@ -226,3 +226,10 @@ Dernier moteur : - | Heure : - | En cours : terminé, en revue
   - `canada/avant` : la Nouvelle-Hollande (New York) est prise en 1664, donc exclue par la date ; la Floride est cédée en 1763, pas conquise (de mémoire).
 - Cartes à corriger dans un autre ticket : les cinq signalées par le rédacteur (d'accord), plus `canada/pensionnats` : « Jusqu'en 1996 », alors que le dernier pensionnat financé par l'État fédéral ferme en 1997 (source lue).
 - Sources : Wikipédia (« Battle of Passchendaele », « Overthrow of the Hawaiian Kingdom », « Canadian Indian residential school system », « Maria I of Portugal », « United States embargo against Cuba », « Samuel Wallis », « 1967 Australian referendum ») et archives.gov (discours du 8 décembre 1941, proclamation 3447). Plusieurs autres pages ont refusé l'accès et n'ont pas été relancées. Tout le reste est vérifié de mémoire.
+
+### Verdict du 2026-12-29 (deuxième revue) : VALIDÉ
+- Tests : `npm run data` → code 0, 0 erreur, 0 alerte (3873 questions, 100 tests unitaires) ; `biais`, `eclairs`, `questions-cartes` → code 0, aucune des 9 salles signalée, `eclairs` et `questions-cartes` identiques à la première revue ; `verif.sh` (équivalent de `npm test`) → toutes les étapes à code 0 : lint 0 erreur et 19 avertissements, deux validateurs, 100 tests unitaires, build, 6 e2e réussis.
+- Critères : tous ✅. Recalcul séparé : plus longue 29,1 %, strictement la plus courte 12,7 % (au plus 4 sur 17), stratégie 28,9 %, « vrai » 8 sur 15, `cards` et `recap` identiques à `main`, 0 `id` perdu, 8 ajoutés.
+- Diff : conforme ; depuis la première revue (`git diff 85ccf5c -- front`), seulement les 8 textes demandés, appliqués mot pour mot, et 9 leurres.
+- Relecture factuelle (contenu) : les 158 questions du lot sont relues (première revue), les 17 changements relus dans leur chapitre, 0 erreur. Les 9 nouveaux leurres sont faux, du bon type, et ne soufflent aucune réponse (de mémoire) : `etats-unis/krach`, `raison-secession`, `secession` (guerre de 1898), `lincoln` (Hayes, président de 1877 à 1881) ; `mexique/cinco` (la guerre de Réforme commence vers la fin de 1857), `diaz` (Carranza, renversé en 1920), `cristeros` ; `argentine/desert` ; `evita` (La Argentinita, danseuse espagnole née à Buenos Aires).
+- Corrections demandées : aucune.

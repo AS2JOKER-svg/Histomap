@@ -153,7 +153,7 @@ export default {
     { id: 'contre', carte: 'soulevement', type: 'mcq', prompt: 'Contre quel État les Cosaques se soulèvent-ils en 1648 ?', options: ['La Pologne-Lituanie', 'L’Empire ottoman', 'La Moldavie', 'La Russie'], answer: 0 },
     { id: 'victimes', carte: 'soulevement', type: 'tf', prompt: 'Le soulèvement de 1648 s’accompagne de massacres de très nombreux Juifs.', answer: true },
     { id: 'pereiaslav', carte: 'pereiaslav', type: 'mcq', prompt: 'Sous la protection de quel souverain l’État cosaque se place-t-il en 1654 ?', options: ['Le tsar de Russie', 'Le roi de Pologne', 'Le sultan ottoman', 'Le roi de Suède'], answer: 0 },
-    { id: 'partage', carte: 'ruine', type: 'mcq', prompt: 'À quel État la ville de Kiev revient-elle lors du partage de 1667 ?', options: ['La Russie', 'La Pologne', 'L’Empire ottoman', 'La Suède'], answer: 0 },
+    { id: 'partage', carte: 'ruine', type: 'mcq', prompt: 'À quel État la ville de Kiev est-elle attribuée lors du partage de 1667 ?', options: ['La Russie', 'La Pologne', 'L’Empire ottoman', 'La Suède'], answer: 0 },
     { id: 'mazepa', carte: 'mazepa', type: 'mcq', prompt: 'À quel roi le chef cosaque Mazepa se rallie-t-il en 1708 ?', options: ['Charles XII de Suède', 'Frédéric IV de Danemark', 'Frédéric Ier de Prusse', 'Louis XIV de France'], answer: 0 },
     { id: 'poltava', carte: 'mazepa', type: 'mcq', prompt: 'Où Mazepa est-il vaincu en 1709 ?', options: ['À Poltava', 'À Koulikovo', 'À Smolensk', 'À Narva'], answer: 0 },
     { id: 'orlyk', carte: 'orlyk', type: 'mcq', prompt: 'Qui rédige en exil une constitution en 1710 ?', options: ['Pylyp Orlyk', 'Ivan Skoropadsky', 'Pierre Mohyla', 'Ivan Mazepa'], answer: 0 },

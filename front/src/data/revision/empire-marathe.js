@@ -160,10 +160,10 @@ export default {
     { id: 'panipat', carte: 'panipat', type: 'mcq', prompt: 'Qui bat les Marathes à Panipat en 1761 ?', options: ['Les Afghans', 'Les Moghols', 'Les Portugais', 'Les Perses'], answer: 0 },
     { id: 'chauth', carte: 'chauth', type: 'mcq', prompt: 'Quelle part des revenus représente le chauth ?', options: ['Un quart', 'Un tiers', 'La moitié', 'Un vingtième'], answer: 0 },
     { id: 'ahilyabai', carte: 'ahilyabai', type: 'mcq', prompt: 'Quelle reine d’Indore fait restaurer des temples dans toute l’Inde ?', options: ['Ahilyabai Holkar', 'Tarabai Bhonsle', 'Razia Sultana', 'Lakshmi Bai'], answer: 0 },
-    { id: 'fin', carte: 'britanniques', type: 'mcq', prompt: 'Qui met fin au pouvoir marathe en 1818 ?', options: ['Les Britanniques', 'Les Afghans de Kaboul', 'Les Sikhs du Pendjab', 'Les Français'], answer: 0 },
+    { id: 'fin', carte: 'britanniques', type: 'mcq', prompt: 'À qui le dernier Premier ministre marathe se rend-il en 1818 ?', options: ['Aux Britanniques', 'Aux Afghans de Kaboul', 'Aux Sikhs du Pendjab', 'Aux Français'], answer: 0 },
     { id: 'agra', carte: 'agra', type: 'tf', prompt: 'Selon la tradition, le fondateur du royaume marathe s’échappe d’Agra caché dans des paniers.', answer: true },
     { id: 'raison-marine', carte: 'forts', type: 'mcq', prompt: 'Pourquoi les Marathes créent-ils une marine ?', options: ['Pour protéger leur côte', 'Pour conquérir Ceylan', 'Pour commercer avec la Chine', 'Pour attaquer la Perse'], answer: 0 },
-    { id: 'ordre', carte: ['chronologie', 'peshwas'], type: 'order', prompt: "Remets dans l'ordre.", items: ['Couronnement du premier roi marathe', 'Arrivée de cavaliers marathes à Delhi', 'Troisième bataille de Panipat', 'Fin du pouvoir marathe'] },
+    { id: 'ordre', carte: ['chronologie', 'peshwas', 'britanniques'], type: 'order', prompt: "Remets dans l'ordre.", items: ['Couronnement du premier roi marathe', 'Arrivée de cavaliers marathes à Delhi', 'Troisième bataille de Panipat', 'Reddition du dernier Premier ministre'] },
   ],
 
   recap: [

@@ -1,7 +1,7 @@
 ---
 id: 108d2
 titre: Questions des Temps modernes, lot 2 — Europe de l’Est, Ottomans, Perse et Inde (9 salles)
-statut: en-cours
+statut: review
 executant: redacteur
 complexite: haute
 ux: non
@@ -47,19 +47,19 @@ Salles du tronc : `russie-tsars`, `ottomans`, `moghols`. Les autres sont des ann
 - Hors périmètre : cartes, fiches, autres salles, code.
 
 ## Critères d'acceptation
-- [ ] `npm run biais` : au plus 5 questions encore signalées sur les 9 salles, chacune justifiée dans les notes ; 0 leurre suspect ; 0 réponse dans l'énoncé.
-- [ ] Bonne réponse la plus longue (ex æquo compris) : moins de 30 % des QCM du lot (avant : 46,9 %).
-- [ ] Bonne réponse strictement la plus courte : au plus 30 % des QCM du lot, et pas plus de la moitié dans une salle.
-- [ ] Pas d'indice de longueur : écarter l'option la plus longue et la plus courte, puis tirer au sort, donne au plus 35 % de bonnes réponses sur les QCM du lot (chiffre et méthode dans les notes).
-- [ ] Vrai / faux du lot : entre 40 % et 60 % de « vrai ».
-- [ ] « Pourquoi » : au moins 1 par annexe et 2 par salle du tronc.
-- [ ] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
-- [ ] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
-- [ ] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
+- [x] `npm run biais` : au plus 5 questions encore signalées sur les 9 salles, chacune justifiée dans les notes ; 0 leurre suspect ; 0 réponse dans l'énoncé.
+- [x] Bonne réponse la plus longue (ex æquo compris) : moins de 30 % des QCM du lot (avant : 46,9 %).
+- [x] Bonne réponse strictement la plus courte : au plus 30 % des QCM du lot, et pas plus de la moitié dans une salle.
+- [x] Pas d'indice de longueur : écarter l'option la plus longue et la plus courte, puis tirer au sort, donne au plus 35 % de bonnes réponses sur les QCM du lot (chiffre et méthode dans les notes).
+- [x] Vrai / faux du lot : entre 40 % et 60 % de « vrai ».
+- [x] « Pourquoi » : au moins 1 par annexe et 2 par salle du tronc.
+- [x] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
+- [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
+- [x] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
 - [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
-Dernier moteur : redacteur (Opus) | En cours : étape 10
+Dernier moteur : redacteur (Opus) | Terminé
 - [x] Étape 1 : `prusse.js`
 - [x] Étape 2 : `pologne-lituanie.js`
 - [x] Étape 3 : `russie-tsars.js`
@@ -69,9 +69,80 @@ Dernier moteur : redacteur (Opus) | En cours : étape 10
 - [x] Étape 7 : `empire-durrani.js`
 - [x] Étape 8 : `moghols.js`
 - [x] Étape 9 : `empire-marathe.js`
-- [ ] Étape 10 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte ; longueurs dans les deux sens et réponses soufflées
-- [ ] Étape 11 : comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
+- [x] Étape 10 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte ; longueurs dans les deux sens et réponses soufflées
+- [x] Étape 11 : comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
 
 ## Notes du développeur
+- **Agent** : `redacteur` (Opus). **Fichiers** : les 9 chapitres et ce ticket. `cards` et `recap` identiques à `main`. Les 9 salles ont été rédigées puis mesurées ensemble (commit `wip` c5da41d), et relues ensuite question par question ; les étapes 1 à 9 ont donc été cochées d'un coup, pas au fur et à mesure.
+
+### Chiffres avant → après (lot)
+- Questions : 160 → **172** (128 → 140 QCM, 23 vrai / faux, 9 questions d'ordre). Total du site : 3802 → 3814.
+- Signalées par `biais` : 24 → **0** ; leurres suspects : 4 → **0** ; réponse dans l'énoncé : 1 → **0**. Aucune question à justifier.
+- Bonne réponse la plus longue, ex æquo compris : 46,9 % → **22,9 %** ; strictement : 33,6 % → **12,1 %**.
+- Bonne réponse strictement la plus courte : 10,9 % → **10,7 %** ; au plus 4 sur 15 dans une salle (`russie-tsars`).
+- Stratégie « écarter la plus longue et la plus courte, puis tirer au sort » : 24,8 % → **30,2 %**. Toutes les options de longueur maximale ou minimale sont écartées ; 25 % compté quand il ne reste rien (`lot.mjs`, scratchpad).
+- Écart visible (au moins 4 caractères et 15 %) : 24 questions → **0**.
+- Vrai / faux : 19 → **12 « vrai » sur 23 (52 %)**. Passées à « faux » : `pologne-lituanie/election` et `kosciuszko`, `russie-tsars/serfs`, `hetmanat-cosaque/radas`, `ottomans/byzance`, `safavides/chiite`, `moghols/impot`.
+- « Pourquoi » comptés par `biais` : 2 dans `russie-tsars`, `ottomans` et `moghols`, 3 dans `safavides`, 1 dans chacune des 5 autres annexes, toutes sur des cartes `tier: 1`.
+
+### `id` ajoutés (12 QCM), aucun retiré
+`prusse/accord-empereur` (carte `couronnement`), `pologne-lituanie/consequence-deluge` (`deluge`), `russie-tsars/pourquoi-petersbourg` (`petersbourg`), `russie-tsars/cause-troubles` (`troubles`), `hetmanat-cosaque/sens-pereiaslav` (`pereiaslav`), `ottomans/raison-alliance` (`soliman`), `ottomans/juifs-espagne` (`tolerance`), `safavides/cause-capitulation` (`chute`), `empire-durrani/fragilite-roi` (`tribus`), `moghols/role-rajputs` (`religions`), `moghols/source-richesse` (`population`), `empire-marathe/raison-marine` (`forts`).
+
+### Champ `carte` changé
+- `pologne-lituanie/election` : `sobieski` → `liberte-doree`. `hetmanat-cosaque/pays` : `chronologie` → `cosaques`.
+- Questions `ordre` : `prusse` → `silesie`, `etapes` ; `pologne-lituanie` : `vienne` → `sobieski` ; `russie-tsars` → `troubles`, `chronologie` ; `ottomans` : `lepante` → `tulipes` (`tier: 2` toutes les deux, la question reste donc dans Approfondir) ; `moghols` → `etapes`, `taj` ; `empire-marathe` → `chronologie`, `peshwas`, `britanniques`.
+- `eclairs`, questions lisibles en Découvrir / Approfondir, `main` → branche : `prusse` 15/4 → 16/4, `pologne-lituanie` 14/4 → 15/4, `russie-tsars` 14/2 → 16/2, `hetmanat-cosaque` 14/2 → 15/2, `ottomans` 13/4 → 15/4, `safavides` 16/4 → 17/4, `empire-durrani` 15/3 → 16/3, `moghols` 14/5 → 16/5, `empire-marathe` 13/3 → 14/3. Aucune baisse.
+
+### Erreurs de `main` corrigées dans des questions
+- `moghols/fin` : l'exil du dernier empereur était daté de 1857 ; la carte dit « après la révolte de 1857 » et l'exil date de 1858 (de mémoire). La question demande maintenant l'année de la révolte.
+- `russie-tsars/lumieres` : la réponse (Voltaire) n'est sur aucune carte. Nouvelle réponse : les philosophes des Lumières.
+- `russie-tsars/barbe` : l'impôt n'est pas sur la carte indiquée (`pierre`) ; la question porte sur l'ordre de se raser. `kazan` : date de 1552 retirée, absente de la carte.
+- `prusse/capitale` : aucune carte n'écrit que Berlin est la capitale ; la question porte sur le cœur du Brandebourg. `prusse/kant` : « toute sa vie » était plus affirmatif que la carte (« presque »).
+
+### Même `id`, fait demandé différent (à regarder de près)
+- `prusse/capitale`, `prusse/kant` (la devise), `russie-tsars/barbe`, `russie-tsars/lumieres`, `moghols/fin` : voir ci-dessus.
+- `hetmanat-cosaque/partage` : à qui Kiev est attribuée en 1667, et non plus le fleuve (même réponse que `fleuve`).
+- `safavides/moitie` : le surnom d'Ispahan, et non plus la ville (même réponse que `capitale`).
+- `empire-durrani/baba` : le sens du surnom. `empire-marathe/fin` : à qui se rend le dernier Premier ministre.
+
+### Réponses soufflées corrigées (principales)
+- `prusse` : la Silésie (`sept-ans`, `ordre`), la date de 1701 (`couronnement`), Königsberg (`kant`). `pologne-lituanie` : Vienne (`ordre`), l'élection du roi (`valois`), le liberum veto (`constitution`).
+- `russie-tsars` : Ivan IV, les Romanov et la Crimée (`ordre`), « le Terrible » (`pougatchev`). `hetmanat-cosaque` : le mot « hetman » (quatre énoncés), l'Ukraine (`partage`), Khmelnytsky et Poltava (`ordre`).
+- `ottomans` : Lépante (`ordre`). `safavides` : Ismaïl (`tabriz`, `qizilbash`), les Ottomans (`tchaldiran-arme`), Ispahan (`afghans`), Ismaïl, Tabriz et les Afghans (`ordre`).
+- `empire-durrani` : l'élection du roi et Kaboul (`ordre`, `fin`), les Pachtounes (`poete`). `moghols` : Babur (trois énoncés), Panipat et Nader Shah (`ordre`), Shah Jahan (`taj-pourquoi`).
+- `empire-marathe` : Shivaji (`couronnement`, `titre`, `agra`, `ordre`), Aurangzeb (`aurangzeb`, `ordre`), les peshwas (`pune`, `bajirao`, `fin`, `ordre`).
+
+### Sujets sensibles
+- `hetmanat-cosaque/pereiaslav` garde les mots de la carte (« sous la protection ») ; `sens-pereiaslav` donne les deux lectures sans trancher ; `partage` dit « attribuée », pas « revient ». `victimes` est inchangée. Aucune question ne juge Mazepa.
+- `safavides/chiite` et `religion`, `empire-durrani/temple`, `moghols/impot`, `role-rajputs` et `marathes` : faits de la carte, sans jugement.
+
+### Leurres écartés parce que défendables (principaux)
+- `russie-tsars/catherine` : « Polonaise » (née à Stettin, aujourd'hui en Pologne). `charpentier` : forgeron, imprimeur (il s'est essayé à plusieurs métiers).
+- `ottomans/raison-alliance` : une dette du roi (François Ier a demandé de l'argent à Soliman). `allie` : Henri II, lui aussi allié de Soliman.
+- `hetmanat-cosaque/chef` : l'ataman. `pays` : la Roumanie (des Zaporogues s'installent sur le Danube après 1775). `mazepa` : un roi de Pologne.
+- `safavides/polo` : la lutte et le tir à l'arc. `moghols/marathes` : les Rajputs, eux aussi révoltés.
+
+### Points moins sûrs
+- `pologne-lituanie/union` : d'autres énoncés nomment la Pologne ; les 4 choix la contiennent donc tous.
+- `hetmanat-cosaque` : le titre de la salle contient presque « hetman » ; indice inévitable pour `chef`.
+- `pologne-lituanie/constitution` : réponse formulée sans « liberum veto », car `veto` demande ce nom.
+- `empire-durrani/fragilite-roi` : « fragile » résume la carte (« doit sans cesse ménager les grandes familles, qui se disputent le pouvoir »), mais le mot n'y est pas.
+- `ottomans/mohacs` : en 1526, la Serbie et la Bulgarie ne sont plus des royaumes indépendants ; leurres faux, mais plus faciles à écarter.
+- `empire-durrani/fin` : les Saddozaï sont le clan des rois durrani (de mémoire) ; bon leurre, nom absent des cartes.
+
+### Commandes
+- `npm run data` → code 0, 0 erreur, 0 alerte (214 chapitres, 2978 cartes, 3814 questions, 100 tests unitaires).
+- `npm test` (avec `BROWSER=none`) → code 0 : lint 0 erreur et 19 avertissements, validateurs, 100 tests unitaires, build, e2e 6 réussis (20,6 s).
+- `biais`, `eclairs`, `questions-cartes` → code 0 ; 0 salle sous le seuil ; Approfondir : 30 salles à 5, 54 à 4, 67 à 3, 46 à 2, 14 à 1, 3 à 0 (comme `main`).
+- Comparaison des `id`, `cards` et `recap` avec `main` : `lot.mjs`, « structure : OK ». Réponses soufflées : `souffle.mjs`, tri à la main.
+
+### Sources
+- Les cartes des 9 salles. Extraits lus sur Wikipédia en français (API, client générique, phrases filtrées par mots-clés, pas les articles entiers) : « Bahâdur II », « Royaume de Prusse », « Alliance franco-ottomane », « Constitution polonaise du 3 mai 1791 », « Soulèvement de Khmelnytsky », « Cosaques zaporogues », « Catherine II », « Troisième bataille de Panipat ».
+- Cherchés sans résultat utile : accord de Pereïaslav, khanat de Crimée (alliance de 1648), Timur Shah, Mehmed Agha, Saddozaï.
+- Tout le reste (leurres, dates hors cartes, noms absents des cartes) est vérifié **de mémoire**.
+
+### Cartes à vérifier (signalé, non corrigé ; de mémoire)
+- `hetmanat-cosaque`, carte `soulevement` : « Khanat de Crimée (jusqu’en 1651) ». L'alliance, rompue à Berestetchko en 1651, reprend ensuite et dure jusque vers 1653-1654. À vérifier ; « (par moments) » serait plus sûr.
+- `ottomans`, carte `selim` : « les sultans portent désormais le titre de calife ». Beaucoup d'historiens pensent que ce titre n'est mis en avant que bien plus tard ; une formule comme « selon la tradition » serait plus prudente. La question `calife` suit la carte.
 
 ## Notes du testeur

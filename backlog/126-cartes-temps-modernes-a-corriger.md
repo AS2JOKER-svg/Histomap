@@ -1,7 +1,7 @@
 ---
 id: 126
 titre: Cartes et fiches des Temps modernes à corriger (signalées pendant le 108d)
-statut: review
+statut: done
 executant: redacteur
 complexite: standard
 ux: non
@@ -59,7 +59,7 @@ Hors périmètre : autres salles, autres questions, code. Un même fait vu dans 
 - [x] Questions rattachées aux cartes modifiées relues : réponse toujours lisible sur la carte, une seule bonne réponse, aucune réponse soufflée.
 - [x] Aucun `id` renommé, ajouté ni supprimé (script de comparaison avec `main` cité).
 - [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
-- [ ] Relecture factuelle séparée du testeur (Opus) : 0 erreur, aucune contradiction entre fiche et carte.
+- [x] Relecture factuelle séparée du testeur (Opus) : 0 erreur, aucune contradiction entre fiche et carte.
 
 ## Journal de relais
 Dernier moteur : agy-neon | Heure : 23:16 | En cours : terminé (statut review)
@@ -182,3 +182,15 @@ Textes du testeur appliqués mot pour mot ; ils remplacent les précédents aux 
   - Aussi vérifiés en ligne : reconnaissance du Mexique le 28 décembre 1836, université fondée le 21 septembre 1551, Tatars à Batih en juin 1652, livre de Léon l'Africain (1526).
   - `joseon/carte` laissée telle quelle : d'accord, de mémoire (frontière du nord fixée au XVe siècle, stable ensuite).
   - De mémoire aussi : Séville bien moins peuplée que Tenochtitlan, Les Ménines (1656).
+
+### Verdict du 2026-12-28 (deuxième revue, commit 0a5db73) : VALIDÉ
+- Tests : `npm run data` → code 0, 0 erreur, 0 alerte ; puis `verif.sh` (mêmes étapes que `npm test`) → code 0 : lint 0 erreur (19 avertissements), deux validateurs OK, 100 tests unitaires, build OK, 6 e2e réussis.
+- Critères :
+  - Corrections demandées ✅ : les 2 bloquantes et les 3 non bloquantes sont appliquées mot pour mot, rien d'autre n'est modifié dans `front/`.
+  - Motifs interdits ✅ : 0 occurrence dans 1251 fichiers. `id` ✅ : 21 fichiers identiques à `main` (`ids.mjs` et contrôle à part).
+  - Questions rattachées ✅ : toujours justes et lisibles sur leur carte.
+  - Relecture factuelle ✅ : 0 erreur restante dans les points du ticket, aucune contradiction fiche / carte.
+- Chavín ✅ : fiche, cartes, `recap` et questions `date`, `ordre`, `relais` d'accord : apogée vers −500, déclin progressif, fin vers −200 (date approximative), installation des villageois à une date discutée.
+- Luanda ✅ : 1576 dans la fiche, la carte et la question. « Colonie d’Angola, fondée en 1575 » est compatible : charte royale et arrivée de Dias de Novais le 11 février 1575, ville fondée le 25 janvier 1576 (Wikipédia en anglais, « Paulo Dias de Novais », « Portuguese Angola », « Luanda » ; certains articles datent aussi la ville de 1575).
+- Diff : conforme, 21 fichiers de contenu, tous dans `fichiers`.
+- Pour un autre ticket (déjà signalé, hors spec) : âge de Christine de Suède, « Mazeppa », « San Salvador ».

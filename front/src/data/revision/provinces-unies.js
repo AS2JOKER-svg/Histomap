@@ -152,7 +152,7 @@ export default {
     { id: 'nombre', carte: 'sept', type: 'mcq', prompt: 'Combien de provinces forment les Provinces-Unies ?', options: ['7', '5', '12', '17'], answer: 0 },
     { id: 'taciturne', carte: 'guillaume', type: 'mcq', prompt: 'Qui est surnommé « le Taciturne » ?', options: ['Guillaume d’Orange', 'Maurice de Nassau', 'Michiel de Ruyter', 'Johan de Witt'], answer: 0 },
     { id: 'independance', carte: 'quatre-vingts', type: 'mcq', prompt: "En quelle année l'Espagne reconnaît-elle l'indépendance des Provinces-Unies ?", options: ['1648', '1621', '1659', '1713'], answer: 0 },
-    { id: 'voc', carte: 'voc', type: 'mcq', prompt: 'Que désigne le sigle néerlandais VOC ?', options: ['La Compagnie des Indes orientales', 'La Compagnie des Indes occidentales', 'La Compagnie du commerce d’Afrique', 'La Compagnie des marchands de Delft'], answer: 0 },
+    { id: 'voc', carte: 'voc', type: 'mcq', prompt: 'Que désigne le sigle néerlandais VOC ?', options: ['La Compagnie des Indes orientales', 'La Compagnie des Indes occidentales', 'La Compagnie de la Nouvelle-France', 'La Compagnie de la baie du Massachusetts'], answer: 0 },
     { id: 'batavia', carte: 'voc', type: 'mcq', prompt: 'Quelle grande ville actuelle a été fondée sous le nom de Batavia ?', options: ['Jakarta', 'Singapour', 'Manille', 'Le Cap'], answer: 0 },
     { id: 'new-york', carte: 'fin', type: 'mcq', prompt: 'Quel était le nom néerlandais de New York ?', options: ['La Nouvelle-Amsterdam', 'La Nouvelle-Zélande', 'La Nouvelle-Écosse', 'La Nouvelle-Suède'], answer: 0 },
     { id: 'religion', carte: 'tolerance', type: 'mcq', prompt: 'Quelle est la religion officielle des Provinces-Unies ?', options: ['Le calvinisme', 'Le catholicisme', "L'anglicanisme", 'Le luthéranisme'], answer: 0 },

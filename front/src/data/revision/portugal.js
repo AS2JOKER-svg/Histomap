@@ -161,7 +161,7 @@ export default {
     { id: 'camoes', carte: 'camoes', type: 'mcq', prompt: 'Quel poète publie Les Lusiades en 1572 ?', options: ['Luís de Camões', 'Fernando Pessoa', 'Gil Vicente', 'Miguel de Cervantes'], answer: 0 },
     { id: 'cour', carte: 'bresil', type: 'mcq', prompt: 'Où la famille royale portugaise part-elle s’installer en 1807 ?', options: ['Au Brésil', 'En Angola', 'À Madère', 'En Angleterre'], answer: 0 },
     { id: 'traite', carte: 'empire', type: 'tf', prompt: 'Les navires portugais ont participé massivement à la traite des Africains.', answer: true },
-    { id: 'ordre', carte: 'chronologie', type: 'order', prompt: "Remets dans l'ordre.", items: ['Naissance du royaume', 'Bataille d’Aljubarrota', 'Voyage de Vasco de Gama', 'Indépendance du Brésil'] },
+    { id: 'ordre', carte: ['chronologie', 'union'], type: 'order', prompt: "Remets dans l'ordre.", items: ['Naissance du royaume', 'Bataille d’Aljubarrota', 'Voyage de Vasco de Gama', 'Bataille des Trois Rois'] },
   ],
 
   recap: [

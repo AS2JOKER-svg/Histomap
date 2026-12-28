@@ -164,7 +164,7 @@ export default {
     { id: 'joseph', carte: 'joseph', type: 'mcq', prompt: 'Que fait Joseph II en 1781 ?', options: ['Il autorise le culte protestant', 'Il interdit le culte protestant', 'Il rétablit le servage des paysans', 'Il installe sa cour à Prague'], answer: 0 },
     { id: 'kepler', carte: 'prague', type: 'mcq', prompt: 'Quel astronome travaille à la cour de Rodolphe II à Prague ?', options: ['Johannes Kepler', 'Nicolas Copernic', 'Isaac Newton', 'Galilée'], answer: 0 },
     { id: 'mozart', carte: 'musique', type: 'mcq', prompt: 'Quel compositeur travaille à Vienne à la fin du XVIIIe siècle ?', options: ['Mozart', 'Haendel', 'Rameau', 'Bach'], answer: 0 },
-    { id: 'ordre', carte: ['chronologie', 'trente'], type: 'order', prompt: "Remets dans l'ordre.", items: ['Premier siège de Vienne', 'Début de la guerre de Trente Ans', 'Bataille de Vienne', 'Avènement de Marie-Thérèse'] },
+    { id: 'ordre', carte: ['trente', 'vienne1683', 'chronologie'], type: 'order', prompt: "Remets dans l'ordre.", items: ['Début de la guerre de Trente Ans', 'Traité de Karlowitz', 'Avènement de Marie-Thérèse', 'Naissance de l’Empire d’Autriche'] },
   ],
 
   recap: [

@@ -84,8 +84,9 @@ Dernier moteur : redacteur (Opus) | Heure : - | En cours : terminé
 ### `id` ajoutés (11 QCM), aucun retiré
 `espagne/raison-deportation` (carte `argent`), `espagne/cause-succession` (`succession`), `portugal/consequence-aljubarrota` (`aljubarrota`), `italie-renaissance/mecenes` (`etats`), `italie-renaissance/pourquoi-naples` (`guerres`), `france-mod/noblesse-cour` (`absolutisme`), `france-mod/dette-royaume` (`crise`), `monarchie-habsbourg/cause-retraite` (`vienne1529`), `provinces-unies/cause-revolte` (`revolte`), `suede-empire/raison-breitenfeld` (`breitenfeld`), `danemark-norvege/cause-perte-norvege` (`kiel`).
 
-### Champ `carte` changé (toutes en `tier: 1`)
-- `monarchie-habsbourg/defenestration` : `chronologie` → `trente` et `chronologie` (la première décrit l'événement, la seconde donne son nom) ; `ordre` → `chronologie`, `trente`.
+### Champ `carte` changé (toutes en `tier: 1`, sauf `revocation`)
+- `monarchie-habsbourg/defenestration` : `chronologie` → `trente` et `chronologie` (la première décrit l'événement, la seconde donne son nom) ; `ordre` → `trente`, `vienne1683`, `chronologie`.
+- `portugal/ordre` → `chronologie`, `union`. `france-mod/religion-ordre` → `religion`, `revocation` (`renaissance` retirée ; `revocation`, en `tier: 2`, y était déjà).
 - `suede-empire/ordre` → `breitenfeld`, `conquetes`, `poltava`, `charles12`. `danemark-norvege/ordre` → `chronologie`, `kiel`.
 - `eclairs`, questions lisibles en Découvrir / Approfondir, `main` → branche : `espagne` 15/3 → 17/3, `portugal` 13/3 → 14/3, `italie-renaissance` 14/2 → 16/2, `france-mod` 12/5 → 14/5, `monarchie-habsbourg` 14/2 → 15/2, `angleterre-mod` 14/4 identique, `provinces-unies` 13/5 → 14/5, `suede-empire` 13/5 → 14/5, `danemark-norvege` 13/3 → 14/3. Aucune baisse.
 
@@ -117,7 +118,7 @@ Dernier moteur : redacteur (Opus) | Heure : - | En cours : terminé
 - `suede-empire/lion` : Charles XII, parfois surnommé ainsi. `danemark-norvege/kalmar` : la Finlande, qui part avec la Suède.
 
 ### Points moins sûrs
-- `monarchie-habsbourg/capitale` : quatre autres énoncés et la question d'ordre nomment Vienne ; indice inévitable, déjà présent sur `main`.
+- `monarchie-habsbourg/capitale` : quatre autres énoncés nomment Vienne ; indice inévitable, déjà présent sur `main`.
 - `espagne/escorial` : l'énoncé d'`armada` nomme Philippe II ; indice faible, déjà présent sur `main`.
 - `espagne/velazquez` : la carte `siecle-or` cite « le Greco et Velázquez » pour Les Ménines ; Le Greco n'est pas dans les choix.
 - `espagne/raison-deportation` : la question suit la carte ; à relire pour le ton et les leurres.
@@ -144,4 +145,40 @@ Les chiffres et les listes ci-dessus sont à jour. Aucun `id` ni champ `carte` t
 - `provinces-unies/ruyter` : « Dans les guerres navales contre quel pays Michiel de Ruyter devient-il un héros ? » ; leurres : le Danemark, la Pologne, la Russie.
 - `lot.mjs` → « structure : OK » ; `souffle.mjs` → rien sur ces trois questions ; `npm run data` → code 0, 0 erreur, 0 alerte ; `npm test` → code 0 ; `eclairs` et `questions-cartes` inchangés.
 
+### Corrections après revue
+5 questions changées, aucun `id` touché. Ces textes remplacent ceux des sections précédentes.
+- **Demandées par le testeur (4), appliquées telles quelles** après relecture face à leur chapitre : `provinces-unies/voc`, `france-mod/religion-ordre`, `portugal/ordre`, `france-mod/ravaillac`.
+- **Contrôle des 9 questions d'ordre : 1 autre cas corrigé.** `monarchie-habsbourg/ordre` citait deux fois Vienne, réponse de `capitale`. Nouvelle liste : « Début de la guerre de Trente Ans » (1618), « Traité de Karlowitz » (1699), « Avènement de Marie-Thérèse » (1740), « Naissance de l’Empire d’Autriche » (1804) ; cartes `trente`, `vienne1683`, `chronologie`, toutes en `tier: 1`. Les 5 autres listes ne citent aucune réponse.
+- **Contrôle des leurres des 133 QCM** : aucun autre nom propre inventé repéré (relecture de mémoire).
+- **Chiffres du lot** : inchangés (165 questions, 133 QCM, 0 signalée ; plus longue 19,5 %, strictement 12,0 % ; plus courte 10,5 % ; stratégie 32,1 % ; écart visible 0 ; 11 « vrai » sur 23).
+- **Commandes** : `lot.mjs` → « structure : OK » ; `souffle.mjs` → aucune réponse citée dans une question d'ordre des 4 chapitres modifiés (il ne reste que « Marie », dans « Marie-Thérèse ») ; `npm run data` → code 0, 0 erreur, 0 alerte ; `npm test` (avec `BROWSER=none`) → code 0 : lint 0 erreur et 19 avertissements, 100 tests unitaires, build, e2e 6 réussis en 19,4 s ; `biais` → code 0 ; `eclairs` par salle et `questions-cartes` : mêmes chiffres qu'avant ces corrections.
+
 ## Notes du testeur
+### Verdict du 2026-12-28 : RENVOYÉ (2 corrections bloquantes, chacune d'une ligne)
+- Tests : `npm run data` → code 0, 0 erreur, 0 alerte (214 chapitres, 2978 cartes, 3802 questions). `BROWSER=none npm test` → code 0 : lint 0 erreur et 19 avertissements, validateurs, 100 tests unitaires, build, e2e 6 réussis. `biais`, `eclairs`, `questions-cartes` → code 0.
+- Critères :
+  - `biais` ✅ 0 signalée sur les 9 salles, 0 leurre suspect, 0 réponse dans l'énoncé
+  - longueurs ✅ (`lot.mjs` rejoué, puis second calcul par script) : plus longue 19,5 %, strictement 12,0 % ; strictement la plus courte 10,5 %, au plus 3 sur 14 dans une salle ; stratégie 32,1 % ; écart visible 0
+  - vrai / faux ✅ 11 « vrai » sur 23 (48 %) ; « pourquoi » ✅ au moins 2 par salle du tronc et 1 par annexe, en `tier: 1`
+  - `id`, `cards`, `recap` ✅ « structure : OK », 11 `id` ajoutés, conformes à la liste
+  - `questions-cartes` ✅ 0 salle sous le seuil ; `eclairs` ✅ comparé à `main` salle par salle : aucune baisse (`angleterre-mod` identique, les 8 autres en hausse)
+  - relecture factuelle ❌ 2 points ci-dessous
+- Diff : conforme (questions des 9 chapitres et le ticket ; aucun code, aucun test, aucun `.env`).
+- Relecture factuelle (contenu) : 165 questions relues face à leur carte ; 0 bonne réponse fausse, 0 explication fausse, 0 leurre défendable ; 1 question avec deux noms inventés, 1 réponse citée dans une question d'ordre. Sujets sensibles (`raison-deportation`, Inquisition, traite, guerres de Religion) : ton neutre, rien à reprendre.
+- Corrections demandées (bloquantes) :
+  1. `provinces-unies/voc` — « La Compagnie des marchands de Delft » et « La Compagnie du commerce d’Afrique », ajoutées par ce lot, semblent inventées (0 résultat pour les deux noms exacts sur Wikipédia en français) : même défaut que « La Nouvelle-Rotterdam », déjà retirée (`CLAUDE.md`, principe 1) — attendu, énoncé, `carte` et `answer` inchangés : `options: ['La Compagnie des Indes orientales', 'La Compagnie des Indes occidentales', 'La Compagnie de la Nouvelle-France', 'La Compagnie de la baie du Massachusetts']` (trois vraies compagnies du XVIIe siècle ; la bonne réponse reste la plus courte, d'un caractère).
+  2. `france-mod/religion-ordre` — « Bataille de Marignan », seule bataille citée, est la réponse de `marignan` ; la spec interdit dans une liste d'ordre un nom demandé ailleurs (déjà le cas sur `main`) — attendu : `carte: ['religion', 'revocation']`, `items: ['Début des guerres de Religion', 'Massacre de la Saint-Barthélemy', 'Édit de Nantes', 'Révocation de l’édit de Nantes']` (1562, 1572, 1598, 1685).
+- Retouches conseillées (non bloquantes, à faire dans le même passage) :
+  1. `portugal/ordre` — « Indépendance du Brésil » cite la réponse de `cour` depuis que celle-ci est devenue « Au Brésil » ; l'indice est faible — `carte: ['chronologie', 'union']`, `items: ['Naissance du royaume', 'Bataille d’Aljubarrota', 'Voyage de Vasco de Gama', 'Bataille des Trois Rois']` (1139, 1385, 1498, 1578).
+  2. `france-mod/ravaillac` — l'énoncé nomme Henri IV et le date de 1610, ce qui aide pour `nantes` (déjà le cas sur `main`) — prompt : `Le roi qui a signé l’édit de Nantes est assassiné par Ravaillac en 1610.` (toujours « vrai », `carte` inchangée).
+- Les 4 textes ont été relus contre tout leur chapitre et simulés (rien d'écrit) : 0 signalée, chiffres du lot inchangés, mêmes comptes de questions Découvrir / Approfondir.
+- Doutes tranchés, rien à changer :
+  - `monarchie-habsbourg/capitale`, `espagne/escorial`, `suede-empire/lion` : noms cités dans d'autres énoncés, indices faibles ou inévitables.
+  - `espagne/raison-deportation` : des esclaves ont aussi travaillé aux ports et aux chantiers navals (de mémoire), mais ce n'est pas la raison générale demandée ; une seule bonne réponse.
+  - `espagne/charles-quint` : il a une aïeule Bourbon, mais il n'est pas « issu » de cette famille ; leurre correct.
+  - `provinces-unies/ruyter` : il a combattu aux côtés du Danemark en 1659, pas contre lui ; leurres corrects.
+  - Mêmes `id`, fait changé : tous justes et lisibles sur leur carte.
+- Cartes hors périmètre :
+  - `suede-empire/charles12`, « Roi à 15 ans » : vraie erreur, mineure. Né en juin 1682, il a 14 ans à la mort de son père, le 5 avril 1697 ; 15 ans est son âge à la fin de la régence, en novembre 1697, et au couronnement, en décembre. Écrire « Roi à 14 ans ».
+  - `espagne/siecle-or` : pas une erreur, mais une phrase ambiguë (Le Greco est mort en 1614, Les Ménines datent de 1656). Écrire par exemple « le Greco peint de grands tableaux religieux et Velázquez réalise Les Ménines (1656) ».
+- Sources : Wikipédia en français (API, client générique) pour Charles XII, Les Ménines, le traité de Roskilde, la Nouvelle-Suède, Ruyter, Charles VIII, la mère de Marie de Bourgogne, la Compagnie de la Nouvelle-France, la bataille des Trois Rois. La Compagnie de la baie du Massachusetts et tout le reste : de mémoire et face aux cartes.

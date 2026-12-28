@@ -1,7 +1,7 @@
 ---
 id: 125b
 titre: Cartes et fiches du Moyen Âge à corriger, partie 2 — Asie, Océanie, Afrique, Amériques
-statut: review
+statut: ready
 executant: redacteur
 complexite: haute
 ux: non
@@ -342,3 +342,51 @@ Passe demandée par le chef de projet après relecture du diff d'`agy-carbon`. *
 - Les deux `grep` des critères : aucun résultat.
 
 ## Notes du testeur
+
+### Verdict du 2026-12-28 (commit 9181f9b) : RENVOYÉ
+Tests verts, périmètre respecté, points du contexte tous traités. Il reste une contradiction entre une carte corrigée et l'explication de sa question.
+
+- **Tests** :
+  - `verif.sh` (mêmes étapes que `npm test`) → code 0 en 23 s : lint 0 erreur (19 avertissements), validateurs, 100 tests unitaires, build, 6 tests e2e.
+  - `npm --prefix front run data` → 0 erreur, 0 alerte ; 214 chapitres, 2978 cartes, 3791 questions, 2104 générées.
+  - `biais` → `nettementPlusLongue` 160, `reponseDansEnonce` 11, `leurreSuspect` 10, comme `main`.
+  - `questions-cartes` → 0 salle sous le seuil ; `eclairs` → 214 salles à 3 questions dans Découvrir.
+  - `gen.mjs` → une seule question générée en moins, le vrai / faux du vainqueur de `ghana-med` (attendu).
+- **Critères** :
+  - Points du contexte et reports du 125a traités un par un ✅ (35 points contrôlés dans le diff ; `huari.js` et `mesa-verde.json` rendus à `main`, justifié).
+  - Les deux `grep` ✅ (aucun résultat ; aucun « Dai Viet » non plus).
+  - `id` identiques à `main` ✅ (`cmp.mjs` : « id : OK 24 chapitres », `tier`, `type` et `carte` compris).
+  - `data`, `biais`, `questions-cartes`, `eclairs`, tests ✅ (ci-dessus).
+  - Relecture factuelle ❌ (correction 1).
+- **Diff** : conforme, 58 fichiers de contenu, tous dans `fichiers`, plus ce ticket. Ni code ni test touché.
+- **Relecture factuelle** : tous les textes changés relus face à la carte, à la fiche, aux fiches liées, aux salles voisines et aux questions rattachées ; 1 contradiction.
+
+**Correction demandée (bloquante)**
+1. `front/src/data/revision/tolteques.js`, question `turquoise`, `explanation` — « Elle venait sans doute du sud-ouest des États-Unis actuels » parle de toute la turquoise, alors que la carte `obsidienne` et la fiche disent maintenant « une partie » — attendu : « Une partie de cette turquoise venait sans doute du sud-ouest des États-Unis actuels. » L'énoncé et la réponse ne changent pas.
+
+**Retouches conseillées (non bloquantes)**
+- `tainos.js`, carte `antilles` : parenthèses ajoutées, ce que la spec demande d'éviter → « …les ancêtres des Taïnos peuplent les Bahamas et les Grandes Antilles : Hispaniola, Cuba, Porto Rico et la Jamaïque. » Le reste de la carte ne change pas.
+- `zimbabwe-civilisation.json`, `reperes.population.valeur` : « Environ 10 000 habitants au plus » mêle deux idées → « 10 000 habitants au plus ».
+
+**Points signalés, contrôlés**
+- Aibak : « fondateur », « surtout depuis Lahore » justes ; une seule réponse à `premier`, et `capitale` n'est pas touchée.
+- Tikal, 562 : `caracol` garde une seule réponse, Calakmul n'est pas proposée ; le rôle discuté est dit sur la carte et dans la fiche.
+- Angkor, 1431 : « selon la tradition » et le déclin antérieur concordent entre `ayutthaya`, `khmer` et l'événement ; `champa` n'en parle pas.
+- Johor : vers 1528, par un fils de Mahmud Shah, confirmé. Perak, fondé aussi par un fils, n'est pas proposé dans `johor`.
+- Waitangi : une quarantaine de chefs, puis près de 500 signatures, confirmé. Mousquets : l'ouvrage de référence (Crosby) couvre 1806-1845, « début des années 1840 » convient.
+- Majapahit : 1478 ou 1527, confirmé ; 1478 n'est pas proposé dans `fin`.
+- Grand Zimbabwe : étude de 2017 et anciennes estimations de 18 000 et 20 000 confirmées ; `apogee` reste lisible.
+- Monks Mound : `record` est vrai et se déduit de la carte. Mesa Verde : « 1190 environ » tient (National Park Service : 1180 ; Wikipédia : fin du XIIe siècle).
+- Samouraïs, tempête de 1274 (accord avec `mongols` et l'événement), Taïnos, martyrs de l'Ouganda, matoke, Bénévent, Hongrie après 1541 : justes, prudents et neutres.
+
+**Pour la suite (antérieur au ticket ou hors `fichiers`)**
+- `ottomans.js`, carte `mohacs` : « La Hongrie est en grande partie conquise », juste après 1526, s'accorde mal avec la fiche corrigée (partage après 1541).
+- `ethiopie-contemp.js` et `.json` : « Afrique noire », terme remplacé ici dans `kanem-bornou`.
+- `sultanat-de-delhi.json`, `essentiel` : « Ses successeurs bâtissent le Qutb Minar », alors qu'Aibak le commence → « achèvent ».
+- Quiz express d'Ibn Battuta : la réponse générée reste « 1304 → 1377 », car le champ `mort` n'accepte qu'une année ; la fiche dit « 1368 ou 1377 ».
+- `horde-d-or.json` et `almoravides-almohades.json` : déjà notés par le rédacteur.
+
+**Limites**
+- Sources ouvertes, passages utiles seulement : *PLOS ONE* 2017, National Park Service, Wikipédia en français (Aibak, Tikal, Majapahit, Waitangi, guerre des mousquets, bushido, Mesa Verde, Taïnos, royaume lombard, Hongrie ottomane, Ibn Battûta, martyrs de l'Ouganda, Bénin), en malais, en allemand et en indonésien (Johor).
+- Pas d'accès : Te Ara (403), UNESCO (pas de réponse). Wikipédia en français a fini par limiter l'accès (429) : pages Matooke, Diogo Cão, Angkor et Vijayanagara non lues. Aucun de ces sites relancé.
+- Contrôlés de mémoire seulement : turquoise de Tula, matoke, Diogo Cão en 1482, population de Tiwanaku, tombe de Huarmey, temple de la Littérature, Domingo Paes, étude sur le déclin d'Angkor.

@@ -155,4 +155,11 @@ Dernier moteur : redacteur (Opus) | En cours : terminé
 - `royaume-merina/reines` : « Après 1861, trois reines se succèdent » oublie Radama II, roi de 1861 à 1863. Écrire « Après 1863 ».
 - `joseon/carte` : « pendant cinq siècles, les frontières changent très peu » ; le royaume s'étend vers le nord au XVe siècle, sous Sejong. À nuancer.
 
+### Retouche avant revue (demandée par le chef de projet)
+Une seule question changée, aucun `id` ni champ `carte` touché. Les chiffres du lot restent les mêmes.
+- `maroc-saadiens-alaouites/fes` : même énoncé, même réponse ; leurres « Le traité de Tanger », « Le traité du Bardo », « Le traité de Francfort ».
+- « Le traité de Madrid » retiré : la convention franco-espagnole signée à Madrid en novembre 1912 établit la zone espagnole. « Le traité de Paris » retiré aussi : un accord franco-espagnol sur le Maroc y est signé en 1904.
+- « Tanger » gardé : ce traité de 1844 met fin à la guerre franco-marocaine, sans protectorat. « Bardo » (1881) concerne la Tunisie, « Francfort » (1871) la France et l'Allemagne. Dates vérifiées de mémoire.
+- `lot.mjs` → « structure : OK », 0 signalée ; `npm run data` → code 0, 0 erreur, 0 alerte ; `npm test` (avec `BROWSER=none`) → code 0 : lint 0 erreur et 19 avertissements, 100 tests unitaires, build, e2e 6 réussis (21,2 s).
+
 ## Notes du testeur

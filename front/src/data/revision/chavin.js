@@ -77,7 +77,7 @@ export default {
       kicker: 'Fin',
       title: 'Un déclin progressif',
       body:
-        "Après son apogée vers 500 av. J.-C., le temple décline peu à peu et perd son prestige jusque vers 200 av. J.-C. (date approximative), quand des villageois s'installent dans ses places. On en ignore la cause exacte : crise religieuse, rivalités régionales… Des cultures comme Paracas puis Nazca prennent le relais.",
+        "Après son apogée, vers 500 av. J.-C., le temple perd peu à peu son prestige. Vers 200 av. J.-C., des villageois s'installent sur ses places. On ignore la cause exacte de ce déclin : crise religieuse, rivalités entre régions… Des cultures régionales prennent le relais, comme Paracas puis Nazca.",
     },
 
     // ── Niveau 2 ──

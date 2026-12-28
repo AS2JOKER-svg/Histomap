@@ -55,9 +55,9 @@ Hors périmètre : autres salles, autres questions, code. Un même fait vu dans 
 
 ## Critères d'acceptation
 - [x] Chaque point du Contexte est corrigé, ou noté avec la raison de ne pas le faire ; source ou « de mémoire » indiquée pour chacun.
-- [ ] `grep` cités dans les notes : plus de « Roi à 15 ans », « Roi de Suède à 15 ans », « jusqu'en 1651 » (apostrophe droite ou courbe), « baptême du premier roi », « l'Espagne reconnaît en 1821 », « Les Sikhs prennent Lahore », « Plus que Paris » dans `front/content` et `front/src/data/revision`.
+- [x] `grep` cités dans les notes : plus de « Roi à 15 ans », « Roi de Suède à 15 ans », « jusqu'en 1651 » (apostrophe droite ou courbe), « baptême du premier roi », « l'Espagne reconnaît en 1821 », « Les Sikhs prennent Lahore », « Plus que Paris » dans `front/content` et `front/src/data/revision`.
 - [x] Questions rattachées aux cartes modifiées relues : réponse toujours lisible sur la carte, une seule bonne réponse, aucune réponse soufflée.
-- [ ] Aucun `id` renommé, ajouté ni supprimé (script de comparaison avec `main` cité).
+- [x] Aucun `id` renommé, ajouté ni supprimé (script de comparaison avec `main` cité).
 - [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
 - [ ] Relecture factuelle séparée du testeur (Opus) : 0 erreur, aucune contradiction entre fiche et carte.
 
@@ -128,5 +128,15 @@ Dernier moteur : agy-neon | Heure : 23:16 | En cours : terminé (statut review)
 - **Critère `grep` laissé décoché** : les commandes `grep` étant interdites en relais (et la lecture limitée aux fichiers du ticket), Claude Code doit lancer les `grep` sur `front/content` et `front/src/data/revision` pour vérifier l’absence des 7 motifs (« Roi à 15 ans », « Roi de Suède à 15 ans », « jusqu'en 1651 » / « jusqu’en 1651 », « baptême du premier roi », « l'Espagne reconnaît en 1821 », « Les Sikhs prennent Lahore », « Plus que Paris ») et signaler d’éventuelles occurrences hors périmètre.
 - **Critère comparaison des `id` laissé décoché** : Claude Code doit lancer le script de comparaison avec `main` (`git diff main | grep "^-.*id:"`) et, si besoin, les rapports (`questions-cartes`, `eclairs`, `links`).
 - **Critère relecture factuelle laissé décoché** : à effectuer par le testeur Opus (notamment sur la formulation de `ottomans` carte `selim` + question `calife`, la note sur Luis de Velasco « inaugure l’université de Mexico » dans `nouvelle-espagne.json`, et le maintien de `joseon/carte`).
+
+### Retouches avant revue (agent `redacteur`, Claude Code, après relecture du diff par le chef de projet)
+Ces textes remplacent ceux décrits plus haut pour les mêmes endroits.
+- `ottomans.js`, carte `selim` : le mot « calife » est de nouveau expliqué (« chef des musulmans sunnites »), prudence gardée (« selon une tradition plus tardive », « surtout à partir du XVIIIe siècle »).
+- `chavin.json`, `datesCles` : textes d’origine rétablis, avec « (date approximative) » une seule fois à la fin de chacun.
+- `chavin.js`, carte `fin` : phrase coupée en deux, « (date approximative) » retiré car « vers » suffit.
+- `empire-durrani.json`, date clé 1799 : `info` récrite sans répéter le titre ; l’Empire sikh n’est plus daté de 1799 (Ranjit Singh proclamé maharaja en 1801, vérifié sur Wikipédia en anglais, « Ranjit Singh »). « Fait de la ville sa capitale » : de mémoire.
+- Critères `grep` et `id` cochés : vérifiés par le chef de projet, relancés après les retouches (0 occurrence des 7 motifs dans `front/content` et `front/src/data/revision` ; `ids.mjs` : 18 fichiers, `id` identiques à `main`).
+- Vérifications après retouches : `verif.sh` (équivalent complet de `npm test`) code 0 : lint 0 erreur (19 avertissements déjà connus), deux validateurs OK, 100 tests unitaires, build OK, 6 e2e réussis ; puis `npm run data` code 0, 0 erreur, 0 alerte. Chiffres inchangés : 214 chapitres, 2978 cartes, 3856 questions.
+- Point à regarder par le testeur : la date d’installation des villageois sur les places de Chavín (« vers 200 av. J.-C. ») suit la fiche ; la chronologie de la fin du site reste discutée.
 
 ## Notes du testeur

@@ -29,7 +29,7 @@ export default {
       kicker: 'Expansion',
       title: 'Selim Ier et les villes saintes',
       body:
-        "En 1516-1517, Selim Ier bat les Mamelouks et conquiert la Syrie et l'Égypte. Protecteur de La Mecque et de Médine, il aurait reçu, selon une tradition plus tardive, le titre de calife : les sultans se présentent surtout ainsi à partir du XVIIIe siècle.",
+        "En 1516-1517, Selim Ier bat les Mamelouks et conquiert la Syrie et l'Égypte. Il protège désormais La Mecque et Médine. Selon une tradition plus tardive, il devient aussi calife, c'est-à-dire chef des musulmans sunnites. Les sultans utilisent surtout ce titre à partir du XVIIIe siècle.",
     },
     {
       id: 'soliman',

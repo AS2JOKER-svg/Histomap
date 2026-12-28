@@ -144,7 +144,6 @@ Dernier moteur : agent `redacteur` (Opus) | En cours : terminé
 - `israel-palestine/cause-immigration` : une famine en Europe (celle de 1932-1933). `revolte-1936` : 1920 et 1929, années d'émeutes.
 
 ### Points moins sûrs
-- `israel-palestine/jerusalem` : al-Aqsa est bâtie sur l'esplanade que les juifs appellent mont du Temple ; la carte attribue la mosquée aux musulmans, une seule réponse reste possible. Leurre déjà sur `main`.
 - `pologne-contemp/invasion` : la Slovaquie participe aussi à l'attaque (source lue) ; la question suit la carte et la Slovaquie n'est pas un leurre.
 - `russie/raison-1812` : le typhus et les désertions comptent aussi (source lue) ; ils ne sont pas dans les leurres.
 - `arabie-saoudite/famille` : la réponse s'entend dans le nom du pays, et `riyad` cite Ibn Saoud ; inévitable. Déjà le cas sur `main`.
@@ -166,5 +165,11 @@ Dernier moteur : agent `redacteur` (Opus) | En cours : terminé
 - `autriche-hongrie/empire` : « Depuis le Moyen Âge, […] règne sur l'Autriche, la Bohême et la Hongrie » est inexact ; la Bohême et la Hongrie passent aux Habsbourg en 1526 (source lue). Texte proposé : « La famille des Habsbourg règne sur l'Autriche depuis le Moyen Âge, sur la Bohême et la Hongrie depuis 1526. »
 - `turquie/chypre-kurdes` : « environ un Turc sur cinq » confond nationalité et peuple. Texte proposé : « environ un habitant de la Turquie sur cinq, selon les estimations ».
 - `turquie/otan` : négociations « aujourd'hui bloquées », à dater (ticket 110).
+
+### Retouche avant revue
+- `israel-palestine/jerusalem` (relecture du chef de projet) : « La mosquée al-Aqsa » était défendable (elle se trouve sur le mont du Temple, lieu le plus saint du judaïsme) et « L'église de la Nativité » est à Bethléem. Remplacées par « Le jardin de Gethsémani » et « L'église Sainte-Anne », lieux chrétiens de Jérusalem (sources lues : « Gethsemane », « Church of Saint Anne, Jerusalem »). Longueurs 23, 23, 20, 17 : la bonne réponse reste à égalité avec un leurre.
+- Même défaut (lieu, personne ou objet partagé par deux camps ou deux religions) cherché dans les 166 questions : aucun autre cas net.
+- Chiffres du lot inchangés (`lot.mjs`) : 0 signalée ; plus longue 25,7 % ; plus courte 11,8 % ; stratégie 33,8 % ; « structure : OK ».
+- `npm run data` → code 0, 0 erreur, 0 alerte ; `biais`, `eclairs` → code 0, `eclairs` identique ; `npm run lint` et `npm run test:e2e` lancés ensemble (`BROWSER=none`) → codes 0 et 0 : 0 erreur et 19 avertissements, 6 e2e réussis (15,2 s).
 
 ## Notes du testeur

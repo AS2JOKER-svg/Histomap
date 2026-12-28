@@ -1,7 +1,7 @@
 ---
 id: 108e4
 titre: Questions du Contemporain, lot 4 — Amériques et Océanie (9 salles)
-statut: ready
+statut: review
 executant: redacteur
 complexite: haute
 ux: non
@@ -179,6 +179,17 @@ Dernier moteur : - | Heure : - | En cours : terminé, en revue
 - `argentine/malouines` : « britanniques depuis 1833 » ne dit pas que l'Argentine conteste. Texte proposé : « La junte envahit les îles Malouines (Falkland en anglais), tenues par les Britanniques depuis 1833 et revendiquées par l'Argentine. »
 - `mexique/juarez` : « Indien zapotèque » est vieilli. Texte proposé : « Zapotèque devenu avocat ».
 - `mexique/alena` (2024) et `bresil/lula` (2023) dépassent la limite de 2020 : à voir avec le ticket 110.
+
+### Corrections après revue
+- Les 6 bloquantes et les 2 retouches conseillées sont appliquées mot pour mot : `canada/vimy`, `etats-unis/pearl`, `australie/gallipoli`, `bresil/isabelle`, `mexique/ordre`, `royaume-hawai/cook`, `haiti/napoleon`, `etats-unis/raison-secession`.
+- Mêmes défauts cherchés dans les 158 questions ; 9 leurres remplacés, énoncés et bonnes réponses inchangés :
+  - leurre qui contient la réponse d'une autre question : `etats-unis/krach` (« Une guerre contre le Mexique » → « Une guerre contre l'Espagne ») et `raison-secession` (« d'avoir aidé le Mexique » → « d'avoir aidé l'Espagne »), à cause de `californie` ; `mexique/cinco` (« La naissance du président Juárez » → « Le début de la guerre de Réforme »), à cause de `juarez` ; `argentine/desert` (« Des troupes espagnoles » → « Des troupes chiliennes »), à cause de `espagne` ;
+  - leurre d'un autre siècle : `etats-unis/secession` (« La guerre froide » → « La guerre hispano-américaine ») et `lincoln` (« Franklin D. Roosevelt » → « Rutherford B. Hayes ») ; `mexique/diaz` (« Antonio López de Santa Anna » → « Venustiano Carranza ») et `cristeros` (« Des colons texans » → « Des cheminots du Nord ») ; `argentine/evita` (« La Malinche » → « La Argentinita ») ;
+  - lieu ou personne qui a aussi connu l'événement la même année : aucun autre cas trouvé.
+  - Ces 9 leurres sont vérifiés de mémoire.
+- Laissés tels quels, car pas nets : les énoncés sans date dont les leurres sont de plusieurs époques (`mexique/juarez`, « Le président Vargas » dans `bresil/isabelle`) ; « révolte des esclaves » (`haiti/revolte`, `ordre`), proche de la réponse de `premiere` mais sujet même du chapitre.
+- Chiffres finaux (`lot.mjs`) : 158 questions, 0 signalée ; plus longue 29,1 % (inchangé), strictement 13,4 % ; plus courte 12,7 % ; stratégie 28,9 % ; « vrai » 8 sur 15 ; « structure : OK ».
+- `npm run data` → code 0, 0 erreur, 0 alerte ; `biais`, `eclairs`, `questions-cartes` → code 0, aucune des 9 salles signalée, `eclairs` et `questions-cartes` identiques à avant les corrections ; `verif.sh` → code 0 (lint 0 erreur et 19 avertissements, 100 tests unitaires, build, 6 e2e réussis en 37,3 s).
 
 ## Notes du testeur
 

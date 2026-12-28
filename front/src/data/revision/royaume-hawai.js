@@ -150,7 +150,7 @@ export default {
     { id: 'peuple', carte: 'polynesiens', type: 'mcq', prompt: 'Quels navigateurs peuplent l’archipel d’Hawaï vers l’an 1000 ?', options: ['Des Polynésiens', 'Des Micronésiens', 'Des Japonais', 'Des Chinois'], answer: 0 },
     { id: 'fondateur', carte: 'kamehameha', type: 'mcq', prompt: 'Quel chef conquiert les autres îles et fonde le royaume d’Hawaï ?', options: ['Kamehameha Ier', 'Kalākaua', 'George Tupou Ier', 'Pōmare Ier'], answer: 0 },
     { id: 'annee', carte: 'kamehameha', type: 'mcq', prompt: 'En quelle année le royaume d’Hawaï est-il fondé ?', options: ['1795', '1778', '1840', '1898'], answer: 0 },
-    { id: 'cook', carte: 'polynesiens', type: 'mcq', prompt: 'Quel navigateur arrive à Hawaï en 1778 ?', options: ['James Cook', 'Abel Tasman', 'Fernand de Magellan', 'Vasco de Gama'], answer: 0 },
+    { id: 'cook', carte: 'polynesiens', type: 'mcq', prompt: 'Quel navigateur arrive à Hawaï en 1778 ?', options: ['James Cook', 'Samuel Wallis', 'Vitus Bering', 'Nicolas Baudin'], answer: 0 },
     { id: 'kapu', carte: 'kapu', type: 'mcq', prompt: 'Comment s’appelle l’ancien système d’interdits religieux d’Hawaï ?', options: ['Le kapu', 'Le mana', 'Le hula', 'Le luau'], answer: 0 },
     { id: 'abolition', carte: 'kapu', type: 'tf', prompt: 'En 1819, ce sont des missionnaires protestants qui abolissent les interdits religieux d’Hawaï.', answer: false, explanation: 'Ce sont le roi et la reine Kaʻahumanu ; les missionnaires arrivent l’année suivante.' },
     { id: 'constitution', carte: 'modernisation', type: 'mcq', prompt: 'Quel roi donne à Hawaï sa première constitution en 1840 ?', options: ['Kamehameha III', 'Kamehameha II', 'Kalākaua', 'Lunalilo'], answer: 0 },

@@ -1,7 +1,7 @@
 ---
 id: 108d1
 titre: Questions des Temps modernes, lot 1 — Europe de l’Ouest et du Nord (9 salles)
-statut: ready
+statut: review
 executant: redacteur
 complexite: haute
 ux: non
@@ -43,31 +43,99 @@ Salles du tronc : `espagne`, `italie-renaissance`, `france-mod`. Les autres sont
 - Hors périmètre : cartes, fiches, autres salles, code.
 
 ## Critères d'acceptation
-- [ ] `npm run biais` : au plus 5 questions encore signalées sur les 9 salles, chacune justifiée dans les notes ; 0 leurre suspect ; 0 réponse dans l'énoncé.
-- [ ] Bonne réponse la plus longue (ex æquo compris) : moins de 30 % des QCM du lot (avant : 51,6 %).
-- [ ] Bonne réponse strictement la plus courte : au plus 30 % des QCM du lot, et pas plus de la moitié dans une salle.
-- [ ] Pas d'indice de longueur : écarter l'option la plus longue et la plus courte, puis tirer au sort, donne au plus 35 % de bonnes réponses sur les QCM du lot (chiffre et méthode dans les notes).
-- [ ] Vrai / faux du lot : entre 40 % et 60 % de « vrai ».
-- [ ] « Pourquoi » : au moins 1 par annexe et 2 par salle du tronc.
-- [ ] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
-- [ ] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
-- [ ] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
+- [x] `npm run biais` : au plus 5 questions encore signalées sur les 9 salles, chacune justifiée dans les notes ; 0 leurre suspect ; 0 réponse dans l'énoncé.
+- [x] Bonne réponse la plus longue (ex æquo compris) : moins de 30 % des QCM du lot (avant : 51,6 %).
+- [x] Bonne réponse strictement la plus courte : au plus 30 % des QCM du lot, et pas plus de la moitié dans une salle.
+- [x] Pas d'indice de longueur : écarter l'option la plus longue et la plus courte, puis tirer au sort, donne au plus 35 % de bonnes réponses sur les QCM du lot (chiffre et méthode dans les notes).
+- [x] Vrai / faux du lot : entre 40 % et 60 % de « vrai ».
+- [x] « Pourquoi » : au moins 1 par annexe et 2 par salle du tronc.
+- [x] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
+- [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
+- [x] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
 - [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 1
-- [ ] Étape 1 : `espagne.js`
-- [ ] Étape 2 : `portugal.js`
-- [ ] Étape 3 : `italie-renaissance.js`
-- [ ] Étape 4 : `france-mod.js`
-- [ ] Étape 5 : `monarchie-habsbourg.js`
-- [ ] Étape 6 : `angleterre-mod.js`
-- [ ] Étape 7 : `provinces-unies.js`
-- [ ] Étape 8 : `suede-empire.js`
-- [ ] Étape 9 : `danemark-norvege.js`
-- [ ] Étape 10 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte ; longueurs dans les deux sens et réponses soufflées
-- [ ] Étape 11 : comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
+Dernier moteur : redacteur (Opus) | Heure : - | En cours : terminé
+- [x] Étape 1 : `espagne.js`
+- [x] Étape 2 : `portugal.js`
+- [x] Étape 3 : `italie-renaissance.js`
+- [x] Étape 4 : `france-mod.js`
+- [x] Étape 5 : `monarchie-habsbourg.js`
+- [x] Étape 6 : `angleterre-mod.js`
+- [x] Étape 7 : `provinces-unies.js`
+- [x] Étape 8 : `suede-empire.js`
+- [x] Étape 9 : `danemark-norvege.js`
+- [x] Étape 10 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte ; longueurs dans les deux sens et réponses soufflées
+- [x] Étape 11 : comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
 
 ## Notes du développeur
+- **Agent** : `redacteur` (Opus). **Fichiers** : les 9 chapitres et ce ticket. `cards` et `recap` identiques à `main`. Les 9 salles ont été rédigées ensemble, puis mesurées et relues ensemble ; le journal de relais a donc été coché à la fin, pas étape par étape.
+
+### Chiffres avant → après (lot)
+- Questions : 154 → **165** (122 → 133 QCM, 23 vrai / faux, 9 questions d'ordre). Total du site : 3791 → 3802.
+- Signalées par `biais` : 22 → **0** ; leurres suspects : 1 → **0** ; réponse dans l'énoncé : 2 → **0**. Aucune question à justifier.
+- Bonne réponse la plus longue, ex æquo compris : 51,6 % → **18,8 %** ; strictement : 41,8 % → **10,5 %**.
+- Bonne réponse strictement la plus courte : 10,7 % → **10,5 %** ; au plus 3 dans une salle (`provinces-unies` 3 sur 15, `danemark-norvege` 3 sur 14).
+- Stratégie « écarter la plus longue et la plus courte, puis tirer au sort » : 19,3 % → **32,5 %**. Toutes les options de longueur maximale ou minimale sont écartées ; 25 % compté quand il ne reste rien (`lot.mjs`, scratchpad).
+- Écart visible (au moins 4 caractères et 15 %) : 20 questions → **0**.
+- Vrai / faux : 16 → **11 « vrai » sur 23 (48 %)**. Passées à « faux » : `espagne/inquisition`, `monarchie-habsbourg/karlowitz`, `angleterre-mod/marie-stuart`, `suede-empire/protestants`, `danemark-norvege/traite`.
+- « Pourquoi » comptés par `biais` : 2 dans `espagne`, 2 dans `italie-renaissance`, 3 dans `france-mod` (dont `revocation`, en `tier: 2`), 1 dans chacune des 6 annexes. Le minimum est atteint partout avec des cartes `tier: 1`.
+
+### `id` ajoutés (11 QCM), aucun retiré
+`espagne/raison-deportation` (carte `argent`), `espagne/cause-succession` (`succession`), `portugal/consequence-aljubarrota` (`aljubarrota`), `italie-renaissance/mecenes` (`etats`), `italie-renaissance/pourquoi-naples` (`guerres`), `france-mod/noblesse-cour` (`absolutisme`), `france-mod/dette-royaume` (`crise`), `monarchie-habsbourg/cause-retraite` (`vienne1529`), `provinces-unies/cause-revolte` (`revolte`), `suede-empire/raison-breitenfeld` (`breitenfeld`), `danemark-norvege/cause-perte-norvege` (`kiel`).
+
+### Champ `carte` changé (toutes en `tier: 1`)
+- `monarchie-habsbourg/defenestration` : `chronologie` → `trente` et `chronologie` (la première décrit l'événement, la seconde donne son nom) ; `ordre` → `chronologie`, `trente`.
+- `suede-empire/ordre` → `breitenfeld`, `conquetes`, `poltava`, `charles12`. `danemark-norvege/ordre` → `chronologie`, `kiel`.
+- `eclairs`, questions lisibles en Découvrir / Approfondir, `main` → branche : `espagne` 15/3 → 17/3, `portugal` 13/3 → 14/3, `italie-renaissance` 14/2 → 16/2, `france-mod` 12/5 → 14/5, `monarchie-habsbourg` 14/2 → 15/2, `angleterre-mod` 14/4 identique, `provinces-unies` 13/5 → 14/5, `suede-empire` 13/5 → 14/5, `danemark-norvege` 13/3 → 14/3. Aucune baisse.
+
+### Même `id`, fait demandé différent (à regarder de près)
+- `espagne/inquisition` : sa cible à la création, en 1478.
+- `portugal/cour` : le Brésil, et non plus Rio de Janeiro.
+- `france-mod/revocation` : la conséquence (l'exil des protestants) ; Louis XIV passe dans l'explication.
+- `monarchie-habsbourg/mohacs` : roi de Hongrie seulement (« Bohême » donnait la réponse de `pays`).
+- `angleterre-mod/marie-stuart` : la succession d'Élisabeth ; l'exécution passe dans l'explication. `bill` : ce qu'il faut au roi pour lever des impôts.
+- `danemark-norvege/pays` : la nature du lien (l'ancien énoncé et `capitale` se répondaient). `religion` : quelle forme de protestantisme. `rival` : qui bat le royaume en 1658.
+
+### Réponses soufflées corrigées (principales)
+- `espagne` : Grenade (`colomb`, `ordre`), l'Angleterre (`armada-vf`), l'échec de l'Armada (`ordre`).
+- `portugal` : Henri (`navigue`), l'Inde et le séisme (`ordre`), la victoire d'Aljubarrota (énoncé).
+- `france-mod` : les leurres de `saint-barthelemy` étaient les dates d'autres énoncés.
+- `monarchie-habsbourg` : la Bohême (`mohacs`, `silesie`), les Ottomans (`karlowitz`), la défenestration (`ordre`).
+- `angleterre-mod` : Charles Ier et l'Acte de suprématie (`ordre`). `provinces-unies` : le roi d'Espagne (`acte`).
+- `suede-empire` : Stockholm (`christine`, `vasa-navire`), les traités de Westphalie et Nystad (`ordre`), le camp protestant (`richelieu`).
+- `danemark-norvege` : la Suède (`glace`, `roskilde`), la Réforme luthérienne et Kiel (`ordre`).
+
+### Leurres défendables retirés (principaux)
+- `espagne/velazquez` : Picasso a peint une série des « Ménines ». `charles-quint` : les Valois (il en descend par la Bourgogne).
+- `portugal/aljubarrota` : la France (des chevaliers français sont du côté castillan). `espagne` : le Brésil, qui a le même roi.
+- `italie-renaissance/david` : Donatello, auteur d'un autre David à Florence.
+- `france-mod/sept-ans` : « Les Antilles » (la France y perd quatre îles en 1763) ; la Guadeloupe, elle, lui est rendue.
+- `monarchie-habsbourg/pays` : le Portugal (aux Habsbourg d'Espagne de 1580 à 1640). `capitale` : Budapest, qui n'existe pas encore sous ce nom.
+- `angleterre-mod/armada` : le Portugal (sous le roi d'Espagne en 1588). `provinces-unies/huygens` : Galilée, qui a imaginé une horloge à pendule.
+- `suede-empire/lion` : Charles XII, parfois surnommé ainsi. `danemark-norvege/kalmar` : la Finlande, qui part avec la Suède.
+
+### Points moins sûrs
+- `monarchie-habsbourg/capitale` : quatre autres énoncés et la question d'ordre nomment Vienne ; indice inévitable, déjà présent sur `main`.
+- `espagne/escorial` : l'énoncé d'`armada` nomme Philippe II ; indice faible, déjà présent sur `main`.
+- `espagne/velazquez` : la carte `siecle-or` cite « le Greco et Velázquez » pour Les Ménines ; Le Greco n'est pas dans les choix.
+- `espagne/raison-deportation` : la question suit la carte ; à relire pour le ton et les leurres.
+- `monarchie-habsbourg/mohacs` : la royauté de Ferdinand en Hongrie est contestée et partielle (la carte dit « une partie »).
+- `provinces-unies/new-york` : « La Nouvelle-Rotterdam » est un nom inventé pour servir de leurre.
+- `provinces-unies/ruyter` : « plus célèbres victoires » est gardé de `main` ; Ruyter a aussi combattu d'autres flottes.
+
+### Commandes
+- `npm run data` → code 0, 0 erreur, 0 alerte (214 chapitres, 2978 cartes, 3802 questions, 100 tests unitaires).
+- `npm test` (avec `BROWSER=none`) → code 0 : lint 0 erreur et 19 avertissements, validateurs, 100 tests unitaires, build, e2e 6 réussis en 19,3 s.
+- `biais`, `eclairs`, `questions-cartes` → code 0 ; 0 salle sous le seuil ; Découvrir 214 salles à 3 ; Approfondir : 30 salles à 5, 54 à 4, 67 à 3, 46 à 2, 14 à 1, 3 à 0 (comme `main`).
+- Comparaison des `id`, `cards` et `recap` avec `main` : `lot.mjs`, « structure : OK ». Réponses soufflées : `souffle.mjs`, tri à la main.
+
+### Sources
+- Les cartes des 9 salles. Extraits lus sur Wikipédia en français (API, client générique) : « Charles XII », « Siège de Vienne (1529) », « Bataille de Breitenfeld (1631) », « Traité de Paris (1763) », « Ordonnance de Villers-Cotterêts ». Extraits filtrés par mots-clés, pas les articles entiers.
+- Tout le reste (leurres, dates hors cartes, surnoms) est vérifié **de mémoire**.
+
+### Cartes à corriger (signalé, non corrigé)
+- `suede-empire`, carte `charles12` : « Roi à 15 ans ». Il a 14 ans à la mort de son père, en avril 1697 (article Wikipédia lu) ; écrire « Roi à 14 ans ».
+- `espagne`, carte `siecle-or` : « le Greco et Velázquez peignent des chefs-d'œuvre comme Les Ménines » laisse croire que le tableau peut être du Greco ; préciser qu'il est de Velázquez.
 
 ## Notes du testeur

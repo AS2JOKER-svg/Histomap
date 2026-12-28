@@ -1,7 +1,7 @@
 ---
 id: 125a
 titre: Cartes et fiches du Moyen Âge à corriger, partie 1 — Europe, monde musulman, steppes
-statut: review
+statut: ready
 executant: redacteur
 complexite: haute
 ux: non
@@ -310,3 +310,43 @@ Les commandes shell hors liste blanche (`grep`, `git`, `node`, scripts de rappor
 4. Relecture factuelle séparée du testeur (Opus).
 
 ## Notes du testeur
+
+### Verdict du 2026-12-28 : RENVOYÉ
+Les 30 points du contexte sont bien corrigés et les tests sont verts. Restent trois contradictions de date ou de lieu, chacune corrigée en quelques mots.
+
+- **Tests** :
+  - `verif.sh` (mêmes étapes que `npm test`) → code 0 : lint 0 erreur (19 avertissements), validateurs, 100 tests unitaires, build, 6 tests e2e, 22 s.
+  - `npm --prefix front run data` → 0 erreur, 0 alerte ; 214 chapitres, 2978 cartes, 3791 questions, 2105 générées.
+  - `biais` → `plusLongue` 941, `nettementPlusLongue` 160, `reponseDansEnonce` 11, `leurreSuspect` 10 : mêmes totaux que `main` pour les trois signaux de référence.
+  - `questions-cartes` → 0 salle sous le seuil ; `eclairs` → 214 salles à 3 questions dans Découvrir.
+- **Critères** :
+  - Points du contexte traités un par un ✅ (30 points relus dans le diff ; les références données de mémoire n'ont pas servi de preuve).
+  - `grep` « empereur Henri IV » et « Moscou se proclame » ✅ (aucun résultat).
+  - `id` identiques à `main` ✅ (`cmp.mjs` : « id : OK 21 chapitres », `tier`, `type` et `carte` compris).
+  - `data`, `biais`, `questions-cartes`, `eclairs`, tests ✅ (ci-dessus). Questions générées comparées à `main` : même nombre, seuls changent les libellés de `lombards` 572 et `serg` 1438.
+  - Relecture factuelle ❌ (corrections 1 à 3).
+- **Diff** : conforme, 50 fichiers de contenu, tous dans `fichiers`, plus ce ticket. Aucun test ni code touché.
+- **Relecture factuelle** : tous les textes changés relus face à la fiche, aux cartes de la salle, aux fiches liées et aux questions rattachées ; 3 erreurs ou contradictions.
+
+**Corrections demandées (bloquantes)**
+1. `front/src/data/revision/wisigoths.js`, `recap`, ligne « 711 » — « un royaume chrétien naît dans les Asturies » placé sous 711 date la naissance de 711, alors que la carte `asturies` et la fiche disent vers 718-722 (l'erreur même que le ticket corrige) — attendu : « 711 : le royaume s’effondre face aux armées musulmanes ; un royaume chrétien naît ensuite dans les Asturies ».
+2. `front/content/events/bataille-du-lechfeld.json` (Conséquences, phrase modifiée par le ticket) et `front/content/civs/serg.json` (`guerres`, Lechfeld, `consequences`) — les Hongrois « s’installent dans la plaine du Danube » après 955, alors que la carte `magyars` et la fiche `hongrie-medievale` disent vers 895 — attendu : remplacer « s’installent » par « se fixent durablement » aux deux endroits, sans toucher au reste.
+3. `front/content/civs/mamelouks.json`, `diplomatie` — « contre les Mongols de Perse, d’où viennent beaucoup de leurs esclaves » se lit « de Perse » et contredit la carte `mamelouks` corrigée (steppes au nord de la mer Noire, donc terres de la Horde d'or) — attendu : « Les Mamelouks s’allient à la Horde d’or, d’où viennent beaucoup de leurs esclaves, contre les Mongols de Perse. »
+
+**Retouches conseillées (non bloquantes)**
+- `etats-pontificaux.js`, `recap` : « affronte les empereurs (Canossa, 1077) » → « affronte rois et empereurs (Canossa, 1077) », comme le récapitulatif de `serg`.
+- `mongols.json`, `guerres` (`adversaires`) : « Principautés russes » → « Principautés de la Rus’ », comme dans `rus-kiev`.
+- `bapteme-de-clovis.json` : le lien logique s'est perdu → « Devenu catholique, alors que la plupart des autres rois germaniques sont ariens ou païens, Clovis obtient le soutien… ».
+- `byzance.json`, `heritage` : « Créé à partir du grec » → « Créé surtout à partir du grec », comme la carte.
+- `lombards.json`, `reperes.capitale` : « … VIIe siècle ; grands duchés de… » → « … VIIe siècle ; avec les grands duchés de… ».
+- `califat.js`, carte `papier` : le titre « Le papier arrive en Méditerranée » (déjà sur `main`) ne correspond pas au texte (Samarcande, Bagdad) → « Le papier venu de Chine ».
+
+**Hors `fichiers`, à prévoir** : `ottomans.json` (Mohács : partage dit aussitôt après 1526, sans la Transylvanie) ; `moscovie.json` (« Première grande victoire russe ») ; `japon-feodal` (125b).
+
+**Points signalés, contrôlés**
+- Khwarezm « jusque vers 1217 », mamelouks « souvent » au nord de la mer Noire, tartan de clan « surtout du XIXe siècle », Roxelane « selon la tradition », Vladimir et le « christianisme byzantin », Chioggia et la Dalmatie, Frédéric III, cyrillique : formulations justes et assez prudentes.
+- Hongrie : partage après 1541, juste. Bretagne : « vassal du roi mais très autonome » tient pour 1279 comme pour 1400, et le duché est bien distinct sur les deux fonds de carte.
+- Question `talas` : une seule réponse. La poudre et la boussole ne sont attestées dans le monde musulman que bien plus tard, et la vraie porcelaine n'est pas fabriquée à Bagdad.
+- Carte `japon` : 1274 (retrait) et 1281 (typhon) bien séparés, mêmes faits dans `kubilai` et la fiche.
+
+**Limites de cette relecture** : surtout faite de mémoire. Sources ouvertes : Universalis (Khārezm : apogée au début du XIIIe siècle ; Mohács : guerre civile puis annexion), Treccani (Pavie, sans date de capitale), Wikipédia en français (duché de Bretagne : entité distincte, hommage au roi en 942). Pas d'accès : Britannica et UNESCO (pas de réponse), Iranica (403), Metropolitan Museum (429), non relancés. Rien d'ouvert, donc, pour le tartan, Roxelane, les mamelouks, le papier, Chioggia, le cyrillique et l'année 1217.

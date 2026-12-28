@@ -47,7 +47,7 @@ export default {
       kicker: 'Société',
       title: 'Les samouraïs',
       body:
-        "Dans les provinces, les seigneurs entretiennent des guerriers à cheval, armés de l'arc et du sabre : les samouraïs. Ils doivent fidélité absolue à leur maître et suivent un code d'honneur que l'on appellera plus tard le bushidō.",
+        "Dans les provinces, les seigneurs entretiennent des guerriers à cheval, armés de l'arc et du sabre : les samouraïs. Ils servent un maître, souvent en échange de terres. Leur idéal de fidélité et leur code d'honneur, le bushidō, ne seront mis en forme que bien plus tard.",
     },
     {
       id: 'genpei',
@@ -116,7 +116,7 @@ export default {
       kicker: 'Croyances',
       title: 'Le « vent divin »',
       body:
-        "Les Japonais voient dans les typhons qui ont détruit les flottes mongoles un « vent divin », kamikaze. Le mot sera repris en 1944 pour désigner les pilotes suicides de la Seconde Guerre mondiale.",
+        "En 1274, une première flotte mongole se retire, après des tempêtes selon la tradition. En 1281, un typhon détruit la seconde. Les Japonais y voient un « vent divin », kamikaze. Le mot sera repris en 1944 pour désigner les pilotes suicides de la Seconde Guerre mondiale.",
     },
     {
       id: 'muromachi',
@@ -146,7 +146,7 @@ export default {
     { id: 'kana', carte: 'cour', type: 'tf', prompt: 'Les kana sont une écriture syllabique japonaise.', answer: true },
     { id: 'genji', carte: 'murasaki', type: 'mcq', prompt: 'Qui écrit le Dit du Genji ?', options: ['Murasaki Shikibu', 'Sei Shōnagon', 'Ki no Tsurayuki', 'Kakinomoto no Hitomaro'], answer: 0, explanation: 'Cette dame de la cour raconte les amours d’un prince.' },
     { id: 'samourai', carte: 'samourais', type: 'mcq', prompt: 'Au Moyen Âge, comment combattent les samouraïs ?', options: ['À cheval, à l’arc et au sabre', 'À pied, à la hache et au bouclier', 'Sur des chars tirés par des bœufs', 'Sur des éléphants, à la lance'], answer: 0 },
-    { id: 'bushido', carte: 'samourais', type: 'mcq', prompt: 'Quel nom donne-t-on plus tard au code d’honneur des samouraïs ?', options: ['Le bushidō', 'Le kabuki', 'Le sakoku', 'L’ikebana'], answer: 0 },
+    { id: 'bushido', carte: 'samourais', type: 'mcq', prompt: 'Quel nom donne-t-on au code d’honneur des samouraïs, mis en forme bien plus tard ?', options: ['Le bushidō', 'Le kabuki', 'Le sakoku', 'L’ikebana'], answer: 0 },
     { id: 'genpei', carte: 'genpei', type: 'mcq', prompt: 'Quels clans s’affrontent dans la guerre de Genpei ?', options: ['Taira et Minamoto', 'Hōjō et Ashikaga', 'Tokugawa et Oda', 'Yamana et Hosokawa'], answer: 0 },
     { id: 'yoritomo', carte: 'yoritomo', type: 'mcq', prompt: 'Qui devient shōgun à la fin du XIIe siècle ?', options: ['Minamoto no Yoritomo', 'Minamoto no Yoshitsune', 'Ashikaga Takauji', 'Hōjō Tokimune'], answer: 0 },
     { id: 'shogun-def', carte: 'shogun', type: 'mcq', prompt: 'Que fait un shōgun ?', options: ['Il dirige l’armée et le pays', 'Il dirige les cérémonies shintō', 'Il surveille les marchands étrangers', 'Il enseigne la poésie à la cour'], answer: 0, explanation: 'C’est un chef militaire.' },
@@ -165,7 +165,7 @@ export default {
   recap: [
     '794 : la cour s’installe à Heian-kyō (Kyoto) ; Murasaki écrit le Dit du Genji',
     '1185 : les Minamoto battent les Taira ; Yoritomo shōgun en 1192',
-    '1274 et 1281 : le « kamikaze » repousse les Mongols',
+    '1274 et 1281 : les Mongols sont repoussés ; en 1281, un typhon, le « kamikaze », détruit leur flotte',
     '1467 : la guerre d’Ōnin ouvre un siècle de guerres entre seigneurs',
   ],
 }

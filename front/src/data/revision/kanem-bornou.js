@@ -27,7 +27,7 @@ export default {
       tier: 1,
       type: 'text',
       kicker: 'Croyances',
-      title: 'L’un des premiers États musulmans d’Afrique noire',
+      title: 'L’un des premiers États musulmans au sud du Sahara',
       body:
         "Vers 1085, le roi Hummay se convertit à l'islam. Plusieurs de ses successeurs font le pèlerinage à La Mecque, et le royaume entretient au Caire une maison pour ses étudiants et ses pèlerins.",
     },

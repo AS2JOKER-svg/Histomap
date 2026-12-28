@@ -19,7 +19,7 @@ export default {
       type: 'keyfigure',
       kicker: 'Territoire',
       value: '≈ 3 850 m',
-      label: "d'altitude : l'une des plus hautes villes de l'Antiquité",
+      label: "d'altitude : l'une des plus hautes villes du monde ancien",
       caption: "Il y gèle presque toutes les nuits une grande partie de l'année. Les chercheurs estiment que la ville a compté entre 10 000 et 40 000 habitants selon les époques.",
     },
     {

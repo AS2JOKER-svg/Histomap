@@ -38,7 +38,7 @@ export default {
       kicker: 'Ville',
       title: 'Thăng Long, la capitale',
       body:
-        "En 1010, le roi Lý Thái Tổ installe sa capitale à Thăng Long, « le dragon qui s'élève », l'actuelle Hanoï. En 1070 y est fondé le temple de la Littérature, qui forme les lettrés du pays.",
+        "En 1010, le roi Lý Thái Tổ installe sa capitale à Thăng Long, « le dragon qui s'élève », l'actuelle Hanoï. En 1070 y est fondé le temple de la Littérature, dédié à Confucius, où sont bientôt formés les lettrés du pays.",
     },
     {
       id: 'mongols',

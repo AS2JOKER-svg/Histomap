@@ -39,7 +39,7 @@ export default {
       kicker: 'Commerce',
       title: 'L’arrivée des Portugais',
       body:
-        "En 1486, des navigateurs portugais arrivent à Benin City. Le royaume leur vend du poivre, de l'ivoire et des tissus, et achète des bracelets de cuivre et de laiton, les manilles, que les artistes fondent pour créer leurs œuvres. L'oba contrôle strictement ce commerce.",
+        "En 1485 ou 1486, des navigateurs portugais arrivent à Benin City. Le royaume leur vend du poivre, de l'ivoire et des tissus, et achète des bracelets de cuivre et de laiton, les manilles, que les artistes fondent pour créer leurs œuvres. L'oba contrôle strictement ce commerce.",
     },
     {
       id: 'bronzes',
@@ -69,7 +69,7 @@ export default {
       items: [
         { year: 1180, label: 'Eweka Ier, premier oba (tradition)' },
         { year: 1440, label: 'Règne d’Ewuare le Grand' },
-        { year: 1486, label: 'Arrivée des Portugais' },
+        { year: 1486, label: 'Vers 1486 : arrivée des Portugais' },
         { year: 1515, label: 'Guerre d’Idah' },
         { year: 1897, label: 'Expédition punitive britannique' },
       ],

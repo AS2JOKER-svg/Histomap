@@ -56,7 +56,7 @@ export default {
       kicker: 'Croyances',
       title: 'Les martyrs de l’Ouganda',
       body:
-        "Le kabaka Mwanga II, qui voit dans les convertis une menace pour son autorité, fait exécuter des chrétiens. Le 3 juin 1886, une trentaine de jeunes pages sont brûlés vifs à Namugongo. Ils sont honorés chaque année par un immense pèlerinage.",
+        "Le kabaka Mwanga II, qui voit dans les convertis une menace pour son autorité, fait exécuter des chrétiens. Le 3 juin 1886, une trentaine de personnes, surtout de jeunes pages de la cour, sont brûlées vives à Namugongo. Un immense pèlerinage les honore chaque année.",
       highlight: { value: '3 juin', label: 'pèlerinage de Namugongo' },
     },
     {
@@ -140,7 +140,7 @@ export default {
       kicker: 'Quotidien',
       title: 'Le matoke',
       body:
-        "La banane plantain, cuite à la vapeur dans ses feuilles puis écrasée en purée, le matoke, est la base de l'alimentation des Baganda.",
+        "Le matoke est une purée de bananes vertes à cuire, une variété d'Afrique de l'Est. Cuites à la vapeur dans des feuilles de bananier, puis écrasées, elles sont la base de l'alimentation des Baganda.",
     },
   ],
 

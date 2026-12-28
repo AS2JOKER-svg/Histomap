@@ -31,8 +31,8 @@
     },
     {
       "annee": 1281,
-      "evenement": "Les vents divins (Kamikaze)",
-      "info": "Un typhon détruit la flotte d’invasion mongole.",
+      "evenement": "Le vent divin (Kamikaze)",
+      "info": "Un typhon détruit la seconde flotte d’invasion mongole.",
       "ref": "invasions-mongoles-du-japon"
     },
     {
@@ -196,9 +196,9 @@
       "annee": 1274,
       "adversaires": ["Empire Mongol (Kubilai Khan)"],
       "allies": [],
-      "morts": "Très lourdes dans la flotte mongole, détruite par les typhons",
-      "vainqueur": "Japon (et les typhons)",
-      "consequences": "Le Japon, sauvé par les vents divins, se convainc de son invincibilité sacrée. Mais le coût défensif ruine le Shogunat de Kamakura, causant sa propre chute interne.",
+      "morts": "Très lourdes dans la flotte mongole, surtout lors du typhon de 1281",
+      "vainqueur": "Japon",
+      "consequences": "En 1274, la flotte mongole se retire vite, après des tempêtes selon la tradition. En 1281, les samouraïs résistent, puis un typhon détruit la seconde flotte. Mais le coût de la défense affaiblit le shogunat de Kamakura.",
       "wikiUrl": "https://fr.wikipedia.org/wiki/Invasions_mongoles_du_Japon"
     },
     {
@@ -240,7 +240,7 @@
     "En 794, la capitale s’installe à Heian-kyō (Kyoto) : la cour impériale y développe une culture raffinée, où brillent des femmes écrivains comme [[murasaki-shikibu|Murasaki Shikibu]].",
     "Le pouvoir réel passe aux régents de la famille Fujiwara, puis aux clans de guerriers, les samouraïs.",
     "Après la [[guerre-de-genpei|guerre de Genpei]], [[minamoto-no-yoritomo|Minamoto no Yoritomo]] fonde à Kamakura le premier shogunat, un gouvernement militaire.",
-    "Le Japon repousse deux [[invasions-mongoles-du-japon|invasions mongoles]] (1274 et 1281), aidé par des typhons.",
+    "Le Japon repousse deux [[invasions-mongoles-du-japon|invasions mongoles]] (1274 et 1281) ; en 1281, un typhon détruit la flotte ennemie.",
     "Les shoguns Ashikaga s’installent à Kyoto ; la [[guerre-d-onin|guerre d’Ōnin]] (1467) ouvre un siècle de guerres civiles."
   ],
   "periodes": [
@@ -334,7 +334,7 @@
     { "titre": "Kyoto", "texte": "Ses temples et jardins sont inscrits au patrimoine mondial." }
   ],
   "aSavoir": [
-    "Le mot « kamikaze », « vent divin », désignait d’abord les typhons de 1274 et 1281 ; il a été repris pendant la Seconde Guerre mondiale pour les pilotes suicides."
+    "Le mot « kamikaze », « vent divin », désignait d’abord les tempêtes des invasions mongoles, surtout le typhon de 1281 ; il a été repris en 1944, pendant la Seconde Guerre mondiale, pour les pilotes suicides."
   ],
   "sources": [
     "https://fr.wikipedia.org/wiki/Histoire_du_Japon",

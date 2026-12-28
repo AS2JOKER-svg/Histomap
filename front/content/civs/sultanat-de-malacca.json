@@ -13,7 +13,7 @@
   "row": 9,
   "isRiver": false,
   "capitale": "Malacca (Melaka)",
-  "description": "Un sultanat malais qui contrôle au XVe siècle le détroit de Malacca, passage obligé entre l’océan Indien et la mer de Chine, et devient le plus grand port d’Asie du Sud-Est, jusqu’à sa conquête par les Portugais en 1511.",
+  "description": "Un sultanat malais qui contrôle au XVe siècle le détroit de Malacca, principale voie maritime entre l’océan Indien et la mer de Chine, et devient le plus grand port d’Asie du Sud-Est, jusqu’à sa conquête par les Portugais en 1511.",
   "territories": ["Malacca"],
   "reperes": {
     "capitale": { "valeur": "Malacca (Melaka)", "precision": "sur la côte ouest de la péninsule malaise" },
@@ -31,7 +31,7 @@
     "Il obtient la protection de la Chine des Ming : les flottes de [[zheng-he|Zheng He]] font escale à Malacca, qui devient un grand port.",
     "Les souverains adoptent l’islam ; Malacca contribue à sa diffusion dans l’archipel, et le malais devient la langue du commerce.",
     "Au XVe siècle, le port accueille des marchands venus de Chine, d’Inde, d’Arabie et de tout l’archipel : on dit qu’on y parle plus de 80 langues.",
-    "En 1511, les Portugais d’Afonso de Albuquerque [[prise-de-malacca|prennent Malacca]] ; le sultan se réfugie plus au sud et fonde le sultanat de Johor."
+    "En 1511, les Portugais d’Afonso de Albuquerque [[prise-de-malacca|prennent Malacca]] ; le sultan part en exil et, vers 1528, l’un de ses fils fonde le sultanat de Johor."
   ],
   "datesCles": [
     { "annee": 1400, "evenement": "Fondation de Malacca", "info": "Vers 1400, Parameswara fonde Malacca." },
@@ -163,7 +163,7 @@
       "allies": [],
       "morts": "Plusieurs milliers",
       "vainqueur": "Portugal",
-      "consequences": "Les Portugais s’emparent de la ville et y bâtissent une forteresse. Le sultan Mahmud Shah se réfugie plus au sud ; ses descendants fondent les sultanats de Johor et de Perak.",
+      "consequences": "Les Portugais s’emparent de la ville et y bâtissent une forteresse. Le sultan Mahmud Shah part en exil ; vers 1528, ses fils fondent les sultanats de Johor et de Perak.",
       "wikiUrl": "https://fr.wikipedia.org/wiki/Prise_de_Malacca"
     }
   ],

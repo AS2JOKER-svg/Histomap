@@ -29,7 +29,7 @@ export default {
       kicker: 'Pouvoir',
       title: 'Une Italie partagée',
       body:
-        "Les Lombards conquièrent le nord et le centre de l'Italie et font de Pavie leur capitale. Les Byzantins gardent Ravenne, Rome, Naples et le Sud. L'Italie restera divisée pendant plus de mille ans.",
+        "Les Lombards conquièrent le nord et une grande partie du centre et du sud de l'Italie, et font de Pavie leur capitale. Les Byzantins gardent Ravenne, Rome, Naples et l'extrême Sud. L'Italie restera divisée pendant plus de mille ans.",
     },
     {
       id: 'theodelinde',

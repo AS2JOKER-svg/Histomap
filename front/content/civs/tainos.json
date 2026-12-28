@@ -13,7 +13,7 @@
   "row": 6,
   "isRiver": false,
   "capitale": "Aucune (des chefferies)",
-  "description": "Le peuple des Grandes Antilles (Hispaniola, Cuba, Porto Rico, Jamaïque, Bahamas), le premier rencontré par Christophe Colomb en 1492, presque anéanti en quelques décennies par la colonisation espagnole.",
+  "description": "Le peuple des Grandes Antilles (Hispaniola, Cuba, Porto Rico, Jamaïque) et des Bahamas, le premier rencontré par Christophe Colomb en 1492, presque anéanti en quelques décennies par la colonisation espagnole.",
   "territories": ["Taino"],
   "reperes": {
     "capitale": { "valeur": "Aucune", "precision": "cinq grandes chefferies (cacicazgos) se partagent Hispaniola en 1492" },
@@ -28,16 +28,16 @@
     "monnaie": { "valeur": "Aucune" },
     "duree": { "valeur": "Environ 550 ans" },
     "aujourdhui": {
-      "valeur": "Grandes Antilles",
+      "valeur": "Grandes Antilles et Bahamas",
       "precision": "Haïti, République dominicaine, Cuba, Porto Rico, Jamaïque, Bahamas"
     }
   },
   "essentiel": [
-    "Venus d’Amérique du Sud en pirogue au cours des siècles précédents, les ancêtres des Taïnos peuplent les Grandes Antilles ; leur culture s’affirme vers l’an 1000.",
+    "Venus d’Amérique du Sud en pirogue au cours des siècles précédents, les ancêtres des Taïnos peuplent les Grandes Antilles et les Bahamas ; leur culture s’affirme vers l’an 1000.",
     "Ils vivent dans des villages dirigés par des caciques, cultivent le manioc et honorent des esprits, les [[zemi|zemís]].",
     "En 1492, ce sont eux que rencontre [[christophe-colomb|Christophe Colomb]] lors de son [[premier-voyage-de-colomb|premier voyage]].",
     "La colonisation espagnole les soumet au travail forcé ; des chefs comme [[anacaona|Anacaona]] et [[hatuey|Hatuey]] résistent et sont exécutés.",
-    "En quelques décennies, la violence, le travail forcé et surtout les épidémies font presque disparaître les Taïnos ; leur héritage survit dans des mots, des gènes et des traditions."
+    "En quelques décennies, la violence, le travail forcé et les épidémies, dont le poids est discuté, font s’effondrer la population taïno ; son héritage survit dans des mots, des gènes et des traditions."
   ],
   "datesCles": [
     {
@@ -82,7 +82,7 @@
       "nom": "Les chefferies taïnos",
       "debut": 1000,
       "fin": 1492,
-      "resume": "Les Taïnos peuplent les Grandes Antilles, organisés en chefferies, et commercent d’île en île en pirogue.",
+      "resume": "Les Taïnos peuplent les Grandes Antilles et les Bahamas, organisés en chefferies, et commercent d’île en île en pirogue.",
       "evenements": [{ "annee": 1000, "evenement": "Affirmation de la culture taïno" }]
     },
     {

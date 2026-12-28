@@ -29,17 +29,17 @@ export default {
       kicker: 'Pouvoir',
       title: 'Angkor, la capitale',
       body:
-        "Vers 900, le roi Yasovarman Ier installe sa capitale à Angkor, près du Tonlé Sap. Pendant plus de cinq siècles, chaque grand roi y fait bâtir son propre temple-montagne. Ces temples représentent le mont Meru, demeure des dieux dans la religion hindoue.",
+        "Devenu roi en 889, Yasovarman Ier installe sa capitale à Angkor, près du Tonlé Sap. Pendant plus de cinq siècles, chaque grand roi y fait bâtir son propre temple-montagne. Ces temples représentent le mont Meru, demeure des dieux dans la religion hindoue.",
     },
     {
       id: 'angkor-wat',
       tier: 1,
       type: 'text',
       kicker: "Âge d'or",
-      title: 'Angkor Wat',
+      title: 'Angkor Vat',
       body:
-        "Le roi Suryavarman II (règne 1113 – vers 1150) fait construire Angkor Wat, dédié au dieu Vishnou. Entouré de larges douves, c'est le plus grand monument religieux du monde. Ses murs portent des centaines de mètres de bas-reliefs, avec des danseuses célestes, les apsaras.",
-      highlight: { value: '≈ 1150', label: "achèvement d'Angkor Wat" },
+        "Le roi Suryavarman II (règne 1113 – vers 1150) fait construire Angkor Vat, dédié au dieu Vishnou. Entouré de larges douves, c'est le plus grand monument religieux du monde. Ses murs portent des centaines de mètres de bas-reliefs, avec des danseuses célestes, les apsaras.",
+      highlight: { value: '≈ 1150', label: "achèvement d'Angkor Vat" },
     },
     {
       id: 'baray',
@@ -86,8 +86,8 @@ export default {
       kicker: 'Fin',
       title: "L'abandon d'Angkor",
       body:
-        "Au XIVe et au XVe siècle, le royaume thaï d'Ayutthaya attaque à plusieurs reprises. Selon la tradition, Angkor est prise vers 1431 et la cour s'installe plus au sud, vers Phnom Penh. Des sécheresses et des inondations, qui abîment le réseau hydraulique, ont sans doute aussi joué un rôle.",
-      highlight: { value: '≈ 1431', label: 'prise d’Angkor par Ayutthaya' },
+        "Au XIVe et au XVe siècle, le royaume thaï d'Ayutthaya attaque à plusieurs reprises. Selon la tradition, Angkor est prise vers 1431, et la cour s'installe peu à peu plus au sud, vers Phnom Penh. Mais la ville déclinait déjà : des sécheresses et des crues, qui abîment le réseau hydraulique, ont sans doute joué un rôle.",
+      highlight: { value: '≈ 1431', label: 'prise d’Angkor, selon la tradition' },
     },
 
     // ── Niveau 2 ──
@@ -117,7 +117,7 @@ export default {
       title: 'Six siècles de grandeur',
       items: [
         { year: 802, label: 'Sacre de Jayavarman II sur le mont Kulen' },
-        { year: 1113, label: 'Début du règne de Suryavarman II, bâtisseur d’Angkor Wat' },
+        { year: 1113, label: 'Début du règne de Suryavarman II, bâtisseur d’Angkor Vat' },
         { year: 1177, label: 'Les Chams pillent Angkor' },
         { year: 1181, label: 'Jayavarman VII devient roi' },
         { year: 1431, label: 'Prise d’Angkor par Ayutthaya (selon la tradition)' },
@@ -130,7 +130,7 @@ export default {
       kicker: 'Héritage',
       title: 'Angkor révélée à l’Europe',
       body:
-        "Angkor n'a jamais été totalement oubliée : des moines bouddhistes continuent de vivre à Angkor Wat. Mais c'est le récit illustré de l'explorateur français Henri Mouhot, publié après sa mort survenue en 1861, qui la rend célèbre en Europe.",
+        "Angkor n'a jamais été totalement oubliée : des moines bouddhistes continuent de vivre à Angkor Vat. Mais c'est le récit illustré de l'explorateur français Henri Mouhot, publié après sa mort survenue en 1861, qui la rend célèbre en Europe.",
     },
     {
       id: 'drapeau',
@@ -139,7 +139,7 @@ export default {
       kicker: 'Monde',
       value: '1992',
       label: "Angkor est inscrite au patrimoine mondial de l'UNESCO",
-      caption: "Symbole national, la silhouette d'Angkor Wat figure aujourd'hui sur le drapeau du Cambodge.",
+      caption: "Symbole national, la silhouette d'Angkor Vat figure aujourd'hui sur le drapeau du Cambodge.",
     },
   ],
 
@@ -149,26 +149,26 @@ export default {
     { id: 'devaraja', carte: 'jayavarman-ii', type: 'mcq', prompt: 'Que signifie « devaraja », nom d’un culte de l’Empire khmer ?', options: ['Roi des dieux', 'Gardien du temple', 'Fils du soleil', 'Lion sacré'], answer: 0 },
     { id: 'lac', carte: 'angkor', type: 'mcq', prompt: 'Près de quel grand lac se trouve Angkor ?', options: ['Le Tonlé Sap', 'Le lac Toba', 'Le lac Inle', 'Le lac Biwa'], answer: 0 },
     { id: 'meru', carte: 'angkor', type: 'mcq', prompt: 'Que représentent les temples-montagnes khmers ?', options: ['La demeure des dieux', 'La naissance du Bouddha', 'Les remparts de la ville', 'Les volcans de Java'], answer: 0, explanation: 'Ils représentent le mont Meru, où habitent les dieux dans la religion hindoue.' },
-    { id: 'angkor-wat', carte: 'angkor-wat', type: 'mcq', prompt: 'Quel roi fait construire Angkor Wat ?', options: ['Suryavarman II', 'Jayavarman VIII', 'Jayavarman II', 'Yasovarman Ier'], answer: 0 },
-    { id: 'vishnou', carte: 'angkor-wat', type: 'mcq', prompt: 'À qui Angkor Wat est-il d’abord dédié ?', options: ['Au dieu Vishnou', 'Au dieu Shiva', 'Au Bouddha', 'À la déesse Parvati'], answer: 0 },
-    { id: 'plus-grand', carte: 'angkor-wat', type: 'tf', prompt: 'Des cathédrales d’Europe sont plus vastes qu’Angkor Wat.', answer: false, explanation: 'Angkor Wat est considéré comme le plus grand monument religieux du monde.' },
-    { id: 'apsaras', carte: 'angkor-wat', type: 'mcq', prompt: 'Comment appelle-t-on les danseuses célestes sculptées sur les murs d’Angkor Wat ?', options: ['Les apsaras', 'Les sirènes', 'Les walkyries', 'Les muses'], answer: 0 },
+    { id: 'angkor-wat', carte: 'angkor-wat', type: 'mcq', prompt: 'Quel roi fait construire Angkor Vat ?', options: ['Suryavarman II', 'Jayavarman VIII', 'Jayavarman II', 'Yasovarman Ier'], answer: 0 },
+    { id: 'vishnou', carte: 'angkor-wat', type: 'mcq', prompt: 'À qui Angkor Vat est-il d’abord dédié ?', options: ['Au dieu Vishnou', 'Au dieu Shiva', 'Au Bouddha', 'À la déesse Parvati'], answer: 0 },
+    { id: 'plus-grand', carte: 'angkor-wat', type: 'tf', prompt: 'Des cathédrales d’Europe sont plus vastes qu’Angkor Vat.', answer: false, explanation: 'Angkor Vat est considéré comme le plus grand monument religieux du monde.' },
+    { id: 'apsaras', carte: 'angkor-wat', type: 'mcq', prompt: 'Comment appelle-t-on les danseuses célestes sculptées sur les murs d’Angkor Vat ?', options: ['Les apsaras', 'Les sirènes', 'Les walkyries', 'Les muses'], answer: 0 },
     { id: 'baray', carte: 'baray', type: 'mcq', prompt: 'À quoi servent les barays construits par les Khmers ?', options: ['À stocker de l’eau', 'À loger les moines', 'À dresser des éléphants', 'À peser le riz'], answer: 0, explanation: 'Ces immenses bassins aident à gérer l’eau de la mousson et la saison sèche.' },
     { id: 'cham', carte: 'cham', type: 'mcq', prompt: 'Quel peuple pille Angkor en 1177 ?', options: ['Les Chams', 'Les Malais', 'Les Mongols', 'Les Birmans'], answer: 0 },
-    { id: 'bayon', carte: 'jayavarman-vii', type: 'mcq', prompt: 'Quel temple est célèbre pour ses tours aux immenses visages souriants ?', options: ['Le Bayon', 'Angkor Wat', 'Borobudur', 'Ta Keo'], answer: 0 },
+    { id: 'bayon', carte: 'jayavarman-vii', type: 'mcq', prompt: 'Quel temple est célèbre pour ses tours aux immenses visages souriants ?', options: ['Le Bayon', 'Angkor Vat', 'Borobudur', 'Ta Keo'], answer: 0 },
     { id: 'hopitaux', carte: 'jayavarman-vii', type: 'tf', prompt: 'Selon ses inscriptions, Jayavarman VII fonde plus d’une centaine d’hôpitaux.', answer: true },
     { id: 'religion-auj', carte: 'religions', type: 'mcq', prompt: 'Quelle religion est aujourd’hui majoritaire dans le pays où se trouve Angkor ?', options: ['Le bouddhisme', 'L’hindouisme', 'L’islam', 'Le christianisme'], answer: 0, explanation: 'Le bouddhisme theravada se répand dans la population à partir du XIIIe siècle.' },
     { id: 'zhou', carte: 'zhou-daguan', type: 'mcq', prompt: 'Qui séjourne à Angkor en 1296 et décrit la vie de la ville ?', options: ['Un diplomate chinois', 'Un marchand vénitien', 'Un moine birman', 'Un explorateur français'], answer: 0, explanation: 'Il s’appelle Zhou Daguan ; il est envoyé par l’empereur mongol de Chine.' },
-    { id: 'ayutthaya', carte: 'fin', type: 'mcq', prompt: 'Quel royaume prend Angkor vers 1431, selon la tradition ?', options: ['Ayutthaya', 'Le Champa', 'La Chine des Ming', 'Le Dai Viet'], answer: 0 },
+    { id: 'ayutthaya', carte: 'fin', type: 'mcq', prompt: 'Quel royaume prend Angkor vers 1431, selon la tradition ?', options: ['Ayutthaya', 'Le Champa', 'La Chine des Ming', 'Le Đại Việt'], answer: 0 },
     { id: 'pourquoi-abandon', carte: 'fin', type: 'mcq', prompt: 'En plus des guerres, qu’est-ce qui a sans doute poussé à abandonner Angkor ?', options: ['Des sécheresses et des crues', 'L’éruption d’un volcan voisin', 'La montée du niveau de la mer', 'L’arrivée de navires portugais'], answer: 0 },
-    { id: 'oubli', carte: 'mouhot', type: 'tf', prompt: 'Après le départ de la cour, plus personne ne vit à Angkor Wat.', answer: false, explanation: 'Des moines continuent d’y vivre : le temple n’a jamais été totalement oublié.' },
-    { id: 'ordre', carte: ['jayavarman-ii', 'angkor-wat', 'cham', 'fin'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Sacre royal sur le mont Kulen', 'Construction d’Angkor Wat', 'Pillage d’Angkor par une flotte', 'Départ de la cour vers le sud'] },
+    { id: 'oubli', carte: 'mouhot', type: 'tf', prompt: 'Après le départ de la cour, plus personne ne vit à Angkor Vat.', answer: false, explanation: 'Des moines continuent d’y vivre : le temple n’a jamais été totalement oublié.' },
+    { id: 'ordre', carte: ['jayavarman-ii', 'angkor-wat', 'cham', 'fin'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Sacre royal sur le mont Kulen', 'Construction d’Angkor Vat', 'Pillage d’Angkor par une flotte', 'Départ de la cour vers le sud'] },
   ],
 
   recap: [
     '802 : Jayavarman II fonde l’Empire khmer',
     'Angkor, capitale aux temples-montagnes et aux immenses réservoirs',
-    'Vers 1150, Angkor Wat ; vers 1200, Angkor Thom et le Bayon',
-    'Vers 1431 : Angkor est prise par Ayutthaya, la cour part vers le sud',
+    'Vers 1150, Angkor Vat ; vers 1200, Angkor Thom et le Bayon',
+    'Vers 1431, selon la tradition, Ayutthaya prend Angkor ; la cour part vers le sud',
   ],
 }

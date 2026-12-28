@@ -46,7 +46,7 @@ export default {
       type: 'person',
       nom: 'Ibn Battuta',
       role: 'Voyageur marocain',
-      dates: '1304 – vers 1369',
+      dates: '1304 – 1368 ou 1377',
       description:
         "En 1331, il visite Mogadiscio, Mombasa et Kilwa. Il trouve Kilwa « parmi les plus belles villes du monde » et décrit la générosité de son sultan.",
     },

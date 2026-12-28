@@ -10,7 +10,7 @@ export default {
       kicker: 'Origines',
       title: 'Le peuple des Grandes Antilles',
       body:
-        "Venus d'Amérique du Sud en pirogue au cours des siècles, les ancêtres des Taïnos peuplent les Grandes Antilles : Hispaniola, Cuba, Porto Rico, la Jamaïque et les Bahamas. Leur culture s'affirme vers l'an 1000.",
+        "Venus d'Amérique du Sud en pirogue au cours des siècles, les ancêtres des Taïnos peuplent les Bahamas et les Grandes Antilles : Hispaniola, Cuba, Porto Rico et la Jamaïque. Leur culture s'affirme vers l'an 1000.",
     },
     {
       id: 'carte',
@@ -82,7 +82,7 @@ export default {
       allies: ['Caciques taïnos'],
       vainqueur: 'Espagnols',
       consequences:
-        "Les Espagnols imposent tributs et travail forcé dans les mines d'or. La violence, le travail forcé et surtout les épidémies font presque disparaître les Taïnos en quelques décennies.",
+        "Les Espagnols imposent tributs et travail forcé dans les mines d'or. La violence, le travail forcé et les épidémies font s'effondrer la population taïno en quelques décennies ; le poids de chaque cause est discuté.",
     },
     {
       id: 'mots',

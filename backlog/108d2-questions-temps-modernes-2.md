@@ -1,7 +1,7 @@
 ---
 id: 108d2
 titre: Questions des Temps modernes, lot 2 — Europe de l’Est, Ottomans, Perse et Inde (9 salles)
-statut: ready
+statut: en-cours
 executant: redacteur
 complexite: haute
 ux: non
@@ -59,16 +59,16 @@ Salles du tronc : `russie-tsars`, `ottomans`, `moghols`. Les autres sont des ann
 - [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 1
-- [ ] Étape 1 : `prusse.js`
-- [ ] Étape 2 : `pologne-lituanie.js`
-- [ ] Étape 3 : `russie-tsars.js`
-- [ ] Étape 4 : `hetmanat-cosaque.js`
-- [ ] Étape 5 : `ottomans.js`
-- [ ] Étape 6 : `safavides.js`
-- [ ] Étape 7 : `empire-durrani.js`
-- [ ] Étape 8 : `moghols.js`
-- [ ] Étape 9 : `empire-marathe.js`
+Dernier moteur : redacteur (Opus) | En cours : étape 10
+- [x] Étape 1 : `prusse.js`
+- [x] Étape 2 : `pologne-lituanie.js`
+- [x] Étape 3 : `russie-tsars.js`
+- [x] Étape 4 : `hetmanat-cosaque.js`
+- [x] Étape 5 : `ottomans.js`
+- [x] Étape 6 : `safavides.js`
+- [x] Étape 7 : `empire-durrani.js`
+- [x] Étape 8 : `moghols.js`
+- [x] Étape 9 : `empire-marathe.js`
 - [ ] Étape 10 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte ; longueurs dans les deux sens et réponses soufflées
 - [ ] Étape 11 : comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
 

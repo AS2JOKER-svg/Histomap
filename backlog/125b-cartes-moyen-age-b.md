@@ -1,7 +1,7 @@
 ---
 id: 125b
 titre: Cartes et fiches du Moyen Âge à corriger, partie 2 — Asie, Océanie, Afrique, Amériques
-statut: review
+statut: done
 executant: redacteur
 complexite: haute
 ux: non
@@ -89,7 +89,7 @@ Corriger les points du contexte dans les cartes, les récapitulatifs et les fich
 - [x] `grep -rn "ouvrage de terre des Amériques" front/content front/src/data/revision` et `grep -rn "Angkor Wat" front/content front/src/data/revision` → aucun résultat.
 - [x] Tous les `id` (cartes et questions) identiques à `main` (script de comparaison cité).
 - [x] `npm run data` : 0 erreur, 0 alerte ; `npm run biais` : aucune question signalée en plus ; `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil ; `npm test` vert.
-- [ ] Relecture factuelle séparée du testeur (Opus) : 0 erreur, aucune contradiction entre la carte, la fiche et les questions.
+- [x] Relecture factuelle séparée du testeur (Opus) : 0 erreur, aucune contradiction entre la carte, la fiche et les questions.
 
 ## Journal de relais
 Dernier moteur : agy-carbon | Heure : 19:45 | En cours : étape 8 (terminée)
@@ -409,3 +409,24 @@ Tests verts, périmètre respecté, points du contexte tous traités. Il reste u
 - Sources ouvertes, passages utiles seulement : *PLOS ONE* 2017, National Park Service, Wikipédia en français (Aibak, Tikal, Majapahit, Waitangi, guerre des mousquets, bushido, Mesa Verde, Taïnos, royaume lombard, Hongrie ottomane, Ibn Battûta, martyrs de l'Ouganda, Bénin), en malais, en allemand et en indonésien (Johor).
 - Pas d'accès : Te Ara (403), UNESCO (pas de réponse). Wikipédia en français a fini par limiter l'accès (429) : pages Matooke, Diogo Cão, Angkor et Vijayanagara non lues. Aucun de ces sites relancé.
 - Contrôlés de mémoire seulement : turquoise de Tula, matoke, Diogo Cão en 1482, population de Tiwanaku, tombe de Huarmey, temple de la Littérature, Domingo Paes, étude sur le déclin d'Angkor.
+
+### Second verdict du 2026-12-28 (commit fe993fe) : VALIDÉ
+- **Tests** :
+  - `verif.sh` (mêmes étapes que `npm test`) → code 0 en 29 s : lint 0 erreur (19 avertissements), validateurs, 100 tests unitaires, build, 6 tests e2e.
+  - `cmp.mjs` → « id : OK 24 chapitres » ; `gen.mjs` → seule perte, le vrai / faux du vainqueur de `ghana-med` (attendu).
+  - `npm --prefix front run data` → 0 erreur, 0 alerte ; 214 chapitres, 2978 cartes, 3791 questions, 2104 générées.
+  - `biais` → 160 / 11 / 10, comme `main` ; `questions-cartes` → 0 salle sous le seuil ; `eclairs` → 214 salles à 3 questions dans Découvrir.
+  - Les deux `grep` → aucun résultat.
+- **Diff** : 58 fichiers de contenu, tous dans `fichiers`, plus ce ticket ; 5 textes changés depuis le premier verdict.
+- **Bloquant du premier verdict** ✅ : `tolteques.js`, question `turquoise` — l'explication dit « une partie », comme la carte `obsidienne` et la fiche ; la réponse reste « faux ».
+- **Retouches** ✅ :
+  - `tainos.js`, carte `antilles` : sans parenthèses, les Bahamas bien hors des Grandes Antilles ; `region` et `origine` restent lisibles, avec une seule réponse.
+  - `zimbabwe-civilisation.json` : « 10 000 habitants au plus », d'accord avec la carte et `datesCles`.
+- **Ajouts du rédacteur** ✅ :
+  - `zimbabwe-civilisation.js`, carte `population` : « 10 000 », « habitants au plus au XIVe siècle, selon une étude récente » se lit bien et suit l'étude de 2017 ; `apogee` n'est pas touchée.
+  - `sultanat-de-delhi.json` : « achèvent » s'accorde avec la carte `qutb`, la note d'Iltutmish et `discoveries/qutb-minar.json` (commencé par Aibak, achevé par Iltutmish).
+- **Critères** : les cinq sont remplis. Relecture factuelle : 0 erreur, aucune contradiction sur les points corrigés.
+
+**Pour la suite (hors `fichiers`, non bloquant)** : la liste du premier verdict (sauf le Qutb Minar, corrigé), plus `premier-voyage-de-colomb.json` et `singapour.js`, signalés par le rédacteur.
+
+**Limites** : aucune nouvelle source ouverte pour cette passe ; les limites du premier verdict restent valables.

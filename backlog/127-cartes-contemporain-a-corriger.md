@@ -8,7 +8,7 @@ ux: non
 contenu: oui
 taille: M
 phase: 1
-fichiers: [front/src/data/revision/union-europeenne.js, front/src/data/revision/espagne-contemp.js, front/src/data/revision/grece-moderne.js]
+fichiers: [front/src/data/revision/union-europeenne.js, front/src/data/revision/espagne-contemp.js, front/src/data/revision/grece-moderne.js, front/src/data/revision/iran.js, front/src/data/revision/autriche-hongrie.js, front/src/data/revision/turquie.js]
 ---
 ## Contexte
 Erreurs et formulations trop affirmatives vues par les rédacteurs et les testeurs des lots 108e (sprint 009), non corrigées car les cartes étaient hors périmètre. Détails, sources et textes proposés : notes des tickets 108e1 à 108e5.
@@ -18,6 +18,13 @@ Erreurs et formulations trop affirmatives vues par les rédacteurs et les testeu
 - `espagne-contemp`, carte `mayo` : Joseph Bonaparte devient roi après le soulèvement du 2 mai 1808, pas avant. Texte dans les notes du 108e1.
 - `grece-moderne`, carte `jeux` : « ouvre toujours le défilé » → « ouvre d'ordinaire le défilé » (exception en 2004 à Athènes).
 - `grece-moderne`, carte `democratie` : la monarchie est abolie par les militaires en juin 1973 ; « un référendum confirme la fin de la monarchie » (1974). Accorder la question `effet-chute`.
+
+**Lot 108e2** (confirmées par le testeur, textes dans les notes du 108e2)
+- `iran`, carte `regime` : « Ali Khamenei depuis 1989 » est périmé (tué le 28 février 2026) : « de 1989 à 2026 ». À accorder avec la limite de 2020 et le 110.
+- `iran`, carte `carte` : les traités de 1813 et 1828 font aussi perdre une partie de la Géorgie (de mémoire).
+- `autriche-hongrie`, carte `empire` : la Bohême et la Hongrie sont aux Habsbourg depuis 1526, pas depuis le Moyen Âge.
+- `turquie`, carte `chypre-kurdes` : « un Turc sur cinq » → « un habitant de la Turquie sur cinq, selon les estimations ».
+- `turquie`, carte `otan` : « aujourd'hui bloquées » à dater (110).
 
 ## Spec (à compléter au cadrage)
 Vérifier aussi les fiches (`front/content/civs/`) qui répètent ces faits, et les questions rattachées aux cartes modifiées.

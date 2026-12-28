@@ -26,3 +26,10 @@
 - 1re revue (Opus) : **renvoyé** pour une question dont la réponse n'est écrite sur aucune carte (`grece-moderne/capitale`), plus 3 retouches. Une liste d'ordre de plus corrigée par le rédacteur (`pays-nordiques/ordre`). 2e revue : **validé sans réserve**.
 - Tests : vert (100 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : 8a61f2b.
 - Quatre cartes à corriger : idée 127.
+
+### 108e2 — Questions du Contemporain, lot 2 : Europe de l'Est et Moyen-Orient (`redacteur` sur Opus, sans relais)
+- 9 salles, 156 → 166 questions (10 « pourquoi » ajoutés, aucun `id` retiré). Bonne réponse la plus longue : 48,8 → 25,7 % des QCM ; strictement la plus courte : 11,8 % ; questions signalées : 14 → 0 ; « vrai » : 11 sur 21.
+- Une question reprise avant la revue (`israel-palestine/jerusalem` : al-Aqsa donnée comme leurre pour un lieu saint juif).
+- Revue (Opus) : **validé sans réserve** du premier coup, 166 questions relues, contrôle de neutralité à part.
+- Tests : vert (100 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : 3a9bccf.
+- Cinq cartes à corriger : idée 127.

@@ -53,6 +53,9 @@ Salles du tronc : `etats-unis`, `mexique`. Les autres sont des annexes.
   - réponse qu'aucune carte n'écrit, même si elle est évidente (la capitale d'un pays) : garder l'`id` et demander un fait écrit sur la carte ;
   - élément d'une liste d'ordre qui peut désigner deux dates (« Prise de Rome », « Indépendance de la Norvège ») ;
   - leurre d'une tout autre époque (la Saint-Barthélemy pour 1938).
+- **Pièges trouvés au lot 108e2** :
+  - lieu, personne ou objet partagé par deux camps ou deux religions, donné comme faux (al-Aqsa, sur le mont du Temple, pour un lieu saint juif) ;
+  - leurre chiffré qui minimise un bilan humain : demander plutôt le sens du mot ou ce qui arrive aux personnes.
 - **Sources en ligne** : client générique, sans se faire passer pour un navigateur ; un site qui refuse ou limite l'accès n'est pas relancé. Aucun texte copié.
 - **Limite de 2020** (décision du cadrage) : les cartes et les fiches s'arrêtent en 2020. Aucune question ne doit être fausse ou périmée aujourd'hui : pas de « actuel », « aujourd'hui », « toujours au pouvoir », « le dernier », « le plus récent » pour un fait qui a pu changer depuis ; dater l'énoncé (« en 2020 », « en 1990 »). Vaut aussi pour les « record », « seul » et « premier » contemporains. Ne rien ajouter sur la période 2021-2025 (ticket 110).
 - **Sujets sensibles** (décision du cadrage), dans ce lot : esclavage et ségrégation, guerres indiennes et pensionnats autochtones, révolution et indemnité d'Haïti, embargo et régime cubains, dictatures militaires et disparus, Malouines (deux noms, deux revendications), renversement de la monarchie hawaïenne, Aborigènes et « générations volées ».

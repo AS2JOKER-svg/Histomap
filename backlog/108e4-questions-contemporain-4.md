@@ -190,6 +190,7 @@ Dernier moteur : - | Heure : - | En cours : terminé, en revue
 - Laissés tels quels, car pas nets : les énoncés sans date dont les leurres sont de plusieurs époques (`mexique/juarez`, « Le président Vargas » dans `bresil/isabelle`) ; « révolte des esclaves » (`haiti/revolte`, `ordre`), proche de la réponse de `premiere` mais sujet même du chapitre.
 - Chiffres finaux (`lot.mjs`) : 158 questions, 0 signalée ; plus longue 29,1 % (inchangé), strictement 13,4 % ; plus courte 12,7 % ; stratégie 28,9 % ; « vrai » 8 sur 15 ; « structure : OK ».
 - `npm run data` → code 0, 0 erreur, 0 alerte ; `biais`, `eclairs`, `questions-cartes` → code 0, aucune des 9 salles signalée, `eclairs` et `questions-cartes` identiques à avant les corrections ; `verif.sh` → code 0 (lint 0 erreur et 19 avertissements, 100 tests unitaires, build, 6 e2e réussis en 37,3 s).
+- Retouche avant la deuxième revue : `argentine/desert`, « Des troupes chiliennes » → « Des troupes boliviennes » (de mémoire, des accrochages opposent soldats argentins et chiliens en Patagonie vers 1883). `lot.mjs` : chiffres inchangés, « structure : OK » ; `verif.sh` → code 0 (100 tests unitaires, build, 6 e2e réussis en 32,4 s).
 
 ## Notes du testeur
 

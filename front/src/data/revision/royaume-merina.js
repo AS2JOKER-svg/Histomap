@@ -58,7 +58,7 @@ export default {
       kicker: 'Pouvoir',
       title: 'Le royaume des reines',
       body:
-        "Après 1861, trois reines se succèdent. Le pouvoir réel est exercé par le Premier ministre Rainilaiarivony, qui épouse successivement trois reines. En 1869, la reine Ranavalona II se fait baptiser : le protestantisme devient la religion de la cour.",
+        "Après le court règne de Radama II (1861-1863), trois reines se succèdent. Le pouvoir réel passe au Premier ministre Rainilaiarivony, qui les épouse successivement. En 1869, la reine Ranavalona II se fait baptiser : le protestantisme devient la religion de la cour.",
     },
     {
       id: 'chronologie',

@@ -67,7 +67,7 @@ export default {
       items: [
         { year: -900, label: 'Construction du Vieux Temple (date approximative)' },
         { year: -500, label: "Nouveau Temple et apogée de l'influence de Chavín (date approximative)" },
-        { year: -200, label: 'Fin du centre religieux, après un long déclin (date approximative)' },
+        { year: -200, label: 'Fin du centre religieux, après un déclin progressif (date approximative)' },
       ],
     },
     {
@@ -77,7 +77,7 @@ export default {
       kicker: 'Fin',
       title: 'Un déclin progressif',
       body:
-        "Entre 500 et 200 av. J.-C. selon les estimations, le temple perd son prestige et des villageois s'installent dans ses places. On ne sait pas exactement pourquoi : crise religieuse, rivalités entre régions… Ensuite, des cultures régionales prennent le relais, comme Paracas puis Nazca.",
+        "Après son apogée vers 500 av. J.-C., le temple décline peu à peu et perd son prestige jusque vers 200 av. J.-C. (date approximative), quand des villageois s'installent dans ses places. On en ignore la cause exacte : crise religieuse, rivalités régionales… Des cultures comme Paracas puis Nazca prennent le relais.",
     },
 
     // ── Niveau 2 ──
@@ -143,6 +143,6 @@ export default {
     'Vers 900 av. J.-C. : grand temple de Chavín de Huántar, dans les Andes du Pérou',
     'Un centre de pèlerinage, pas un empire conquérant',
     'Galeries obscures, Lanzón, art du jaguar : le premier grand style partagé des Andes',
-    'Déclin entre 500 et 200 av. J.-C. ; relais pris par Paracas puis Nazca',
+    'Apogée vers 500 av. J.-C., puis déclin progressif jusque vers 200 av. J.-C. ; relais pris par Paracas puis Nazca',
   ],
 }

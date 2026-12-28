@@ -81,7 +81,7 @@ export default {
       kicker: "Âge d'or",
       title: "Le Siècle d'or",
       body:
-        "Aux XVIe et XVIIe siècles, les arts espagnols brillent. Cervantes publie Don Quichotte (1605), le Greco et Velázquez peignent des chefs-d'œuvre comme Les Ménines (1656). Philippe II fait bâtir l'immense palais-monastère de l'Escorial, près de Madrid.",
+        "Aux XVIe et XVIIe siècles, les arts espagnols brillent. Cervantes publie Don Quichotte (1605), le Greco marque la peinture et Velázquez réalise Les Ménines (1656). Philippe II fait bâtir l'immense palais-monastère de l'Escorial, près de Madrid.",
     },
     {
       id: 'succession',

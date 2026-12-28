@@ -29,7 +29,7 @@ export default {
       nom: 'Soulèvement de Khmelnytsky',
       annee: 1648,
       adversaires: ['République des Deux Nations (Pologne-Lituanie)'],
-      allies: ['Cosaques et paysans', 'Khanat de Crimée (jusqu’en 1651)'],
+      allies: ['Cosaques et paysans', 'Khanat de Crimée (par moments)'],
       vainqueur: 'Aucun vainqueur net',
       consequences:
         "Les Cosaques fondent un État mais ne peuvent l'emporter seuls. Le soulèvement s'accompagne de terribles violences contre les civils : des dizaines de milliers de Juifs sont massacrés, ainsi que des nobles et des prêtres catholiques.",

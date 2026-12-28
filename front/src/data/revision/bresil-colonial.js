@@ -159,7 +159,7 @@ export default {
     { id: 'empire', carte: 'independance', type: 'tf', prompt: 'Après son indépendance, le Brésil devient une république.', answer: false, explanation: 'Il devient un empire, jusqu’en 1889.' },
     { id: 'capoeira', carte: 'capoeira', type: 'mcq', prompt: 'Qu’est-ce que la capoeira ?', options: ['Une lutte dansée en musique', 'Une prière chantée en chœur', 'Un plat de haricots noirs', 'Une fête de la récolte'], answer: 0 },
     { id: 'aleijadinho', carte: 'aleijadinho', type: 'mcq', prompt: 'Qui est le grand sculpteur du baroque brésilien ?', options: ['Aleijadinho', 'Oscar Niemeyer', 'Tiradentes', 'Le Bernin'], answer: 0 },
-    { id: 'ordre', carte: 'chronologie', type: 'order', prompt: 'Remets dans l’ordre l’histoire du Brésil.', items: ['Prise de possession de la côte', 'Fondation de Salvador', 'Installation de la cour royale', 'Proclamation de l’indépendance'] },
+    { id: 'ordre', carte: ['cabral', 'chronologie'], type: 'order', prompt: 'Remets dans l’ordre l’histoire du Brésil.', items: ['Prise de possession de la côte', 'Fondation de Salvador', 'Installation de la cour royale', 'Proclamation de l’indépendance'] },
   ],
 
   recap: [

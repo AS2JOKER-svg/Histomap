@@ -72,7 +72,7 @@ export default {
         { year: 1747, label: 'Élection d’Ahmad Shah' },
         { year: 1761, label: 'Victoire de Panipat' },
         { year: 1776, label: 'Kaboul devient capitale' },
-        { year: 1799, label: 'Les Sikhs prennent Lahore' },
+        { year: 1799, label: 'Ranjit Singh prend Lahore' },
         { year: 1826, label: 'Les Barakzaï au pouvoir' },
       ],
     },

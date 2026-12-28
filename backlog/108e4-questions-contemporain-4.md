@@ -56,6 +56,11 @@ Salles du tronc : `etats-unis`, `mexique`. Les autres sont des annexes.
 - **Pièges trouvés au lot 108e2** :
   - lieu, personne ou objet partagé par deux camps ou deux religions, donné comme faux (al-Aqsa, sur le mont du Temple, pour un lieu saint juif) ;
   - leurre chiffré qui minimise un bilan humain : demander plutôt le sens du mot ou ce qui arrive aux personnes.
+- **Pièges trouvés au lot 108e3** :
+  - élément d'ordre qui nomme un traité, un armistice ou une invasion : vérifier qu'il ne souffle pas une autre réponse et qu'aucun autre événement ne porte ce nom (« Une flotte européenne attaque », « Invasion de la Mandchourie ») ;
+  - question ou vrai / faux dont le cœur est un chiffre débattu : poser le fait, mettre le chiffre dans l'explication, « selon les estimations » ;
+  - occupation ou présence militaire non datée ; date de naissance d'un État que certains placent ailleurs, prise comme leurre ;
+  - sujet douloureux : affirmer le fait plutôt que son contraire (Tian'anmen).
 - **Sources en ligne** : client générique, sans se faire passer pour un navigateur ; un site qui refuse ou limite l'accès n'est pas relancé. Aucun texte copié.
 - **Limite de 2020** (décision du cadrage) : les cartes et les fiches s'arrêtent en 2020. Aucune question ne doit être fausse ou périmée aujourd'hui : pas de « actuel », « aujourd'hui », « toujours au pouvoir », « le dernier », « le plus récent » pour un fait qui a pu changer depuis ; dater l'énoncé (« en 2020 », « en 1990 »). Vaut aussi pour les « record », « seul » et « premier » contemporains. Ne rien ajouter sur la période 2021-2025 (ticket 110).
 - **Sujets sensibles** (décision du cadrage), dans ce lot : esclavage et ségrégation, guerres indiennes et pensionnats autochtones, révolution et indemnité d'Haïti, embargo et régime cubains, dictatures militaires et disparus, Malouines (deux noms, deux revendications), renversement de la monarchie hawaïenne, Aborigènes et « générations volées ».

@@ -40,3 +40,10 @@
 - 1re revue (Opus) : **renvoyé** pour une date discutée tranchée par erreur (Chavín) et une contradiction plus ancienne entre fiche et carte (Luanda, 1575 / 1576), plus 3 retouches. 2e revue : **validé sans réserve**.
 - Tests : vert (100 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : 692d702.
 - Trois petits reports des Temps modernes : idée 127.
+
+### 108e3 — Questions du Contemporain, lot 3 : Asie (`redacteur` sur Opus, sans relais)
+- 9 salles, 157 → 166 questions (9 `id` ajoutés, aucun retiré ; 13 questions « pourquoi »). Bonne réponse la plus longue : 47,2 → 27,4 % des QCM ; strictement la plus courte : 16,3 % ; questions signalées : 22 → 0 ; « vrai » : 11 sur 22.
+- Deux questions reprises avant la revue (`coree-contemp/capitales`, réponse non écrite sur la carte ; `chine-contemp/tiananmen`, passée en « vrai » pour affirmer le fait : choix de formulation du chef de projet, signalé à l'utilisateur).
+- 1re revue (Opus) : **renvoyé** pour 4 questions (élément d'ordre à double sens au Viêt Nam, réponse soufflée et date imprécise en Corée, chiffre débattu pour la Partition de l'Inde), plus 3 retouches. Une liste d'ordre de plus corrigée par le rédacteur (`japon/ordre`). 2e revue : **validé sans réserve**.
+- Tests : vert (100 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : 7c8f609.
+- Cinq cartes à corriger : idée 127.

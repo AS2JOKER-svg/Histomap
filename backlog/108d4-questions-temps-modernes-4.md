@@ -1,7 +1,7 @@
 ---
 id: 108d4
 titre: Questions des Temps modernes, lot 4 — Amériques (8 salles)
-statut: ready
+statut: done
 executant: redacteur
 complexite: haute
 ux: non
@@ -55,30 +55,134 @@ Salles du tronc : `azteque`, `inca`, `usa-moderne`. Les autres sont des annexes.
 - Hors périmètre : cartes, fiches, autres salles, code.
 
 ## Critères d'acceptation
-- [ ] `npm run biais` : au plus 5 questions encore signalées sur les 8 salles, chacune justifiée dans les notes ; 0 leurre suspect ; 0 réponse dans l'énoncé.
-- [ ] Bonne réponse la plus longue (ex æquo compris) : moins de 30 % des QCM du lot (avant : 49,1 %).
-- [ ] Bonne réponse strictement la plus courte : au plus 30 % des QCM du lot, et pas plus de la moitié dans une salle.
-- [ ] Pas d'indice de longueur : écarter l'option la plus longue et la plus courte, puis tirer au sort, donne au plus 35 % de bonnes réponses sur les QCM du lot (chiffre et méthode dans les notes).
-- [ ] Vrai / faux du lot : entre 40 % et 60 % de « vrai ».
-- [ ] « Pourquoi » : au moins 1 par annexe et 2 par salle du tronc.
-- [ ] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
-- [ ] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
-- [ ] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
-- [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
+- [x] `npm run biais` : au plus 5 questions encore signalées sur les 8 salles, chacune justifiée dans les notes ; 0 leurre suspect ; 0 réponse dans l'énoncé.
+- [x] Bonne réponse la plus longue (ex æquo compris) : moins de 30 % des QCM du lot (avant : 49,1 %).
+- [x] Bonne réponse strictement la plus courte : au plus 30 % des QCM du lot, et pas plus de la moitié dans une salle.
+- [x] Pas d'indice de longueur : écarter l'option la plus longue et la plus courte, puis tirer au sort, donne au plus 35 % de bonnes réponses sur les QCM du lot (chiffre et méthode dans les notes).
+- [x] Vrai / faux du lot : entre 40 % et 60 % de « vrai ».
+- [x] « Pourquoi » : au moins 1 par annexe et 2 par salle du tronc.
+- [x] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
+- [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
+- [x] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
+- [x] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 1
-- [ ] Étape 1 : `azteque.js`
-- [ ] Étape 2 : `nouvelle-espagne.js`
-- [ ] Étape 3 : `bresil-colonial.js`
-- [ ] Étape 4 : `nouvelle-france.js`
-- [ ] Étape 5 : `inca.js`
-- [ ] Étape 6 : `confederation-iroquoise.js`
-- [ ] Étape 7 : `mapuches.js`
-- [ ] Étape 8 : `usa-moderne.js`
-- [ ] Étape 9 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte ; longueurs dans les deux sens et réponses soufflées
-- [ ] Étape 10 : comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
+Dernier moteur : redacteur (Opus) | Heure : 28/12/2026 | En cours : revue
+- [x] Étape 1 : `azteque.js`
+- [x] Étape 2 : `nouvelle-espagne.js`
+- [x] Étape 3 : `bresil-colonial.js`
+- [x] Étape 4 : `nouvelle-france.js`
+- [x] Étape 5 : `inca.js`
+- [x] Étape 6 : `confederation-iroquoise.js`
+- [x] Étape 7 : `mapuches.js`
+- [x] Étape 8 : `usa-moderne.js`
+- [x] Étape 9 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte ; longueurs dans les deux sens et réponses soufflées
+- [x] Étape 10 : comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
 
 ## Notes du développeur
+- **Agent** : `redacteur` (Opus). **Fichiers** : les 8 chapitres et ce ticket. `cards` et `recap` identiques à `main`. Trois commits `wip` (salles 1 à 3, 4 à 6, 7 et 8), puis relecture des 144 questions.
+
+### Chiffres avant → après (lot)
+- Questions : 136 → **144** (112 → 120 QCM, 16 vrai / faux, 8 questions d'ordre). Total du site : 3826 → 3834.
+- Signalées par `biais` : 25 → **0** ; leurres suspects : 0 → **0** ; réponse dans l'énoncé : 2 → **0**. Aucune question à justifier.
+- Bonne réponse la plus longue, ex æquo compris : 49,1 % → **21,7 %** ; strictement : 37,5 % → **9,2 %** (juste sous la fourchette de rédaction de 10 à 20 %, rien n'a été forcé).
+- Bonne réponse strictement la plus courte : 10,7 % → **11,7 %** ; au plus 3 dans une salle (`inca`, `mapuches`, `usa-moderne`).
+- Stratégie « écarter la plus longue et la plus courte, puis tirer au sort » : 23,4 % → **31,9 %**. Toutes les options de longueur maximale ou minimale sont écartées ; 25 % compté quand il ne reste rien (`lot.mjs`, scratchpad ; second calcul séparé, même résultat).
+- Écart visible (au moins 4 caractères et 15 %) : 23 questions → **0**.
+- Vrai / faux : 10 → **8 « vrai » sur 16 (50 %)**. Passées à « faux » : `inca/mortier`, `usa-moderne/capitale`.
+- « Pourquoi » comptés par `biais` : `azteque` 3 (dont `malinche`, carte `tier: 2`), `inca` 2, `usa-moderne` 2, `confederation-iroquoise` 2, 1 dans les 4 autres annexes. Chaque salle atteint son minimum avec des cartes `tier: 1`.
+
+### `id` ajoutés (8 QCM), aucun retiré
+`azteque/raison-alliance` (carte `triple-alliance`), `nouvelle-france/cause-guerres` (`allies`), `inca/role-quipu` (`quipu`), `inca/cause-chute` (`pizarro`), `confederation-iroquoise/effet-1784` (`revolution`), `mapuches/effet-conquete` (`occupation`), `usa-moderne/cause-taxes` (`representation`), `usa-moderne/raison-constitution` (`constitution`).
+
+### Champ `carte` changé
+- `nouvelle-france` : `pays` (`quebec` → `cartier`), `abraham` (`chronologie` → `chronologie`, `conquete`), `ordre` (`chronologie` → `cartier`, `quebec`, `louisiane`, `conquete`). `mapuches/ordre` : `chronologie` → `chronologie`, `arauco`. Toutes sont des cartes de Découvrir.
+- `eclairs`, questions lisibles en Découvrir / Approfondir, `main` → branche : `azteque` 15/3 → 16/3, `nouvelle-france` 15/2 → 16/2, `inca` 16/1 → 18/1, `confederation-iroquoise` 15/2 → 16/2, `mapuches` 13/3 → 14/3, `usa-moderne` 15/3 → 17/3 ; `nouvelle-espagne` et `bresil-colonial` inchangées. Aucune baisse.
+
+### Même `id`, fait demandé différent (à regarder de près)
+- `nouvelle-france/pays` : la réponse « La France » était dans l'énoncé ; la question demande le roi de 1534 (François Ier).
+- `nouvelle-espagne/pays` : « Le Mexique » était soufflé partout ; elle demande l'autre pays couvert en partie (les États-Unis). `galion` : l'ancien énoncé contenait « Manille » ; elle demande le port mexicain (même réponse, Acapulco).
+- `azteque/tribut` : ce qui est livré, car « Un tribut » se devinait. `azteque/taille` : comparaison avec Séville au lieu de Paris (voir les cartes).
+- `confederation-iroquoise/fondateurs` : Hiawatha seul, le Pacificateur étant dans l'énoncé.
+- `usa-moderne/colonies` : l'énoncé citait 1776, réponse de `date`.
+
+### Réponses soufflées corrigées (principales)
+- `azteque` : Tenochtitlan (cinq énoncés, `ordre`), Cortés (`moctezuma`, `allies`, `malinche`, `ordre`), l'aigle (`drapeau`), le nombre de cités (`ordre`).
+- `nouvelle-espagne` : Mexico (`ruines`, `philippines`), Tenochtitlan (`cortes`, `ordre`), l'argent (`peso`), le vice-roi (`ordre`).
+- `bresil-colonial` : le Portugal (`cour`, `nom`, `quilombo`), Rio (`cour`, `ordre`), Cabral (`ordre`, `aleijadinho`).
+- `nouvelle-france` : Cartier (`fleuve`, `ordre`), la Grande Paix et le traité de Paris (`ordre`), les fourrures (`castor`).
+- `inca` : Pachacútec (`ordre`), Pizarro (`lima`). `confederation-iroquoise` : le nombre cinq et la Grande Paix (`ordre`), les Tuscaroras (`revolution`). `mapuches` : les parlements (`ordre`). `usa-moderne` : le thé (énoncé et `ordre`), Saratoga (`ordre`).
+
+### Sujets sensibles
+- Épidémies : `nouvelle-espagne/epidemies` cite aussi les guerres et le travail forcé ; `inca/cause-chute` cite aussi la guerre civile. Sacrifices : `azteque/soleil` précise « dans les croyances aztèques ».
+- Esclavage : `bresil-colonial/traite` dit « amenés de force ». Aucun chiffre débattu ajouté.
+- Peuples vivants : les énoncés sur la langue, les pays et le Grand Conseil d'aujourd'hui restent au présent ; aucun leurre des nouvelles questions ne dit un peuple disparu.
+
+### Leurres écartés parce que défendables (principaux)
+- `inca/pizarro` : Almagro, associé de Pizarro. `mapuches/lautaro` : Caupolicán, présent à Tucapel selon des récits. `mapuches/lonko` : « cacique », mot employé par les Espagnols.
+- `usa-moderne/paris` : le traité de Versailles, signé lui aussi en 1783. `confederation-iroquoise/ennemis` : la Virginie. `lacrosse` : le hockey sur glace.
+- `nouvelle-france/acadiens` : les Cajuns, leurs descendants. `bresil-colonial/hollandais` : les Espagnols (union des couronnes, 1580-1640).
+
+### Points moins sûrs
+- `confederation-iroquoise/ordre` : il y a deux traités de Fort Stanwix (1768 et 1784) ; tous deux suivent 1722, l'ordre ne change pas.
+- `inca/ecriture` : la carte dit « pas d'écriture » ; des chercheurs discutent du rôle des quipus. La question porte seulement sur une écriture alphabétique, mais son explication reprend la carte.
+- `nouvelle-espagne/capitale` : « Mexique » reste dans d'autres énoncés ; l'indice est inévitable.
+- `mapuches/arauco` et `araucana` : les deux noms se ressemblent, comme dans `main`.
+- `azteque/huitzilopochtli` : réponse raccourcie à « dieu de la guerre » ; la carte dit aussi dieu du Soleil.
+
+### Commandes
+- `npm run data` → code 0, 0 erreur, 0 alerte (214 chapitres, 2978 cartes, 3834 questions, 100 tests unitaires).
+- `npm test` (avec `BROWSER=none`) → code 0 : lint 0 erreur et 19 avertissements, validateurs, 100 tests unitaires, build, e2e 6 réussis (21,5 s).
+- `biais`, `eclairs`, `questions-cartes` → code 0 ; 0 salle sous le seuil ; rapports comparés à ceux de `main`.
+- Comparaison des `id`, `cards` et `recap` avec `main` : `lot.mjs`, « structure : OK ». Réponses soufflées : `souffle.mjs`, tri à la main.
+
+### Sources
+- Les cartes des 8 salles. Phrases filtrées par mots-clés (Wikipédia en anglais, API, client générique, pas les articles entiers) : « Santa María–Calatrava Treaty », « Royal and Pontifical University of Mexico », « Tenochtitlan », « Mapuche », « Battle of Curalaba », « Caupolicán », « Treaty of Fort Stanwix (1768) », « Treaty of Amiens ».
+- Tout le reste (leurres, dates hors cartes, noms absents des cartes) est vérifié **de mémoire**.
+
+### Cartes à corriger plus tard (signalé, non corrigé)
+- `nouvelle-espagne/independance` : vraie erreur. « L'Espagne reconnaît en 1821 l'indépendance du Mexique » : l'accord de 1821 est rejeté par Madrid, la reconnaissance date du traité du 28 décembre 1836 (source lue). Écrire « le Mexique devient indépendant en 1821 ». La question `independance` reste juste.
+- `azteque/tenochtitlan` : « Plus que Paris » est discutable ; la source lue cite Paris parmi les rares villes comparables. Écrire « plus que Séville ».
+- `nouvelle-espagne/imprimerie` : l'université est fondée en 1551 (source lue) ; les cours ouvrent en 1553 (de mémoire). Aucune question ne porte dessus.
+- `azteque/epidemie` : « Plus que les chevaux et les armes à feu, ce sont les maladies » est très affirmatif ; la carte `cortes` insiste sur les alliés. À nuancer.
+
+### Retouche avant revue (demandée par le chef de projet)
+3 questions changées, aucun `id` ajouté ni retiré. Ces textes et ces chiffres remplacent ceux des sections précédentes.
+- `bresil-colonial/colonisateur` : « De quel pays le Brésil devient-il indépendant en 1822 ? » Réponse « Du Portugal » ; leurres « De l’Espagne », « De la France », « Des Pays-Bas ». L'Espagne (union des couronnes, 1580-1640) et la Hollande (Nord-Est, 1630-1654) étaient défendables ; la date de 1822 les écarte. Champ `carte` : `carte` → `carte`, `independance` (deux cartes `tier: 1`). La question ne donne la réponse ni d'`independance` (qui ?) ni de `cour` (pourquoi ?), et aucune des deux ne nomme le Portugal.
+- Même défaut cherché dans les 144 questions, 2 autres cas corrigés :
+  - `inca/capitale` : « Quito » → « Nazca ». Quito a été la capitale du nord de l'empire (source lue).
+  - `mapuches/biobio` : « Le Maule » → « L’Amazone ». Lors du soulèvement de 1655, les Mapuches attaquent jusqu'au Maule (source lue), qui a pu servir de limite un temps ; il est aussi la limite des Incas sur la carte `incas`.
+- **Examinés et gardés**, car la date de l'énoncé écarte l'autre rôle : `bresil-colonial/capitale` (Salvador, capitale avant 1763), `bresil-colonial/hollandais` (les Français, ailleurs et plus tôt), `usa-moderne/capitale` (Philadelphie, capitale à partir de 1790), `mapuches/occupation` (l'Espagne).
+- **Chiffres du lot** : 144 questions, 120 QCM, 0 signalée ; plus longue 20,8 % (strictement 9,2 %) ; strictement la plus courte 12,5 % (au plus 3 dans une salle) ; stratégie 31,7 % ; écart visible 0 ; 8 « vrai » sur 16.
+- **Commandes** : `lot.mjs` → « structure : OK » ; `npm run data` → code 0, 0 erreur, 0 alerte ; `npm test` (avec `BROWSER=none`) → code 0 : lint 0 erreur et 19 avertissements, 100 tests unitaires, build, e2e 6 réussis (16,1 s) ; `eclairs` → code 0, rapport identique à celui d'avant la retouche, aucune baisse face à `main` ; `biais` → code 0. `questions-cartes` non relancé.
+- **Sources ajoutées** (phrases filtrées, Wikipédia en anglais) : « Mapuche uprising of 1655 », « Quito ». Le reste est de mémoire.
 
 ## Notes du testeur
+
+### Verdict du 2026-12-28 : VALIDÉ
+- Tests : `npm run data` → code 0, 0 erreur, 0 alerte (214 chapitres, 2978 cartes, 3834 questions) ; `npm test` (avec `BROWSER=none`) → code 0 : lint 0 erreur et 19 avertissements, 100 tests unitaires, build, e2e 6 réussis (12,4 s) ; `biais`, `eclairs`, `questions-cartes` → code 0.
+- Critères :
+  - Signalées, leurres suspects, réponse dans l'énoncé ✅ (0 / 0 / 0, `lot.mjs` ; aucune des 8 salles dans les listes de `biais`)
+  - Plus longue, ex æquo compris ✅ (25 / 120 = 20,8 %, calcul séparé ; strictement 11 / 120 = 9,2 %, sous la cible de rédaction, accepté par le chef de projet)
+  - Strictement la plus courte ✅ (15 / 120 = 12,5 % ; au plus 3 dans une salle)
+  - Stratégie « écarter les extrêmes » ✅ (31,7 %, calcul séparé)
+  - Vrai / faux ✅ (8 « vrai » sur 16)
+  - « Pourquoi » ✅ (`azteque` 3 dont 2 en `tier: 1`, `inca` 2, `usa-moderne` 2, au moins 1 par annexe, toutes en `tier: 1`)
+  - `id`, `cards`, `recap` ✅ (calcul séparé et « structure : OK » ; 8 ajouts, aucun retrait, aucun doublon)
+  - `data` et `npm test` ✅
+  - `eclairs`, `questions-cartes` ✅ (rapports comparés à `main` : seules des salles du lot changent, aucune baisse, Approfondir identique, 0 salle sous le seuil)
+  - Relecture factuelle ✅
+- Diff : conforme, les 8 chapitres et ce ticket ; aucun test ni validateur touché.
+- Relecture factuelle (contenu) : 144 questions relues face à leur carte et à leur chapitre, 0 erreur ; les 8 listes d'ordre n'ont qu'un ordre possible ; sorties de `souffle.mjs` triées, aucune réponse soufflée.
+- Corrections demandées : aucune.
+- Remarques non bloquantes :
+  1. `azteque/capitale` et `inca/capitale` : aucune carte n'écrit le mot « capitale » (seul le `recap` le dit, en clair pour `inca`). Déjà le cas sur `main` ; fait exact, une seule réponse possible.
+  2. `bresil-colonial/ordre` : « Prise de possession de la côte » se lit sur `cabral` ; la carte `chronologie` écrit « Arrivée de Cabral ». Ajouter `cabral` au champ `carte` serait plus net.
+  3. `nouvelle-france/castor` : la carte dit que les fourrures sont recherchées, la question le dit des chapeaux. Exact aussi, simple glissement.
+- Cartes signalées (hors périmètre, pour un autre ticket) :
+  1. `nouvelle-espagne/independance` : vraie erreur. Texte : « Après onze ans de guerre, le Mexique devient indépendant en 1821 ; l'Espagne ne le reconnaît qu'en 1836. »
+  2. `nouvelle-espagne/imprimerie` : vraie erreur de date. Texte : « La première imprimerie des Amériques s'installe à Mexico en 1539 ; l'université, fondée en 1551, y ouvre en 1553. »
+  3. `azteque/tenochtitlan` : comparaison trop affirmative, à corriger. Paris était peut-être aussi peuplée. Texte : « Bien plus que Séville à la même époque ! »
+  4. `azteque/epidemie` : remarque. Le rôle majeur des maladies est admis, mais le classement est trop tranché. Texte possible : « Avec les combats et le siège, les maladies venues d'Europe ravagent les Aztèques. »
+  5. Les erreurs 1 et 2 sont aussi dans la fiche `front/content/civs/nouvelle-espagne.json` (« Par le traité de Córdoba, l’Espagne reconnaît l’indépendance du Mexique », « l’université y ouvre en 1551 ») : corriger la fiche et la carte ensemble.
+- Sources : en ligne (Wikipédia, API, client générique, phrases filtrées) : traité de 1836, traité de Córdoba rejeté par l'Espagne, population de Tenochtitlan, université de Mexico (1551 et 1553, version espagnole), variole de 1520, galion de Manille, Tuscaroras (1722), Curalaba, Caupolicán à Tucapel, Ganga Zumba, Quito (1534), Machu Picchu (1911). Tout le reste, dont la plupart des leurres, est vérifié de mémoire.

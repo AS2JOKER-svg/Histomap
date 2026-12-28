@@ -169,6 +169,6 @@ export default {
     '418 : les Wisigoths fondent un royaume autour de Toulouse',
     '507 : battus par Clovis à Vouillé, ils se replient en Espagne, autour de Tolède',
     'Conversion au catholicisme (587-589) ; Isidore de Séville',
-    '711 : le royaume s’effondre face aux armées musulmanes ; un royaume chrétien naît dans les Asturies',
+    '711 : le royaume s’effondre face aux armées musulmanes ; un royaume chrétien naît ensuite dans les Asturies',
   ],
 }

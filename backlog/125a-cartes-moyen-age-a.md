@@ -1,7 +1,7 @@
 ---
 id: 125a
 titre: Cartes et fiches du Moyen Âge à corriger, partie 1 — Europe, monde musulman, steppes
-statut: ready
+statut: review
 executant: redacteur
 complexite: haute
 ux: non
@@ -135,7 +135,7 @@ Dernier moteur : agy-carbon | Heure : 18:36 | En cours : étape 6 (terminé)
 **Laissé au 125b ou hors `fichiers`** :
 - `front/content/civs/moscovie.json` (Koulikovo, `consequences`) contient encore « Première grande victoire russe sur la Horde ».
 - `japon-feodal` (fiche et chapitre) parle encore des « typhons de 1274 et 1281 » ; prévu au 125b.
-- `mamelouks.json`, `diplomatie` (non touché, hors des points du ticket) : « contre les Mongols de Perse, d'où viennent beaucoup de leurs esclaves » est ambigu ; les esclaves viennent des terres de la Horde d'or.
+- `mamelouks.json`, `diplomatie` (corrigé depuis, après le premier verdict) : « contre les Mongols de Perse, d'où viennent beaucoup de leurs esclaves » est ambigu ; les esclaves viennent des terres de la Horde d'or.
 
 **Points les moins sûrs, à contrôler par le testeur** : expansion du Khwarezm « jusque vers 1217 » (année donnée par la spec) ; origine des premiers mamelouks, « souvent » au nord de la mer Noire ; motifs de clan « surtout du XIXe siècle » ; capture de Roxelane « selon la tradition ».
 
@@ -146,6 +146,23 @@ Dernier moteur : agy-carbon | Heure : 18:36 | En cours : étape 6 (terminé)
 - `biais` : rapport identique à celui de `main` (`plusLongue` 941, `nettementPlusLongue` 160, `reponseDansEnonce` 11, `leurreSuspect` 10)
 - `questions-cartes` : 0 salle sous le seuil, 2105 générées ; `eclairs` : 214 salles à 3 questions dans Découvrir.
 - `grep` « empereur Henri IV » et « Moscou se proclame » : aucun résultat.
+
+### Corrections après le premier verdict (28/12/2026)
+**Bloquantes, appliquées telles que demandées**
+1. `wisigoths.js`, `recap` 711 : « un royaume chrétien naît **ensuite** dans les Asturies ».
+2. `bataille-du-lechfeld.json` et `serg.json` (`guerres`, Lechfeld) : « se fixent durablement dans la plaine du Danube » (l'installation date de vers 895).
+3. `mamelouks.json`, `diplomatie` : « Les Mamelouks s'allient à la Horde d'or, d'où viennent beaucoup de leurs esclaves, contre les Mongols de Perse. »
+
+**Retouches conseillées, toutes appliquées** : `etats-pontificaux.js` (`recap`), `mongols.json` (`adversaires`), `bapteme-de-clovis.json`, `byzance.json` (`heritage`), `califat.js` (titre de la carte `papier`), `lombards.json`. Un seul écart de texte, pour `lombards.json` : « ; deux grands duchés au centre et au sud, Spolète et Bénévent » au lieu de « ; avec les grands duchés de… » (« avec » n'avait pas de lien clair avec « capitale fixe »).
+
+**Contrôle du même défaut** dans les 21 salles (récapitulatifs et cartes de dates, puis passages des 21 fiches qui parlent des faits corrigés, retrouvés par mots-clés) et dans les 12 fiches liées modifiées, plus trois fiches liées de `fichiers` non modifiées (Vladimir, baptême de la Rus', schisme). Trouvé et corrigé en plus :
+- `wisigoths.json`, `guerres` 711 : « Seules les montagnes du nord résistent » → « Dans les montagnes du nord, un petit royaume chrétien naît vers 718-722. » (même date que la carte) ;
+- `serg.json`, `dirigeants`, Henri IV (titre « Empereur » dès 1056) : note « humilié à Canossa » → « humilié à Canossa (1077), couronné empereur en 1084 » ;
+- `mongols.json`, `guerres` 1237 : « la Russie reste sous leur domination » → « la Rus' reste… », accordé avec les adversaires.
+
+**Signalé, non touché** : `ottomans.json` (Mohács) et `moscovie.json` (125b) ; « Russie » ou « principautés russes » pour le XIIIe siècle dans d'autres champs de `mongols` et dans `horde-d-or` (usage courant, hors des points du ticket) ; « christianisme orthodoxe » en 988 dans les fiches (`byzance.json`, `rus-kiev.json`, Vladimir, baptême de la Rus'), là où les cartes disent « byzantin » : pas de contradiction de fait.
+
+**Vérifications** : `npm --prefix front run data` 0 erreur, 0 alerte ; `cmp.mjs` « id : OK 21 chapitres » ; `verif.sh` code 0 (lint 0 erreur, 100 tests unitaires, build, 6 e2e, 25 s) ; `biais` identique à `main` (160 / 11 / 10) ; `questions-cartes` 0 salle sous le seuil, 2105 générées.
 
 ### Relais et chiffres avant / après
 - **Moteur** : `agy-carbon` (`gemini-4-carbon-high`) — étapes 1 à 6 réalisées intégralement.

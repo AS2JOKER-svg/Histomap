@@ -16,7 +16,7 @@
   "description": "Le royaume fondé en Italie par les Lombards, peuple germanique venu de Pannonie, qui domine une grande partie de la péninsule pendant deux siècles, avant d’être conquis par Charlemagne en 774.",
   "territories": ["Lombard principalities"],
   "reperes": {
-    "capitale": { "valeur": "Pavie", "precision": "capitale fixe à partir du VIIe siècle ; grands duchés de Spolète et de Bénévent" },
+    "capitale": { "valeur": "Pavie", "precision": "capitale fixe à partir du VIIe siècle ; deux grands duchés au centre et au sud, Spolète et Bénévent" },
     "regimes": { "valeur": "Royauté", "precision": "un roi élu et des ducs souvent très indépendants" },
     "langues": { "valeur": "Latin et lombard", "precision": "la langue lombarde disparaît peu à peu" },
     "religion": { "valeur": "Arianisme, puis catholicisme" },

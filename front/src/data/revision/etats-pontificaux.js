@@ -167,7 +167,7 @@ export default {
 
   recap: [
     '754-756 : la donation de Pépin le Bref crée les États pontificaux',
-    'Le pape, souverain élu, affronte les empereurs (Canossa, 1077)',
+    'Le pape, souverain élu, affronte rois et empereurs (Canossa, 1077)',
     'Avignon et le grand schisme ; la Renaissance romaine (Jules II, Michel-Ange)',
     '1870 : prise de Rome par l’Italie ; 1929 : création du Vatican',
   ],

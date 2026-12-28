@@ -112,7 +112,7 @@ export default {
       tier: 2,
       type: 'text',
       kicker: 'Découvertes',
-      title: 'Le papier arrive en Méditerranée',
+      title: 'Le papier venu de Chine',
       body:
         "Inventé en Chine, le papier gagne Samarcande, puis Bagdad, où l'on en fabrique dès la fin du VIIIe siècle. Moins cher que le parchemin, il permet la multiplication des livres et des bibliothèques.",
     },

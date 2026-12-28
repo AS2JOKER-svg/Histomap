@@ -33,3 +33,10 @@
 - Revue (Opus) : **validé sans réserve** du premier coup, 166 questions relues, contrôle de neutralité à part.
 - Tests : vert (100 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : 3a9bccf.
 - Cinq cartes à corriger : idée 127.
+
+### 126 — Cartes et fiches des Temps modernes à corriger (relais : `agy-neon`, puis `redacteur` sur Opus)
+- Relais : `agy-claude` sauté (0 %), `agy-neon` du premier coup (7 étapes en 5 min). Quatre retouches de lisibilité par l'agent `redacteur` avant la revue.
+- Fait : les 6 vraies erreurs et les formulations à préciser, dans 21 fichiers. Par exemple : reconnaissance du Mexique par l'Espagne en 1836, Charles XII roi à 14 ans, Radama II, « premier baptême d'un roi du Kongo ». `joseon/carte` laissée telle quelle (rien ne la contredit). Aucun `id` changé.
+- 1re revue (Opus) : **renvoyé** pour une date discutée tranchée par erreur (Chavín) et une contradiction plus ancienne entre fiche et carte (Luanda, 1575 / 1576), plus 3 retouches. 2e revue : **validé sans réserve**.
+- Tests : vert (100 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : 692d702.
+- Trois petits reports des Temps modernes : idée 127.

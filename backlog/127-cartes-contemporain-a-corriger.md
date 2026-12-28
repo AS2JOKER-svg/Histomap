@@ -8,7 +8,7 @@ ux: non
 contenu: oui
 taille: M
 phase: 1
-fichiers: [front/src/data/revision/union-europeenne.js, front/src/data/revision/espagne-contemp.js, front/src/data/revision/grece-moderne.js, front/src/data/revision/iran.js, front/src/data/revision/autriche-hongrie.js, front/src/data/revision/turquie.js]
+fichiers: [front/src/data/revision/union-europeenne.js, front/src/data/revision/espagne-contemp.js, front/src/data/revision/grece-moderne.js, front/src/data/revision/iran.js, front/src/data/revision/autriche-hongrie.js, front/src/data/revision/turquie.js, front/src/data/revision/suede-empire.js, front/content/people/christine-de-suede.json, front/content/civs/kongo-mod.json]
 ---
 ## Contexte
 Erreurs et formulations trop affirmatives vues par les rédacteurs et les testeurs des lots 108e (sprint 009), non corrigées car les cartes étaient hors périmètre. Détails, sources et textes proposés : notes des tickets 108e1 à 108e5.
@@ -25,6 +25,10 @@ Erreurs et formulations trop affirmatives vues par les rédacteurs et les testeu
 - `autriche-hongrie`, carte `empire` : la Bohême et la Hongrie sont aux Habsbourg depuis 1526, pas depuis le Moyen Âge.
 - `turquie`, carte `chypre-kurdes` : « un Turc sur cinq » → « un habitant de la Turquie sur cinq, selon les estimations ».
 - `turquie`, carte `otan` : « aujourd'hui bloquées » à dater (110).
+
+**Reports du 126 (Temps modernes)**
+- Christine de Suède, « reine à six ans » : elle en a cinq, presque six (`suede-empire.js`, `people/christine-de-suede.json`).
+- Orthographe à unifier : « Mazeppa » / « Mazepa » (`suede-empire.js`), « San Salvador » / « São Salvador » (`kongo-mod.json`).
 
 ## Spec (à compléter au cadrage)
 Vérifier aussi les fiches (`front/content/civs/`) qui répètent ces faits, et les questions rattachées aux cartes modifiées.

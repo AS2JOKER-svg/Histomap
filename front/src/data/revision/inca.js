@@ -140,7 +140,7 @@ export default {
   ],
 
   quiz: [
-    { id: 'capitale', carte: 'pachacutec', type: 'mcq', prompt: 'Quelle est la capitale des Incas ?', options: ['Cuzco', 'Quito', 'Lima', 'Tiwanaku'], answer: 0 },
+    { id: 'capitale', carte: 'pachacutec', type: 'mcq', prompt: 'Quelle est la capitale des Incas ?', options: ['Cuzco', 'Nazca', 'Lima', 'Tiwanaku'], answer: 0 },
     { id: 'montagnes', carte: 'carte', type: 'mcq', prompt: 'Dans quelle chaîne de montagnes se trouve l’Empire inca ?', options: ['Les Andes', 'Les Rocheuses', 'Les Appalaches', 'L’Himalaya'], answer: 0 },
     { id: 'pachacutec', carte: 'pachacutec', type: 'mcq', prompt: "Quel empereur lance l'expansion inca vers 1438 ?", options: ['Pachacútec', 'Atahualpa', 'Huáscar', 'Túpac Amaru'], answer: 0 },
     { id: 'nom', carte: 'tawantinsuyu', type: 'mcq', prompt: 'Comment les Incas appellent-ils leur empire ?', options: ['Tawantinsuyu', 'Tenochtitlan', 'Pachamama', 'Coricancha'], answer: 0 },

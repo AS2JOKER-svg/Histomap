@@ -144,7 +144,7 @@ export default {
   ],
 
   quiz: [
-    { id: 'colonisateur', carte: 'carte', type: 'mcq', prompt: 'Quel pays possède le Brésil avant son indépendance ?', options: ['Le Portugal', 'L’Espagne', 'La France', 'La Hollande'], answer: 0 },
+    { id: 'colonisateur', carte: ['carte', 'independance'], type: 'mcq', prompt: 'De quel pays le Brésil devient-il indépendant en 1822 ?', options: ['Du Portugal', 'De l’Espagne', 'De la France', 'Des Pays-Bas'], answer: 0 },
     { id: 'cabral', carte: 'cabral', type: 'mcq', prompt: 'Quel navigateur prend possession du Brésil en 1500 ?', options: ['Pedro Álvares Cabral', 'Ferdinand de Magellan', 'Christophe Colomb', 'Vasco de Gama'], answer: 0 },
     { id: 'nom', carte: 'nom', type: 'mcq', prompt: 'D’où vient le nom « Brésil » ?', options: ['D’un arbre au bois rouge', 'D’un grand fleuve d’Amazonie', 'D’un peuple de la côte', 'D’un chef autochtone'], answer: 0 },
     { id: 'sucre', carte: 'sucre', type: 'mcq', prompt: 'Quelle plante couvre les plantations du Nord-Est au XVIIe siècle ?', options: ['La canne à sucre', 'Le palmier à huile', 'Le cotonnier', 'Le caféier'], answer: 0 },

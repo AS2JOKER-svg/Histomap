@@ -146,4 +146,15 @@ Dernier moteur : redacteur (Opus) | Heure : 28/12/2026 | En cours : revue
 - `nouvelle-espagne/imprimerie` : l'université est fondée en 1551 (source lue) ; les cours ouvrent en 1553 (de mémoire). Aucune question ne porte dessus.
 - `azteque/epidemie` : « Plus que les chevaux et les armes à feu, ce sont les maladies » est très affirmatif ; la carte `cortes` insiste sur les alliés. À nuancer.
 
+### Retouche avant revue (demandée par le chef de projet)
+3 questions changées, aucun `id` ajouté ni retiré. Ces textes et ces chiffres remplacent ceux des sections précédentes.
+- `bresil-colonial/colonisateur` : « De quel pays le Brésil devient-il indépendant en 1822 ? » Réponse « Du Portugal » ; leurres « De l’Espagne », « De la France », « Des Pays-Bas ». L'Espagne (union des couronnes, 1580-1640) et la Hollande (Nord-Est, 1630-1654) étaient défendables ; la date de 1822 les écarte. Champ `carte` : `carte` → `carte`, `independance` (deux cartes `tier: 1`). La question ne donne la réponse ni d'`independance` (qui ?) ni de `cour` (pourquoi ?), et aucune des deux ne nomme le Portugal.
+- Même défaut cherché dans les 144 questions, 2 autres cas corrigés :
+  - `inca/capitale` : « Quito » → « Nazca ». Quito a été la capitale du nord de l'empire (source lue).
+  - `mapuches/biobio` : « Le Maule » → « L’Amazone ». Lors du soulèvement de 1655, les Mapuches attaquent jusqu'au Maule (source lue), qui a pu servir de limite un temps ; il est aussi la limite des Incas sur la carte `incas`.
+- **Examinés et gardés**, car la date de l'énoncé écarte l'autre rôle : `bresil-colonial/capitale` (Salvador, capitale avant 1763), `bresil-colonial/hollandais` (les Français, ailleurs et plus tôt), `usa-moderne/capitale` (Philadelphie, capitale à partir de 1790), `mapuches/occupation` (l'Espagne).
+- **Chiffres du lot** : 144 questions, 120 QCM, 0 signalée ; plus longue 20,8 % (strictement 9,2 %) ; strictement la plus courte 12,5 % (au plus 3 dans une salle) ; stratégie 31,7 % ; écart visible 0 ; 8 « vrai » sur 16.
+- **Commandes** : `lot.mjs` → « structure : OK » ; `npm run data` → code 0, 0 erreur, 0 alerte ; `npm test` (avec `BROWSER=none`) → code 0 : lint 0 erreur et 19 avertissements, 100 tests unitaires, build, e2e 6 réussis (16,1 s) ; `eclairs` → code 0, rapport identique à celui d'avant la retouche, aucune baisse face à `main` ; `biais` → code 0. `questions-cartes` non relancé.
+- **Sources ajoutées** (phrases filtrées, Wikipédia en anglais) : « Mapuche uprising of 1655 », « Quito ». Le reste est de mémoire.
+
 ## Notes du testeur

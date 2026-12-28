@@ -154,7 +154,7 @@ export default {
     { id: 'lautaro', carte: 'lautaro', type: 'mcq', prompt: 'Quel chef bat les Espagnols à Tucapel en 1553 ?', options: ['Lautaro', 'Pelantaro', 'Hatuey', 'Cuauhtémoc'], answer: 0 },
     { id: 'valdivia', carte: 'lautaro', type: 'mcq', prompt: 'Quel conquistador est tué après la bataille de Tucapel ?', options: ['Pedro de Valdivia', 'Francisco Pizarro', 'Diego de Almagro', 'Hernán Cortés'], answer: 0 },
     { id: 'arauco', carte: 'arauco', type: 'mcq', prompt: 'Comment s’appelle la longue guerre des Mapuches contre l’Empire espagnol ?', options: ['La guerre d’Arauco', 'La guerre du Chaco', 'La guerre des Castors', 'La guerre du Pacifique'], answer: 0 },
-    { id: 'biobio', carte: 'arauco', type: 'mcq', prompt: 'Quel fleuve sert de frontière entre les Espagnols et les Mapuches ?', options: ['Le Biobío', 'L’Orénoque', 'Le Paraná', 'Le Maule'], answer: 0 },
+    { id: 'biobio', carte: 'arauco', type: 'mcq', prompt: 'Quel fleuve sert de frontière entre les Espagnols et les Mapuches ?', options: ['Le Biobío', 'L’Orénoque', 'Le Paraná', 'L’Amazone'], answer: 0 },
     { id: 'independance', carte: 'carte', type: 'tf', prompt: 'Le pays mapuche reste indépendant pendant plus de trois siècles après l’arrivée des Espagnols.', answer: true },
     { id: 'parlements', carte: 'frontiere', type: 'mcq', prompt: 'Comment les Espagnols et les Mapuches négocient-ils ?', options: ['Lors de grands parlements', 'Par l’intermédiaire du pape', 'Lors de tournois de palin', 'Par des mariages royaux'], answer: 0 },
     { id: 'cheval', carte: 'cheval', type: 'mcq', prompt: 'Quel animal, introduit par les Espagnols, les Mapuches adoptent-ils rapidement ?', options: ['Le cheval', 'Le guanaco', 'L’alpaga', 'Le lama'], answer: 0 },

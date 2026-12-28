@@ -1,7 +1,7 @@
 ---
 id: 108e1
 titre: Questions du Contemporain, lot 1 — Europe de l'Ouest et du Nord (8 salles)
-statut: review
+statut: done
 executant: redacteur
 complexite: haute
 ux: non
@@ -71,7 +71,7 @@ Salles du tronc : `france-contemp`, `royaume-uni`, `allemagne`, `union-europeenn
 - [x] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
 - [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
 - [x] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
-- [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
+- [x] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
 Dernier moteur : agent redacteur (Opus) | Heure : - | En cours : terminé
@@ -190,3 +190,12 @@ Ces textes et ces chiffres remplacent ceux des sections précédentes. Aucun `id
   - `espagne-contemp/mayo` : confirmé, Joseph devient roi après le 2 mai 1808 ; le texte proposé convient.
   - `grece-moderne/jeux` : confirmé, « toujours » est faux : à Athènes en 2004, l'équipe grecque est entrée la dernière, seul son porte-drapeau ouvrait le défilé. Proposé : « la délégation grecque ouvre d'ordinaire le défilé ».
   - `grece-moderne/democratie` : « un référendum abolit la monarchie » → « un référendum confirme la fin de la monarchie ».
+
+### Verdict du 2026-12-28 (2e revue, commit a2a9cfb) : VALIDÉ
+- Tests : `npm run data` → code 0, 0 erreur, 0 alerte, 100 tests unitaires. `biais`, `eclairs`, `questions-cartes` → code 0, 0 salle sous le seuil. `npm run lint` et `npm run test:e2e` lancés ensemble (équivalent de `npm test`) → codes 0 et 0 : 0 erreur, 19 avertissements, build, 6 e2e réussis (23,8 s).
+- Critères, tous ✅ (recalculés par un script séparé) : 0 question signalée sur les 8 salles ; plus longue 35 / 124 = 28,2 % ; strictement la plus courte 12,9 % (au plus 4 sur 16) ; stratégie 29,2 % ; 11 « vrai » sur 21 ; « pourquoi » 2 par salle du tronc, 1 par annexe ; hors `quiz`, chapitres identiques à `main`, 0 `id` perdu, 12 ajoutés.
+- Diff : conforme. Depuis la 1re revue (8405056), seules 5 questions ont changé.
+- Relecture factuelle (contenu) : 5 questions relues avec leur chapitre, 0 erreur ; les 148 autres sont inchangées depuis la 1re revue.
+  - `grece-moderne/capitale` et `effet-chute`, `italie-contemp/ordre`, `allemagne/cristal` : textes demandés, appliqués mot pour mot.
+  - `pays-nordiques/ordre` : 1901 se lit sur la carte `nobel`, les trois autres dates sur `chronologie` (deux cartes de Découvrir). Ordre unique : 1864, 1901, 1917, 1944 ; il tient aussi avec la guerre de 1848 et la souveraineté islandaise de 1918. Aucune réponse du chapitre soufflée.
+- Corrections demandées : aucune. Les 4 cartes signalées à la 1re revue restent à corriger dans un autre ticket.

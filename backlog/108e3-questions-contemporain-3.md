@@ -81,13 +81,13 @@ Salles du tronc : `chine-contemp`, `japon`, `inde-contemp`. Les autres sont des 
 - [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 4
+Dernier moteur : - | Heure : - | En cours : étape 7
 - [x] Étape 1 : `chine-contemp.js`
 - [x] Étape 2 : `japon.js`
 - [x] Étape 3 : `coree-contemp.js`
-- [ ] Étape 4 : `inde-contemp.js`
-- [ ] Étape 5 : `pakistan-bangladesh.js`
-- [ ] Étape 6 : `indonesie.js`
+- [x] Étape 4 : `inde-contemp.js`
+- [x] Étape 5 : `pakistan-bangladesh.js`
+- [x] Étape 6 : `indonesie.js`
 - [ ] Étape 7 : `viet-nam.js`
 - [ ] Étape 8 : `thailande.js`
 - [ ] Étape 9 : `singapour.js`

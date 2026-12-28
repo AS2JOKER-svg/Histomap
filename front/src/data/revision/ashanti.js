@@ -145,7 +145,7 @@ export default {
     { id: 'capitale', carte: 'akan', type: 'mcq', prompt: "Quelle est la capitale des Ashanti ?", options: ['Kumasi', 'Accra', 'Abomey', 'Tombouctou'], answer: 0 },
     { id: 'fondateur', carte: 'osei-tutu', type: 'mcq', prompt: 'Quel roi unit la confédération ashanti ?', options: ['Osei Tutu', 'Osei Bonsu', 'Ntim Gyakari', 'Agadja'], answer: 0 },
     { id: 'pretre', carte: 'trone-or', type: 'mcq', prompt: "Selon la tradition, quel prêtre fait descendre le Trône d'or du ciel ?", options: ['Okomfo Anokye', 'Boa Amponsem', 'Obiri Yeboa', 'Ntim Gyakari'], answer: 0 },
-    { id: 'trone', carte: 'trone-or', type: 'tf', prompt: "Le roi ashanti s'assoit sur le Trône d'or lors des cérémonies.", answer: false, explanation: "Personne, pas même le roi, ne doit s'asseoir sur le Trône d'or, qui contient l'âme de la nation." },
+    { id: 'trone', carte: 'trone-or', type: 'tf', prompt: "Le roi ashanti s'assoit sur le Trône d'or lors des cérémonies.", answer: false, explanation: 'Personne, pas même le roi, ne doit s’y asseoir : il contiendrait l’âme de toute la nation.' },
     { id: 'titre', carte: 'akan', type: 'mcq', prompt: 'Comment s’appelle le roi des Ashanti ?', options: ["L'asantehene", "L'alaafin", 'Le manikongo', "L'askia"], answer: 0 },
     { id: 'feyiase', carte: 'feyiase', type: 'mcq', prompt: 'Quel royaume les Ashanti battent-ils à Feyiase ?', options: ['Le Denkyira', 'Le Dahomey', 'Le Gonja', 'L’Empire d’Oyo'], answer: 0 },
     { id: 'annee', carte: 'feyiase', type: 'mcq', prompt: 'En quelle année a lieu la bataille de Feyiase ?', options: ['1701', '1744', '1665', '1902'], answer: 0 },

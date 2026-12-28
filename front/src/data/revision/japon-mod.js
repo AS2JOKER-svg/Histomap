@@ -158,7 +158,7 @@ export default {
     { id: 'portugais', carte: 'sakoku', type: 'tf', prompt: 'Les Portugais sont expulsés du Japon en 1639.', answer: true },
     { id: 'christianisme', carte: 'shimabara', type: 'mcq', prompt: "Quelle religion est interdite par les shoguns Tokugawa ?", options: ['Le christianisme', 'Le bouddhisme', 'Le shintoïsme', 'Le confucianisme'], answer: 0 },
     { id: 'shimabara', carte: 'shimabara', type: 'mcq', prompt: 'Quelle révolte paysanne éclate près de Nagasaki en 1637 ?', options: ['La révolte de Shimabara', 'La révolte de Satsuma', 'La révolte de Shakushain', 'La guerre d’Ōnin'], answer: 0 },
-    { id: 'bas', carte: 'societe', type: 'mcq', prompt: 'Lequel de ces quatre groupes la société d’Edo place-t-elle en bas ?', options: ['Les marchands', 'Les paysans', 'Les artisans', 'Les samouraïs'], answer: 0 },
+    { id: 'bas', carte: 'societe', type: 'mcq', prompt: 'Sous les Tokugawa, lequel de ces quatre groupes est placé en bas de la société ?', options: ['Les marchands', 'Les paysans', 'Les artisans', 'Les samouraïs'], answer: 0 },
     { id: 'sabres', carte: 'societe', type: 'tf', prompt: 'Seuls les samouraïs ont le droit de porter deux sabres.', answer: true },
     { id: 'sankin', carte: ['sankin', 'paix'], type: 'mcq', prompt: 'Que doivent faire les daimyos avec le sankin-kōtai ?', options: ['Vivre une année sur deux près du shogun', 'Payer un impôt en riz à l’empereur', 'Bâtir un temple dans chaque province', 'Fournir des navires pour le commerce'], answer: 0 },
     { id: 'ukiyoe', carte: 'edo', type: 'mcq', prompt: 'Comment appelle-t-on les estampes japonaises de cette époque ?', options: ['Les ukiyo-e', 'Les netsuke', 'Les haïkus', 'Les origamis'], answer: 0 },

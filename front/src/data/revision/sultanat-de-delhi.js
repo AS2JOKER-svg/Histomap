@@ -10,8 +10,8 @@ export default {
       kicker: 'Origines',
       title: 'Un esclave devenu souverain',
       body:
-        "À la fin du XIIe siècle, Muhammad de Ghor, venu de l'Afghanistan actuel, conquiert le nord de l'Inde. À sa mort, en 1206, son général Qutb ud-Din Aibak, ancien esclave militaire, prend le pouvoir : considéré comme le fondateur du sultanat de Delhi, il gouverne surtout depuis Lahore et son titre exact de sultan reste discuté.",
-      highlight: { value: '1206', label: 'débuts du sultanat avec Aibak' },
+        "À la fin du XIIe siècle, Muhammad de Ghor, un souverain de l'Afghanistan actuel, conquiert le nord de l'Inde. À sa mort, en 1206, son général Qutb ud-Din Aibak, un ancien esclave militaire, prend le pouvoir. Il règne surtout depuis Lahore, mais on le considère comme le fondateur du sultanat de Delhi.",
+      highlight: { value: '1206', label: 'Aibak prend le pouvoir' },
     },
     {
       id: 'carte',
@@ -79,7 +79,7 @@ export default {
       kicker: 'Repères',
       title: 'Le sultanat de Delhi en dates',
       items: [
-        { year: 1206, label: 'Débuts du sultanat' },
+        { year: 1206, label: 'Fondation du sultanat' },
         { year: 1236, label: 'Razia sultane' },
         { year: 1296, label: 'Alauddin Khalji' },
         { year: 1398, label: 'Tamerlan pille Delhi' },
@@ -151,8 +151,8 @@ export default {
 
   quiz: [
     { id: 'capitale', carte: 'fondation', type: 'mcq', prompt: 'Dans quel pays actuel règne Muhammad de Ghor, qui conquiert le nord de l’Inde à la fin du XIIe siècle ?', options: ['L’Afghanistan', 'La Mongolie', 'La Turquie', 'L’Égypte'], answer: 0 },
-    { id: 'premier', carte: 'fondation', type: 'mcq', prompt: 'Quel général prend le pouvoir en 1206 et est considéré comme le fondateur du sultanat de Delhi ?', options: ['Aibak', 'Akbar', 'Babur', 'Alauddin'], answer: 0 },
-    { id: 'esclave', carte: 'fondation', type: 'tf', prompt: 'Le fondateur du sultanat de Delhi en 1206 est un ancien esclave militaire.', answer: true },
+    { id: 'premier', carte: 'fondation', type: 'mcq', prompt: 'Qui est considéré comme le fondateur du sultanat de Delhi, en 1206 ?', options: ['Aibak', 'Akbar', 'Babur', 'Alauddin'], answer: 0 },
+    { id: 'esclave', carte: 'fondation', type: 'tf', prompt: 'Le fondateur du sultanat de Delhi est un ancien esclave militaire.', answer: true },
     { id: 'dynasties', carte: 'dynasties', type: 'mcq', prompt: 'Combien de dynasties se succèdent à la tête du sultanat de Delhi ?', options: ['Cinq', 'Trois', 'Douze', 'Quatre'], answer: 0 },
     { id: 'razia', carte: 'razia', type: 'mcq', prompt: 'Quelle femme règne sur Delhi de 1236 à 1240 ?', options: ['Razia', 'Padmini', 'Mirabai', 'Nur Jahan'], answer: 0 },
     { id: 'langue', carte: 'khusrau', type: 'mcq', prompt: 'À la cour de Delhi, le poète Amir Khusrau écrit en hindavi et dans une autre langue : laquelle ?', options: ['Le persan', 'Le marathi', 'Le bengali', 'Le tibétain'], answer: 0 },
@@ -169,7 +169,7 @@ export default {
   ],
 
   recap: [
-    '1206 : Aibak, ancien esclave militaire, fonde le pouvoir installé ensuite à Delhi',
+    '1206 : Aibak, un ancien esclave militaire, fonde le sultanat de Delhi',
     'Cinq dynasties gouvernent en persan un pays majoritairement hindou',
     'Razia, Alauddin Khalji face aux Mongols, Muhammad ibn Tughluq',
     'Pillage par Tamerlan (1398), puis fin à Panipat (1526) : place aux Moghols',

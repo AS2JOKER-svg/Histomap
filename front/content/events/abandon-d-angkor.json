@@ -2,13 +2,13 @@
   "id": "abandon-d-angkor",
   "nom": "Abandon d’Angkor",
   "annee": 1431,
-  "dates": "vers 1431, selon les chroniques",
+  "dates": "vers 1431, selon la tradition",
   "lieu": "Angkor (Cambodge)",
-  "description": "Déjà engagée dans un lent déclin, Angkor subit vers 1431, selon les chroniques, une attaque décisive du royaume thaï d’Ayutthaya ; la cour khmère achève de s’installer plus au sud, près de Phnom Penh.",
+  "description": "Selon la tradition, le royaume thaï d’Ayutthaya prend Angkor vers 1431. La cour khmère s’installe peu à peu plus au sud, près de Phnom Penh.",
   "sections": [
     {
       "titre": "Les causes",
-      "texte": "La prise de la ville ne suffit pas à expliquer son abandon : le déclin a commencé dès le XIVe siècle sous l’effet combiné des guerres contre les Thaïs, de sécheresses et de crues qui abîment le réseau hydraulique, et de l’essor du commerce maritime qui rend le sud plus attractif."
+      "texte": "La date de 1431 vient des chroniques royales, mais la ville déclinait déjà. Les historiens combinent plusieurs explications : guerres contre les Thaïs, sécheresses et crues qui abîment le réseau hydraulique, et essor du commerce maritime qui rend le sud plus attractif."
     },
     {
       "titre": "Conséquences",

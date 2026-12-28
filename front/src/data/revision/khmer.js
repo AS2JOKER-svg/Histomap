@@ -86,8 +86,8 @@ export default {
       kicker: 'Fin',
       title: "L'abandon d'Angkor",
       body:
-        "Dès le XIVe siècle, Angkor décline lentement : sécheresses et crues abîment son réseau hydraulique, tandis que le royaume thaï d'Ayutthaya multiplie les attaques. Vers 1431, selon les chroniques, Ayutthaya prend la ville, et la cour achève de s'installer plus au sud, vers Phnom Penh.",
-      highlight: { value: '≈ 1431', label: 'prise d’Angkor, selon les chroniques' },
+        "Au XIVe et au XVe siècle, le royaume thaï d'Ayutthaya attaque à plusieurs reprises. Selon la tradition, Angkor est prise vers 1431, et la cour s'installe peu à peu plus au sud, vers Phnom Penh. Mais la ville déclinait déjà : des sécheresses et des crues, qui abîment le réseau hydraulique, ont sans doute joué un rôle.",
+      highlight: { value: '≈ 1431', label: 'prise d’Angkor, selon la tradition' },
     },
 
     // ── Niveau 2 ──
@@ -120,7 +120,7 @@ export default {
         { year: 1113, label: 'Début du règne de Suryavarman II, bâtisseur d’Angkor Vat' },
         { year: 1177, label: 'Les Chams pillent Angkor' },
         { year: 1181, label: 'Jayavarman VII devient roi' },
-        { year: 1431, label: 'Prise d’Angkor par Ayutthaya, selon les chroniques' },
+        { year: 1431, label: 'Prise d’Angkor par Ayutthaya (selon la tradition)' },
       ],
     },
     {
@@ -159,7 +159,7 @@ export default {
     { id: 'hopitaux', carte: 'jayavarman-vii', type: 'tf', prompt: 'Selon ses inscriptions, Jayavarman VII fonde plus d’une centaine d’hôpitaux.', answer: true },
     { id: 'religion-auj', carte: 'religions', type: 'mcq', prompt: 'Quelle religion est aujourd’hui majoritaire dans le pays où se trouve Angkor ?', options: ['Le bouddhisme', 'L’hindouisme', 'L’islam', 'Le christianisme'], answer: 0, explanation: 'Le bouddhisme theravada se répand dans la population à partir du XIIIe siècle.' },
     { id: 'zhou', carte: 'zhou-daguan', type: 'mcq', prompt: 'Qui séjourne à Angkor en 1296 et décrit la vie de la ville ?', options: ['Un diplomate chinois', 'Un marchand vénitien', 'Un moine birman', 'Un explorateur français'], answer: 0, explanation: 'Il s’appelle Zhou Daguan ; il est envoyé par l’empereur mongol de Chine.' },
-    { id: 'ayutthaya', carte: 'fin', type: 'mcq', prompt: 'Quel royaume prend Angkor vers 1431, selon les chroniques ?', options: ['Ayutthaya', 'Le Champa', 'La Chine des Ming', 'Le Đại Việt'], answer: 0 },
+    { id: 'ayutthaya', carte: 'fin', type: 'mcq', prompt: 'Quel royaume prend Angkor vers 1431, selon la tradition ?', options: ['Ayutthaya', 'Le Champa', 'La Chine des Ming', 'Le Đại Việt'], answer: 0 },
     { id: 'pourquoi-abandon', carte: 'fin', type: 'mcq', prompt: 'En plus des guerres, qu’est-ce qui a sans doute poussé à abandonner Angkor ?', options: ['Des sécheresses et des crues', 'L’éruption d’un volcan voisin', 'La montée du niveau de la mer', 'L’arrivée de navires portugais'], answer: 0 },
     { id: 'oubli', carte: 'mouhot', type: 'tf', prompt: 'Après le départ de la cour, plus personne ne vit à Angkor Vat.', answer: false, explanation: 'Des moines continuent d’y vivre : le temple n’a jamais été totalement oublié.' },
     { id: 'ordre', carte: ['jayavarman-ii', 'angkor-wat', 'cham', 'fin'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Sacre royal sur le mont Kulen', 'Construction d’Angkor Vat', 'Pillage d’Angkor par une flotte', 'Départ de la cour vers le sud'] },
@@ -169,6 +169,6 @@ export default {
     '802 : Jayavarman II fonde l’Empire khmer',
     'Angkor, capitale aux temples-montagnes et aux immenses réservoirs',
     'Vers 1150, Angkor Vat ; vers 1200, Angkor Thom et le Bayon',
-    'Vers 1431, selon les chroniques : prise d’Angkor, après un long déclin',
+    'Vers 1431, selon la tradition, Ayutthaya prend Angkor ; la cour part vers le sud',
   ],
 }

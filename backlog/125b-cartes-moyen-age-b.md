@@ -86,9 +86,9 @@ Corriger les points du contexte dans les cartes, les récapitulatifs et les fich
 
 ## Critères d'acceptation
 - [x] Tous les points du contexte sont traités un par un dans les notes : texte avant, texte après, source (ou « non corrigé » et pourquoi).
-- [ ] `grep -rn "ouvrage de terre des Amériques" front/content front/src/data/revision` et `grep -rn "Angkor Wat" front/content front/src/data/revision` → aucun résultat.
-- [ ] Tous les `id` (cartes et questions) identiques à `main` (script de comparaison cité).
-- [ ] `npm run data` : 0 erreur, 0 alerte ; `npm run biais` : aucune question signalée en plus ; `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil ; `npm test` vert.
+- [x] `grep -rn "ouvrage de terre des Amériques" front/content front/src/data/revision` et `grep -rn "Angkor Wat" front/content front/src/data/revision` → aucun résultat.
+- [x] Tous les `id` (cartes et questions) identiques à `main` (script de comparaison cité).
+- [x] `npm run data` : 0 erreur, 0 alerte ; `npm run biais` : aucune question signalée en plus ; `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil ; `npm test` vert.
 - [ ] Relecture factuelle séparée du testeur (Opus) : 0 erreur, aucune contradiction entre la carte, la fiche et les questions.
 
 ## Journal de relais
@@ -288,5 +288,57 @@ Dernier moteur : agy-carbon | Heure : 19:45 | En cours : étape 8 (terminée)
   2. Comparaison automatisée des `id` (cartes et questions) par rapport à `main` (ex. `git diff main -- front/src/data/revision front/content | grep -E "^[-+].*id:"`).
   3. Rapports `npm --prefix front run biais`, `npm --prefix front run questions-cartes` et `npm --prefix front run eclairs`.
   4. Relecture factuelle séparée du testeur (Opus).
+
+### Retouches du rédacteur (Opus)
+
+Passe demandée par le chef de projet après relecture du diff d'`agy-carbon`. **En cas d'écart avec les textes « Après » ci-dessus, c'est cette section qui vaut.** Les étiquettes « avant » désignent la version d'`agy-carbon`.
+
+**Libellés de chronologie et questions générées**
+- `khmer`, `ayutthaya` : « Prise d'Angkor, selon les chroniques » → « Prise d'Angkor (selon la tradition) ». Formule unique « selon la tradition » dans les cartes, récapitulatifs, questions `angkor` et `ayutthaya`, fiches et `events/abandon-d-angkor.json` ; cette dernière fiche dit une seule fois que la date vient des chroniques royales. La question d'Ayutthaya demande de nouveau « Vers quelle date… ».
+- `majapahit` : « Fin de l'empire, parfois placée dès 1478 » → « Vers 1527 : fin de l'empire ».
+- `royaume-du-benin` : « Les Portugais à Benin City, en 1485 ou 1486 » → « Vers 1486 : arrivée des Portugais » (question sur 1486 retrouvée).
+- `sultanat-de-delhi` : « Débuts du sultanat » → « Fondation du sultanat ».
+- `ghana-med`, `vainqueur` (carte et fiche) : « Almoravides, selon la tradition ». Le vrai / faux généré sur le vainqueur disparaît : voulu.
+- `maya`, `vainqueur` (carte et fiche) : « Calakmul et ses alliés, puis Tikal en 695 » (pas de question générée sur le vainqueur, comme sur `main`).
+
+**Textes repris (avant → après)**
+- `japon-feodal` : carte `samourais` raccourcie (« Leur idéal de fidélité et leur code d'honneur, le bushidō, ne seront mis en forme que bien plus tard. ») ; carte `kamikaze` avec les mots de `mongols` (« après des tempêtes selon la tradition ») ; récapitulatif : « les Mongols sont repoussés ; en 1281, un typhon, le « kamikaze », détruit leur flotte » ; fiche : `consequences`, `essentiel`, `aSavoir` simplifiés.
+- `khmer`, carte `fin` et fiche, `events/abandon-d-angkor.json` : « Dès le XIVe siècle, Angkor décline lentement : sécheresses et crues abîment… » → prudence de `main` rendue (« ont sans doute joué un rôle »), avec le déclin déjà commencé.
+- `ayutthaya`, carte `bouddha` : « centaines de monastères » retiré (absent de `main`, sans source).
+- `sultanat-de-delhi` : « prend le pouvoir. Il règne surtout depuis Lahore, mais on le considère comme le fondateur du sultanat de Delhi. » ; questions `premier` et `esclave`, récapitulatif, `capitale`, `essentiel` allégés ; « Mamelouks de Delhi » remis dans `datesCles` ; titre de sultan discuté : seulement dans la note du dirigeant.
+- `buganda` : carte `martyrs` « des chrétiens » (sans le nombre), carte `matoke` réécrite ; événement : « au moins quarante-cinq », 22 catholiques et 23 anglicans dans « Mémoire ».
+- `maya` : « Tikal est vaincue par Calakmul et son alliée Caracol ; le rôle exact de chacune est discuté. » ; même idée dans `datesCles`, `dirigeants` et `periodes`. La question `caracol` reste juste.
+- `sultanat-de-malacca` : « la route la plus courte » retiré, titre « Un passage très fréquenté », question `johor` raccourcie, noms des sultans retirés de l'`essentiel` ; « l'un de ses fils » partout.
+- `pueblos-ancestraux` : « À partir de 1190 environ, et surtout au XIIIe siècle » (carte et fiche) ; `discoveries/mesa-verde.json` rendu à `main` (ses dates étaient déjà justes).
+- `zimbabwe-civilisation` : « ≈ 10 000 habitants au plus au XIVe siècle, selon une étude récente », légende raccourcie ; fiche accordée (jusqu'à 20 000 pour les estimations plus anciennes).
+- `mississippiens` : carte `monks` « aucun autre tertre des Mississippiens n'est aussi grand » (la question `record` n'est plus copiée mot pour mot) ; carte `fin`, question `epidemies` et fiche : « plus ou moins vite selon les régions ».
+- `tainos` : titre et première ligne du récapitulatif rendus à `main` (ils étaient justes) ; causes du déclin : « le poids de chaque cause est discuté ».
+- `majapahit` : question `fin` « Vers quelle année Majapahit disparaît-il tout à fait ? » ; récapitulatif rendu à `main`.
+- `royaume-du-benin` : fiche, « puis des captifs » → « et des captifs » (texte de `main` ; l'ordre dans le temps n'était pas établi).
+- `maoris` : cartes `mousquets` et `waitangi`, fiche et événement allégés, dates de l'événement rendues à « 6 février 1840 ».
+- `lombards`, `ottomans.json`, `tolteques.json`, `tombe-de-huarmey.json` : phrases allégées ; `ottomans.json` retrouve « la route de Vienne est ouverte ». `huari.js` rendu à `main` : la carte donnait déjà 2012, seule la fiche liée était fausse.
+
+**Sources ouvertes pendant cette passe** (curl, client générique ; passages utiles lus, pas les pages entières)
+- Chirikure et al., *PLOS ONE*, 2017 (`journal.pone.0178335`) : population totale « unlikely to have exceeded 10,000 » ; rappelle les estimations de 11 000, 18 000 et 20 000.
+- National Park Service, « Cliff Dwellings », Mesa Verde : villages bâtis pour la plupart de 1180 à 1300.
+- Wikipédia en français : Aibak, Tikal, Majapahit, Martyrs de l'Ouganda, Ibn Battûta, Invasions mongoles du Japon, Empire khmer, Royaume du Bénin.
+- **Non lues** : PNAS (Penny, 2019) et NZHistory (deux pages) ont refusé l'accès (403), Britannica n'a pas répondu ; non relancées. La page « Sultanat de Johor » de Wikipédia ne donne rien sur 1528. Tout le reste s'appuie sur les résumés lus par le chef de projet ou par `agy-carbon`, ou sur la mémoire.
+
+**Points incertains, à contrôler par le testeur**
+- Mesa Verde : 1180 (National Park Service) ou 1190 (date gardée, celle de `main`).
+- Aibak : Wikipédia en français l'appelle « premier sultan » et place un passage de la capitale à Delhi sous son règne ; gardé « surtout depuis Lahore ».
+- Johor « vers 1528 », Perak, une quarantaine de signataires à Waitangi, guerres des mousquets jusqu'au début des années 1840, turquoise de Tula, écriture môn, matoke, population de Tiwanaku : aucune page ouverte dans cette passe.
+- Tikal, 562 : la dynastie du Serpent n'était peut-être pas encore installée à Calakmul ; simplification déjà présente sur `main`.
+
+**Hors de `fichiers`, à corriger dans un autre ticket**
+- `civs/horde-d-or.json` : Ibn Battuta « 1304 → vers 1369 ».
+- `civs/almoravides-almohades.json` : `vainqueur` « Almoravides » pour la prise de la capitale du Ghana, alors que le texte la dit débattue.
+
+**Résultats**
+- `cmp.mjs` : « id : OK », 24 chapitres modifiés (`id`, `tier`, `type`, `carte` identiques à `main`).
+- `verif.sh` (mêmes étapes que `npm test`) : code 0 ; lint 0 erreur (19 avertissements), 100 tests unitaires, build, 6 tests e2e.
+- `npm --prefix front run data` : 0 erreur, 0 alerte ; 214 chapitres, 2 978 cartes, 3 791 questions rédigées ; questions générées : 2 105 sur `main`, 2 103 après `agy-carbon`, **2 104** maintenant (seule perte : le vrai / faux de `ghana-med`).
+- `biais` : `nettementPlusLongue` 160, `reponseDansEnonce` 11, `leurreSuspect` 10. `questions-cartes` : 0 salle sous le seuil. `eclairs` : 214 salles à 3 questions dans Découvrir.
+- Les deux `grep` des critères : aucun résultat.
 
 ## Notes du testeur

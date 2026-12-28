@@ -66,8 +66,8 @@ export default {
       annee: 562,
       adversaires: ['Calakmul et ses alliés, dont Caracol'],
       allies: ['Tikal'],
-      vainqueur: 'Caracol ou Calakmul en 562, puis Tikal en 695',
-      consequences: "En 562, Tikal subit une lourde défaite, attribuée selon les lectures de l'inscription à Caracol ou directement à son alliée Calakmul, et décline pendant plus d'un siècle. En 695, le roi Jasaw Chan K'awiil Ier de Tikal bat Calakmul, qui ne retrouve plus sa puissance.",
+      vainqueur: 'Calakmul et ses alliés, puis Tikal en 695',
+      consequences: "En 562, Tikal est vaincue par Calakmul et son alliée Caracol ; le rôle exact de chacune est discuté. Tikal décline pendant plus d'un siècle. En 695, le roi Jasaw Chan K'awiil Ier de Tikal bat Calakmul, qui ne retrouve plus sa puissance.",
     },
     {
       id: 'effondrement',
@@ -86,7 +86,7 @@ export default {
       kicker: 'Durée',
       title: 'Des cités classiques à la conquête espagnole',
       items: [
-        { year: 562, label: 'Défaite de Tikal face à Caracol et Calakmul' },
+        { year: 562, label: 'Défaite de Tikal face à Calakmul et Caracol' },
         { year: 695, label: 'Tikal bat Calakmul' },
         { year: 900, label: "Fin de l'époque classique (date approximative)" },
         { year: 1542, label: 'Les Espagnols fondent Mérida, au Yucatán' },

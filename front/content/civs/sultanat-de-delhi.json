@@ -15,7 +15,7 @@
   "description": "Une suite de cinq dynasties musulmanes d’origine turque ou afghane qui gouvernent le nord de l’Inde depuis Delhi pendant plus de trois siècles, avant d’être remplacées par les Moghols.",
   "territories": ["Sultanate of Delhi"],
   "reperes": {
-    "capitale": { "valeur": "Delhi", "precision": "Lahore sous Aibak (1206-1210), puis Delhi à partir d’Iltutmish ; brièvement Daulatabad sous Muhammad ibn Tughluq" },
+    "capitale": { "valeur": "Delhi", "precision": "Lahore au début, sous Aibak ; brièvement Daulatabad, dans le Dekkan, sous Muhammad ibn Tughluq" },
     "regimes": {
       "valeur": "Sultanat",
       "precision": "cinq dynasties successives : Mamelouks, Khalji, Tughluq, Sayyid et Lodi"
@@ -35,7 +35,7 @@
     "aujourdhui": { "valeur": "Inde, Pakistan et Bangladesh" }
   },
   "essentiel": [
-    "À la fin du XIIe siècle, Muhammad de Ghor, un souverain de l’Afghanistan actuel, conquiert le nord de l’Inde ; à sa mort, en 1206, son général Qutb ud-Din Aibak, un ancien esclave militaire qui gouverne surtout depuis Lahore, fonde le pouvoir que son successeur Iltutmish installe durablement à Delhi.",
+    "À la fin du XIIe siècle, Muhammad de Ghor, un souverain de l’Afghanistan actuel, conquiert le nord de l’Inde ; à sa mort, en 1206, son général Qutb ud-Din Aibak, un ancien esclave, prend le pouvoir. Il règne surtout depuis Lahore, mais on le considère comme le fondateur du sultanat.",
     "Ses successeurs bâtissent le [[qutb-minar|Qutb Minar]] et organisent l’État ; [[razia-sultana|Razia]] est la seule femme à avoir régné sur Delhi.",
     "[[alauddin-khalji|Alauddin Khalji]] repousse plusieurs invasions mongoles, puis ses armées atteignent le sud de l’Inde ; [[muhammad-ibn-tughluq|Muhammad ibn Tughluq]] règne sur le plus grand territoire du sultanat.",
     "En 1398, [[tamerlan|Tamerlan]] pille Delhi ; le sultanat s’affaiblit et le nord de l’Inde se divise en royaumes rivaux.",
@@ -44,8 +44,8 @@
   "datesCles": [
     {
       "annee": 1206,
-      "evenement": "Débuts du sultanat",
-      "info": "Qutb ud-Din Aibak, ancien esclave devenu général, prend le pouvoir depuis Lahore et fonde la première dynastie du sultanat ; son usage du titre de sultan est discuté."
+      "evenement": "Fondation du sultanat",
+      "info": "Qutb ud-Din Aibak, ancien esclave devenu général, prend le pouvoir à Lahore et fonde la dynastie des Mamelouks de Delhi."
     },
     {
       "annee": 1236,
@@ -131,11 +131,11 @@
   "dirigeants": [
     {
       "nom": "Qutb ud-Din Aibak",
-      "titre": "Souverain (titre de sultan discuté)",
+      "titre": "Souverain",
       "debut": 1206,
       "fin": 1210,
       "dynastie": "mamelouks",
-      "note": "fondateur, gouverne depuis Lahore",
+      "note": "fondateur ; règne depuis Lahore, titre de sultan discuté",
       "cle": true
     },
     {
@@ -144,7 +144,7 @@
       "debut": 1211,
       "fin": 1236,
       "dynastie": "mamelouks",
-      "note": "installe la capitale à Delhi, achève le Qutb Minar",
+      "note": "installe la capitale à Delhi et achève le Qutb Minar",
       "cle": true
     },
     {

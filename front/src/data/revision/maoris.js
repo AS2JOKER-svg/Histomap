@@ -83,7 +83,7 @@ export default {
       allies: ['Tribus maories'],
       vainqueur: 'Aucun (guerres entre tribus)',
       consequences:
-        "Les tribus qui obtiennent les premières des mousquets auprès des Européens attaquent leurs rivales. Très meurtrières dans les années 1820 et 1830, ces guerres s'éteignent au début des années 1840 après avoir fait peut-être 20 000 morts ou plus.",
+        "Les tribus qui obtiennent les premières des mousquets auprès des Européens attaquent leurs rivales. Ces guerres, jusqu'au début des années 1840, font peut-être 20 000 morts ou plus.",
     },
     {
       id: 'waitangi',
@@ -92,7 +92,7 @@ export default {
       kicker: 'Fin',
       title: 'Le traité de Waitangi',
       body:
-        "Le 6 février 1840, une quarantaine de chefs maoris signent le traité de Waitangi avec la Couronne britannique, suivis d'environ 500 autres dans les mois suivants. Les versions anglaise et maorie ne disent pas la même chose sur la souveraineté : il est toujours discuté aujourd'hui.",
+        "Le 6 février 1840, une quarantaine de chefs maoris et la Couronne britannique signent le traité de Waitangi ; environ 500 autres chefs le signent dans les mois suivants. Les versions anglaise et maorie ne disent pas la même chose sur la souveraineté : le traité est toujours discuté aujourd'hui.",
     },
 
     // ── Niveau 2 ──

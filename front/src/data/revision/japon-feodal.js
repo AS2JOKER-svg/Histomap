@@ -47,7 +47,7 @@ export default {
       kicker: 'Société',
       title: 'Les samouraïs',
       body:
-        "Dans les provinces, les seigneurs entretiennent des guerriers à cheval, armés de l'arc et du sabre : les samouraïs. Ils servent leur maître en échange de terres, mais changent parfois de camp ; l'idéal d'une fidélité absolue et d'un code d'honneur strict, le bushidō, ne sera mis en forme que bien plus tard.",
+        "Dans les provinces, les seigneurs entretiennent des guerriers à cheval, armés de l'arc et du sabre : les samouraïs. Ils servent un maître, souvent en échange de terres. Leur idéal de fidélité et leur code d'honneur, le bushidō, ne seront mis en forme que bien plus tard.",
     },
     {
       id: 'genpei',
@@ -116,7 +116,7 @@ export default {
       kicker: 'Croyances',
       title: 'Le « vent divin »',
       body:
-        "Après la destruction de la flotte mongole par le typhon de 1281, et une tempête en 1274 dont l'existence est discutée, les Japonais parlent d'un « vent divin », kamikaze. Le mot sera repris en 1944 pour désigner les pilotes suicides de la Seconde Guerre mondiale.",
+        "En 1274, une première flotte mongole se retire, après des tempêtes selon la tradition. En 1281, un typhon détruit la seconde. Les Japonais y voient un « vent divin », kamikaze. Le mot sera repris en 1944 pour désigner les pilotes suicides de la Seconde Guerre mondiale.",
     },
     {
       id: 'muromachi',
@@ -165,7 +165,7 @@ export default {
   recap: [
     '794 : la cour s’installe à Heian-kyō (Kyoto) ; Murasaki écrit le Dit du Genji',
     '1185 : les Minamoto battent les Taira ; Yoritomo shōgun en 1192',
-    '1274 et 1281 : les Mongols sont repoussés, aidés en 1281 par un typhon, le « kamikaze »',
+    '1274 et 1281 : les Mongols sont repoussés ; en 1281, un typhon, le « kamikaze », détruit leur flotte',
     '1467 : la guerre d’Ōnin ouvre un siècle de guerres entre seigneurs',
   ],
 }

@@ -47,8 +47,8 @@
     },
     {
       "annee": 1431,
-      "evenement": "Prise d’Angkor, selon les chroniques",
-      "info": "Vers 1431, selon les chroniques, Ayutthaya prend une capitale déjà en lent déclin ; la cour khmère s’établit progressivement plus au sud.",
+      "evenement": "Prise d’Angkor (selon la tradition)",
+      "info": "Vers 1431, Ayutthaya s’empare de la ville, qui déclinait déjà ; la cour s’installe peu à peu plus au sud.",
       "ref": "abandon-d-angkor"
     }
   ],
@@ -215,7 +215,7 @@
     "Ses successeurs bâtissent Angkor, une immense ville de temples, de canaux et de réservoirs géants, les [[baray-occidental|barays]].",
     "Suryavarman II fait construire [[angkor-vat|Angkor Vat]], le plus grand monument religieux du monde.",
     "Après le [[sac-d-angkor|sac d’Angkor par les Chams]] (1177), [[jayavarman-vii|Jayavarman VII]] reconstruit la ville et adopte le bouddhisme.",
-    "Affaiblie dès le XIVe siècle par des sécheresses et par les guerres avec les Thaïs, la cour [[abandon-d-angkor|quitte progressivement Angkor]] au XVe siècle."
+    "Affaiblie par les guerres avec les Thaïs, et sans doute par des sécheresses, la cour [[abandon-d-angkor|quitte peu à peu Angkor]] au XVe siècle."
   ],
   "periodes": [
     {
@@ -246,7 +246,7 @@
       "resume": "L’empire perd ses territoires de l’ouest face aux royaumes thaïs. Le bouddhisme theravada se répand ; des sécheresses fragilisent le système hydraulique.",
       "evenements": [
         { "annee": 1296, "evenement": "Visite de Zhou Daguan" },
-        { "annee": 1431, "evenement": "Prise d’Angkor, selon les chroniques", "ref": "abandon-d-angkor" }
+        { "annee": 1431, "evenement": "Prise d’Angkor (selon la tradition)", "ref": "abandon-d-angkor" }
       ]
     }
   ],

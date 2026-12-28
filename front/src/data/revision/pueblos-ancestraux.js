@@ -79,7 +79,7 @@ export default {
       kicker: 'Architecture',
       title: 'Les villages des falaises',
       body:
-        "À partir de la fin du XIIe siècle, vers 1190, et surtout au XIIIe siècle, beaucoup d'habitants s'installent à l'abri de grandes falaises, comme à Mesa Verde, dans le Colorado. Le plus grand village, le Cliff Palace, compte environ 150 pièces.",
+        "À partir de 1190 environ, et surtout au XIIIe siècle, beaucoup d'habitants s'installent à l'abri de grandes falaises, comme à Mesa Verde, dans le Colorado. Le plus grand village, le Cliff Palace, compte environ 150 pièces.",
     },
     {
       id: 'migrations',
@@ -162,7 +162,7 @@ export default {
   recap: [
     'Des paysans du désert du sud-ouest des États-Unis, à partir de 750 environ',
     'Villages de pierre, kivas, et le grand centre de Chaco Canyon',
-    'Dès la fin du XIIe et au XIIIe siècle, les villages des falaises de Mesa Verde',
+    'Surtout au XIIIe siècle, les villages des falaises de Mesa Verde',
     'Vers 1300, sécheresse et migrations : leurs descendants sont les peuples pueblos actuels',
   ],
 }

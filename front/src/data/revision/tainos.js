@@ -8,9 +8,9 @@ export default {
       tier: 1,
       type: 'text',
       kicker: 'Origines',
-      title: 'Des Grandes Antilles aux Bahamas',
+      title: 'Le peuple des Grandes Antilles',
       body:
-        "Venus d'Amérique du Sud en pirogue au cours des siècles, les ancêtres des Taïnos peuplent les Grandes Antilles, comme Hispaniola, Cuba, Porto Rico et la Jamaïque, ainsi que l'archipel voisin des Bahamas. Leur culture s'affirme vers l'an 1000.",
+        "Venus d'Amérique du Sud en pirogue au cours des siècles, les ancêtres des Taïnos peuplent les Grandes Antilles (Hispaniola, Cuba, Porto Rico, la Jamaïque) et les Bahamas. Leur culture s'affirme vers l'an 1000.",
     },
     {
       id: 'carte',
@@ -82,7 +82,7 @@ export default {
       allies: ['Caciques taïnos'],
       vainqueur: 'Espagnols',
       consequences:
-        "Les Espagnols imposent tributs et travail forcé dans les mines d'or. La violence, l'asservissement et les épidémies, dont le poids respectif reste débattu, font s'effondrer la population taïno en quelques décennies.",
+        "Les Espagnols imposent tributs et travail forcé dans les mines d'or. La violence, le travail forcé et les épidémies font s'effondrer la population taïno en quelques décennies ; le poids de chaque cause est discuté.",
     },
     {
       id: 'mots',
@@ -162,7 +162,7 @@ export default {
   ],
 
   recap: [
-    'Les Taïnos, peuple des Grandes Antilles et des Bahamas venu d’Amérique du Sud',
+    'Les Taïnos, peuple des Grandes Antilles venu d’Amérique du Sud',
     'Caciques, manioc et cassave, culte des zemís',
     '1492 : premier peuple rencontré par Colomb ; travail forcé et épidémies',
     'Résistance d’Anacaona, Hatuey, Enriquillo ; des mots et des descendants aujourd’hui',

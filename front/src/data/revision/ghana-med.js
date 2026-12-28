@@ -76,7 +76,7 @@ export default {
       annee: 1076,
       adversaires: ['Almoravides (Berbères musulmans du Sahara)'],
       allies: ['Royaume du Ghana'],
-      vainqueur: 'Almoravides selon la tradition ; conquête discutée',
+      vainqueur: 'Almoravides, selon la tradition',
       consequences: "Les Almoravides prennent Aoudaghost, ville marchande soumise au Ghana, vers 1054. Selon des auteurs arabes plus tardifs, ils s'emparent de la capitale du Ghana vers 1076. Des historiens discutent aujourd'hui de cette conquête, mais le Ghana en sort affaibli.",
     },
     {

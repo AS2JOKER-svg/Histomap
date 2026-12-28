@@ -29,7 +29,7 @@ export default {
       kicker: 'Guerres',
       title: 'La chute d’Angkor',
       body:
-        "Vers 1431, selon les chroniques, les armées d'Ayutthaya prennent Angkor, capitale d'un Empire khmer déjà affaibli ; la cour khmère s'installe progressivement plus au sud. Ayutthaya absorbe aussi le royaume voisin de Sukhothai.",
+        "Vers 1431, selon la tradition, les armées d'Ayutthaya prennent Angkor, la capitale d'un Empire khmer déjà affaibli. La cour khmère s'installe peu à peu plus au sud. Ayutthaya absorbe aussi le royaume voisin de Sukhothai.",
     },
     {
       id: 'port',
@@ -67,7 +67,7 @@ export default {
       title: 'Ayutthaya en dates',
       items: [
         { year: 1351, label: 'Fondation' },
-        { year: 1431, label: 'Prise d’Angkor, selon les chroniques' },
+        { year: 1431, label: 'Prise d’Angkor (selon la tradition)' },
         { year: 1569, label: 'Prise d’Ayutthaya par les Birmans' },
         { year: 1686, label: 'Ambassade à Versailles' },
         { year: 1767, label: 'Destruction d’Ayutthaya' },
@@ -141,14 +141,14 @@ export default {
       kicker: 'Arts',
       title: 'La tête dans les racines',
       body:
-        "Le bouddhisme theravada est la religion du royaume, qui compte des centaines de monastères. Dans les ruines du temple Wat Mahathat, une tête de Bouddha prise dans les racines d'un arbre est l'une des images les plus célèbres de Thaïlande.",
+        "Le bouddhisme theravada est la religion du royaume. Dans les ruines du temple Wat Mahathat, une tête de Bouddha est prise dans les racines d'un arbre : c'est l'une des images les plus célèbres de Thaïlande.",
     },
   ],
 
   quiz: [
     { id: 'pays', carte: 'carte', type: 'mcq', prompt: 'Dans quel pays actuel se trouve Ayutthaya ?', options: ['La Thaïlande', 'Les Philippines', 'Le Cambodge', 'Le Vietnam'], answer: 0 },
     { id: 'ile', carte: 'fondation', type: 'tf', prompt: 'Ayutthaya est construite sur une île entre trois rivières.', answer: true },
-    { id: 'angkor', carte: 'angkor', type: 'mcq', prompt: 'Selon les chroniques, quelle capitale les armées d’Ayutthaya prennent-elles vers 1431 ?', options: ['Angkor', 'Pagan', 'Hanoï', 'Huế'], answer: 0 },
+    { id: 'angkor', carte: 'angkor', type: 'mcq', prompt: 'Selon la tradition, quelle capitale les armées d’Ayutthaya prennent-elles vers 1431 ?', options: ['Angkor', 'Pagan', 'Hanoï', 'Huế'], answer: 0 },
     { id: 'marchands', carte: 'port', type: 'mcq', prompt: 'D’où viennent les marchands étrangers installés à Ayutthaya ?', options: ['D’Asie et d’Europe', 'D’Asie et d’Afrique', 'D’Europe et d’Amérique', 'D’Afrique et d’Amérique'], answer: 0 },
     { id: 'pourquoi-port', carte: 'port', type: 'mcq', prompt: 'Pourquoi des marchands étrangers viennent-ils à Ayutthaya ?', options: ['Pour y acheter du riz et du bois', 'Pour y acheter de la laine et du lin', 'Pour y acheter des chevaux', 'Pour y acheter du vin et de l’huile'], answer: 0 },
     { id: 'naresuan', carte: 'naresuan', type: 'mcq', prompt: 'Quel prince proclame l’indépendance d’Ayutthaya en 1584 ?', options: ['Naresuan', 'Ramathibodi', 'Narai', 'Taksin'], answer: 0 },
@@ -167,7 +167,7 @@ export default {
 
   recap: [
     '1351 : fondation d’Ayutthaya, capitale du Siam, sur une île',
-    'Vers 1431, selon les chroniques : prise d’Angkor ; un grand port ouvert à l’Asie et à l’Europe',
+    'Vers 1431, selon la tradition, prise d’Angkor ; un grand port ouvert à l’Asie et à l’Europe',
     'Guerres contre la Birmanie ; Naresuan ; ambassade à Versailles (1686)',
     '1767 : destruction par les Birmans ; le royaume renaît autour de Bangkok',
   ],

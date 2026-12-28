@@ -1,7 +1,7 @@
 ---
 id: 108d4
 titre: Questions des Temps modernes, lot 4 — Amériques (8 salles)
-statut: review
+statut: done
 executant: redacteur
 complexite: haute
 ux: non
@@ -64,7 +64,7 @@ Salles du tronc : `azteque`, `inca`, `usa-moderne`. Les autres sont des annexes.
 - [x] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
 - [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
 - [x] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
-- [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
+- [x] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
 Dernier moteur : redacteur (Opus) | Heure : 28/12/2026 | En cours : revue
@@ -158,3 +158,31 @@ Dernier moteur : redacteur (Opus) | Heure : 28/12/2026 | En cours : revue
 - **Sources ajoutées** (phrases filtrées, Wikipédia en anglais) : « Mapuche uprising of 1655 », « Quito ». Le reste est de mémoire.
 
 ## Notes du testeur
+
+### Verdict du 2026-12-28 : VALIDÉ
+- Tests : `npm run data` → code 0, 0 erreur, 0 alerte (214 chapitres, 2978 cartes, 3834 questions) ; `npm test` (avec `BROWSER=none`) → code 0 : lint 0 erreur et 19 avertissements, 100 tests unitaires, build, e2e 6 réussis (12,4 s) ; `biais`, `eclairs`, `questions-cartes` → code 0.
+- Critères :
+  - Signalées, leurres suspects, réponse dans l'énoncé ✅ (0 / 0 / 0, `lot.mjs` ; aucune des 8 salles dans les listes de `biais`)
+  - Plus longue, ex æquo compris ✅ (25 / 120 = 20,8 %, calcul séparé ; strictement 11 / 120 = 9,2 %, sous la cible de rédaction, accepté par le chef de projet)
+  - Strictement la plus courte ✅ (15 / 120 = 12,5 % ; au plus 3 dans une salle)
+  - Stratégie « écarter les extrêmes » ✅ (31,7 %, calcul séparé)
+  - Vrai / faux ✅ (8 « vrai » sur 16)
+  - « Pourquoi » ✅ (`azteque` 3 dont 2 en `tier: 1`, `inca` 2, `usa-moderne` 2, au moins 1 par annexe, toutes en `tier: 1`)
+  - `id`, `cards`, `recap` ✅ (calcul séparé et « structure : OK » ; 8 ajouts, aucun retrait, aucun doublon)
+  - `data` et `npm test` ✅
+  - `eclairs`, `questions-cartes` ✅ (rapports comparés à `main` : seules des salles du lot changent, aucune baisse, Approfondir identique, 0 salle sous le seuil)
+  - Relecture factuelle ✅
+- Diff : conforme, les 8 chapitres et ce ticket ; aucun test ni validateur touché.
+- Relecture factuelle (contenu) : 144 questions relues face à leur carte et à leur chapitre, 0 erreur ; les 8 listes d'ordre n'ont qu'un ordre possible ; sorties de `souffle.mjs` triées, aucune réponse soufflée.
+- Corrections demandées : aucune.
+- Remarques non bloquantes :
+  1. `azteque/capitale` et `inca/capitale` : aucune carte n'écrit le mot « capitale » (seul le `recap` le dit, en clair pour `inca`). Déjà le cas sur `main` ; fait exact, une seule réponse possible.
+  2. `bresil-colonial/ordre` : « Prise de possession de la côte » se lit sur `cabral` ; la carte `chronologie` écrit « Arrivée de Cabral ». Ajouter `cabral` au champ `carte` serait plus net.
+  3. `nouvelle-france/castor` : la carte dit que les fourrures sont recherchées, la question le dit des chapeaux. Exact aussi, simple glissement.
+- Cartes signalées (hors périmètre, pour un autre ticket) :
+  1. `nouvelle-espagne/independance` : vraie erreur. Texte : « Après onze ans de guerre, le Mexique devient indépendant en 1821 ; l'Espagne ne le reconnaît qu'en 1836. »
+  2. `nouvelle-espagne/imprimerie` : vraie erreur de date. Texte : « La première imprimerie des Amériques s'installe à Mexico en 1539 ; l'université, fondée en 1551, y ouvre en 1553. »
+  3. `azteque/tenochtitlan` : comparaison trop affirmative, à corriger. Paris était peut-être aussi peuplée. Texte : « Bien plus que Séville à la même époque ! »
+  4. `azteque/epidemie` : remarque. Le rôle majeur des maladies est admis, mais le classement est trop tranché. Texte possible : « Avec les combats et le siège, les maladies venues d'Europe ravagent les Aztèques. »
+  5. Les erreurs 1 et 2 sont aussi dans la fiche `front/content/civs/nouvelle-espagne.json` (« Par le traité de Córdoba, l’Espagne reconnaît l’indépendance du Mexique », « l’université y ouvre en 1551 ») : corriger la fiche et la carte ensemble.
+- Sources : en ligne (Wikipédia, API, client générique, phrases filtrées) : traité de 1836, traité de Córdoba rejeté par l'Espagne, population de Tenochtitlan, université de Mexico (1551 et 1553, version espagnole), variole de 1520, galion de Manille, Tuscaroras (1722), Curalaba, Caupolicán à Tucapel, Ganga Zumba, Quito (1534), Machu Picchu (1911). Tout le reste, dont la plupart des leurres, est vérifié de mémoire.

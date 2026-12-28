@@ -29,7 +29,7 @@ export default {
       role: 'Émir almoravide',
       dates: 'vers 1009 – 1106',
       description:
-        "Il fonde Marrakech vers 1070 et unifie le Maghreb occidental. Appelé à l'aide par les rois musulmans d'Espagne, il bat le roi de Castille à Zallaqa (1086), puis annexe al-Andalus.",
+        "Il fonde Marrakech vers 1070, selon la tradition, et unifie le Maghreb occidental. Appelé à l'aide par les rois musulmans d'Espagne, il bat le roi de Castille à Zallaqa (1086), puis annexe al-Andalus.",
     },
     {
       id: 'marrakech',

@@ -39,7 +39,7 @@ export default {
       role: 'Duc de Bourgogne',
       dates: 'règne 1419 – 1467',
       description:
-        "Allié aux Anglais, ses troupes capturent Jeanne d'Arc en 1430. Il se réconcilie ensuite avec le roi de France (1435) et fait de sa cour la plus brillante d'Europe.",
+        "Il s'allie d'abord aux Anglais, et ses troupes capturent Jeanne d'Arc en 1430. Réconcilié avec le roi de France (1435), il fait de sa cour la plus brillante d'Europe.",
     },
     {
       id: 'eyck',

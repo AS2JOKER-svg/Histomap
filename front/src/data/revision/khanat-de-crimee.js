@@ -70,7 +70,7 @@ export default {
       role: 'Épouse de Soliman le Magnifique',
       dates: 'vers 1502 – 1558',
       description:
-        "Née en Ruthénie, dans l'actuelle Ukraine, elle est capturée lors d'un raid tatar et vendue comme esclave à Istanbul. Elle devient l'épouse du sultan Soliman le Magnifique et l'une des femmes les plus puissantes de l'Empire ottoman.",
+        "Née en Ruthénie, dans l'actuelle Ukraine, elle est capturée lors d'un raid tatar, selon la tradition, et vendue comme esclave à Istanbul. Elle devient l'épouse du sultan Soliman le Magnifique et l'une des femmes les plus puissantes de l'Empire ottoman.",
     },
     {
       id: 'chronologie',

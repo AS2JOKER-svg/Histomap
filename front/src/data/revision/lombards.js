@@ -67,7 +67,7 @@ export default {
       title: 'Les Lombards en dates',
       items: [
         { year: 568, label: 'Arrivée en Italie' },
-        { year: 572, label: 'Pavie capitale' },
+        { year: 572, label: 'Prise de Pavie, future capitale' },
         { year: 643, label: 'Édit de Rothari' },
         { year: 751, label: 'Prise de Ravenne' },
         { year: 774, label: 'Chute de Pavie' },

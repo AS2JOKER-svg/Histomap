@@ -22,7 +22,7 @@ export default {
       adversaires: ['Cavaliers hongrois (Magyars)'],
       allies: ['Armée d’Otton Ier', 'Ducs et évêques de Germanie'],
       vainqueur: 'Otton Ier',
-      consequences: "Près d'Augsbourg, Otton écrase les Hongrois qui pillaient l'Europe depuis des décennies. Leurs raids cessent. Auréolé de cette victoire, Otton est couronné empereur sept ans plus tard.",
+      consequences: "Près d'Augsbourg, Otton écrase les Hongrois qui pillaient l'Occident depuis des décennies : leurs raids cessent en Europe de l'Ouest. Auréolé de cette victoire, Otton est couronné empereur sept ans plus tard.",
     },
     {
       id: 'carte',
@@ -72,7 +72,7 @@ export default {
         { year: 1077, label: 'Henri IV s’humilie devant le pape à Canossa' },
         { year: 1122, label: 'Concordat de Worms : fin de la querelle des investitures' },
         { year: 1356, label: 'La Bulle d’or fixe l’élection de l’empereur' },
-        { year: 1438, label: 'Les Habsbourg obtiennent la couronne impériale, qu’ils garderont presque sans interruption' },
+        { year: 1438, label: 'Un Habsbourg est élu roi ; couronnés empereurs dès 1452 (Frédéric III), les Habsbourg garderont le trône presque sans interruption' },
       ],
     },
     {
@@ -164,14 +164,14 @@ export default {
     { id: 'hanse', carte: 'hanse', type: 'mcq', prompt: 'Quelle ville mène la Hanse ?', options: ['Lübeck', 'Munich', 'Prague', 'Augsbourg'], answer: 0 },
     { id: 'gutenberg', carte: 'gutenberg', type: 'mcq', prompt: 'Dans quelle ville Gutenberg met-il au point son imprimerie ?', options: ['Mayence', 'Venise', 'Cologne', 'Nuremberg'], answer: 0 },
     { id: 'consequence-imprimerie', carte: 'gutenberg', type: 'mcq', prompt: 'Quelle conséquence l’imprimerie a-t-elle en Europe ?', options: ['Les livres coûtent moins cher', 'Le latin disparaît des livres', 'Les universités ferment leurs portes', 'L’école devient obligatoire'], answer: 0, explanation: 'Le savoir se diffuse alors plus vite dans toute l’Europe.' },
-    { id: 'habsbourg', carte: 'etapes', type: 'mcq', prompt: 'Quelle famille garde presque sans interruption la couronne impériale à partir de 1438 ?', options: ['Les Habsbourg', 'Les Luxembourg', 'Les Hohenstaufen', 'Les Welf'], answer: 0 },
+    { id: 'habsbourg', carte: 'etapes', type: 'mcq', prompt: 'Quelle famille garde presque sans interruption le trône du Saint-Empire à partir de 1438 ?', options: ['Les Habsbourg', 'Les Luxembourg', 'Les Hohenstaufen', 'Les Welf'], answer: 0 },
     { id: 'ordre', carte: ['lechfeld', 'etapes', 'gutenberg'], type: 'order', prompt: 'Remets dans l’ordre ces moments de l’histoire du Saint-Empire.', items: ['Bataille du Lechfeld', 'Pénitence de Canossa', 'Bulle d’or', 'Bible de Gutenberg'] },
   ],
 
   recap: [
     '962 : Otton Ier fonde l’Empire, couronné à Rome',
     'Un empereur élu (7 électeurs en 1356) et un empire morcelé',
-    '1077 : Canossa, l’empereur face au pape',
+    '1077 : Canossa, le roi face au pape',
     'Hanse, imprimerie de Gutenberg : un monde germanique dynamique',
   ],
 }

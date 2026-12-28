@@ -94,7 +94,7 @@ export default {
       kicker: 'Héritage',
       title: 'Les héritiers des Goths',
       body:
-        "Seul un petit royaume chrétien survit au nord, dans les Asturies. Ses rois, puis ceux de Castille, se présenteront comme les héritiers des rois wisigoths.",
+        "Au nord, un petit royaume chrétien se forme bientôt dans les montagnes des Asturies (vers 718-722). Ses rois, puis ceux de Castille, se présenteront comme les héritiers des rois wisigoths.",
     },
 
     // ── Niveau 2 ──

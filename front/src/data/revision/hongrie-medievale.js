@@ -10,7 +10,7 @@ export default {
       kicker: 'Origines',
       title: 'Les Magyars',
       body:
-        "Vers 895, les Hongrois, ou Magyars, un peuple de cavaliers venu des steppes, s'installent dans la plaine du Danube. Leurs raids terrorisent l'Europe jusqu'à leur défaite au Lechfeld, en 955.",
+        "Vers 895, les Hongrois, ou Magyars, un peuple de cavaliers venu des steppes, s'installent dans la plaine du Danube. Leurs raids terrorisent l'Europe de l'Ouest jusqu'à leur défaite au Lechfeld, en 955.",
     },
     {
       id: 'carte',
@@ -94,7 +94,7 @@ export default {
       allies: ['Royaume de Hongrie (Louis II)'],
       vainqueur: 'Ottomans (Soliman)',
       consequences:
-        "L'armée hongroise est écrasée et le roi Louis II meurt en fuyant. Le royaume est partagé entre les Ottomans, les Habsbourg et la Transylvanie.",
+        "L'armée hongroise est écrasée et le roi Louis II meurt en fuyant. Le royaume se déchire, puis finit partagé en trois après la prise de Buda en 1541 : Ottomans, Habsbourg et Transylvanie.",
     },
 
     // ── Niveau 2 ──
@@ -148,7 +148,7 @@ export default {
   quiz: [
     { id: 'peuple', carte: 'magyars', type: 'mcq', prompt: 'Comment appelle-t-on aussi les Hongrois ?', options: ['Les Magyars', 'Les Avars', 'Les Khazars', 'Les Petchénègues'], answer: 0 },
     { id: 'origine', carte: 'magyars', type: 'mcq', prompt: 'D’où viennent les Hongrois ?', options: ['Des steppes', 'Des Alpes', 'De Germanie', 'De Scandinavie'], answer: 0 },
-    { id: 'lechfeld', carte: 'magyars', type: 'mcq', prompt: 'Quelle défaite met fin aux raids hongrois en 955 ?', options: ['Lechfeld', 'Mohács', 'Legnica', 'Marchfeld'], answer: 0 },
+    { id: 'lechfeld', carte: 'magyars', type: 'mcq', prompt: 'Quelle défaite met fin aux raids hongrois en Europe de l’Ouest en 955 ?', options: ['Lechfeld', 'Mohács', 'Legnica', 'Marchfeld'], answer: 0 },
     { id: 'etienne', carte: 'etienne', type: 'mcq', prompt: 'Qui est le premier roi de Hongrie ?', options: ['Étienne Ier', 'Matthias Corvin', 'Béla IV', 'Louis II'], answer: 0 },
     { id: 'an1000', carte: 'etienne', type: 'mcq', prompt: 'Vers quelle année le premier roi de Hongrie est-il couronné ?', options: ['1000', '900', '1100', '1200'], answer: 0 },
     { id: 'religion', carte: 'etienne', type: 'mcq', prompt: 'À quelle religion le premier roi convertit-il les Hongrois ?', options: ['Au catholicisme', 'À l’islam', 'À l’orthodoxie', 'Au judaïsme'], answer: 0 },
@@ -159,7 +159,7 @@ export default {
     { id: 'hunyadi', carte: 'belgrade', type: 'mcq', prompt: 'Qui repousse les Ottomans devant Belgrade en 1456 ?', options: ['Jean Hunyadi', 'Matthias Corvin', 'Louis le Grand', 'Béla IV'], answer: 0 },
     { id: 'matthias', carte: 'matthias', type: 'mcq', prompt: 'Quel roi fait de Buda un foyer de la Renaissance ?', options: ['Matthias Corvin', 'Louis le Grand', 'André II', 'Charles Robert d’Anjou'], answer: 0 },
     { id: 'mohacs', carte: 'mohacs', type: 'mcq', prompt: 'À quelle bataille le roi Louis II meurt-il en 1526 ?', options: ['Mohács', 'Varna', 'Lépante', 'Nicopolis'], answer: 0 },
-    { id: 'consequence-1526', carte: 'mohacs', type: 'mcq', prompt: 'Quelle conséquence la défaite de 1526 a-t-elle pour le royaume de Hongrie ?', options: ['Il est partagé en trois', 'Il s’unit à la Lituanie', 'Il devient une république', 'Il est rattaché à Venise'], answer: 0, explanation: 'Il est partagé entre les Ottomans, les Habsbourg et la Transylvanie.' },
+    { id: 'consequence-1526', carte: 'mohacs', type: 'mcq', prompt: 'Quelle conséquence durable la défaite de 1526 entraîne-t-elle pour le royaume de Hongrie ?', options: ['Il finit divisé en trois', 'Il s’unit à la Lituanie', 'Il devient une république', 'Il est rattaché à Venise'], answer: 0, explanation: 'Après la prise de Buda en 1541, le royaume est partagé entre les Ottomans, les Habsbourg et la Transylvanie.' },
     { id: 'soliman', carte: 'mohacs', type: 'mcq', prompt: 'Quel sultan ottoman écrase l’armée hongroise en 1526 ?', options: ['Soliman le Magnifique', 'Mehmed le Conquérant', 'Bayezid la Foudre', 'Murad Ier'], answer: 0 },
     { id: 'langue', carte: 'langue', type: 'tf', prompt: 'Le hongrois est une langue slave, comme le polonais.', answer: false, explanation: 'Il appartient à la famille des langues ouraliennes, comme le finnois et l’estonien.' },
     { id: 'ordre', carte: ['chronologie', 'etienne', 'bulle', 'mohacs'], type: 'order', prompt: 'Remets dans l’ordre ces moments du royaume de Hongrie.', items: ['Couronnement du premier roi', 'Un texte limite le pouvoir du roi', 'Siège de Belgrade', 'Mort du roi Louis II'] },
@@ -169,6 +169,6 @@ export default {
     'Venus des steppes vers 895, les Hongrois fondent un royaume chrétien en l’an 1000',
     'Bulle d’or (1222) ; invasion mongole (1241) et reconstruction',
     'Une grande puissance riche en or ; Matthias Corvin et la Renaissance',
-    '1526 : défaite de Mohács face aux Ottomans ; le royaume est partagé',
+    '1526 : défaite de Mohács face aux Ottomans, suivie du partage du royaume (1541)',
   ],
 }

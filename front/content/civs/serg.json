@@ -16,7 +16,7 @@
     {
       "annee": 955,
       "evenement": "Bataille du Lechfeld",
-      "info": "Otton Ier écrase les Hongrois près d’Augsbourg et met fin à leurs raids.",
+      "info": "Otton Ier écrase les Hongrois près d’Augsbourg et met fin à leurs raids en Europe de l’Ouest.",
       "ref": "bataille-du-lechfeld"
     },
     {
@@ -220,7 +220,7 @@
       "debut": 1440,
       "fin": 1493,
       "dynastie": "habsbourg",
-      "note": "dernier empereur couronné à Rome",
+      "note": "premier Habsbourg (et dernier empereur) couronné à Rome, en 1452",
       "cle": true
     }
   ],

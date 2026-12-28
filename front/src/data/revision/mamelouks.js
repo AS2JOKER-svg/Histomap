@@ -10,7 +10,7 @@ export default {
       kicker: 'Origines',
       title: 'Des esclaves devenus sultans',
       body:
-        "Les mamelouks sont des esclaves achetés enfants dans les steppes d'Asie, convertis à l'islam et formés pour devenir des soldats d'élite. En 1250, après avoir capturé le roi de France Louis IX lors de la septième croisade, ils prennent le pouvoir en Égypte.",
+        "Les mamelouks sont des esclaves achetés enfants dans les steppes du nord de la mer Noire et d'Asie (puis au Caucase), convertis à l'islam et formés pour devenir des soldats d'élite. En 1250, après avoir capturé le roi de France Louis IX lors de la septième croisade, ils prennent le pouvoir en Égypte.",
       highlight: { value: '1250', label: 'les mamelouks au pouvoir' },
     },
     {
@@ -32,7 +32,7 @@ export default {
       allies: ['Sultanat mamelouk (Qutuz et Baybars)'],
       vainqueur: 'Sultanat mamelouk',
       consequences:
-        "En Palestine, les Mamelouks battent l'armée mongole. C'est la première grande défaite des Mongols dans une bataille rangée : l'Égypte échappe à leur conquête.",
+        "En Palestine, les Mamelouks battent l'armée mongole. C'est l'une des premières grandes défaites des Mongols : leur avancée vers l'Égypte est durablement arrêtée.",
     },
     {
       id: 'baybars',

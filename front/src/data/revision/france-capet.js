@@ -40,7 +40,7 @@ export default {
       title: 'Le royaume sur la carte',
       years: [1000, 1279, 1400],
       caption:
-        "Attention : en l'an 1000, le roi ne contrôle directement qu'un petit domaine autour de Paris ; le reste du royaume est tenu par de grands vassaux. En 1279 et en 1400, repère les terres anglaises du sud-ouest et la Bretagne, encore indépendante.",
+        "Attention : en l'an 1000, le roi ne contrôle directement qu'un petit domaine autour de Paris ; le reste du royaume est tenu par de grands vassaux. En 1279 et en 1400, repère les terres anglaises du sud-ouest et le duché de Bretagne, vassal du roi mais très autonome.",
     },
     {
       id: 'domaine',

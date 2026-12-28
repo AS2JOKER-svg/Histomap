@@ -86,7 +86,7 @@ export default {
       adversaires: ['Armée mongole de Batu, petit-fils de Gengis Khan'],
       allies: ['Défenseurs de Kiev'],
       vainqueur: 'Les Mongols',
-      consequences: "En décembre 1240, Kiev est prise et dévastée. Les principautés russes doivent payer un tribut aux khans de la Horde d'Or pendant plus de deux siècles : c'est le « joug tatar ».",
+      consequences: "En décembre 1240, Kiev est prise et dévastée. Les principautés de la Rus' doivent payer un tribut aux khans de la Horde d'Or pendant plus de deux siècles : c'est le « joug tatar ».",
     },
 
     // ── Niveau 2 ──
@@ -126,7 +126,7 @@ export default {
       adversaires: ['Avant-garde mongole de Djebé et Subötaï'],
       allies: ['Princes de la Rus’', 'Coumans (Polovtsiens), nomades des steppes'],
       vainqueur: 'Les Mongols',
-      consequences: "Premier contact des Russes avec les Mongols : les princes, désunis, sont écrasés près de la mer d'Azov. Les Mongols repartent, puis reviennent en force en 1237.",
+      consequences: "Premier contact de la Rus' avec les Mongols : les princes, désunis, sont écrasés près de la mer d'Azov. Les Mongols repartent, puis reviennent en force en 1237.",
     },
     {
       id: 'heritage',

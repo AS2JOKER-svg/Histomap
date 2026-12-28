@@ -11,7 +11,7 @@
   "row": 2,
   "isRiver": false,
   "capitale": "Karakorum",
-  "description": "Uni par Gengis Khan en 1206, le peuple mongol conquiert en un demi-siècle le plus grand empire continu de l’histoire, de la Corée à la Hongrie, avant qu’il ne se divise en quatre khanats.",
+  "description": "Uni par Gengis Khan en 1206, le peuple mongol conquiert en un demi-siècle le plus grand empire continu de l’histoire, de la Corée à l’Europe de l’Est, avant qu’il ne se divise en quatre khanats.",
   "territories": ["Mongol Empire", "Great Khanate", "Chagatai Khanate", "Ilkhanate", "Khanate of the Golden Horde"],
   "datesCles": [
     {

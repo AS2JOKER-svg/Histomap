@@ -152,7 +152,7 @@ export default {
     { id: 'conseil', carte: 'loi', type: 'mcq', prompt: 'Combien de chefs siègent au Grand Conseil ?', options: ['Cinquante', 'Vingt-cinq', 'Quatre-vingts', 'Trente'], answer: 0 },
     { id: 'meres', carte: 'meres', type: 'tf', prompt: 'Les mères de clan choisissent les chefs et peuvent les destituer.', answer: true },
     { id: 'soeurs', carte: 'maisons', type: 'mcq', prompt: 'Quelles plantes sont appelées les « trois sœurs » ?', options: ['Maïs, haricots et courges', 'Pommes de terre, quinoa et maïs', 'Manioc, maïs et piment', 'Tabac, coton et maïs'], answer: 0 },
-    { id: 'fourrures', carte: 'france', type: 'mcq', prompt: 'Quel commerce est une cause des guerres du XVIIe siècle ?', options: ['Les fourrures', 'Les chevaux', 'Les épices', 'Le sucre'], answer: 0 },
+    { id: 'fourrures', carte: 'france', type: 'mcq', prompt: 'Quel commerce est l’une des causes des guerres des Haudenosaunee au XVIIe siècle ?', options: ['Les fourrures', 'Les chevaux', 'Les épices', 'Le sucre'], answer: 0 },
     { id: 'ennemis', carte: 'france', type: 'mcq', prompt: 'Contre quelle colonie européenne la confédération se bat-elle au XVIIe siècle ?', options: ['La Nouvelle-France', 'La Nouvelle-Espagne', 'La Floride espagnole', 'La Guyane'], answer: 0 },
     { id: 'paix', carte: 'france', type: 'mcq', prompt: 'Quel accord met fin à près d’un siècle de guerres en 1701 ?', options: ['La Grande Paix de Montréal', 'Le traité d’Aix-la-Chapelle', 'Le traité de Fort Stanwix', 'Le traité d’Utrecht'], answer: 0 },
     { id: 'tuscaroras', carte: 'chronologie', type: 'mcq', prompt: 'Quelle nation rejoint la confédération en 1722 ?', options: ['Les Tuscaroras', 'Les Narragansetts', 'Les Cherokees', 'Les Hurons'], answer: 0 },

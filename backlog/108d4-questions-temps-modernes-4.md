@@ -67,16 +67,16 @@ Salles du tronc : `azteque`, `inca`, `usa-moderne`. Les autres sont des annexes.
 - [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
-Dernier moteur : redacteur (Opus) | Heure : 28/12/2026 | En cours : étape 7
+Dernier moteur : redacteur (Opus) | Heure : 28/12/2026 | En cours : étape 10
 - [x] Étape 1 : `azteque.js`
 - [x] Étape 2 : `nouvelle-espagne.js`
 - [x] Étape 3 : `bresil-colonial.js`
 - [x] Étape 4 : `nouvelle-france.js`
 - [x] Étape 5 : `inca.js`
 - [x] Étape 6 : `confederation-iroquoise.js`
-- [ ] Étape 7 : `mapuches.js`
-- [ ] Étape 8 : `usa-moderne.js`
-- [ ] Étape 9 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte ; longueurs dans les deux sens et réponses soufflées
+- [x] Étape 7 : `mapuches.js`
+- [x] Étape 8 : `usa-moderne.js`
+- [x] Étape 9 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte ; longueurs dans les deux sens et réponses soufflées
 - [ ] Étape 10 : comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
 
 ## Notes du développeur

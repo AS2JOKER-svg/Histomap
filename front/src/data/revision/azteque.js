@@ -145,7 +145,7 @@ export default {
     { id: 'aigle', carte: 'legende', type: 'mcq', prompt: 'Selon la légende, quel signe montre aux Mexicas où s’installer ?', options: ['Un aigle posé sur un cactus', 'Un jaguar près d’un fleuve', 'Un serpent dans un arbre', 'Une étoile filante'], answer: 0 },
     { id: 'drapeau', carte: 'legende', type: 'tf', prompt: 'Le drapeau du Mexique porte un symbole venu d’une légende aztèque.', answer: true },
     { id: 'alliance', carte: 'triple-alliance', type: 'mcq', prompt: 'Combien de cités forment l’alliance de 1428, à l’origine de l’Empire aztèque ?', options: ['Trois', 'Deux', 'Cinq', 'Douze'], answer: 0 },
-    { id: 'raison-alliance', carte: 'triple-alliance', type: 'mcq', prompt: 'Pourquoi la capitale aztèque s’allie-t-elle à des cités voisines en 1428 ?', options: ['Pour vaincre leurs anciens maîtres', 'Pour repousser les Espagnols', 'Pour bâtir une flotte de guerre', 'Pour envahir ensemble l’Empire inca'], answer: 0 },
+    { id: 'raison-alliance', carte: 'triple-alliance', type: 'mcq', prompt: 'Pourquoi la capitale aztèque conclut-elle une alliance en 1428 ?', options: ['Pour vaincre ses anciens maîtres', 'Pour repousser les Espagnols', 'Pour bâtir une flotte de guerre', 'Pour envahir l’Empire inca'], answer: 0 },
     { id: 'tribut', carte: 'triple-alliance', type: 'mcq', prompt: 'Que livrent en tribut les peuples soumis aux Aztèques ?', options: ['Du cacao et des plumes', 'De la soie et des chevaux', 'Du fer et de la laine', 'Du café et du sucre'], answer: 0 },
     { id: 'taille', carte: 'tenochtitlan', type: 'tf', prompt: 'Selon les estimations, la capitale aztèque est plus peuplée que Séville, en Espagne, vers 1519.', answer: true },
     { id: 'chinampas', carte: 'chinampas', type: 'mcq', prompt: 'Que sont les chinampas ?', options: ['Des champs sur le lac', 'Des chaussées sur l’eau', 'Des pirogues de pêche', 'Des greniers à maïs'], answer: 0 },
@@ -157,7 +157,7 @@ export default {
     { id: 'allies', carte: 'cortes', type: 'tf', prompt: 'Les Espagnols conquièrent l’Empire aztèque sans l’aide d’aucun peuple indigène.', answer: false, explanation: 'Des dizaines de milliers d’alliés indigènes, ennemis des Aztèques, combattent à leurs côtés.' },
     { id: 'variole', carte: 'epidemie', type: 'mcq', prompt: 'Quelle maladie venue d’Europe ravage la capitale aztèque en 1520 ?', options: ['La variole', 'La peste', 'La rougeole', 'Le choléra'], answer: 0 },
     { id: 'malinche', carte: 'malinche', type: 'mcq', prompt: 'Quel rôle joue La Malinche pendant la conquête ?', options: ['Interprète des Espagnols', 'Cheffe des guerriers mayas', 'Prêtresse du dieu Tlaloc', 'Épouse de l’empereur'], answer: 0 },
-    { id: 'ordre', carte: ['legende', 'triple-alliance', 'conquete'], type: 'order', prompt: 'Remets dans l’ordre l’histoire des Aztèques.', items: ['Installation sur une île du lac', 'Alliance avec des cités voisines', 'Débarquement des Espagnols', 'Siège et chute de la capitale'] },
+    { id: 'ordre', carte: ['legende', 'triple-alliance', 'conquete'], type: 'order', prompt: 'Remets dans l’ordre l’histoire des Aztèques.', items: ['Installation sur une île du lac', 'Alliance entre cités du lac', 'Débarquement des Espagnols', 'Siège et chute de la capitale'] },
     { id: 'nahuatl', carte: 'heritage', type: 'mcq', prompt: 'Quel mot français vient du nahuatl ?', options: ['Chocolat', 'Ouragan', 'Caoutchouc', 'Ananas'], answer: 0 },
   ],
 

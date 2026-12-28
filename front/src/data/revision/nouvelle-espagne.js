@@ -151,7 +151,7 @@ export default {
     { id: 'cortes', carte: 'conquete', type: 'mcq', prompt: 'Quel conquistador prend la capitale aztèque en 1521 ?', options: ['Hernán Cortés', 'Francisco Pizarro', 'Ponce de León', 'Hernando de Soto'], answer: 0 },
     { id: 'viceroi', carte: 'viceroi', type: 'mcq', prompt: 'À partir de 1535, qui gouverne la Nouvelle-Espagne pour la couronne ?', options: ['Un vice-roi', 'Un cardinal', 'Un ambassadeur', 'Un régent'], answer: 0 },
     { id: 'philippines', carte: 'viceroi', type: 'tf', prompt: 'Les Philippines font partie de la Nouvelle-Espagne.', answer: true },
-    { id: 'epidemies', carte: 'effondrement', type: 'mcq', prompt: 'Avec les guerres et le travail forcé, quelle cause fait s’effondrer la population autochtone au XVIe siècle ?', options: ['Les épidémies', 'Les éruptions', 'Les inondations', 'Les ouragans'], answer: 0 },
+    { id: 'epidemies', carte: 'effondrement', type: 'mcq', prompt: 'Avec les guerres et le travail forcé, quelle autre cause fait s’effondrer la population autochtone au XVIe siècle ?', options: ['Les épidémies', 'Les éruptions', 'Les inondations', 'Les ouragans'], answer: 0 },
     { id: 'argent', carte: 'argent', type: 'mcq', prompt: 'Quel métal, tiré des mines de Zacatecas, fait la richesse de l’Espagne ?', options: ['L’argent', 'Le cuivre', 'L’étain', 'L’or'], answer: 0 },
     { id: 'peso', carte: 'argent', type: 'mcq', prompt: 'Quelle pièce mexicaine devient une monnaie utilisée dans le monde entier ?', options: ['Le peso', 'Le ducat', 'Le florin', 'La guinée'], answer: 0 },
     { id: 'galion', carte: 'galion', type: 'mcq', prompt: 'De quel port du Mexique part le galion de Manille ?', options: ['Acapulco', 'Veracruz', 'Mazatlán', 'Villahermosa'], answer: 0 },

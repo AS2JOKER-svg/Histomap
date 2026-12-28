@@ -147,7 +147,7 @@ export default {
     { id: 'taille', carte: 'tawantinsuyu', type: 'tf', prompt: "L'Empire inca est le plus grand empire de l'Amérique précolombienne.", answer: true },
     { id: 'chasquis', carte: 'routes', type: 'mcq', prompt: 'Qui sont les chasquis ?', options: ['Des coureurs messagers', 'Des gardiens de greniers', 'Des prêtres du temple', 'Des soldats d’élite'], answer: 0 },
     { id: 'quipu', carte: 'quipu', type: 'mcq', prompt: 'Que sont les quipus ?', options: ['Des cordelettes à nœuds', 'Des ponts suspendus en corde', 'Des tablettes d’argile', 'Des pièces de monnaie'], answer: 0 },
-    { id: 'role-quipu', carte: 'quipu', type: 'mcq', prompt: 'À quoi servent les quipus ?', options: ['À tenir des comptes', 'À lier les prisonniers', 'À payer les soldats', 'À orner les temples'], answer: 0 },
+    { id: 'role-quipu', carte: 'quipu', type: 'mcq', prompt: 'À quoi servent les quipus ?', options: ['À tenir des comptes', 'À soigner les malades', 'À payer les soldats', 'À orner les temples'], answer: 0 },
     { id: 'ecriture', carte: 'quipu', type: 'tf', prompt: 'Les Incas utilisent une écriture alphabétique.', answer: false, explanation: 'Les Incas n’ont pas d’écriture.' },
     { id: 'machu', carte: 'machu-picchu', type: 'mcq', prompt: 'En quelle année Machu Picchu est-il révélé au monde ?', options: ['1911', '1821', '1789', '1969'], answer: 0 },
     { id: 'mortier', carte: 'machu-picchu', type: 'tf', prompt: 'À Machu Picchu, les blocs finement taillés sont collés avec du mortier.', answer: false, explanation: 'Ils sont taillés si précisément qu’ils s’emboîtent sans mortier.' },

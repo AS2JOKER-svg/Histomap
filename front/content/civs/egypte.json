@@ -250,7 +250,15 @@
       "personne": "akhenaton",
       "cle": true
     },
-    { "nom": "Toutânkhamon", "titre": "Pharaon", "debut": -1336, "fin": -1327, "dynastie": "nouvel", "cle": true },
+    {
+      "nom": "Toutânkhamon",
+      "titre": "Pharaon",
+      "debut": -1336,
+      "fin": -1327,
+      "dynastie": "nouvel",
+      "note": "après un ou deux règnes brefs",
+      "cle": true
+    },
     { "nom": "Aÿ", "titre": "Pharaon", "debut": -1327, "fin": -1323, "dynastie": "nouvel" },
     { "nom": "Horemheb", "titre": "Pharaon", "debut": -1323, "fin": -1295, "dynastie": "nouvel" },
     {

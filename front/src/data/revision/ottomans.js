@@ -38,7 +38,7 @@ export default {
       nom: 'Soliman le Magnifique',
       role: 'Sultan',
       dates: 'règne 1520 – 1566',
-      description: "Sous son règne, l'empire atteint son apogée : conquête de Belgrade, de la Hongrie, de Bagdad. Les Turcs l'appellent « le Législateur » pour ses lois. Il s'allie au roi de France François Ier contre Charles Quint.",
+      description: "Sous son règne, l'empire atteint son apogée : conquête de Belgrade, d'une grande partie de la Hongrie, de Bagdad. Les Turcs l'appellent « le Législateur » pour ses lois. Il s'allie au roi de France François Ier contre Charles Quint.",
     },
     {
       id: 'mohacs',
@@ -49,7 +49,7 @@ export default {
       adversaires: ['Royaume de Hongrie (Louis II)'],
       allies: ['Armée de Soliman'],
       vainqueur: 'Les Ottomans',
-      consequences: "Le roi Louis II meurt en fuyant. La Hongrie est en grande partie conquise, et les Ottomans assiègent Vienne dès 1529.",
+      consequences: "Le roi Louis II meurt en fuyant et les Ottomans assiègent Vienne dès 1529. Après la prise de Buda en 1541, la Hongrie est partagée entre Ottomans, Habsbourg et Transylvanie.",
     },
     {
       id: 'janissaires',

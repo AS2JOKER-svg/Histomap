@@ -109,7 +109,7 @@ export default {
       kicker: 'Découvertes',
       title: 'Des artisans du fer',
       body:
-        "Les Celtes sont d'excellents forgerons et orfèvres : épées, bijoux en or comme le torque (un collier rigide). Les auteurs romains leur attribuent le tonneau en bois cerclé et une moissonneuse tirée par un animal, le vallus.",
+        "Les Celtes sont d'excellents forgerons et orfèvres : épées, bijoux en or comme le torque (un collier rigide). Les auteurs romains leur attribuent le tonneau en bois cerclé et une moissonneuse poussée par un animal, le vallus.",
     },
     {
       id: 'vix',

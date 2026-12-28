@@ -1,7 +1,7 @@
 ---
 id: 123
 titre: Fiches de l'Antiquité à accorder (suite du 121) et reports du 125
-statut: review
+statut: done
 executant: redacteur
 complexite: standard
 ux: non
@@ -44,7 +44,7 @@ Corriger les six points de l'Antiquité et les six reports du 125. Aucun `id` re
 - [x] Les 12 points sont traités un par un dans les notes : texte avant, texte après, source (ou « non corrigé » et pourquoi).
 - [x] `grep -rn "moissonneuse tirée\|d.Afrique noire" front/content front/src/data/revision` → aucun résultat.
 - [x] Tous les `id` identiques à `main` ; `npm run data` : 0 erreur, 0 alerte ; `npm run biais` : aucune question signalée en plus ; `npm test` vert.
-- [ ] Relecture factuelle séparée du testeur (Opus) : 0 erreur.
+- [x] Relecture factuelle séparée du testeur (Opus) : 0 erreur.
 
 ## Journal de relais
 Dernier moteur : agy-neon | Heure : 19:46 | En cours : terminé (review)
@@ -175,3 +175,28 @@ Pendant le relais (`agy-neon`) :
 - `chavin.js` (hors périmètre, non modifié) : la carte `chronologie` place l'apogée vers −500, et la carte `fin` et le récapitulatif placent le déclin « entre 500 et 200 av. J.-C. ». Pas de contradiction stricte (fourchette d'estimations), mais la même date sert pour l'apogée et le début de la fourchette.
 
 ## Notes du testeur
+
+### Verdict du 2026-12-28 : VALIDÉ
+- Tests (une seule fois chacun, l'un après l'autre) :
+  - `npm run data` → code 0, 0 erreur, 0 alerte (214 civilisations, 811 fiches liées, 214 chapitres, 2978 cartes, 3791 questions, 100 tests Aventure réussis).
+  - `npm test` → code 0 : ESLint 0 erreur (19 avertissements), build vert, Playwright `6 passed (19.6s)`.
+  - `npm run biais` → 160 `nettementPlusLongue`, 11 `reponseDansEnonce`, 10 `leurreSuspect` : égal à la référence `main` donnée par le chef de projet (non relancé sur `main`).
+- Critères :
+  - 12 points traités un par un dans les notes ✅ (avant, après et source présents ; textes identiques au diff)
+  - `grep` « moissonneuse tirée » / « d.Afrique noire » ✅ (aucun résultat)
+  - `id` identiques à `main` ✅ (13 fichiers comparés par script : `id`, `ref`, `personne`, `carte`, même liste, même ordre), données, biais et tests ✅
+  - Relecture factuelle séparée ✅
+- Diff : conforme (13 fichiers de la liste et le ticket ; ni code, ni test, ni `.env`).
+- Relecture factuelle : 12 points et la retouche de la carte `soliman` relus, 0 erreur. Questions, récapitulatifs et listes d'ordre des cartes `artisans`, `soliman`, `mohacs`, `culture` et `carrefour` relus : une seule bonne réponse, aucune ancienne version du fait. Même fait cherché dans `front/content` et `front/src/data/revision` : pas de contradiction.
+- Avis demandés :
+  - `egypte.json`, Toutânkhamon : note acceptable telle quelle. Elle dit la même chose que la carte `amarna`. L'absence d'intervalle vient de la chronologie suivie, où ces règnes brefs recouvrent la fin de celui d'Akhénaton (vers −1338 à −1336 chez Shaw, de mémoire) ; d'autres chronologies les placent après −1336.
+  - `ethiopie-contemp`, Bikila : exact et respectueux. La formule écarte les champions sud-africains blancs, dont Reggie Walker en 1908 (de mémoire).
+  - `chavin.js` : simple remarque, pas une erreur. Les dates sont données comme approximatives ou estimées, et la recherche est partagée : Nouveau Temple entre 500 et 200 av. J.-C. dans la chronologie classique, fin du rôle religieux avant 400 dans les travaux récents.
+- Remarques non bloquantes :
+  1. `chavin.json`, `datesCles[2]` : « Fin du centre religieux » à −200 sans « date approximative », que la carte `chronologie` précise ; `essentiel[4]` dit déjà « vers −200 ». Texte possible pour `info`, dans un autre ticket : « Date approximative : au terme d’un déclin progressif, le centre perd son rôle ; des habitations s’installent sur les places du temple. »
+  2. `seondeok-de-silla.json`, `essentiel[1]` : 63 caractères de plus qu'avant, à cause de la nuance demandée ; la phrase reste lisible.
+- Sources :
+  - Lues en ligne : Pline, *Histoire naturelle*, XVIII, 296, texte latin (« inpelluntur, iumento in contrarium iuncto » : poussée) ; extraits de Wikipédia sur la XVIIIe dynastie, Smenkhkarê, Néfernéferouaton, Chavín, Cheomseongdae, les Xiongnu, l'armée de terre cuite, le Ghana, la Hongrie ottomane, le détroit de Malacca, Ibn Battuta, Bikila et le marathon de 1960.
+  - Limites : l'article anglais sur Ibn Battuta ne donne que 1368 ou 1369 ; 1377 est de mémoire et suit les autres fiches. Pour Bikila, les pages lues disent « Afrique noire » ou « sub-Saharan African » ; la formule exacte du ticket est vérifiée de mémoire.
+  - De mémoire : pagode à neuf étages de Silla, part discutée des causes de l'effondrement démographique amérindien.
+  - Refus ou échec, sans relance : UNESCO, Smarthistory, Met, Perseus, Britannica, UCL, olympics.com.

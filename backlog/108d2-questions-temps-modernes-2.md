@@ -1,7 +1,7 @@
 ---
 id: 108d2
 titre: Questions des Temps modernes, lot 2 — Europe de l’Est, Ottomans, Perse et Inde (9 salles)
-statut: review
+statut: done
 executant: redacteur
 complexite: haute
 ux: non
@@ -56,7 +56,7 @@ Salles du tronc : `russie-tsars`, `ottomans`, `moghols`. Les autres sont des ann
 - [x] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
 - [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
 - [x] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
-- [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
+- [x] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
 Dernier moteur : redacteur (Opus) | Terminé
@@ -188,3 +188,15 @@ Les chiffres ci-dessus sont à jour. Une seule question changée, aucun `id` ni 
   - `ottomans/selim` : **remarque**. Le titre est parfois employé dès Selim Ier, mais sa transmission en 1517 relève d'une tradition tardive, mise en doute (vérifié en ligne) ; « selon la tradition » serait plus prudent. La question `calife` garde une seule bonne réponse.
   - `empire-durrani/chronologie`, signalée ici : « 1799 : Les Sikhs prennent Lahore » est inexact pour la raison du point 1 ; « Ranjit Singh prend Lahore » serait juste.
 - Limites : en ligne, seuls les points marqués « vérifié en ligne » (Wikipédia, API, client générique) ; tout le reste est vérifié face aux cartes et de mémoire.
+
+### Verdict du 2026-12-28 (2e revue, commit `8975c56`) : VALIDÉ
+- Tests : `npm run data` → code 0, 0 erreur, 0 alerte ; `npm test` (`BROWSER=none`) → code 0 : lint 0 erreur et 19 avertissements, 100 tests unitaires, build, e2e 6 réussis ; `eclairs`, `biais`, `questions-cartes` → code 0.
+- Critères : tous ✅. Chiffres du lot inchangés (172 questions, 140 QCM, 0 signalée ; plus longue 22,1 %, strictement 11,4 % ; strictement plus courte 10,7 % ; stratégie 30,5 % ; 12 « vrai » sur 23), « structure : OK » ; `eclairs` : aucune baisse face à `main` dans les 9 salles ; 0 salle sous le seuil.
+- Diff `2390da9..8975c56` : conforme, 8 questions changées dans 6 chapitres, plus le ticket ; aucun `id`, aucune carte, aucun récapitulatif touché.
+- Relecture factuelle (contenu) : les 8 questions changées relues face à leur chapitre entier, 0 erreur ; les 164 autres l'ont été à la première revue, et aucune n'est touchée par les nouveaux textes.
+  - Les 4 corrections bloquantes et les 2 remarques reprises sont appliquées mot pour mot.
+  - `ottomans/ordre` : « Victoire ottomane de Mohács » exclut 1687 ; le royaume vaincu, demandé par `mohacs`, n'est pas nommé.
+  - `hetmanat-cosaque/ordre` : la carte `khmelnytsky` place la fondation de l'État à partir de 1648, donc avant l'accord de 1654 ; un seul ordre possible, aucune réponse soufflée.
+  - `empire-durrani/ordre` : 1747, 1761, 1776, 1826, dates lisibles sur les trois cartes ; un seul ordre possible.
+- Hors périmètre, à traiter par un ticket : les trois cartes listées dans les notes (`soulevement`, `chronologie` de l'empire durrani, `selim`).
+- Limite : pas de nouvelle recherche en ligne à cette revue ; les faits ajoutés sont vérifiés face aux cartes et de mémoire.

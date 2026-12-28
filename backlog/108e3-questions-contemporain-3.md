@@ -98,13 +98,13 @@ Dernier moteur : - | Heure : - | En cours : terminé
 - **Agent** : `redacteur` (Opus). **Fichiers** : les 9 chapitres et ce ticket. `cards` et `recap` identiques à `main`. Un commit `wip` toutes les trois salles.
 
 ### Chiffres avant → après (lot)
-- Questions : 157 → **166** (127 → 135 QCM, 21 → 22 vrai / faux, 9 questions d'ordre) ; 109 modifiées, 48 inchangées, 9 ajoutées. Total du site : 3856 → 3865.
+- Questions : 157 → **166** (127 → 135 QCM, 21 → 22 vrai / faux, 9 questions d'ordre) ; 110 modifiées, 47 inchangées, 9 ajoutées. Total du site : 3856 → 3865.
 - Signalées par `biais` : 22 → **0** ; leurre suspect 2 → **0** ; réponse dans l'énoncé 2 → **0**. Aucune question à justifier.
-- Bonne réponse la plus longue, ex æquo compris : 47,2 % → **27,4 %** (37 sur 135, dont 17 questions aux quatre options de même longueur) ; strictement : 28,3 % → **10,4 %**.
+- Bonne réponse la plus longue, ex æquo compris : 47,2 % → **27,4 %** (37 sur 135, dont 18 questions aux quatre options de même longueur) ; strictement : 28,3 % → **10,4 %**.
 - Bonne réponse strictement la plus courte : 13,4 % → **16,3 %** (au plus 4 sur 13, `thailande`).
 - Stratégie « écarter la plus longue et la plus courte, puis tirer au sort » : 21,1 % → **26,5 %**. Toutes les options de longueur maximale ou minimale sont écartées ; 25 % compté quand il ne reste rien (`lot.mjs`, scratchpad).
 - Écart visible (au moins 4 caractères et 15 %) : 22 → **0**.
-- Vrai / faux : 13 « vrai » sur 21 → **11 sur 22 (50 %)**. Passées à « faux » : `japon/tokyo`, `inde-contemp/couronne`, `pakistan-bangladesh/deux-parties`, `indonesie/havelaar`, `thailande/colonise`. Passées à « vrai » : `chine-contemp/grand-bond`, `inde-contemp/partition`.
+- Vrai / faux : 13 « vrai » sur 21 → **12 sur 22 (54,5 %)**. Passées à « faux » : `japon/tokyo`, `inde-contemp/couronne`, `pakistan-bangladesh/deux-parties`, `indonesie/havelaar`, `thailande/colonise`. Passées à « vrai » : `chine-contemp/grand-bond` et `tiananmen`, `inde-contemp/partition`.
 - « Pourquoi » : 0 → **13** (2 par salle du tronc, 2 pour `indonesie`, 1 pour chaque autre annexe), toutes sur des cartes `tier: 1`.
 
 ### `id` ajoutés (9 QCM), aucun retiré
@@ -129,7 +129,7 @@ Quatre questions existantes deviennent des « pourquoi » : `pakistan-bangladesh
 ### Sujets sensibles
 - **Nankin, Grand Bond, guerre de Corée, Partition** : voir ci-dessus. **« Femmes de réconfort »** : ni carte ni question, rien ajouté.
 - **Bombes atomiques** : seule question, la ville du 6 août ; ni chiffre ni jugement. `effet-1945` porte sur l'occupation, pas sur la cause de la capitulation, débattue.
-- **Tian'anmen** : formulation de `main` gardée (« faux », l'explication dit la répression). Choix à confirmer : l'énoncé n'est pas une thèse officielle, mais il est inexact sur une répression.
+- **Tian'anmen** : « vrai » qui affirme la répression avec les mots de la carte ; l'explication dit que le nombre de morts reste inconnu.
 - **Taïwan** : seulement 1895 et 1949, sans mot sur le statut. **Cachemire** : « se disputent », aucun camp désigné.
 - **1971** : la date et l'aide de l'Inde, sans bilan. **1965-1966** : aucune question, comme sur `main`. **Timor oriental** : mots de la carte (« envahi », « devient indépendant »).
 - **Viêt Nam** : `agent-orange` ne nomme plus l'armée américaine, car cela donnait la réponse de `usa` ; la carte ne la nomme pas non plus pour les défoliants.
@@ -150,7 +150,6 @@ Quatre questions existantes deviennent des « pourquoi » : `pakistan-bangladesh
 - `viet-nam/viet-cong` : les Khmers rouges, un temps alliés du Nord. `singapour/ordre` : « Colonie de la Couronne » valait pour 1867 et 1946, précisé avec Penang.
 
 ### Points moins sûrs
-- `coree-contemp/capitales` : la carte écrit « la Corée du Nord (Pyongyang) », sans le mot « capitale » ; jugé lisible, gardé.
 - `viet-nam/viet-cong` : leurres faciles à écarter (autres régions du monde), choix de prudence.
 - `inde-contemp/raison-trains` : les historiens citent aussi des raisons militaires ; la question garde « surtout », le mot de la carte, et l'armée n'est pas un leurre.
 - `inde-contemp/pakistan` se devine par `bangladesh` et `cachemire`, déjà le cas sur `main`.
@@ -171,5 +170,13 @@ Quatre questions existantes deviennent des « pourquoi » : `pakistan-bangladesh
 - `singapour/sook-ching` : la fourchette « de 25 000 à 50 000 » ne dit pas que les chiffres sont très débattus (moins de 5 000 selon les autorités japonaises, jusqu'à 100 000 selon la communauté chinoise de Singapour, source lue). Texte proposé : « Le bilan est débattu : souvent estimé entre 25 000 et 50 000 morts. »
 - `chine-contemp/carte` : le contrôle du Tibet s'établit en 1950-1951 (source lue). Texte proposé : « prend le contrôle du Tibet en 1950-1951 ».
 - `indonesie/kartini` : « fête nationale » peut faire croire à un jour férié (de mémoire, il ne l'est pas). Texte proposé : « une journée nationale lui est consacrée, le 21 avril ».
+
+### Retouche avant revue (relecture du chef de projet)
+- `coree-contemp/capitales` : aucune carte n'écrit que Pyongyang est la capitale. Même `id`, même carte ; demande l'année où naissent les deux États (1948). Leurres : 1945, 1953, 1919 ; aucun n'est la réponse de `debut` (1950), `parallele`, `occupants` ou `demo`, et l'ordre ne cite pas ce fait.
+- Les autres questions « capitale » du lot ont le mot écrit sur leur carte : `pakistan-bangladesh/capitale-pk` et `capitale-bd`, `indonesie/batavia`, `viet-nam/capitale`, `thailande/capitale`.
+- `chine-contemp/tiananmen` : « faux » → « vrai » (voir « Sujets sensibles »). Les trois vrai / faux de cette salle sont maintenant « vrai » ; le lot reste dans la fourchette.
+- `inde-contemp/raison-trains` : un leurre changé (« les artisans indiens » → « les paysans pauvres »), pour garder 10,4 % de bonnes réponses strictement les plus longues.
+- Chiffres du lot (`lot.mjs`) : 0 signalée ; plus longue 27,4 % ; plus courte 16,3 % ; stratégie 26,5 % ; « structure : OK ».
+- `npm run data` → code 0, 0 erreur, 0 alerte ; `biais`, `eclairs` → code 0, `eclairs` identique ; `verif.sh` → code 0 (lint 0 erreur et 19 avertissements, 100 tests unitaires, build, 6 e2e réussis en 31,0 s).
 
 ## Notes du testeur

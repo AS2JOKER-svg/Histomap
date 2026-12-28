@@ -148,7 +148,7 @@ export default {
     { id: 'mars', carte: 'colonie', type: 'tf', prompt: 'Le mouvement du 1er mars 1919 réclame l’indépendance de la Corée.', answer: true },
     { id: 'parallele', carte: 'partition', type: 'mcq', prompt: 'Le long de quelle ligne la Corée est-elle partagée en 1945 ?', options: ['Le 38e parallèle', 'Le 17e parallèle', 'Le 49e parallèle', 'Le tropique du Cancer'], answer: 0 },
     { id: 'occupants', carte: 'partition', type: 'mcq', prompt: 'Après la Seconde Guerre mondiale, qui occupe le nord de la Corée ?', options: ['L’URSS', 'Les États-Unis', 'La Chine', 'Le Royaume-Uni'], answer: 0 },
-    { id: 'capitales', carte: 'partition', type: 'mcq', prompt: 'Quelle est la capitale de la Corée du Nord ?', options: ['Pyongyang', 'Séoul', 'Busan', 'Chongjin'], answer: 0 },
+    { id: 'capitales', carte: 'partition', type: 'mcq', prompt: 'En quelle année naissent les deux États, la Corée du Sud et la Corée du Nord ?', options: ['1948', '1945', '1953', '1919'], answer: 0 },
     { id: 'debut', carte: 'guerre', type: 'mcq', prompt: 'En quelle année commence la guerre de Corée ?', options: ['1950', '1945', '1953', '1948'], answer: 0 },
     { id: 'chine', carte: 'guerre', type: 'mcq', prompt: 'Quel pays envoie des troupes aider la Corée du Nord pendant la guerre ?', options: ['La Chine', 'Le Japon', 'La France', 'Le Royaume-Uni'], answer: 0 },
     { id: 'onu', carte: 'guerre', type: 'mcq', prompt: 'Sous quel drapeau combattent les troupes étrangères venues défendre la Corée du Sud ?', options: ['Celui de l’ONU', 'Celui de l’OTAN', 'Celui de l’URSS', 'Celui de la Société des Nations'], answer: 0 },

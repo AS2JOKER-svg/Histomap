@@ -1,7 +1,7 @@
 ---
 id: 126
 titre: Cartes et fiches des Temps modernes à corriger (signalées pendant le 108d)
-statut: review
+statut: ready
 executant: redacteur
 complexite: standard
 ux: non
@@ -140,3 +140,37 @@ Ces textes remplacent ceux décrits plus haut pour les mêmes endroits.
 - Point à regarder par le testeur : la date d’installation des villageois sur les places de Chavín (« vers 200 av. J.-C. ») suit la fiche ; la chronologie de la fin du site reste discutée.
 
 ## Notes du testeur
+### Verdict du 2026-12-28 : RENVOYÉ
+- Tests : `npm run data` → code 0, 0 erreur, 0 alerte (214 chapitres, 2978 cartes, 3856 questions) ; `verif.sh` → code 0 : lint 0 erreur (19 avertissements), deux validateurs OK, 100 tests unitaires, build OK, 6 e2e réussis. Script lu : mêmes étapes que `npm test` (`prebuild` = `npm run data`), donc `npm test` non relancé en plus.
+- Critères :
+  - Points du Contexte corrigés ou notés, avec source ❌ : tous faits, sauf Chavín, où la chronologie discutée est tranchée (correction 1).
+  - Motifs interdits ✅ : recherche par script (apostrophes droite et courbe, sans tenir compte de la casse) dans 1251 fichiers, 0 occurrence ; « l'Espagne reconnaît » ne reste que pour les Pays-Bas, le Portugal et les Mapuches.
+  - Questions rattachées ✅ : relues dans les 13 chapitres ; réponse lisible sur la carte, une seule bonne réponse, aucune réponse soufflée (Ranjit Singh compris).
+  - `id` ✅ : `ids.mjs` OK sur 18 fichiers, plus un contrôle à part de tous les `id` (18 sur 18 identiques à `main`).
+  - `npm run data` et tests ✅.
+  - Relecture factuelle, 0 erreur et aucune contradiction fiche / carte ❌ : corrections 1 et 2.
+- Diff : conforme, 18 fichiers de contenu, tous dans `fichiers` ; ni code, ni `.env`, ni test touché.
+- Relecture factuelle : 18 fichiers modifiés, les 13 chapitres du ticket en entier (`joseon` compris) et les fiches `ottomans`, `kongo-mod`, `royaume-merina`, `suede-empire`, `songhai-mod` ; 2 erreurs bloquantes.
+- Corrections demandées (bloquantes) :
+  1. Chavín, installation des villageois. La carte `fin` affirme maintenant « Vers 200 av. J.-C., des villageois s'installent sur ses places », alors que `main` disait « Entre 500 et 200 av. J.-C. selon les estimations ». La date est discutée : Wikipédia en anglais (« Chavín de Huántar ») place le village sur la place circulaire au plus tard vers 500 av. J.-C. et la fin du rôle religieux avant 400 ; la chronologie de 1981 (« The Radiocarbon Evidence for the Temporal Priority of Chavin de Huantar », résumé Crossref) va jusqu'à 200. La spec demande de ne pas trancher. Textes proposés :
+     - `front/src/data/revision/chavin.js`, carte `fin`, `body` : « Après son apogée, vers 500 av. J.-C., le temple perd peu à peu son prestige. Des villageois s'installent sur ses places, à une date discutée, au plus tard vers 200 av. J.-C. On ignore la cause exacte de ce déclin : crise religieuse, rivalités entre régions… Des cultures régionales prennent le relais, comme Paracas puis Nazca. »
+     - `front/content/civs/chavin.json`, date clé −200, `info` : « Au terme d’un déclin progressif, le centre perd son rôle ; des maisons occupent les places du temple (date discutée). »
+     - `chavin.js`, `recap`, dernière ligne (60 % plus longue qu'avant) : « Déclin progressif après 500 av. J.-C. ; relais pris par Paracas puis Nazca ».
+     - Dates clés −900 et −500, carte `chronologie` et questions `date`, `ordre`, `relais` : rien à changer.
+  2. `front/content/civs/kongo-mod.json:176` — la fiche date la fondation de Luanda de 1575, la carte `chronologie` et la question `luanda` de 1576 (écart déjà sur `main`, mais le critère exclut toute contradiction fiche / carte). Ville fondée le 25 janvier 1576 (Wikipédia en anglais, « Luanda »). Attendu : `{ "annee": 1576, "evenement": "Fondation de Luanda par les Portugais" }`. « Colonie portugaise d’Angola, fondée en 1575 » dans le `resume` peut rester (de mémoire : arrivée de Dias de Novais en 1575).
+- Non bloquant, à faire dans la même passe si possible :
+  - `songhai-mod.json`, `quotidien` : « les livres s’y vendent plus cher » n'est pas ce que dit la carte (« rapporte plus »). Proposé : « Selon Léon l’Africain, qui visite Tombouctou vers 1510, le commerce des livres y rapporte plus que toute autre marchandise. »
+  - `empire-durrani.json`, date clé 1799 : texte juste, mais bien plus long que les + 25 % demandés (49 signes avant, 122 maintenant). Proposé, en 86 signes : « Ce chef sikh en fait sa capitale et bâtit un empire, en partie aux dépens des Afghans. »
+  - `ottomans.json`, `reperes.regimes.precision` : « le sultan, aussi calife » est plus affirmatif que la carte et que `aSavoir`. Proposé : « le sultan gouverne avec le grand vizir et le Divan ».
+- Autre ticket :
+  - `suede-empire.js`, carte `christine`, et `people/christine-de-suede.json` : « reine à six ans » ; elle a cinq ans, presque six, à la mort de son père en novembre 1632 (Wikipédia en anglais).
+  - `suede-empire.js`, carte `poltava` : « Mazeppa », écrit « Mazepa » partout ailleurs. `kongo-mod.json`, `capitale` : « San Salvador », écrit « São Salvador » ailleurs.
+- Points à trancher, jugés justes :
+  - `ottomans/selim` et question `calife` : accord avec la fiche et avec Wikipédia en anglais (« Ottoman Caliphate » : cérémonie connue par une tradition tardive, titre rare après Soliman, fréquent à partir de 1774) ; « Calife » est la seule bonne réponse.
+  - Lahore : prise et capitale en 1799, couronnement en 1801 (Wikipédia en anglais, « Ranjit Singh » et « Sikh Empire »).
+  - `kongo-mod/ambassade` : ambassade de 1604 à 1608, arrivée à Rome le 3 janvier 1608, mort deux jours après (Wikipédia en anglais).
+  - `royaume-merina/reines` : juste, mariages compris (Wikipédia en anglais, « Rainilaiarivony »).
+  - Luis de Velasco « inaugure l’université de Mexico » : le 25 janvier 1553 (Wikipédia en anglais).
+  - Aussi vérifiés en ligne : reconnaissance du Mexique le 28 décembre 1836, université fondée le 21 septembre 1551, Tatars à Batih en juin 1652, livre de Léon l'Africain (1526).
+  - `joseon/carte` laissée telle quelle : d'accord, de mémoire (frontière du nord fixée au XVe siècle, stable ensuite).
+  - De mémoire aussi : Séville bien moins peuplée que Tenochtitlan, Les Ménines (1656).

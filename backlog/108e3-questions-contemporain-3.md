@@ -1,7 +1,7 @@
 ---
 id: 108e3
 titre: Questions du Contemporain, lot 3 — Asie (9 salles)
-statut: review
+statut: ready
 executant: redacteur
 complexite: haute
 ux: non
@@ -180,3 +180,27 @@ Quatre questions existantes deviennent des « pourquoi » : `pakistan-bangladesh
 - `npm run data` → code 0, 0 erreur, 0 alerte ; `biais`, `eclairs` → code 0, `eclairs` identique ; `verif.sh` → code 0 (lint 0 erreur et 19 avertissements, 100 tests unitaires, build, 6 e2e réussis en 31,0 s).
 
 ## Notes du testeur
+
+### Verdict du 2026-12-28 : RENVOYÉ
+- Tests : `npm run data` → code 0, 0 erreur, 0 alerte (214 chapitres, 2978 cartes, 3865 questions, 100 tests unitaires) ; `biais`, `questions-cartes`, `eclairs` → code 0 ; `verif.sh` (script lu : mêmes étapes que `npm test`) → code 0 : lint 0 erreur et 19 avertissements, contenu et deux validateurs, 100 tests unitaires, build, 6 e2e réussis (28,3 s).
+- Critères :
+  - `biais` : 0 signalée sur les 9 salles ✅
+  - plus longue 27,4 % (37 sur 135), strictement 10,4 % ✅ ; plus courte 16,3 %, au plus 4 sur 13 (`thailande`) ✅ ; stratégie 26,5 % ✅ (recalculé avec un script séparé, mêmes chiffres)
+  - vrai / faux : 12 sur 22, 54,5 % ✅ ; « pourquoi » : 2 par salle du tronc, 1 ou 2 par annexe, toutes `tier: 1` ✅
+  - `id` : 0 perdu, 9 ajoutés comme annoncé ; `cards` et `recap` identiques à `main` (script séparé) ✅
+  - `questions-cartes` : 0 salle sous le seuil ; `questions-cartes` et `eclairs` comparés à une copie de `main` : aucune baisse, Approfondir identique ✅
+  - relecture factuelle ❌ : 4 corrections bloquantes
+- Diff : conforme (9 chapitres et le ticket).
+- Relecture factuelle (contenu) : 166 questions relues face à leur carte, 4 à corriger, 3 retouches conseillées. Neutralité et sujets sensibles : conformes, sauf le chiffre de `inde-contemp/partition`.
+- Sources : lu en ligne (Wikipédia, API, client générique) : « Partition of India », « Haiphong incident », « Linggadjati Agreement », « Thailand ». Le site a ensuite limité l'accès, non relancé : tout le reste est vérifié **de mémoire**.
+- Corrections demandées (bloquantes) :
+  1. `viet-nam/ordre`, 1er élément — « Une flotte européenne attaque le Viêt Nam » peut aussi désigner le bombardement naval français de Haïphong (novembre 1946, source lue), postérieur à l'élément 2 (1945) : l'ordre changerait — « Une flotte européenne attaque l’empire des Nguyễn » (mots de la carte `conquete`).
+  2. `coree-contemp/ordre`, 4e élément — « Armistice de Panmunjom » souffle la réponse de `paix` (déjà le cas sur `main`) — « Invasion du Sud par l’armée du Nord » (1950, carte `guerre`, déjà dans le champ `carte` ; ne donne la réponse d'aucune autre question).
+  3. `coree-contemp/occupants` — « Après la Seconde Guerre mondiale » n'est plus daté (`main` disait « en 1945 ») : les forces de l'ONU dirigées par les États-Unis occupent une grande partie du Nord à l'automne 1950, et des troupes chinoises y restent jusqu'en 1958 (de mémoire) — « À la fin de la Seconde Guerre mondiale, qui occupe le nord de la Corée ? », options inchangées.
+  4. `inde-contemp/partition` — le « vrai » porte sur un chiffre débattu (de 12 à 20 millions selon la source lue), ce que la spec exclut — énoncé : « Lors de la Partition, des millions de personnes doivent fuir pour changer de pays. » ; `answer` : true ; explication : « Elles sont environ 15 millions. Les violences entre communautés font plusieurs centaines de milliers de morts, peut-être un million ou davantage. »
+- Retouches conseillées (non bloquantes) :
+  1. `chine-contemp/traites` — les 3 vrai / faux de la salle sont « vrai » — énoncé : « Au XIXe siècle, la Chine impose les « traités inégaux » aux puissances étrangères. » ; `answer` : false ; explication : « C’est l’inverse : les puissances étrangères les imposent à la Chine. » Le lot passerait à 11 sur 22 (50 %).
+  2. `coree-contemp/capitales` — 1919 est l'année du gouvernement provisoire, que certains en Corée du Sud tiennent pour la naissance de leur État (de mémoire) — remplacer « 1919 » par « 1961 ».
+  3. `indonesie/reconnaissance` — 1947 est l'année de la signature définitive de l'accord de Linggadjati (année de mémoire), qui reconnaît une autorité de fait à la République (source lue) — remplacer « 1947 » par « 1952 ».
+- Points tranchés, rien à changer : `chine-contemp/tiananmen` en « vrai » (mots de la carte, bilan présenté comme inconnu) ; `nankin` ; `raison-opium` ; `coree-contemp/capitales` pour 1948 ; `inde-contemp/raison-trains` (« surtout », mot de la carte, et aucun leurre militaire) ; `viet-nam/agent-orange` ; `viet-cong` (leurres faciles, mais tous faux) ; `thailande/nom` (1939 seule date possible parmi les options ; dans `ordre`, tous les changements de nom tombent entre les éléments voisins).
+- Cartes à corriger dans un autre ticket : les 5 des notes du développeur sont fondées ; aucune de plus.

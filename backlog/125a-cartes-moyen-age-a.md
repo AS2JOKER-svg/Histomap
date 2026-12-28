@@ -92,6 +92,8 @@ Dernier moteur : agy-carbon | Heure : 18:36 | En cours : étape 6 (terminé)
 
 ## Notes du développeur
 
+> **Rectification du chef de projet (28/12/2026, après la fusion).** Le paragraphe suivant, écrit à ma demande, est inexact : `agy-carbon` avait un outil de recherche web. Ses journaux montrent des recherches pour les points 1, 3, 4, 6, 8, 9, 11, 13, 14, 16, 19, 20, 22, 24, 25, 27 et 30 environ. Il a lu des **résumés de recherche** sans ouvrir les pages : « citée de mémoire, non ouverte » se lit donc « non ouverte ». Les textes du jeu ne changent pas.
+
 > **Honnêteté des sources (à lire d'abord).** `agy-carbon` n'avait **aucun accès au web**. Les références qu'il cite plus bas (Britannica, UNESCO, livres, articles) sont données **de mémoire** : personne ne les a ouvertes pour ce ticket, et leurs détails (pages, dates, auteurs) ne sont pas garantis. Seuls sont appuyés sur une recherche en ligne :
 > - les huit points de la liste « Formulations vérifiées » de la spec (recherche du chef de projet, résumés lus) : points 5, 10, 21, 23, 24, 26, 28 et 29 ;
 > - les points confirmés par le rédacteur Opus sur Wikipédia en anglais (voir « Sources ouvertes » ci-dessous) : points 4, 6, 11, 12, 16, 19, 20 et 29.

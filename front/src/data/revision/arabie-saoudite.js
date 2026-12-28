@@ -163,7 +163,7 @@ export default {
     { id: 'golfe', carte: 'golfe', type: 'mcq', prompt: 'Quel pays envahi par l’Irak est libéré en 1991 ?', options: ['Le Koweït', 'Le Yémen', 'Le Qatar', 'Bahreïn'], answer: 0 },
     { id: 'conduire', carte: 'reformes', type: 'mcq', prompt: 'Quel droit les Saoudiennes obtiennent-elles en 2018 ?', options: ['Le droit de conduire', 'Le droit d’élire un parlement', 'Le droit d’aller à l’école', 'Le droit de travailler'], answer: 0 },
     { id: 'rival', carte: 'lieux-saints', type: 'mcq', prompt: 'Quel pays est, en 2020, le grand rival de l’Arabie saoudite au Moyen-Orient ?', options: ['L’Iran', 'Oman', 'L’Égypte', 'La Jordanie'], answer: 0 },
-    { id: 'ordre', carte: ['pacte', 'chute', 'chronologie'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Naissance du premier État saoudien', 'Chute du premier État saoudien', 'Proclamation du royaume d’Arabie saoudite', 'Découverte du pétrole', 'Embargo pétrolier'] },
+    { id: 'ordre', carte: ['pacte', 'chute', 'chronologie'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Naissance du premier État saoudien', 'Chute du premier État saoudien', 'Proclamation du royaume d’Arabie saoudite', 'Découverte du pétrole'] },
   ],
 
   recap: [

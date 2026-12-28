@@ -156,7 +156,7 @@ export default {
     { id: 'tsar', carte: 'empire', type: 'mcq', prompt: 'Quel titre porte le souverain de la Russie avant 1917 ?', options: ['Tsar', 'Kaiser', 'Chah', 'Sultan'], answer: 0 },
     { id: 'napoleon', carte: '1812', type: 'mcq', prompt: 'Qui envahit la Russie en 1812 ?', options: ['Napoléon Ier', 'Charles XII', 'Guillaume Ier', 'Louis XVIII'], answer: 0 },
     { id: 'moscou', carte: '1812', type: 'tf', prompt: 'En 1812, Moscou est incendiée.', answer: true },
-    { id: 'raison-1812', carte: '1812', type: 'mcq', prompt: 'Pourquoi la retraite de Russie est-elle si meurtrière pour la Grande Armée ?', options: ['Les soldats souffrent du froid et de la faim', 'Les soldats se battent entre alliés', 'Une armée anglaise leur coupe la route', 'Une armée turque les attaque par le sud'], answer: 0 },
+    { id: 'raison-1812', carte: '1812', type: 'mcq', prompt: 'Pourquoi la retraite de Russie est-elle si meurtrière pour la Grande Armée ?', options: ['Les soldats souffrent du froid et de la faim', 'Les soldats se révoltent en chemin', 'Une armée anglaise leur coupe la route', 'Une armée turque les attaque par le sud'], answer: 0 },
     { id: 'servage', carte: 'servage', type: 'mcq', prompt: 'En quelle année le servage est-il aboli en Russie ?', options: ['1861', '1825', '1881', '1905'], answer: 0 },
     { id: 'nicolas', carte: 'revolutions', type: 'mcq', prompt: 'Quel souverain russe abdique en 1917 ?', options: ['Nicolas II', 'Alexandre II', 'Nicolas Ier', 'Paul Ier'], answer: 0 },
     { id: 'lenine', carte: 'revolutions', type: 'mcq', prompt: 'Quel est le chef des bolcheviks qui prennent le pouvoir en octobre 1917 ?', options: ['Lénine', 'Staline', 'Kerenski', 'Raspoutine'], answer: 0 },

@@ -161,7 +161,7 @@ export default {
     { id: 'ben-gourion', carte: 'ben-gourion', type: 'mcq', prompt: 'Qui proclame l’indépendance d’Israël ?', options: ['David Ben Gourion', 'Vladimir Jabotinsky', 'Chaim Weizmann', 'Theodor Herzl'], answer: 0 },
     { id: 'ordre', carte: ['1948', 'six-jours', 'oslo', 'chronologie'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Déclaration Balfour', 'Vote du plan de partage', 'Indépendance d’Israël', 'Israël occupe la Cisjordanie', 'Israël et l’OLP se reconnaissent mutuellement'] },
     { id: 'revolte-1936', carte: 'mandat', type: 'mcq', prompt: 'Dans la Palestine sous mandat, quand les Arabes palestiniens se révoltent-ils ?', options: ['De 1936 à 1939', 'De 1922 à 1925', 'De 1941 à 1944', 'De 1945 à 1947'], answer: 0 },
-    { id: 'cause-immigration', carte: 'mandat', type: 'mcq', prompt: 'Pourquoi l’immigration juive augmente-t-elle en Palestine dans les années 1930 ?', options: ['Les nazis persécutent les Juifs', 'Du pétrole est découvert près de Jaffa', 'Une grande famine touche l’Europe', 'La SDN crée un État juif'], answer: 0 },
+    { id: 'cause-immigration', carte: 'mandat', type: 'mcq', prompt: 'Pourquoi l’immigration juive augmente-t-elle en Palestine dans les années 1930 ?', options: ['Les nazis persécutent les Juifs', 'Du pétrole est découvert près de Jaffa', 'Une épidémie frappe l’Europe', 'La SDN crée un État juif'], answer: 0 },
   ],
 
   recap: [

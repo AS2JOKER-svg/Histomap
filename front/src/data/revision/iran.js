@@ -145,10 +145,10 @@ export default {
   quiz: [
     { id: 'qadjars', carte: 'qadjars', type: 'mcq', prompt: 'Quelle dynastie règne sur la Perse de la fin du XVIIIe siècle à 1925 ?', options: ['Les Qadjars', 'Les Safavides', 'Les Pahlavi', 'Les Achéménides'], answer: 0 },
     { id: 'capitale', carte: 'qadjars', type: 'mcq', prompt: 'De quelle ville Agha Mohammad Khan fait-il la capitale de la Perse ?', options: ['Téhéran', 'Ispahan', 'Persépolis', 'Tabriz'], answer: 0 },
-    { id: 'caucase', carte: 'carte', type: 'mcq', prompt: 'Contre quelle puissance la Perse perd-elle le Caucase au début du XIXe siècle ?', options: ['L’Empire russe', 'L’Empire ottoman', 'Le Royaume-Uni', 'La France'], answer: 0 },
+    { id: 'caucase', carte: 'carte', type: 'mcq', prompt: 'Face à quelle puissance la Perse perd-elle ses territoires du Caucase au début du XIXe siècle ?', options: ['L’Empire russe', 'L’Empire ottoman', 'Le Royaume-Uni', 'La France'], answer: 0 },
     { id: 'colonie', carte: 'grand-jeu', type: 'tf', prompt: 'La Perse devient une colonie britannique au XIXe siècle.', answer: false, explanation: "Elle reste indépendante, mais sous l'influence de la Russie et du Royaume-Uni." },
     { id: 'majlis', carte: 'constitution', type: 'mcq', prompt: 'Comment s’appelle le Parlement iranien créé en 1906 ?', options: ['Le Majlis', 'Le Reichstag', 'Le Divan', 'La Douma'], answer: 0 },
-    { id: 'cause-1905', carte: 'constitution', type: 'mcq', prompt: 'Pourquoi des Iraniens se révoltent-ils en 1905-1906 ?', options: ['Ils refusent le pouvoir absolu du chah', 'Ils refusent la création d’un Parlement', 'Ils veulent rejoindre l’Empire russe', 'Ils veulent le retour des Safavides'], answer: 0 },
+    { id: 'cause-1905', carte: 'constitution', type: 'mcq', prompt: 'Pourquoi des Iraniens se révoltent-ils en 1905-1906 ?', options: ['Ils refusent le pouvoir absolu du chah', 'Ils veulent rejoindre l’Empire russe', 'Ils veulent le retour des Safavides', 'Ils refusent d’élire un Parlement'], answer: 0 },
     { id: 'petrole', carte: 'petrole', type: 'mcq', prompt: 'Quelle ressource est découverte en Iran en 1908 ?', options: ['Le pétrole', 'Le phosphate', 'Le charbon', 'L’uranium'], answer: 0 },
     { id: 'nom', carte: 'reza', type: 'mcq', prompt: 'En 1935, quel nom Reza Chah demande-t-il aux étrangers d’utiliser à la place de « Perse » ?', options: ['Iran', 'Médie', 'Parthie', 'Khorasan'], answer: 0 },
     { id: 'reza', carte: 'reza', type: 'tf', prompt: 'En 1941, Britanniques et Soviétiques obligent Reza Chah à abdiquer.', answer: true },

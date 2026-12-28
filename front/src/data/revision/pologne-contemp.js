@@ -168,7 +168,7 @@ export default {
     { id: 'ordre', carte: ['renaissance', 'varsovie1920', 'communisme', 'chronologie'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Renaissance de la Pologne', 'Paix de Riga avec la Russie soviétique', 'Installation d’un régime communiste', 'Entrée dans l’Union européenne'] },
     { id: 'controle-urss', carte: 'communisme', type: 'mcq', prompt: 'Quel pays contrôle le régime communiste installé en Pologne après 1945 ?', options: ['L’URSS', 'La RDA', 'La Chine', 'La Yougoslavie'], answer: 0 },
     { id: 'otan', carte: '1989', type: 'mcq', prompt: 'En quelle année la Pologne entre-t-elle dans l’OTAN ?', options: ['1999', '1989', '2004', '2009'], answer: 0 },
-    { id: 'effet-1989', carte: '1989', type: 'mcq', prompt: 'Quelle est la conséquence des élections du 4 juin 1989 ?', options: ['La Pologne devient une démocratie', 'La Pologne quitte l’Union soviétique', 'L’armée proclame l’état de guerre', 'Le pays est divisé en deux États'], answer: 0 },
+    { id: 'effet-1989', carte: '1989', type: 'mcq', prompt: 'Quelle est la conséquence des élections du 4 juin 1989 ?', options: ['La Pologne devient une démocratie', 'L’armée impose l’état de guerre', 'Le pays est divisé en deux États', 'La Pologne quitte l’URSS'], answer: 0 },
   ],
 
   recap: [

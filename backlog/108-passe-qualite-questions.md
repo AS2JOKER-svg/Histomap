@@ -23,6 +23,8 @@ Corriger ce que signale le rapport du ticket 107 (`front/reports/biais-questions
 
 **108c fait** (sprint 007, 27/12/2026) : 74 salles, 216 questions signalées → 0, bonne réponse la plus longue 48 % → 21 %, « vrai » 128 → 82 sur 177. Restent 108d (Temps modernes, 35 salles) et 108e (Contemporain, 45). Leçons : bilan de `backlog/sprints/sprint-007.md` ; specs et notes des 108c6 à 108c8 à reprendre comme modèle.
 
+**108d découpé au sprint 008** (28/12/2026) en 4 lots, 108d1 à 108d4 (35 salles), avec les questions « pourquoi » du 109.
+
 ## Spec
 Pour chaque question signalée des chapitres de l'époque :
 - bonne réponse nettement la plus longue → raccourcir la bonne réponse ou allonger les leurres, à sens égal ;

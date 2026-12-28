@@ -20,6 +20,7 @@
 - 25/12/2026 : la réserve Gemini est revenue avant la date annoncée (99 % sur la semaine au lancement du 108a, 91 % après) ; la réserve Claude/GPT reste à 0 % jusqu'au 29/12.
 - 25/12/2026 (cadrage du sprint 006) : crédits Claude doublés pendant Noël (dit par l'utilisateur ; marge exacte non donnée, relevé automatique absent) ; Gemini à 91 % sur la semaine et 100 % sur 5 h ; Claude/GPT à 0 % jusqu'au 29/12.
 - 26/12/2026 (cadrage du sprint 007) : marge Claude « très confortable », crédits doublés pendant les vacances (dit par l'utilisateur ; relevé automatique absent) ; Gemini à 67 % sur la semaine et 100 % sur 5 h ; Claude/GPT à 0 % jusqu'au 29/12.
+- 28/12/2026 (cadrage du sprint 008) : marge Claude demandée, non chiffrée par l'utilisateur (« go pour tout »), relevé automatique absent ; Gemini à 53 % sur la semaine et 100 % sur 5 h ; Claude/GPT à 0 % jusqu'au 29/12, 11 h 29 UTC.
 - Règle : qualité avant économie ; Opus pour le chef de projet, les développeurs, le rédacteur et la relecture du contenu ; Sonnet pour la revue du code et l'UX ; haiku jamais pour du code ni du contenu. Au-delà de 80 % de la semaine consommés, le chef de projet le signale et propose de reporter les tickets lourds.
 
 ## Journal de calibrage (une ligne par ticket `agy`)

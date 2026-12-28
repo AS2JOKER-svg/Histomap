@@ -1,7 +1,7 @@
 ---
 id: 126
 titre: Cartes et fiches des Temps modernes à corriger (signalées pendant le 108d)
-statut: ready
+statut: en-cours
 executant: redacteur
 complexite: standard
 ux: non

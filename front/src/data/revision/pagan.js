@@ -61,7 +61,7 @@ export default {
       kicker: 'Écriture',
       title: 'Naissance de l’écriture birmane',
       body:
-        "L'écriture birmane, aux lettres arrondies, apparaît à cette époque, à partir de celle des Môns. C'est toujours celle de la Birmanie aujourd'hui.",
+        "L'écriture birmane, aux lettres arrondies, apparaît à cette époque, sans doute à partir de celle des Môns. C'est toujours celle de la Birmanie aujourd'hui.",
     },
     {
       id: 'chronologie',
@@ -155,7 +155,7 @@ export default {
     { id: 'thaton', carte: 'thaton', type: 'mcq', prompt: 'Selon les chroniques, quel royaume Pagan conquiert-il en 1057 ?', options: ['Thaton', 'Srivijaya', 'Sukhothai', 'Le Champa'], answer: 0 },
     { id: 'temples', carte: 'temples', type: 'mcq', prompt: 'Combien de temples et stupas sont construits à Pagan ?', options: ['Plus de 10 000', 'Plus d’un million', 'Environ 1 000', 'Environ 100'], answer: 0 },
     { id: 'merite', carte: 'temples', type: 'tf', prompt: 'À Pagan, construire un temple est vu comme un acte de mérite.', answer: true },
-    { id: 'ecriture', carte: 'ecriture', type: 'mcq', prompt: 'À partir de quelle écriture naît celle du royaume de Pagan ?', options: ['Celle des Môns', 'Celle des Chinois', 'Celle des Arabes', 'Celle des Grecs'], answer: 0 },
+    { id: 'ecriture', carte: 'ecriture', type: 'mcq', prompt: 'À partir de quelle écriture naît sans doute celle du royaume de Pagan ?', options: ['Celle des Môns', 'Celle des Chinois', 'Celle des Arabes', 'Celle des Grecs'], answer: 0 },
     { id: 'myazedi', carte: 'myazedi', type: 'mcq', prompt: 'En combien de langues est gravée la stèle de Myazedi ?', options: ['Quatre', 'Trois', 'Deux', 'Six'], answer: 0 },
     { id: 'pyu', carte: 'myazedi', type: 'mcq', prompt: 'Quelle langue disparue la stèle de Myazedi a-t-elle aidé à déchiffrer ?', options: ['Le pyu', 'Le cham', 'Le khmer', 'Le tokharien'], answer: 0 },
     { id: 'ananda', carte: 'ananda', type: 'mcq', prompt: 'Quelle forme a le temple d’Ananda, à Pagan ?', options: ['Une croix', 'Un cercle', 'Une étoile', 'Un lotus'], answer: 0 },

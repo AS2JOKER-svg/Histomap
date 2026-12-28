@@ -22,7 +22,7 @@
     {
       "annee": 889,
       "evenement": "Fondation d’Angkor",
-      "info": "Yasovarman Ier installe sa capitale, Yasodharapura, sur le site d’Angkor."
+      "info": "Devenu roi en 889, Yasovarman Ier installe sa capitale, Yasodharapura, sur le site d’Angkor."
     },
     {
       "annee": 1150,
@@ -47,8 +47,8 @@
     },
     {
       "annee": 1431,
-      "evenement": "Abandon d’Angkor",
-      "info": "Après une attaque du royaume thaï d’Ayutthaya, la cour quitte progressivement Angkor.",
+      "evenement": "Prise d’Angkor, selon les chroniques",
+      "info": "Vers 1431, selon les chroniques, Ayutthaya prend une capitale déjà en lent déclin ; la cour khmère s’établit progressivement plus au sud.",
       "ref": "abandon-d-angkor"
     }
   ],
@@ -215,7 +215,7 @@
     "Ses successeurs bâtissent Angkor, une immense ville de temples, de canaux et de réservoirs géants, les [[baray-occidental|barays]].",
     "Suryavarman II fait construire [[angkor-vat|Angkor Vat]], le plus grand monument religieux du monde.",
     "Après le [[sac-d-angkor|sac d’Angkor par les Chams]] (1177), [[jayavarman-vii|Jayavarman VII]] reconstruit la ville et adopte le bouddhisme.",
-    "Affaiblie par les guerres avec les Thaïs et par des sécheresses, la cour [[abandon-d-angkor|quitte Angkor]] au XVe siècle."
+    "Affaiblie dès le XIVe siècle par des sécheresses et par les guerres avec les Thaïs, la cour [[abandon-d-angkor|quitte progressivement Angkor]] au XVe siècle."
   ],
   "periodes": [
     {
@@ -246,7 +246,7 @@
       "resume": "L’empire perd ses territoires de l’ouest face aux royaumes thaïs. Le bouddhisme theravada se répand ; des sécheresses fragilisent le système hydraulique.",
       "evenements": [
         { "annee": 1296, "evenement": "Visite de Zhou Daguan" },
-        { "annee": 1431, "evenement": "Prise d’Angkor par Ayutthaya", "ref": "abandon-d-angkor" }
+        { "annee": 1431, "evenement": "Prise d’Angkor, selon les chroniques", "ref": "abandon-d-angkor" }
       ]
     }
   ],

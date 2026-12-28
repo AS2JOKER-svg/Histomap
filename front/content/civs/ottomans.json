@@ -197,7 +197,7 @@
       "allies": [],
       "morts": "Plusieurs milliers de soldats hongrois et le roi Louis II",
       "vainqueur": "Ottomans (Soliman)",
-      "consequences": "Le roi Louis II meurt noyé en fuyant. La Hongrie est partagée entre Ottomans et Habsbourg ; la route de Vienne est ouverte.",
+      "consequences": "Le roi Louis II meurt noyé en fuyant et sa succession oppose deux prétendants ; après la prise de Buda en 1541, la Hongrie se retrouve partagée entre les Ottomans, les Habsbourg et la Transylvanie, vassale du sultan.",
       "wikiUrl": "https://fr.wikipedia.org/wiki/Bataille_de_Moh%C3%A1cs_(1526)"
     },
     {
@@ -267,7 +267,7 @@
       "nom": "Les grandes conquêtes",
       "debut": 1492,
       "fin": 1566,
-      "resume": "Selim Ier conquiert le Proche-Orient et l’Égypte ; Soliman soumet la Hongrie, Bagdad et domine la Méditerranée.",
+      "resume": "Selim Ier conquiert le Proche-Orient et l’Égypte ; Soliman soumet une grande partie de la Hongrie, Bagdad et domine la Méditerranée.",
       "evenements": [
         { "annee": 1517, "evenement": "Conquête de l’Égypte" },
         { "annee": 1526, "evenement": "Mohács", "ref": "bataille-de-mohacs" },

@@ -11,7 +11,7 @@ export default {
       role: 'Fondateur de Malacca',
       dates: 'vers 1344 – 1414',
       description:
-        "Prince venu de Sumatra, chassé de plusieurs villes, il s'installe vers 1400 sur la côte de la péninsule malaise. Il y fonde Malacca et obtient la protection de la Chine des Ming.",
+        "Prince venu de Sumatra, chassé de plusieurs villes, il s'installe vers 1400 sur la côte de la péninsule malaise, dans l'actuelle Malaisie. Il y fonde Malacca et obtient la protection de la Chine des Ming.",
     },
     {
       id: 'carte',
@@ -27,9 +27,9 @@ export default {
       tier: 1,
       type: 'text',
       kicker: 'Économie',
-      title: 'Un passage obligé',
+      title: 'La grande route des moussons',
       body:
-        "Les navires qui vont de l'océan Indien à la mer de Chine doivent passer par le détroit de Malacca. Ils attendent au port que les vents de la mousson tournent : Malacca devient le plus grand marché d'Asie du Sud-Est.",
+        "La plupart des navires qui vont de l'océan Indien à la mer de Chine empruntent le détroit de Malacca, la route la plus courte. Ils attendent au port que les vents de la mousson tournent : Malacca devient le plus grand marché d'Asie du Sud-Est.",
       highlight: { value: '84', label: 'langues parlées au port, selon Tomé Pires' },
     },
     {
@@ -82,7 +82,7 @@ export default {
       allies: ['Sultanat de Malacca'],
       vainqueur: 'Portugal',
       consequences:
-        "Les Portugais, qui veulent contrôler le commerce des épices, prennent la ville et y bâtissent une forteresse. Le sultan se réfugie plus au sud et fonde le sultanat de Johor.",
+        "Les Portugais, qui veulent contrôler le commerce des épices, prennent la ville et y bâtissent une forteresse. Le sultan part en exil, et l'un de ses fils fonde vers 1528 le sultanat de Johor, plus au sud.",
     },
     {
       id: 'venise',
@@ -157,7 +157,7 @@ export default {
     { id: 'epices', carte: 'portugais', type: 'mcq', prompt: 'Quel commerce les conquérants de 1511 veulent-ils contrôler en prenant Malacca ?', options: ['Celui des épices', 'Celui de l’ivoire', 'Celui des tapis', 'Celui du thé'], answer: 0 },
     { id: 'venise', carte: 'venise', type: 'mcq', prompt: 'Selon Tomé Pires, quelle ville le maître de Malacca tient-il « à la gorge » ?', options: ['Venise', 'Gênes', 'Séville', 'Lisbonne'], answer: 0 },
     { id: 'bendahara', carte: 'bendahara', type: 'mcq', prompt: 'Comment s’appelle le Premier ministre du sultan de Malacca ?', options: ['Le bendahara', 'Le shōgun', 'Le mandarin', 'Le peshwa'], answer: 0 },
-    { id: 'johor', carte: 'portugais', type: 'mcq', prompt: 'Après la prise de Malacca en 1511, quel sultanat est fondé plus au sud ?', options: ['Johor', 'Brunei', 'Aceh', 'Ternate'], answer: 0 },
+    { id: 'johor', carte: 'portugais', type: 'mcq', prompt: 'Après la chute de Malacca, quel sultanat un fils du dernier sultan fonde-t-il vers 1528 ?', options: ['Johor', 'Brunei', 'Aceh', 'Ternate'], answer: 0 },
     { id: 'ordre', carte: 'chronologie', type: 'order', prompt: 'Remets dans l’ordre.', items: ['Fondation de la ville', 'Voyage du souverain chez un empereur', 'Début du règne de Mansur Shah', 'Prise de la ville par une flotte étrangère'] },
   ],
 
@@ -165,6 +165,6 @@ export default {
     'Vers 1400, Parameswara fonde Malacca, sur le détroit qui relie deux océans',
     'Protégé par la Chine, Malacca devient le plus grand port d’Asie du Sud-Est',
     'L’islam et la langue malaise se diffusent dans l’archipel',
-    '1511 : les Portugais prennent Malacca ; le sultan fonde Johor',
+    '1511 : les Portugais prennent Malacca ; un fils du sultan fonde Johor vers 1528',
   ],
 }

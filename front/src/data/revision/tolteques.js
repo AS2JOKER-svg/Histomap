@@ -48,7 +48,7 @@ export default {
       kicker: 'Économie',
       title: 'Le commerce de l’obsidienne',
       body:
-        "Les Toltèques contrôlent l'obsidienne verte, une pierre volcanique tranchante, et commercent très loin : la turquoise de Tula vient du sud-ouest des États-Unis actuels.",
+        "Les Toltèques contrôlent l'obsidienne verte, une pierre volcanique tranchante, et commercent très loin : une partie de la turquoise de Tula vient sans doute du sud-ouest des États-Unis actuels.",
     },
     {
       id: 'quetzalcoatl',

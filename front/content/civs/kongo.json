@@ -10,7 +10,7 @@
   "row": 2,
   "isRiver": false,
   "capitale": "Mbanza Kongo",
-  "description": "Un royaume centralisé d’Afrique centrale, près de l’embouchure du fleuve Congo, qui entre en contact avec les Portugais en 1483 et dont le roi se fait baptiser en 1491.",
+  "description": "Un royaume centralisé d’Afrique centrale, près de l’embouchure du fleuve Congo, qui entre en contact avec les Portugais en 1482 et dont le roi se fait baptiser en 1491.",
   "territories": ["Congo"],
   "datesCles": [
     {
@@ -19,7 +19,7 @@
       "info": "Selon la tradition, Lukeni lua Nimi, venu du nord, conquiert la région de Mbanza Kongo."
     },
     {
-      "annee": 1483,
+      "annee": 1482,
       "evenement": "Arrivée de Diogo Cão",
       "info": "Le navigateur portugais atteint l’embouchure du fleuve Congo et entre en contact avec le royaume.",
       "ref": "arrivee-des-portugais-au-kongo"
@@ -116,23 +116,23 @@
     "Selon la tradition, le royaume est fondé à la fin du XIVe siècle par Lukeni lua Nimi, qui s’impose à Mbanza Kongo.",
     "Le roi gouverne des provinces dirigées par des gouverneurs qu’il nomme et révoque.",
     "L’économie utilise une monnaie de coquillages, le [[nzimbu|nzimbu]], dont le roi contrôle la récolte.",
-    "En 1483, le navigateur portugais Diogo Cão atteint l’embouchure du fleuve : c’est l’[[arrivee-des-portugais-au-kongo|arrivée des Portugais]].",
+    "En 1482, le navigateur portugais Diogo Cão atteint l’embouchure du fleuve : c’est l’[[arrivee-des-portugais-au-kongo|arrivée des Portugais]].",
     "En 1491, le roi [[nzinga-a-nkuwu|Nzinga a Nkuwu]] se fait baptiser sous le nom de João Ier."
   ],
   "periodes": [
     {
       "nom": "La formation du royaume",
       "debut": 1390,
-      "fin": 1483,
+      "fin": 1482,
       "resume": "Les rois de Mbanza Kongo soumettent ou s’allient aux chefferies voisines, comme le Nsundi et le Mbata."
     },
     {
       "nom": "Les premiers contacts avec l’Europe",
-      "debut": 1483,
+      "debut": 1482,
       "fin": 1492,
       "resume": "Les Portugais arrivent ; des ambassades sont échangées et le roi se convertit.",
       "evenements": [
-        { "annee": 1483, "evenement": "Arrivée de Diogo Cão", "ref": "arrivee-des-portugais-au-kongo" },
+        { "annee": 1482, "evenement": "Arrivée de Diogo Cão", "ref": "arrivee-des-portugais-au-kongo" },
         { "annee": 1491, "evenement": "Baptême du roi" }
       ]
     }

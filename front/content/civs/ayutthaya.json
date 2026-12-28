@@ -30,7 +30,7 @@
   },
   "essentiel": [
     "En 1351, le roi Ramathibodi Ier fonde Ayutthaya sur une île au confluent de trois rivières : le royaume siamois s’étend bientôt sur la vallée de la Chao Phraya.",
-    "En 1431, ses armées prennent Angkor : la cour khmère [[abandon-d-angkor|abandonne sa capitale]]. Ayutthaya absorbe aussi le royaume voisin de Sukhothai.",
+    "Vers 1431, selon les chroniques, ses armées prennent Angkor, déjà en déclin, et la cour khmère [[abandon-d-angkor|quitte progressivement sa capitale]]. Ayutthaya absorbe aussi le royaume voisin de Sukhothai.",
     "Ayutthaya devient l’un des grands ports d’Asie, où vivent des marchands chinois, japonais, perses, portugais, hollandais et français.",
     "Il affronte souvent la Birmanie : vaincu en 1569, il retrouve son indépendance grâce au roi [[naresuan|Naresuan]] ; sous le roi Narai, il échange des [[ambassade-du-siam-en-france|ambassades avec Louis XIV]].",
     "En 1767, l’armée birmane prend et détruit Ayutthaya ; le général Taksin reconstitue le royaume, dont la capitale deviendra Bangkok."
@@ -39,8 +39,8 @@
     { "annee": 1351, "evenement": "Fondation d’Ayutthaya", "info": "Ramathibodi Ier fonde Ayutthaya." },
     {
       "annee": 1431,
-      "evenement": "Prise d’Angkor",
-      "info": "Les armées d’Ayutthaya prennent Angkor ; la cour khmère part vers le sud.",
+      "evenement": "Prise d’Angkor, selon les chroniques",
+      "info": "Vers 1431, selon les chroniques, les armées d’Ayutthaya prennent Angkor ; déjà affaiblie, la capitale khmère est peu à peu délaissée au profit du sud.",
       "ref": "abandon-d-angkor"
     },
     {
@@ -73,7 +73,7 @@
       "fin": 1488,
       "resume": "Ayutthaya s’impose face aux Khmers et à Sukhothai ; le roi Trailokanat organise l’administration.",
       "evenements": [
-        { "annee": 1431, "evenement": "Prise d’Angkor", "ref": "abandon-d-angkor" },
+        { "annee": 1431, "evenement": "Prise d’Angkor, selon les chroniques", "ref": "abandon-d-angkor" },
         { "annee": 1438, "evenement": "Rattachement de Sukhothai" }
       ]
     },
@@ -124,7 +124,7 @@
       "debut": 1424,
       "fin": 1448,
       "dynastie": "rois",
-      "note": "prend Angkor",
+      "note": "prend Angkor selon les chroniques",
       "cle": true
     },
     {
@@ -197,7 +197,7 @@
       "allies": [],
       "morts": "Inconnues",
       "vainqueur": "Ayutthaya",
-      "consequences": "Après un long siège, les armées d’Ayutthaya prennent Angkor ; la cour khmère s’installe plus au sud, près de Phnom Penh.",
+      "consequences": "Selon les chroniques royales, les armées d’Ayutthaya prennent Angkor vers 1431 ; cette attaque accélère un déclin déjà engagé et le déplacement de la cour khmère vers le sud, près de Phnom Penh.",
       "wikiUrl": "https://fr.wikipedia.org/wiki/Empire_khmer"
     },
     {

@@ -104,7 +104,7 @@ export default {
       kicker: 'Découvertes',
       title: 'La tombe des nobles dames',
       body:
-        "En 2012, à El Castillo de Huarmey, sur la côte nord du Pérou, des archéologues polonais et péruviens découvrent une tombe huari intacte, jamais pillée. Elle abrite des dizaines de femmes de l'élite, avec des bijoux en or et en argent.",
+        "En 2012, à El Castillo de Huarmey, sur la côte nord du Pérou, des archéologues polonais et péruviens mettent au jour une tombe huari intacte, annoncée au public en 2013. Jamais pillée, elle abrite près d'une soixantaine de femmes de l'élite, avec des bijoux en or et en argent.",
     },
     {
       id: 'chronologie',

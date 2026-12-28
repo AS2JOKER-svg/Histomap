@@ -70,7 +70,7 @@ export default {
         { year: 1350, label: 'Hayam Wuruk roi' },
         { year: 1365, label: 'Le poème Nagarakertagama' },
         { year: 1404, label: 'Guerre de Paregreg' },
-        { year: 1527, label: 'Fin de l’empire' },
+        { year: 1527, label: 'Fin de l’empire, parfois placée dès 1478' },
       ],
     },
     {
@@ -80,7 +80,7 @@ export default {
       kicker: 'Fin',
       title: 'Le déclin',
       body:
-        "Au XVe siècle, des guerres de succession affaiblissent l'empire, tandis que les ports musulmans de la côte, comme Malacca et Demak, deviennent plus puissants. Majapahit disparaît vers 1527.",
+        "Au XVe siècle, des guerres de succession affaiblissent l'empire, tandis que les ports musulmans de la côte, comme Malacca et Demak, gagnent en puissance. La tradition javanaise place sa chute en 1478, mais ses derniers restes ne disparaissent que vers 1527.",
     },
     {
       id: 'mongols',
@@ -160,7 +160,7 @@ export default {
     { id: 'declin', carte: 'declin', type: 'mcq', prompt: 'Au XVe siècle, qui gagne en puissance pendant que Majapahit décline ?', options: ['Des ports musulmans', 'Des royaumes chrétiens', 'Des cités bouddhistes', 'Des tribus nomades'], answer: 0 },
     { id: 'paregreg', carte: 'paregreg', type: 'mcq', prompt: 'Qu’est-ce que la guerre de Paregreg, en 1404 ?', options: ['Une guerre de succession', 'Une guerre contre des pirates', 'Une révolte de paysans', 'Une invasion chinoise'], answer: 0 },
     { id: 'bali', carte: 'bali', type: 'tf', prompt: 'Selon la tradition, une partie de la noblesse de Majapahit se réfugie à Bali.', answer: true },
-    { id: 'fin', carte: 'declin', type: 'mcq', prompt: 'Vers quelle année Majapahit disparaît-il ?', options: ['Vers 1527', 'Vers 1350', 'Vers 1700', 'Vers 1850'], answer: 0 },
+    { id: 'fin', carte: 'declin', type: 'mcq', prompt: 'Jusque vers quelle année les derniers restes de Majapahit subsistent-ils ?', options: ['Vers 1527', 'Vers 1350', 'Vers 1700', 'Vers 1850'], answer: 0, explanation: 'La tradition javanaise place déjà sa chute en 1478.' },
     { id: 'ordre', carte: ['chronologie', 'apogee'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Fondation de Majapahit', 'Poème énumérant les terres du royaume', 'Guerre de Paregreg', 'Fin de l’empire'] },
     { id: 'pourquoi-religions', carte: 'religions', type: 'mcq', prompt: 'Aux yeux de beaucoup à la cour de Majapahit, pourquoi les deux religions s’accordent-elles ?', options: ['Elles mènent à la même vérité', 'Elles ont le même fondateur', 'Elles partagent un livre sacré', 'Elles sont nées dans l’archipel'], answer: 0 },
   ],
@@ -169,6 +169,6 @@ export default {
     '1293 : Raden Wijaya chasse les Mongols et fonde Majapahit, à Java',
     'Gajah Mada et Hayam Wuruk étendent son influence sur l’archipel',
     'Hindouisme et bouddhisme mêlés ; la devise « l’unité dans la diversité »',
-    'Guerres de succession et essor des sultanats : fin vers 1527',
+    'Guerres de succession et essor des sultanats : fin entre 1478 et 1527 environ',
   ],
 }

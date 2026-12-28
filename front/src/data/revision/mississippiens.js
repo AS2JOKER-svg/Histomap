@@ -39,7 +39,7 @@ export default {
       kicker: 'Architecture',
       title: 'Le Monks Mound',
       body:
-        "Le grand tertre de Cahokia, haut d'environ 30 mètres, est le plus grand ouvrage de terre des Amériques. Il a fallu des millions de paniers de terre pour le construire.",
+        "À Cahokia, ce monument haut d'environ 30 mètres est le plus grand tertre bâti par les Mississippiens. Il a fallu des millions de paniers de terre pour le construire.",
     },
     {
       id: 'religion',
@@ -91,7 +91,7 @@ export default {
       kicker: 'Fin',
       title: 'La fin des grandes chefferies',
       body:
-        "Cahokia est abandonnée vers 1350. D'autres centres, comme Moundville ou Etowah, prospèrent encore, mais au XVIe siècle les épidémies venues d'Europe font disparaître la plupart des grandes chefferies.",
+        "Cahokia est abandonnée vers 1350. D'autres centres, comme Moundville ou Etowah, durent plus longtemps ; à partir du XVIe siècle, les guerres et les épidémies venues d'Europe touchent inégalement les régions et entraînent le déclin de la plupart des grandes chefferies.",
     },
 
     // ── Niveau 2 ──
@@ -157,7 +157,7 @@ export default {
     { id: 'woodhenge', carte: 'woodhenge', type: 'mcq', prompt: 'À quoi servait sans doute le « Woodhenge » ?', options: ['De calendrier solaire', 'De marché couvert', 'De terrain de chasse', 'De prison'], answer: 0 },
     { id: 'abandon', carte: 'chronologie', type: 'mcq', prompt: 'Vers quand la plus grande ville mississippienne est-elle abandonnée ?', options: ['Vers 1350', 'Vers 1150', 'Vers 1600', 'Vers 900'], answer: 0 },
     { id: 'desoto', carte: 'mabila', type: 'mcq', prompt: 'Quel conquistador mène l’expédition qui affronte les guerriers du chef Tascalusa en 1540 ?', options: ['Hernando de Soto', 'Hernán Cortés', 'Francisco Pizarro', 'Francisco de Coronado'], answer: 0 },
-    { id: 'epidemies', carte: 'fin', type: 'tf', prompt: 'Au XVIe siècle, les maladies venues d’Europe épargnent les chefferies mississippiennes.', answer: false, explanation: 'Des épidémies contribuent à la disparition de la plupart des grandes chefferies.' },
+    { id: 'epidemies', carte: 'fin', type: 'tf', prompt: 'Au XVIe siècle, les maladies venues d’Europe épargnent les chefferies mississippiennes.', answer: false, explanation: 'Avec un effet variable selon les régions, ces épidémies contribuent au déclin de la plupart des grandes chefferies.' },
     { id: 'ordre', carte: 'chronologie', type: 'order', prompt: 'Remets dans l’ordre.', items: ['Débuts de la culture mississippienne', 'Essor de la plus grande ville', 'Abandon de la plus grande ville', 'Bataille de Mabila'] },
   ],
 

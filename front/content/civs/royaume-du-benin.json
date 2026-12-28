@@ -35,7 +35,7 @@
   "essentiel": [
     "Selon la tradition, la dynastie des obas du Bénin est fondée vers la fin du XIIe siècle par Eweka, fils d’un prince d’Ifé.",
     "Au XVe siècle, l’oba Ewuare transforme Benin City en grande capitale entourée de fossés et de remparts de terre.",
-    "Les Portugais arrivent en 1486 ; le royaume commerce le poivre, l’ivoire et des captifs contre des manilles de cuivre et de laiton.",
+    "Après avoir longé la côte vers 1472, les Portugais atteignent Benin City en 1485 ou 1486 ; le royaume échange du poivre, de l’ivoire et des tissus, puis des captifs, contre des manilles de cuivre et de laiton.",
     "Les artistes de la cour fondent les célèbres [[bronzes-du-benin|bronzes du Bénin]], têtes et plaques qui racontent l’histoire des obas ; la [[reine-idia|reine mère Idia]] est représentée dans un masque d’ivoire devenu célèbre.",
     "En 1897, une [[expedition-punitive-de-benin|expédition britannique]] incendie la ville et emporte des milliers d’œuvres ; l’oba [[ovonramwen|Ovonramwen]] est exilé."
   ],
@@ -52,8 +52,8 @@
     },
     {
       "annee": 1486,
-      "evenement": "Les Portugais",
-      "info": "Le navigateur João Afonso de Aveiro atteint Benin City."
+      "evenement": "Les Portugais à Benin City",
+      "info": "En 1485 ou 1486, le navigateur João Afonso de Aveiro atteint Benin City, après de premières reconnaissances côtières vers 1472."
     },
     {
       "annee": 1515,
@@ -87,7 +87,7 @@
       "resume": "Ewuare, Ozolua et Esigie conquièrent de vastes territoires ; les Portugais arrivent ; l’art de la cour atteint son apogée.",
       "evenements": [
         { "annee": 1440, "evenement": "Ewuare le Grand" },
-        { "annee": 1486, "evenement": "Arrivée des Portugais" },
+        { "annee": 1486, "evenement": "Les Portugais à Benin City (1485 ou 1486)" },
         { "annee": 1515, "evenement": "Guerre d’Idah" }
       ]
     },

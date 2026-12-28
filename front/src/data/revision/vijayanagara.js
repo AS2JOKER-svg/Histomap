@@ -48,7 +48,7 @@ export default {
       kicker: 'Ville',
       title: 'Une ville immense',
       body:
-        "Vers 1500, la capitale aurait compté plusieurs centaines de milliers d'habitants. Le voyageur portugais Domingo Paes la juge aussi grande que Rome, et s'étonne de la richesse de ses marchés.",
+        "Au début du XVIe siècle, la capitale aurait compté plusieurs centaines de milliers d'habitants. Vers 1520, le voyageur portugais Domingo Paes la juge aussi grande que Rome et s'étonne de la richesse de ses marchés.",
     },
     {
       id: 'temples',

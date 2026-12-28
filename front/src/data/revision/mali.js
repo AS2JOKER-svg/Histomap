@@ -113,7 +113,7 @@ export default {
       type: 'person',
       nom: 'Ibn Battuta',
       role: 'Voyageur marocain',
-      dates: '1304 – vers 1377',
+      dates: '1304 – 1368 ou 1377',
       description: "En 1352-1353, il visite le Mali sous le règne de Mansa Souleymane, frère de Mansa Moussa. Il décrit la sécurité des routes, la justice du roi et les cérémonies de la cour.",
     },
     {

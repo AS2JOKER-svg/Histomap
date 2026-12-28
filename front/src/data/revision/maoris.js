@@ -83,7 +83,7 @@ export default {
       allies: ['Tribus maories'],
       vainqueur: 'Aucun (guerres entre tribus)',
       consequences:
-        "Les tribus qui obtiennent les premières des mousquets auprès des Européens attaquent leurs rivales. Ces guerres, jusqu'à la fin des années 1830, font peut-être 20 000 morts ou plus.",
+        "Les tribus qui obtiennent les premières des mousquets auprès des Européens attaquent leurs rivales. Très meurtrières dans les années 1820 et 1830, ces guerres s'éteignent au début des années 1840 après avoir fait peut-être 20 000 morts ou plus.",
     },
     {
       id: 'waitangi',
@@ -92,7 +92,7 @@ export default {
       kicker: 'Fin',
       title: 'Le traité de Waitangi',
       body:
-        "Le 6 février 1840, plus de 500 chefs et la Couronne britannique signent le traité de Waitangi. Les versions anglaise et maorie ne disent pas la même chose sur la souveraineté : il est toujours discuté aujourd'hui.",
+        "Le 6 février 1840, une quarantaine de chefs maoris signent le traité de Waitangi avec la Couronne britannique, suivis d'environ 500 autres dans les mois suivants. Les versions anglaise et maorie ne disent pas la même chose sur la souveraineté : il est toujours discuté aujourd'hui.",
     },
 
     // ── Niveau 2 ──
@@ -157,7 +157,7 @@ export default {
     { id: 'cook', carte: 'chronologie', type: 'mcq', prompt: 'Quel navigateur britannique arrive chez les Maoris en 1769 ?', options: ['James Cook', 'Henry Hudson', 'Francis Drake', 'Walter Raleigh'], answer: 0 },
     { id: 'mousquets', carte: 'chronologie', type: 'mcq', prompt: 'Quelle arme donne son nom aux guerres entre tribus maories du début du XIXe siècle ?', options: ['Le mousquet', 'Le canon', 'L’arbalète', 'Le sabre'], answer: 0 },
     { id: 'hongihika', carte: 'hongihika', type: 'mcq', prompt: 'Quel chef maori rencontre le roi George IV en 1820 ?', options: ['Hongi Hika', 'Te Rauparaha', 'Te Wherowhero', 'Hōne Heke'], answer: 0 },
-    { id: 'waitangi', carte: 'waitangi', type: 'mcq', prompt: 'Quel traité est signé en 1840 entre des chefs maoris et la Couronne britannique ?', options: ['Celui de Waitangi', 'Celui de Versailles', 'Celui de Nankin', 'Celui de Paris'], answer: 0 },
+    { id: 'waitangi', carte: 'waitangi', type: 'mcq', prompt: 'Quel traité est signé en 1840 entre des chefs maoris et la Couronne britannique ?', options: ['Celui de Waitangi', 'Celui de Versailles', 'Celui de Nankin', 'Celui de Paris'], answer: 0, explanation: 'Une quarantaine de chefs le signent le 6 février, puis environ 500 autres dans les mois suivants.' },
     { id: 'versions', carte: 'waitangi', type: 'tf', prompt: 'Les versions anglaise et maorie du traité de 1840 disent exactement la même chose.', answer: false, explanation: 'Elles diffèrent sur la souveraineté, un point toujours discuté aujourd’hui.' },
     { id: 'ordre', carte: ['chronologie', 'waitangi'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Arrivée des premiers habitants', 'Passage d’Abel Tasman', 'Arrivée d’une expédition britannique', 'Signature d’un traité avec la Couronne britannique'] },
     { id: 'consequence-moas', carte: 'moas', type: 'mcq', prompt: 'Quelle est la conséquence de l’arrivée des humains pour les moas ?', options: ['Ils disparaissent assez vite', 'Ils se réfugient sur des îlots', 'Ils vivent dans des enclos', 'Ils sont vénérés et protégés'], answer: 0, explanation: 'Les premiers habitants les chassent : ils disparaissent en un ou deux siècles.' },

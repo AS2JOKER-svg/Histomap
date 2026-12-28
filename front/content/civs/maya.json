@@ -27,7 +27,7 @@
     {
       "annee": 562,
       "evenement": "Défaite de Tikal",
-      "info": "Tikal est vaincue par la cité de Caracol, alliée de la puissance rivale Calakmul."
+      "info": "Tikal subit une lourde défaite, attribuée selon les lectures d’une inscription endommagée à Caracol ou directement à la dynastie du Serpent (Calakmul), son alliée."
     },
     {
       "annee": 683,
@@ -81,7 +81,7 @@
       "debut": 537,
       "fin": 562,
       "dynastie": "tikal",
-      "note": "vaincu par Caracol"
+      "note": "vaincu en 562 face à Caracol et Calakmul"
     },
     { "nom": "Nuun Ujol Chaak", "titre": "Roi de Tikal", "debut": 657, "fin": 679, "dynastie": "tikal" },
     {
@@ -161,7 +161,7 @@
       "debut": 553,
       "fin": 593,
       "dynastie": "autres",
-      "note": "vainqueur de Tikal en 562"
+      "note": "associé à la défaite de Tikal en 562 (rôle exact face à Calakmul discuté)"
     },
     {
       "nom": "Itzamnaaj Bahlam III",
@@ -211,7 +211,7 @@
       "adversaires": ["Calakmul et ses alliés (dont Caracol)"],
       "allies": ["Royaume de Tikal et ses alliés"],
       "morts": "Inconnues ; des rois capturés sont sacrifiés",
-      "vainqueur": "Calakmul (562), puis Tikal (695)",
+      "vainqueur": "Caracol ou Calakmul (562), puis Tikal (695)",
       "consequences": "Calakmul domine les basses terres pendant plus d’un siècle, avant que Tikal ne la batte en 695. Ces guerres incessantes ont peut-être contribué à l’effondrement.",
       "wikiUrl": "https://fr.wikipedia.org/wiki/Calakmul"
     }
@@ -268,7 +268,7 @@
       "evenements": [
         { "annee": 378, "evenement": "Arrivée de Siyaj K’ak’ à Tikal" },
         { "annee": 426, "evenement": "Fondation de la dynastie de Copán" },
-        { "annee": 562, "evenement": "Défaite de Tikal face à Caracol" }
+        { "annee": 562, "evenement": "Défaite de Tikal face à Caracol et Calakmul" }
       ]
     },
     {

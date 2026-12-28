@@ -152,7 +152,7 @@ export default {
     { id: 'capitale', carte: 'carte', type: 'mcq', prompt: 'Quelle est la capitale de Cuba ?', options: ['La Havane', 'Cienfuegos', 'Kingston', 'Saint-Domingue'], answer: 0 },
     { id: 'colonie', carte: 'independance', type: 'mcq', prompt: 'De quel pays Cuba était-elle une colonie jusqu’en 1898 ?', options: ['L’Espagne', 'La France', 'Le Royaume-Uni', 'Le Portugal'], answer: 0 },
     { id: 'independance', carte: 'independance', type: 'mcq', prompt: 'En quelle année Cuba devient-elle indépendante ?', options: ['1902', '1886', '1924', '1940'], answer: 0 },
-    { id: 'guantanamo', carte: 'independance', type: 'mcq', prompt: 'Quelle base les États-Unis gardent-ils à Cuba après l’indépendance ?', options: ['Guantánamo', 'Pearl Harbor', 'Diego Garcia', 'Okinawa'], answer: 0 },
+    { id: 'guantanamo', carte: 'independance', type: 'mcq', prompt: 'Quelle base les États-Unis gardent-ils à Cuba après l’indépendance ?', options: ['Guantánamo', 'Pearl Harbor', 'Diego Garcia', 'Clark Field'], answer: 0 },
     { id: 'marti', carte: 'marti', type: 'mcq', prompt: 'Quel poète est le grand héros national de Cuba ?', options: ['José Martí', 'José Rizal', 'Rubén Darío', 'Pablo Neruda'], answer: 0 },
     { id: 'sucre', carte: 'batista', type: 'mcq', prompt: 'De quel produit l’économie cubaine dépend-elle avant la révolution ?', options: ['Du sucre', 'Du blé', 'Du pétrole', 'Du cuivre'], answer: 0 },
     { id: 'batista', carte: 'revolution', type: 'mcq', prompt: 'Quel dictateur s’enfuit de Cuba le 1er janvier 1959 ?', options: ['Fulgencio Batista', 'Gerardo Machado', 'Anastasio Somoza', 'Rafael Trujillo'], answer: 0 },

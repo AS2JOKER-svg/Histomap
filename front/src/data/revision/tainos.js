@@ -10,7 +10,7 @@ export default {
       kicker: 'Origines',
       title: 'Le peuple des Grandes Antilles',
       body:
-        "Venus d'Amérique du Sud en pirogue au cours des siècles, les ancêtres des Taïnos peuplent les Grandes Antilles (Hispaniola, Cuba, Porto Rico, la Jamaïque) et les Bahamas. Leur culture s'affirme vers l'an 1000.",
+        "Venus d'Amérique du Sud en pirogue au cours des siècles, les ancêtres des Taïnos peuplent les Bahamas et les Grandes Antilles : Hispaniola, Cuba, Porto Rico et la Jamaïque. Leur culture s'affirme vers l'an 1000.",
     },
     {
       id: 'carte',

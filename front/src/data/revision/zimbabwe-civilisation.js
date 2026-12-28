@@ -45,7 +45,7 @@ export default {
       tier: 1,
       type: 'keyfigure',
       kicker: 'Apogée',
-      value: '≈ 10 000',
+      value: '10 000',
       label: "habitants au plus au XIVe siècle, selon une étude récente",
       caption: "C'est la plus grande ville d'Afrique australe avant la colonisation. Des estimations plus anciennes allaient jusqu'à 20 000 habitants : les chiffres restent incertains.",
     },

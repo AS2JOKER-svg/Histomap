@@ -1,7 +1,7 @@
 ---
 id: 125b
 titre: Cartes et fiches du Moyen Âge à corriger, partie 2 — Asie, Océanie, Afrique, Amériques
-statut: ready
+statut: review
 executant: redacteur
 complexite: haute
 ux: non
@@ -340,6 +340,25 @@ Passe demandée par le chef de projet après relecture du diff d'`agy-carbon`. *
 - `npm --prefix front run data` : 0 erreur, 0 alerte ; 214 chapitres, 2 978 cartes, 3 791 questions rédigées ; questions générées : 2 105 sur `main`, 2 103 après `agy-carbon`, **2 104** maintenant (seule perte : le vrai / faux de `ghana-med`).
 - `biais` : `nettementPlusLongue` 160, `reponseDansEnonce` 11, `leurreSuspect` 10. `questions-cartes` : 0 salle sous le seuil. `eclairs` : 214 salles à 3 questions dans Découvrir.
 - Les deux `grep` des critères : aucun résultat.
+
+### Corrections après le premier verdict
+
+**Demandées par le testeur** (textes proposés appliqués tels quels)
+- `tolteques.js`, question `turquoise`, explication : « Elle venait sans doute du sud-ouest… » → « Une partie de cette turquoise venait sans doute du sud-ouest des États-Unis actuels. »
+- `tainos.js`, carte `antilles` : « …peuplent les Bahamas et les Grandes Antilles : Hispaniola, Cuba, Porto Rico et la Jamaïque. »
+- `zimbabwe-civilisation.json`, population : « Environ 10 000 habitants au plus » → « 10 000 habitants au plus ».
+
+**Ajoutées par le rédacteur** (à relire)
+- `zimbabwe-civilisation.js`, carte `population` : « ≈ 10 000 » suivi de « habitants au plus » avait le même défaut que la fiche → « 10 000 ».
+- `sultanat-de-delhi.json`, `essentiel` : « Ses successeurs bâtissent le Qutb Minar » → « achèvent » (signalé par le testeur ; la carte `qutb` le dit commencé vers 1200, `discoveries/qutb-minar.json` par Aibak).
+
+**Même défaut cherché dans les 24 chapitres** : énoncés, réponses, leurres, explications, vrai / faux, listes d'ordre et récapitulatifs relus face aux cartes corrigées, puis recherche par mots dans les fiches. Aucun autre cas dans `fichiers`.
+
+**Hors de `fichiers`, signalé en plus**
+- `events/premier-voyage-de-colomb.json` : « guerres, travail forcé et surtout épidémies », alors que les Taïnos disent maintenant le poids de chaque cause discuté.
+- `singapour.js`, carte `carrefour` : détroit de Malacca, « passage obligé ».
+
+**Résultats** : `verif.sh` code 0 (lint 0 erreur, 100 tests unitaires, build, 6 e2e) ; `cmp.mjs` « id : OK », 24 chapitres ; `data` 0 erreur, 0 alerte, 2 104 questions générées ; `gen.mjs` : seule perte, le vrai / faux de `ghana-med` ; `biais` 160 / 11 / 10 ; aucune salle sous le seuil ; les deux `grep` sans résultat.
 
 ## Notes du testeur
 

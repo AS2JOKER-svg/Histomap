@@ -1,7 +1,7 @@
 ---
 id: 108e1
 titre: Questions du Contemporain, lot 1 — Europe de l'Ouest et du Nord (8 salles)
-statut: review
+statut: ready
 executant: redacteur
 complexite: haute
 ux: non
@@ -153,3 +153,30 @@ Dernier moteur : agent redacteur (Opus) | Heure : - | En cours : terminé
 - `grece-moderne/jeux` : « la délégation grecque ouvre toujours le défilé » : de mémoire, exception à Athènes en 2004, à vérifier. Aucune question ne porte dessus.
 
 ## Notes du testeur
+### Verdict du 2026-12-28 : RENVOYÉ
+- Tests : `npm run data` → code 0, 0 erreur, 0 alerte (214 chapitres, 2978 cartes, 3846 questions, 100 tests unitaires). `npm run lint` et `npm run test:e2e` lancés ensemble (équivalent de `npm test`) → codes 0 et 0 : 0 erreur, 19 avertissements, build, 6 e2e réussis (22,7 s). `biais`, `questions-cartes`, `eclairs` → code 0.
+- Critères :
+  - `biais` ✅ (0 signalée, 0 leurre suspect, 0 réponse dans l'énoncé sur les 8 salles)
+  - Bonne réponse la plus longue ✅ (34 / 124 = 27,4 %, recalculé par un script séparé ; strictement 11,3 %)
+  - Strictement la plus courte ✅ (16 / 124 = 12,9 % ; au plus 4 sur 16, `france-contemp`)
+  - Stratégie « écarter les extrêmes » ✅ (29,4 %, recalculé)
+  - Vrai / faux ✅ (11 « vrai » sur 21, 52,4 %)
+  - « Pourquoi » ✅ (2 par salle du tronc, 1 par annexe, cartes `tier: 1`)
+  - `id`, `cards`, `recap` ✅ (tout sauf `quiz` identique à `main`, 0 `id` perdu, 12 ajoutés, 0 doublon)
+  - `questions-cartes` et `eclairs` ✅ (comparés à une copie de `main` : 0 salle sous le seuil, aucune baisse, Approfondir identique)
+  - Relecture factuelle ❌ (une réponse ne se lit pas sur sa carte, voir correction 1)
+- Diff : conforme (8 chapitres et le ticket ; aucun code, aucun test touché).
+- Relecture factuelle (contenu) : 153 questions relues face à leur carte, 1 bloquante, 3 retouches. Sources lues (Wikipédia, API, client générique) : référendums grecs de 1973 et 1974, protocole de Londres de 1830, prise de Rome et siège de 1849, putsch de Munich, Shoah, Robert Schuman, Joseph Bonaparte, défilé de 2004, Turing et Enigma. Tout le reste est vérifié de mémoire.
+- Corrections demandées :
+  1. **Bloquante** — `grece-moderne/capitale` — la carte `chronologie` cite les Jeux d'Athènes, jamais le mot « capitale » : la réponse demande une connaissance extérieure (principe 3, guide « Relier les questions aux cartes »). Le défaut existait sur `main`, mais la spec demande une carte où la réponse se lit. Même `id`, même carte, texte proposé : `prompt: 'En quelle année l’indépendance de la Grèce est-elle reconnue ?', options: ['1830', '1815', '1848', '1878'], answer: 0`. Aucun autre énoncé, élément d'ordre ou explication du chapitre ne donne 1830.
+- Retouches non bloquantes, à faire dans le même passage :
+  2. `grece-moderne/effet-chute` — les militaires ont aboli la monarchie en juin 1973 ; le référendum de décembre 1974 confirme (sources lues). « abolit » est l'usage courant et suit la carte, une seule réponse reste possible. Plus exact, même longueur : `'Un référendum écarte la monarchie'`.
+  3. `italie-contemp/ordre` — « Prise de Rome » désigne d'ordinaire 1870, mais la ville est aussi prise en 1849 et en 1944, et 1944 changerait l'ordre. Remplacer par `'Rome devient la capitale du royaume'` (carte `etapes`).
+  4. `allemagne/cristal` — le leurre « La Saint-Barthélemy » (1572) n'est pas de la même époque. Remplacer par `'Le putsch de Munich'` (1923).
+- Les 4 textes ont été essayés dans une copie : `data`, `biais`, `eclairs`, `questions-cartes` → code 0, 0 signalée sur les 8 salles, plus longue 28,2 %, plus courte 12,9 %, stratégie 29,2 %, `eclairs` inchangé.
+- Points tranchés, à garder tels quels : `royaume-uni/elisabeth` (règne terminé, la carte le dit, le fait ne changera plus) ; `allemagne/shoah` (définition exacte, leurres réels et distincts, rien de négationniste ; le chiffre est dans l'explication) ; `allemagne/auschwitz` (aucun des trois autres lieux n'a été un centre de mise à mort ; retirer « le plus grand » est justifié).
+- Cartes à corriger dans un autre ticket :
+  - `union-europeenne/schuman` : confirmé, Schuman est de 1958 à 1960 le premier président de l'Assemblée parlementaire européenne ; le texte proposé par le développeur convient.
+  - `espagne-contemp/mayo` : confirmé, Joseph devient roi après le 2 mai 1808 ; le texte proposé convient.
+  - `grece-moderne/jeux` : confirmé, « toujours » est faux : à Athènes en 2004, l'équipe grecque est entrée la dernière, seul son porte-drapeau ouvrait le défilé. Proposé : « la délégation grecque ouvre d'ordinaire le défilé ».
+  - `grece-moderne/democratie` : « un référendum abolit la monarchie » → « un référendum confirme la fin de la monarchie ».

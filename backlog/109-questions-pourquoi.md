@@ -1,7 +1,7 @@
 ---
 id: 109
 titre: Au moins une question « pourquoi » par salle (cause, conséquence, rôle)
-statut: en-cours
+statut: review
 executant: redacteur
 complexite: haute
 ux: non
@@ -27,11 +27,11 @@ Antiquité : fait dans les lots 108b1 à 108b5 (sprint 006). Moyen Âge, Temps m
 - Hors périmètre : cartes, fiches, questions existantes (une erreur vue est signalée dans les notes), code, nouveaux types de questions (phase 2).
 
 ## Critères d'acceptation
-- [ ] `npm run biais` : au moins 2 « pourquoi » dans chaque salle du tronc de la liste et 1 dans chaque annexe ; 0 question signalée sur les 7 salles.
-- [ ] `git diff main` : seules des questions ajoutées dans les 7 fichiers, aucun `id` perdu, `cards` et `recap` inchangés.
-- [ ] `npm run data` → 0 erreur, 0 alerte ; `npm run eclairs` et `npm run questions-cartes` sans régression (avant / après dans les notes).
+- [x] `npm run biais` : au moins 2 « pourquoi » dans chaque salle du tronc de la liste et 1 dans chaque annexe ; 0 question signalée sur les 7 salles.
+- [x] `git diff main` : seules des questions ajoutées dans les 7 fichiers, aucun `id` perdu, `cards` et `recap` inchangés.
+- [x] `npm run data` → 0 erreur, 0 alerte ; `npm run eclairs` et `npm run questions-cartes` sans régression (avant / après dans les notes).
 - [ ] Relecture factuelle séparée du testeur (Opus) : 0 erreur.
-- [ ] `npm test` vert.
+- [x] `npm test` vert.
 
 ## Journal de relais
 Dernier moteur : agy-claude | Heure : 13:30 | En cours : étape 10
@@ -44,8 +44,27 @@ Dernier moteur : agy-claude | Heure : 13:30 | En cours : étape 10
 - [x] Étape 7 : `megalithes-europe.js`
 - [x] Étape 8 : corriger la longueur des réponses dans les 10 questions ajoutées. Aujourd'hui la bonne réponse est presque toujours la plus courte des quatre : raccourcir des leurres (ou étoffer un peu la bonne réponse) pour qu'elle soit strictement la plus courte dans **3 questions au plus sur 10**, et strictement la plus longue dans 3 au plus. Aucun `id` changé.
 - [x] Étape 9 : `europe-paleo/neandertal-froid` : remplacer le leurre « Il passe l'hiver endormi dans les grottes » (une hypothèse d'hibernation a été publiée pour des ancêtres de Néandertal : le leurre n'est pas sûrement faux). `caral-supe/abandon` : les Incas et les épidémies venues d'Europe sont anachroniques et s'éliminent seuls : en garder un au plus, l'autre remplacé par une cause crédible mais absente de la carte et non retenue par les chercheurs.
-- [ ] Étape 10 : Notes du développeur (tableau des 10 questions avec la carte et la phrase qui donne la réponse), `npm --prefix front run data` (0 erreur, 0 alerte), `npm test`, statut `review`. Commandes autorisées : seulement `npm --prefix front run data`, `npm --prefix front run questions-cartes` et `npm test`, lancées telles quelles depuis la racine ; toute autre commande (`node`, `grep`, `wc`, `git`…) arrête le relais. `biais` et `eclairs` seront lancés par le chef de projet.
+- [x] Étape 10 (faite par le chef de projet) : Notes du développeur (tableau des 10 questions avec la carte et la phrase qui donne la réponse), `npm --prefix front run data` (0 erreur, 0 alerte), `npm test`, statut `review`. Commandes autorisées : seulement `npm --prefix front run data`, `npm --prefix front run questions-cartes` et `npm test`, lancées telles quelles depuis la racine ; toute autre commande (`node`, `grep`, `wc`, `git`…) arrête le relais. `biais` et `eclairs` seront lancés par le chef de projet.
 
 ## Notes du développeur
+**Qui a fait quoi** : questions et corrections de longueur par `agy-claude` (Opus, deux passages, arrêtés tous les deux par une commande non autorisée avant l'étape 10) ; notes et vérifications par le chef de projet (Claude Code).
+
+| Question | Carte (Découvrir) | Phrase qui donne la réponse |
+|---|---|---|
+| `europe-paleo/feu-role` | `feu` | « Le feu réchauffe, éclaire, éloigne les bêtes sauvages » |
+| `europe-paleo/neandertal-froid` | `neandertal` | « Trapu et adapté au froid » |
+| `gobekli-tepe/cimetiere` | `decouverte` | « d'abord été pris pour un simple cimetière médiéval » |
+| `gobekli-tepe/rassemblements` | `temple-ville` | « des groupes dispersés se réunissaient pour des fêtes et des rituels » |
+| `hominides-est/fossiles` | `berceau` | « Volcans, lacs et rivières y ont enfoui et protégé des fossiles » |
+| `hominides-est/mains` | `bipedie` | « Les mains libérées pourront ensuite porter et fabriquer des objets » |
+| `mesopotamie-prehist/jetons-ecriture` | `jetons` | « lointains ancêtres des signes de l'écriture » |
+| `caral-supe/abandon` | `fin` | « plusieurs causes possibles : séismes, sécheresses… » |
+| `chine-neo/poterie-usage` | `poterie` | « sans doute pour cuire des aliments » |
+| `megalithes-europe/territoire` | `tombes` | « montrer que le territoire appartenait à la communauté » |
+
+- Questions : 3 883 → 3 893 (10 `id` ajoutés, aucun retiré, aucune question existante modifiée). « Pourquoi » : 287 → 297.
+- Sur les 10 : bonne réponse strictement la plus courte dans 3, strictement la plus longue dans 1.
+- `npm test` → code 0 (0 erreur de lint, contenu valide, 100 tests unitaires, build, 6 e2e). `biais`, `eclairs`, `questions-cartes` → code 0 : 0 question signalée ; 214 salles à 3 questions éclair dans Découvrir (le maximum) ; 0 salle sous le seuil.
+- À contrôler par le testeur : les faits et les leurres n'ont pas été vérifiés avec une source extérieure, seulement face aux cartes.
 
 ## Notes du testeur

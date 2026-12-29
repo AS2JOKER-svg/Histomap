@@ -1,7 +1,7 @@
 ---
 id: 128
 titre: Guide d'édition — règles pour étendre le Contemporain à 2025 et seuils de biais des questions
-statut: ready
+statut: en-cours
 executant: redacteur   # rédigé par l'agent historien (Opus), sans relais
 complexite: haute
 ux: non

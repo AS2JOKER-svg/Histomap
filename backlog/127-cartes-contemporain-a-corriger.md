@@ -198,6 +198,8 @@ Dernier moteur : agy-neon | Heure : 13:59 | En cours : terminé
 - **Commandes lancées** : aucune commande lancée conformément à la consigne explicite de l'étape 15 (« Ne lancer aucune commande ») ; `npm run data`, `npm test` et `npm run biais` sont à relancer par le chef de projet.
 - **Points d'attention** : les critères « Relecture factuelle séparée du testeur » et « `npm test` vert » restent non cochés (à vérifier par le chef de projet et le testeur).
 
+**Après la 1re revue** : étapes 10 à 15 par `agy-neon`, diff relu par le chef de projet ; lint, `validate` (100 tests unitaires), build et 6 e2e → code 0 ; `biais` : 0 question signalée. Texte de la carte `est` (Wassoulou) reformulé par le chef de projet à partir de la proposition du testeur. `conflicts.json` et `guerres-napoleoniennes.json` ajoutés au périmètre avec l'accord de l'utilisateur.
+
 ## Notes du testeur
 
 ### Verdict du 2026-12-29 : RENVOYÉ

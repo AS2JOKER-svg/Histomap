@@ -1,14 +1,14 @@
 ---
 id: 110a
 titre: Australie, Indonésie, Singapour, Thaïlande et Viêt Nam jusqu'en 2025
-statut: ready
+statut: en-cours
 executant: redacteur
 complexite: standard
 ux: non
 contenu: oui
 taille: M
 phase: 1
-fichiers: [front/content/civs/australie.json, front/content/civs/indonesie.json, front/content/civs/singapour.json, front/content/civs/thailande.json, front/content/civs/viet-nam.json, front/src/data/revision/australie.js, front/src/data/revision/indonesie.js, front/src/data/revision/singapour.js, front/src/data/revision/thailande.js, front/src/data/revision/viet-nam.js]
+fichiers: [front/content/civs/australie.json, front/content/civs/indonesie.json, front/content/civs/singapour.json, front/content/civs/thailande.json, front/content/civs/viet-nam.json, front/src/data/revision/australie.js, front/src/data/revision/indonesie.js, front/src/data/revision/singapour.js, front/src/data/revision/thailande.js, front/src/data/revision/viet-nam.js, front/content/people/lee-kuan-yew.json]
 ---
 ## Contexte
 Premier lot du 110 (calme, pour essayer les règles). Règles : `front/GUIDE_EDITION.md`, « Époque contemporaine : jusqu'en 2025 ». Décisions de l'utilisateur (sprint 011, 29/12/2026) : fiches mises à jour ; une carte de plus seulement pour un fait marquant, en `tier: 2` ; conflit Thaïlande – Cambodge sans bilan humain ni question ; pas de nouvelle carte pour Singapour et le Viêt Nam.
@@ -92,15 +92,22 @@ Hors périmètre : toute autre phrase, tout `id` existant, le code, le guide, le
 | Lương Cường président le 21/10/2024 (fin de la présidence de Tô Lâm) | [ABC / AP](https://abcnews.go.com/International/wireStory/vietnam-appoints-army-general-new-president-after-months-114982116) (lien mort au 29/12/2026) ; [Jakarta Post](https://www.thejakartapost.com/world/2024/10/22/vietnam-parliament-elects-army-general-as-state-president) ; [RFA](https://www.rfa.org/english/news/vietnam/luong-cuong-president-10212024055719.html) |
 | Populations 2025 (Indonésie 285,7 ; Thaïlande 71,6 ; Viêt Nam 101,6 millions) | [Banque mondiale](https://data.worldbank.org/?locations=VN-TH-ID), estimations de l'ONU |
 
+### 6. Corrections après la 1re revue (décisions de l'utilisateur, 29/12/2026)
+Les 5 salles sont des annexes : Approfondir n'y existe pas, une carte `tier: 2` ne serait jamais proposée. **Règle pour tous les lots du 110 : nouvelle carte en `tier: 1` dans une annexe, en `tier: 2` dans une salle du tronc.** Ce qui suit remplace les passages contraires ci-dessus.
+- Cartes `voix` (`australie.js`), `nusantara` (`indonesie.js`) et `frontiere-cambodge` (`thailande.js`) : `tier: 1`, et l'objet de la carte est déplacé juste **avant** le commentaire « Niveau 2 » (à la fin des cartes de niveau 1). Textes inchangés.
+- `viet-nam.json`, population : « Environ 102 millions en 2025 » (101,6 selon l'ONU).
+- `indonesie.json`, fin de `description` : « l’Indonésie est devenue l’un des pays qui comptent le plus de musulmans au monde. »
+- `front/content/people/lee-kuan-yew.json` : « au pouvoir depuis 1959 » → « au pouvoir à partir de 1959 ».
+
 ## Critères d'acceptation
 - [x] `grep -nE "2020|période couverte" front/content/civs/{australie,indonesie,singapour,thailande,viet-nam}.json` → rien.
-- [x] Les textes ajoutés ou changés sont ceux de la spec, à la lettre ; rien d'autre n'a changé (diff).
-- [x] Aucun `id` disparu ; 3 cartes de plus (toutes `tier: 2`) et 2 questions de plus ; aucune question ne porte sur `frontiere-cambodge`, générée ou rédigée.
+- [ ] Les textes ajoutés ou changés sont ceux de la spec, à la lettre ; rien d'autre n'a changé (diff).
+- [ ] Aucun `id` disparu ; 3 cartes de plus (toutes `tier: 1`, 10 cartes dans Découvrir pour ces 3 salles) et 2 questions de plus ; aucune question ne porte sur `frontiere-cambodge`, générée ou rédigée.
 - [x] `npm run data` → 0 erreur, 0 alerte ; `npm test` vert.
 - [ ] Relecture factuelle séparée (testeur sur Opus) : 0 erreur, 0 formulation partisane, règles « jusqu'en 2025 » du guide respectées.
 
 ## Journal de relais
-Dernier moteur : agy-neon | Heure : 15:29 | En cours : terminé
+Dernier moteur : agy-neon | Heure : 15:29 | En cours : étape 12
 - [x] Étape 1 : `front/content/civs/australie.json`
 - [x] Étape 2 : `front/src/data/revision/australie.js`
 - [x] Étape 3 : `front/content/civs/indonesie.json`
@@ -112,6 +119,13 @@ Dernier moteur : agy-neon | Heure : 15:29 | En cours : terminé
 - [x] Étape 9 : `front/content/civs/viet-nam.json`
 - [x] Étape 10 : `front/src/data/revision/viet-nam.js`
 - [x] Étape 11 : Notes du développeur, `npm run data`, `npm test`, statut `review`. Seules ces commandes sont autorisées, telles quelles ; toute autre (`node`, `grep`, `git`…) arrête le relais. Laisser décochés les critères qui demandent `grep`, le diff ou la relecture.
+- [ ] Étape 12 : `front/src/data/revision/australie.js`, carte `voix` (section 6)
+- [ ] Étape 13 : `front/src/data/revision/indonesie.js`, carte `nusantara`
+- [ ] Étape 14 : `front/src/data/revision/thailande.js`, carte `frontiere-cambodge`
+- [ ] Étape 15 : `front/content/civs/viet-nam.json`, population
+- [ ] Étape 16 : `front/content/civs/indonesie.json`, `description`
+- [ ] Étape 17 : `front/content/people/lee-kuan-yew.json`
+- [ ] Étape 18 : compléter les Notes du développeur, `npm run data`, `npm test`, statut `review` (mêmes commandes autorisées qu'à l'étape 11)
 
 ## Notes du développeur
 - **Moteur** : `agy-neon` (étapes 1 à 11).

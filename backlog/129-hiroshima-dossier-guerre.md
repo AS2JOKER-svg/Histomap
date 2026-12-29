@@ -22,8 +22,8 @@ Ajouter au tableau `sources` du même fichier : `{ "titre": "Bulletin of the Ato
 Hors périmètre : tout autre texte.
 
 ## Critères d'acceptation
-- [ ] `grep -c "sur le coup" front/content/wars/seconde-guerre-mondiale.json` : le passage des bombes atomiques a disparu ; le nouveau texte est celui de la spec, à la lettre.
-- [ ] Le dossier, la fiche et la carte `japon/atome` donnent la même fourchette et la même période.
+- [x] `grep -c "sur le coup" front/content/wars/seconde-guerre-mondiale.json` : le passage des bombes atomiques a disparu ; le nouveau texte est celui de la spec, à la lettre.
+- [x] Le dossier, la fiche et la carte `japon/atome` donnent la même fourchette et la même période.
 - [x] `npm run data` → 0 erreur, 0 alerte ; `npm test` vert.
 
 ## Journal de relais
@@ -48,4 +48,6 @@ Dernier moteur : agy-neon | Heure : 15:23 | En cours : terminé
   - Critère 2 laissé non coché car seuls les fichiers du champ `fichiers` ont été lus : la cohérence avec la fiche `bombardements-d-hiroshima-et-nagasaki` et la carte `japon/atome` (déjà signalée vérifiée au cadrage du sprint 011) reste à confirmer directement par Claude Code / le testeur.
   - À lancer si souhaité par Claude Code : vérification du diff git (aucun `id` disparu) et `npm --prefix front run links` pour contrôler l'URL ajoutée.
 - **Points incertains** : aucun (texte et source fixés mot pour mot par la spec).
+**Vérifié par le chef de projet** : `grep -c "sur le coup"` → 0 ; texte identique à la spec ; la fiche (« Environ 110 000 à 210 000 personnes meurent d’ici la fin de 1945 ») et la carte `japon/atome` concordent ; lint et `test:e2e` (contenu, 101 tests unitaires, build, 6 e2e) verts.
+
 ## Notes du testeur

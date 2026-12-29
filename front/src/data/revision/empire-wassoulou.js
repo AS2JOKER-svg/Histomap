@@ -60,7 +60,7 @@ export default {
       kicker: 'Stratégie',
       title: 'Un empire qui se déplace',
       body:
-        "Après la prise de sa capitale, Bissandougou, en 1892, Samory déplace tout son empire vers l'est, dans le nord de la Côte d'Ivoire actuelle. Il pratique la terre brûlée et détruit des villes comme Kong, en 1897.",
+        "Les Français attaquent sa capitale, Bissandougou, dès 1891 et l'occupent en 1892. Samory déplace alors tout son empire vers l'est, dans le nord de la Côte d'Ivoire actuelle. Il pratique la terre brûlée et détruit des villes comme Kong, en 1897.",
     },
     {
       id: 'chronologie',
@@ -72,7 +72,7 @@ export default {
         { year: 1878, label: 'Fondation de l’empire' },
         { year: 1882, label: 'Premiers combats contre la France' },
         { year: 1884, label: 'Samory almamy' },
-        { year: 1892, label: 'Prise de Bissandougou' },
+        { year: 1892, label: 'Occupation durable de Bissandougou' },
         { year: 1898, label: 'Capture de Samory' },
       ],
     },

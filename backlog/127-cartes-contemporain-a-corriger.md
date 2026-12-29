@@ -1,7 +1,7 @@
 ---
 id: 127
 titre: Cartes et fiches du Contemporain à corriger (signalées pendant le 108e)
-statut: en-cours
+statut: review
 executant: redacteur
 complexite: standard
 ux: non
@@ -132,7 +132,7 @@ Règles :
 - [ ] `npm test` vert.
 
 ## Journal de relais
-Dernier moteur : agy-neon | Heure : 13:38 | En cours : terminé
+Dernier moteur : agy-neon | Heure : 13:50 | En cours : terminé
 - [x] Étape 1 : lot 108e1 (`union-europeenne`, `espagne-contemp`, `grece-moderne` et sa fiche)
 - [x] Étape 2 : lot 108e2 (`iran` et sa fiche, `autriche-hongrie`, `turquie`)
 - [x] Étape 3 : lot 108e3 (`viet-nam`, `japon`, `singapour`, `chine-contemp`, `indonesie`, fiches comprises)
@@ -142,11 +142,11 @@ Dernier moteur : agy-neon | Heure : 13:38 | En cours : terminé
 - [x] Étape 7 : Notes du développeur, `npm --prefix front run data` (0 erreur, 0 alerte), `npm test`, statut `review`. Seules ces deux commandes sont autorisées, telles quelles, depuis la racine ; toute autre commande (`node`, `grep`, `git`…) arrête le relais : `biais` et les `grep` seront lancés par le chef de projet.
 - [x] Étape 8 : `front/content/conflicts.json`, l. 296 : `"lieu": "Isandlwana"` → `"lieu": "Isandhlwana"` (ce seul mot).
 - [x] Étape 9 : `front/src/data/revision/viet-nam.js`, carte `carte` : « ; en 1960, il est en réalité coupé en deux » → « ; en 1960, le Viêt Nam est en réalité coupé en deux ». Puis statut `review`. Ne lancer aucune commande : le chef de projet lance les tests.
-- [ ] Étape 10 (après revue) : `front/content/people/christine-de-suede.json`, `description` : « reine à 6 ans » → « reine à 5 ans ».
-- [ ] Étape 11 (après revue) : `front/src/data/revision/japon.js`, carte `atome` : « entre 150 000 et 250 000 personnes environ » → « entre 110 000 et 210 000 personnes environ ».
-- [ ] Étape 12 (après revue) : `front/src/data/revision/empire-wassoulou.js`. Carte `est` : « Après la prise de sa capitale, Bissandougou, en 1892, Samory déplace tout son empire » → « Les Français attaquent sa capitale, Bissandougou, dès 1891 et l'occupent en 1892. Samory déplace alors tout son empire ». Carte `chronologie`, 1892 : « Prise de Bissandougou » → « Occupation durable de Bissandougou ».
-- [ ] Étape 13 (après revue) : `front/content/civs/empire-wassoulou.json`, `datesCles` 1892 : `evenement` « Prise de Bissandougou » → « Occupation de Bissandougou » ; `info` → « Déjà prise en 1891, la capitale est occupée durablement par les Français ; Samory se replie vers l’est. »
-- [ ] Étape 14 (après revue) : `front/src/data/revision/viet-nam.js`, carte `carte`, `caption` → « Compare : en 1880, la France ne tient que la Cochinchine, au sud ; elle domine tout le pays dès 1884. En 1960, le Viêt Nam est coupé en deux au 17e parallèle. » Puis statut `review`. Ne lancer aucune commande.
+- [x] Étape 10 (après revue) : `front/content/people/christine-de-suede.json`, `description` : « reine à 6 ans » → « reine à 5 ans ».
+- [x] Étape 11 (après revue) : `front/src/data/revision/japon.js`, carte `atome` : « entre 150 000 et 250 000 personnes environ » → « entre 110 000 et 210 000 personnes environ ».
+- [x] Étape 12 (après revue) : `front/src/data/revision/empire-wassoulou.js`. Carte `est` : « Après la prise de sa capitale, Bissandougou, en 1892, Samory déplace tout son empire » → « Les Français attaquent sa capitale, Bissandougou, dès 1891 et l'occupent en 1892. Samory déplace alors tout son empire ». Carte `chronologie`, 1892 : « Prise de Bissandougou » → « Occupation durable de Bissandougou ».
+- [x] Étape 13 (après revue) : `front/content/civs/empire-wassoulou.json`, `datesCles` 1892 : `evenement` « Prise de Bissandougou » → « Occupation de Bissandougou » ; `info` → « Déjà prise en 1891, la capitale est occupée durablement par les Français ; Samory se replie vers l’est. »
+- [x] Étape 14 (après revue) : `front/src/data/revision/viet-nam.js`, carte `carte`, `caption` → « Compare : en 1880, la France ne tient que la Cochinchine, au sud ; elle domine tout le pays dès 1884. En 1960, le Viêt Nam est coupé en deux au 17e parallèle. » Puis statut `review`. Ne lancer aucune commande.
 
 ## Notes du développeur
 - **Moteur** : `agy-neon` (Gemini Neon High) a réalisé toutes les étapes 1 à 9 (étapes 1 à 7 lors du premier passage, étapes 8 et 9 lors de la reprise des retouches).
@@ -176,6 +176,19 @@ Dernier moteur : agy-neon | Heure : 13:38 | En cours : terminé
   - Critères laissés non cochés à vérifier par Claude Code / testeur : `grep` global sur `front/content` et `front/src/data/revision` pour les 8 expressions listées ; `npm run biais` (non autorisé en relais) ; relance de `npm run data` et `npm test` après les retouches 8 et 9 ; vérification `git diff` sur les `id`/`ref` ; relecture factuelle séparée par le testeur (Opus).
 
 **Contrôle du chef de projet** : 41 remplacements du tableau comparés par script (texte d'arrivée présent, texte de départ absent) ; `grep` des 8 expressions et de « Isandlwana » : 0 occurrence affichée ; étapes 8 et 9 (`conflicts.json`, légende du Viêt Nam) par `agy-neon` ; lint, `validate`, build et 6 e2e → code 0 ; `biais` : 0 question signalée.
+
+### Corrections (après revue, étapes 10 à 14)
+- **Moteur** : `agy-neon` (Gemini Neon High) a réalisé les étapes 10 à 14.
+- **Avant / après chiffré** : 30 fichiers de contenu modifiés au total sur le ticket (+1 nouveau fichier : `front/content/people/christine-de-suede.json`, et 4 fichiers retouchés) ; 214 chapitres, 2 978 cartes, 3 893 questions — aucun `id` ni `ref` modifié, aucun ajout ni suppression de carte ou de question.
+- **Fichiers touchés (5)** :
+  - Étape 10 : `front/content/people/christine-de-suede.json` (`description` : « reine à 6 ans » → « reine à 5 ans »).
+  - Étape 11 : `front/src/data/revision/japon.js` (carte `atome` : « entre 150 000 et 250 000 personnes environ » → « entre 110 000 et 210 000 personnes environ », accordé avec `events/bombardements-d-hiroshima-et-nagasaki.json`).
+  - Étape 12 : `front/src/data/revision/empire-wassoulou.js` (carte `est` : attaque dès 1891 et occupation en 1892 de Bissandougou ; carte `chronologie`, 1892 : « Occupation durable de Bissandougou »).
+  - Étape 13 : `front/content/civs/empire-wassoulou.json` (`datesCles` 1892 : `evenement` « Occupation de Bissandougou » et `info` précisant la prise dès 1891 puis l'occupation durable).
+  - Étape 14 : `front/src/data/revision/viet-nam.js` (carte `carte`, `caption` raccourcie : « Compare : en 1880, la France ne tient que la Cochinchine, au sud ; elle domine tout le pays dès 1884. En 1960, le Viêt Nam est coupé en deux au 17e parallèle. »).
+- **Relecture des questions liées** : questions de `japon.js` (`hiroshima`, `ordre`) et d'`empire-wassoulou.js` (`capitale`, `est`, `raison-est`, `kong`, `capture`, `ordre`) relues — toutes restent lisibles sur les cartes modifiées et sans ambiguïté (y compris `raison-est`) ; aucune question liée à `viet-nam.js` carte `carte`.
+- **Commandes lancées** : aucune commande lancée après les étapes 10 à 14, conformément à la consigne explicite de l'étape 14 (« Ne lancer aucune commande ») ; `npm run data`, `npm test` et `npm run biais` sont à relancer par le chef de projet.
+- **Points d'attention** : le point bloquant n° 3 des Notes du testeur (`front/content/wars/guerres-napoleoniennes.json`, l. 271) ne figure ni dans le champ `fichiers` du ticket ni dans les étapes 10 à 14 du Journal de relais — non lu et non modifié, à traiter par le chef de projet si nécessaire. Les critères « Relecture factuelle séparée du testeur » et « `npm test` vert » restent non cochés.
 
 ## Notes du testeur
 

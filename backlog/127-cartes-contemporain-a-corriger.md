@@ -8,7 +8,7 @@ ux: non
 contenu: oui
 taille: M
 phase: 1
-fichiers: [front/src/data/revision/union-europeenne.js, front/src/data/revision/espagne-contemp.js, front/src/data/revision/grece-moderne.js, front/src/data/revision/iran.js, front/src/data/revision/autriche-hongrie.js, front/src/data/revision/turquie.js, front/src/data/revision/viet-nam.js, front/src/data/revision/japon.js, front/src/data/revision/singapour.js, front/src/data/revision/chine-contemp.js, front/src/data/revision/indonesie.js, front/src/data/revision/canada.js, front/src/data/revision/etats-unis.js, front/src/data/revision/argentine.js, front/src/data/revision/mexique.js, front/src/data/revision/bresil.js, front/src/data/revision/suede-empire.js, front/content/people/christine-de-suede.json, front/content/civs/kongo-mod.json]
+fichiers: [front/src/data/revision/union-europeenne.js, front/src/data/revision/espagne-contemp.js, front/src/data/revision/grece-moderne.js, front/src/data/revision/iran.js, front/src/data/revision/autriche-hongrie.js, front/src/data/revision/turquie.js, front/src/data/revision/viet-nam.js, front/src/data/revision/japon.js, front/src/data/revision/singapour.js, front/src/data/revision/chine-contemp.js, front/src/data/revision/indonesie.js, front/src/data/revision/canada.js, front/src/data/revision/etats-unis.js, front/src/data/revision/argentine.js, front/src/data/revision/mexique.js, front/src/data/revision/bresil.js, front/src/data/revision/kenya.js, front/src/data/revision/algerie.js, front/src/data/revision/empire-wassoulou.js, front/src/data/revision/afrique-sud.js, front/src/data/revision/royaume-zoulou.js, front/src/data/revision/dahomey.js, front/src/data/revision/ethiopie-contemp.js, front/src/data/revision/suede-empire.js, front/content/people/christine-de-suede.json, front/content/civs/kongo-mod.json]
 ---
 ## Contexte
 Erreurs et formulations trop affirmatives vues par les rédacteurs et les testeurs des lots 108e (sprint 009), non corrigées car les cartes étaient hors périmètre. Détails, sources et textes proposés : notes des tickets 108e1 à 108e5.
@@ -40,6 +40,14 @@ Erreurs et formulations trop affirmatives vues par les rédacteurs et les testeu
 - `argentine`, carte `malouines` : dire que l'Argentine revendique les îles.
 - `mexique`, carte `juarez` : « Indien zapotèque » est vieilli.
 - `mexique`, carte `alena` (2024) et `bresil`, carte `lula` (2023) : au-delà de la limite de 2020, à voir avec le 110.
+
+**Lot 108e5** (textes proposés dans les notes du 108e5)
+- `kenya`, carte `turkana` : « un jeune homme fossile » est inexact ; l'individu avait environ 7 à 12 ans, selon les estimations (vérifié par le testeur).
+- `kenya`, carte `independance` : le parti unique existe de fait dès 1969 (de mémoire).
+- `algerie`, carte `depart` : les harkis sont surtout des auxiliaires de l'armée française.
+- `empire-wassoulou`, cartes `est` et `chronologie` : date de la prise de Bissandougou à contrôler (1891 ou 1892).
+- `afrique-sud` et `royaume-zoulou` : « Isandlwana » / « Isandhlwana » à unifier.
+- `dahomey/restitution` (2021), `ethiopie-contemp/depuis-1991` (2022), `afrique-sud/de-klerk` (2021) : au-delà de la limite de 2020, à voir avec le 110.
 
 **Reports du 126 (Temps modernes)**
 - Christine de Suède, « reine à six ans » : elle en a cinq, presque six (`suede-empire.js`, `people/christine-de-suede.json`).

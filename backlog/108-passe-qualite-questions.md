@@ -1,7 +1,7 @@
 ---
 id: 108
 titre: Passe de qualité sur les questions rédigées (par époque, 108a à 108e)
-statut: idee
+statut: done
 executant: redacteur
 ux: non
 contenu: oui
@@ -28,6 +28,8 @@ Corriger ce que signale le rapport du ticket 107 (`front/reports/biais-questions
 **108d fait** (sprint 008, 28/12/2026) : 35 salles, 85 questions signalées → 0, bonne réponse la plus longue 50 % → 22 %, « vrai » 63 → 43 sur 87. Reste 108e (Contemporain, 45 salles). Leçons : bilan de `backlog/sprints/sprint-008.md` ; specs et notes des 108d3 et 108d4 à reprendre comme modèle.
 
 **108e découpé au sprint 009** (28/12/2026) en 5 lots, 108e1 à 108e5 (45 salles), avec les questions « pourquoi » du 109 : dernière époque de la passe.
+
+**108e fait** (sprint 009, 29/12/2026) : 45 salles, 90 questions signalées → 0, bonne réponse la plus longue 51 % → 27 %, « vrai » 73 sur 98 → 53 sur 100. **Passe 108 terminée** (108a à 108e). Suite possible : 023 (alertes du validateur).
 
 ## Spec
 Pour chaque question signalée des chapitres de l'époque :

@@ -78,3 +78,9 @@
 | 28/12/2026 | 108d2 | `redacteur` sur Opus, sans relais | environ 255 000 tokens ; testeur (Opus) environ 132 000, toutes revues comprises | coupé une fois par la limite Claude de 5 h, repris sans perte ; renvoyé une fois, puis validé sans réserve |
 | 28/12/2026 | 108d3 | `redacteur` sur Opus, sans relais | environ 234 000 tokens ; testeur (Opus) environ 171 000, toutes revues comprises | renvoyé une fois, puis validé sans réserve |
 | 28/12/2026 | 108d4 | `redacteur` sur Opus, sans relais | environ 199 000 tokens ; testeur (Opus) environ 112 000 | validé sans réserve du premier coup |
+| 28/12/2026 | 108e1 | `redacteur` sur Opus, sans relais | environ 208 000 tokens ; testeur (Opus) environ 129 000 | renvoyé une fois, puis validé sans réserve |
+| 28/12/2026 | 108e2 | `redacteur` sur Opus, sans relais | environ 224 000 tokens ; testeur (Opus) environ 113 000 | validé sans réserve du premier coup |
+| 28/12/2026 | 126 | relais → `agy-neon`, puis `redacteur` sur Opus (retouches et corrections) | réserve Gemini : 100 % → 99 % sur la semaine ; `redacteur` environ 62 000 tokens, testeur (Opus) environ 222 000 | `agy-claude` sauté (0 %) ; renvoyé une fois, puis validé sans réserve |
+| 28/12/2026 | 108e3 | `redacteur` sur Opus, sans relais | environ 235 000 tokens ; testeur (Opus) environ 120 000 | renvoyé une fois, puis validé sans réserve |
+| 29/12/2026 | 108e4 | `redacteur` sur Opus, sans relais | environ 241 000 tokens ; testeur (Opus) environ 128 000 | renvoyé une fois, puis validé sans réserve |
+| 29/12/2026 | 108e5 | `redacteur` sur Opus, sans relais | environ 249 000 tokens ; testeur (Opus) environ 151 000 | renvoyé une fois, puis validé sans réserve |

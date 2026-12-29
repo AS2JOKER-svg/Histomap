@@ -53,3 +53,26 @@
 - 1re revue (Opus) : **renvoyé** pour 6 questions, plus 2 retouches. Par exemple : une autre bonne réponse possible (Midway, bombardée aussi le 7 décembre 1941) et des réponses soufflées par un autre énoncé. Neuf réponses fausses de plus changées par le rédacteur, qui a cherché les mêmes défauts dans tout le lot. 2e revue : **validé sans réserve**.
 - Tests : vert (100 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : 4591e30.
 - Sept cartes à corriger ou à dater : idée 127.
+
+### 108e5 — Questions du Contemporain, lot 5 : Afrique (`redacteur` sur Opus, sans relais)
+- 10 salles, 167 → 177 questions (10 `id` ajoutés, aucun retiré ; 12 questions « pourquoi »). Bonne réponse la plus longue : 53,7 → 26,0 % des QCM ; strictement la plus courte : 13,7 % ; questions signalées : 26 → 0 ; « vrai » : 12 sur 21.
+- 1re revue (Opus) : **renvoyé** pour 2 textes (`algerie/harkis`, qui soufflait une autre réponse ; `kenya/turkana`, « jeune homme » pour un enfant), plus 3 retouches. Six questions de plus corrigées par le rédacteur (leurres trop faciles à écarter, deux énoncés). 2e revue : **validé sans réserve**.
+- Tests : vert (100 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : cca582a.
+- Cartes à corriger ou à dater : idée 127.
+
+## Bilan (29/12/2026)
+- **Les 6 tickets du sprint sont faits** et fusionnés sur `main` : 126, 108e1 à 108e5. La **passe de qualité 108 est terminée** : les questions des 214 salles ont été relues.
+- Pour le joueur :
+  - les questions des 45 salles du Contemporain ne se devinent plus à la longueur de la réponse, et chaque salle a au moins une question « pourquoi » (771 → 820 questions) ;
+  - erreurs corrigées dans les cartes et les fiches des Temps modernes.
+- Chiffres des 45 salles : questions signalées 90 → 0 ; bonne réponse la plus longue, ex æquo compris, 51 % → 27 % ; « vrai » 73 sur 98 → 53 sur 100 ; 49 `id` ajoutés, aucun retiré. Tout le jeu : 3 883 questions, 0 réponse nettement trop longue (86 avant le sprint), « vrai » 48,6 %.
+- Revues : 108e2 validé du premier coup, les 5 autres renvoyés une fois. Aucun deuxième renvoi : l'exception accordée au cadrage n'a pas servi.
+- À retenir :
+  - causes de renvoi : réponse écrite sur aucune carte, réponse soufflée par un leurre ou une liste d'ordre, deuxième bonne réponse possible (même jour, même lieu), date discutée, formulation inexacte reprise d'une carte ;
+  - demander au rédacteur de chercher les mêmes défauts dans tout le lot après un renvoi : 1 à 9 corrections de plus par lot, et des deuxièmes revues sans renvoi.
+- Moteurs : `agy-neon` (126), agents Claude Code pour les retouches du 126 et les 5 lots. Aucun moteur en pause. Réserve Gemini : revenue à 100 % avant le 126, 99 % à la fin.
+- Écart de méthode : dans le 108e5, le rédacteur a fait une seule sauvegarde pour les 10 salles, au lieu d'une toutes les trois ; sans perte.
+- Non vérifié en ligne : une grande partie des leurres et des faits hors cartes l'est de mémoire (Wikipédia limite l'accès) ; listes dans les notes de chaque ticket.
+- Idée créée : **127** (cartes et fiches du Contemporain à corriger). L'idée 126 est faite. Le **109** reste ouvert pour 7 salles de la Préhistoire (10 questions « pourquoi » à écrire).
+- `npm test` complet sur `main` après la dernière fusion : vert (100 tests unitaires, 6 e2e, 0 erreur de lint, contenu valide).
+- Push de `main` : accordé par l'utilisateur au cadrage (`npm test` vert).

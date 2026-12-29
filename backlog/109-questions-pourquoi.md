@@ -34,7 +34,7 @@ Antiquité : fait dans les lots 108b1 à 108b5 (sprint 006). Moyen Âge, Temps m
 - [x] `npm test` vert.
 
 ## Journal de relais
-Dernier moteur : agy-claude | Heure : 13:30 | En cours : étape 10
+Dernier moteur : agy-carbon | Heure : 13:26 | En cours : étape 12
 - [x] Étape 1 : `europe-paleo.js`
 - [x] Étape 2 : `gobekli-tepe.js`
 - [x] Étape 3 : `hominides-est.js`
@@ -46,11 +46,11 @@ Dernier moteur : agy-claude | Heure : 13:30 | En cours : étape 10
 - [x] Étape 9 : `europe-paleo/neandertal-froid` : remplacer le leurre « Il passe l'hiver endormi dans les grottes » (une hypothèse d'hibernation a été publiée pour des ancêtres de Néandertal : le leurre n'est pas sûrement faux). `caral-supe/abandon` : les Incas et les épidémies venues d'Europe sont anachroniques et s'éliminent seuls : en garder un au plus, l'autre remplacé par une cause crédible mais absente de la carte et non retenue par les chercheurs.
 - [x] Étape 10 (faite par le chef de projet) : Notes du développeur (tableau des 10 questions avec la carte et la phrase qui donne la réponse), `npm --prefix front run data` (0 erreur, 0 alerte), `npm test`, statut `review`. Commandes autorisées : seulement `npm --prefix front run data`, `npm --prefix front run questions-cartes` et `npm test`, lancées telles quelles depuis la racine ; toute autre commande (`node`, `grep`, `wc`, `git`…) arrête le relais. `biais` et `eclairs` seront lancés par le chef de projet.
 
-- [ ] Étape 11 (correction après revue) : `megalithes-europe.js`, question `territoire` : 3e choix « Il protégeait le village des crues de la mer » → « Il servait à cuire les poteries du village » ; dans l'énoncé, « selon les archéologues » → « selon des archéologues ». Rien d'autre.
-- [ ] Étape 12 (correction après revue) : `mesopotamie-prehist.js`, question `jetons-ecriture` : bonne réponse → « Ils sont sans doute de lointains ancêtres de l'écriture » (garder le type d'apostrophe du fichier). Rien d'autre. Ne lancer aucune commande ; laisser le statut : le chef de projet lance les tests.
+- [x] Étape 11 (correction après revue) : `megalithes-europe.js`, question `territoire` : 3e choix « Il protégeait le village des crues de la mer » → « Il servait à cuire les poteries du village » ; dans l'énoncé, « selon les archéologues » → « selon des archéologues ». Rien d'autre.
+- [x] Étape 12 (correction après revue) : `mesopotamie-prehist.js`, question `jetons-ecriture` : bonne réponse → « Ils sont sans doute de lointains ancêtres de l'écriture » (garder le type d'apostrophe du fichier). Rien d'autre. Ne lancer aucune commande ; laisser le statut : le chef de projet lance les tests.
 
 ## Notes du développeur
-**Qui a fait quoi** : questions et corrections de longueur par `agy-claude` (Opus, deux passages, arrêtés tous les deux par une commande non autorisée avant l'étape 10) ; notes et vérifications par le chef de projet (Claude Code).
+**Qui a fait quoi** : questions et corrections de longueur par `agy-claude` (Opus, deux passages, arrêtés tous les deux par une commande non autorisée avant l'étape 10) ; notes et vérifications par le chef de projet (Claude Code) ; étapes 11 et 12 (corrections après revue) par `agy-carbon`.
 
 | Question | Carte (Découvrir) | Phrase qui donne la réponse |
 |---|---|---|
@@ -69,6 +69,11 @@ Dernier moteur : agy-claude | Heure : 13:30 | En cours : étape 10
 - Sur les 10 : bonne réponse strictement la plus courte dans 3, strictement la plus longue dans 1.
 - `npm test` → code 0 (0 erreur de lint, contenu valide, 100 tests unitaires, build, 6 e2e). `biais`, `eclairs`, `questions-cartes` → code 0 : 0 question signalée ; 214 salles à 3 questions éclair dans Découvrir (le maximum) ; 0 salle sous le seuil.
 - À contrôler par le testeur : les faits et les leurres n'ont pas été vérifiés avec une source extérieure, seulement face aux cartes.
+
+### Corrections (étapes 11 et 12 — `agy-carbon`)
+- Fichiers modifiés : `front/src/data/revision/megalithes-europe.js` (question `territoire` : énoncé « selon des archéologues » ; 3e choix « Il servait à cuire les poteries du village »), `front/src/data/revision/mesopotamie-prehist.js` (question `jetons-ecriture` : bonne réponse « Ils sont sans doute de lointains ancêtres de l'écriture » avec apostrophe droite du fichier), `backlog/109-questions-pourquoi.md`.
+- Longueurs après corrections : sur les 10 questions ajoutées, la bonne réponse est strictement la plus courte dans 2 (au lieu de 3) et strictement la plus longue dans 2 (au lieu de 1). Aucun `id` modifié.
+- Commandes et statut : aucune commande lancée et `statut: en-cours` conservé conformément à la consigne de l'étape 12 (le chef de projet relance les tests, rapports `biais` / `eclairs` / `questions-cartes` et passe en `review`). Critère « Relecture factuelle séparée du testeur (Opus) » laissé non coché.
 
 ## Notes du testeur
 

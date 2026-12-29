@@ -227,7 +227,16 @@ Pour ajouter des questions rédigées à la main, compléter le tableau `quiz` d
 - Un énoncé ne doit **pas donner la réponse d'une autre question du chapitre** : deux questions peuvent tomber dans
   la même épreuve (« Jusqu'à quand la Bohême reste-t-elle aux Habsbourg ? » trahit « À quelle dynastie passe la
   couronne en 1526 ? »). Vérifier aussi qu'aucun leurre n'est vrai d'après une autre carte.
-- La bonne réponse n'est pas nettement plus longue que les leurres. Les leurres sont plausibles, du même type et de la même époque. Par époque, 40 à 60 % des vrai / faux ont pour réponse "vrai". L'énoncé ne contient pas la réponse.
+- **Leurres** : plausibles, du même type et de la même époque que la bonne réponse. Aucun ne reprend une hypothèse défendue
+  par des chercheurs, même minoritaire : il pourrait être vrai (ticket 109 : « Il protégeait le village des crues de la mer », retiré des mégalithes).
+- **Seuils de biais** (mesurés par `npm run biais`) :
+  - par question : la bonne réponse n'est pas **nettement plus longue** (1,3 fois le plus long leurre ou
+    davantage) ; elle n'est pas **soufflée par l'énoncé** (un mot de 5 lettres ou plus, présent dans l'énoncé et dans aucun
+    leurre) ; aucun **leurre suspect** (« Aucun », « uniquement… », réponse fantaisiste ou anachronique) ;
+  - par salle : au plus **35 %** de QCM où la bonne réponse est **strictement** la plus longue (les ex æquo ne comptent pas) ;
+    au moins **2** questions « pourquoi » (cause, conséquence, rôle) dans une salle du tronc, **1** dans une annexe ;
+  - par époque : **40 à 60 %** des vrai / faux ont pour réponse « vrai ».
+  - Ne pas corriger à l'excès : une bonne réponse presque toujours la plus **courte** est aussi un indice.
 - Règles (V3.1, `src/lib/epreuve.js`) : l'**Épreuve** d'une salle du tronc = 12 questions sur les cartes de Découvrir (+ Approfondir s'il est fait), ★ 9, ★★ 11, ★★★ 12 ; la **mini-épreuve** d'une annexe = 8 questions sur ses cartes de Découvrir, ★ 6, ★★ 7, ★★★ 8 ; ≈ 70 % de questions rédigées, le reste généré depuis les cartes ; après une épreuve, 3 questions ratées reviennent (2 pour une annexe). Défis, quiz infini et « À revoir » : cartes de Découvrir et d'Approfondir.
 - **Questions éclair** (Découvrir, Approfondir) : seulement des questions rédigées dont **la carte a été lue** dans la séance (la question du milieu : dans la 1re moitié du paquet), d'après le champ `carte` (`src/lib/eclairs.js`). `npm run eclairs` → `reports/questions-eclair.md` (questions posées, salle par salle).
 
@@ -281,6 +290,39 @@ rédigées reliées aux cartes de niveau 1 et les questions générées depuis c
 `reports/questions-cartes.md` : par salle, questions rédigées (Découvrir / Approfondir / hors cartes), générées,
 marge, cartes de Découvrir sans question, et la liste des questions hors cartes ; `npm run questions-cartes -- <id>`
 affiche les questions générées d'une salle pour les relire.
+
+### Époque contemporaine : jusqu'en 2025 (en discussion)
+Pour les fiches et les chapitres qui vont jusqu'à nos jours. Le but : un texte exact aujourd'hui, et encore exact dans cinq ans.
+- **Borne : fin 2025** (`end: 2025`, `period: "… à 2025"`). Un fait postérieur n'est cité que s'il rend un texte **faux**. D'abord
+  dater la phrase ; si elle trompe encore, ajouter le fait, sans le raconter : « Guide suprême (Ali Khamenei de 1989 à 2026) »
+  (`iran/regime`). Ne plus écrire « après la période couverte par cette fiche » : donner la date suffit.
+- **Dirigeants en fonction** : dans la fiche, `fin: 2025` et la note « en fonction fin 2025 », la même pour un président ou une reine.
+  Mandat fini avant : la vraie année de fin, sans cette note. Dans une carte, une date de début : « de nouveau à partir de 2023 »
+  (`bresil/lula`). Jamais « depuis », « actuel », « toujours » ni « aujourd'hui » pour une personne ou un parti au pouvoir
+  (à reprendre : « président depuis 2014 », `turquie/erdogan`).
+- **Conflits en cours ou récents** : dire qui fait quoi, où et quand, avec un verbe précis et les mêmes mots pour tous les camps.
+  - Un fait établi se dit sans détour, être neutre n'est pas l'effacer : « la Russie annexe la Crimée en mars 2014, une annexion
+    non reconnue par la plupart des pays » (`ukraine/donbass`). Une cause ou une responsabilité discutée est attribuée.
+  - Une qualification débattue (génocide, crime de guerre, terrorisme) est attribuée et datée : « En 2015, une commission officielle parle
+    de « génocide culturel » » (`canada/pensionnats`). Distinguer accusation, enquête et jugement.
+  - On n'écrit ni prévision, ni intention supposée, ni slogan d'un camp repris à notre compte, ni détail macabre.
+  - Carte `war` sans issue fin 2025 : `vainqueur: 'Aucun (conflit non résolu fin 2025)'` et `fin: 2025`.
+- **Bilans humains** : qui compte, pour quelle période, civils à part si la source le fait : « Environ 13 000 entre 2014 et 2020,
+  dont plus de 3 000 civils (selon l'ONU) » (`ukraine`, Guerre du Donbass). Sources en désaccord : une fourchette, ou les deux
+  chiffres avec leurs auteurs (`algerie/morts` : les historiens, puis l'Algérie). Un chiffre donné par un camp est présenté comme
+  tel. Pas de source solide : pas de chiffre. Donner le bilan de chaque camp, avec la même précision.
+- **Questions** : ne jamais demander un bilan débattu, qui est en fonction, l'issue ou la durée d'un conflit en cours, une
+  qualification débattue, ni un fait non stabilisé (date, auteur ou déroulement encore contesté). Demander un fait daté et
+  établi : « Quelle région la Russie annexe-t-elle en 2014 ? » (`ukraine/crimee`). Les cartes `dates`, `steps` et `war` créent des
+  questions toutes seules : un fait non stabilisé va dans une carte `text`.
+- **Sources** pour un fait postérieur à 2020 : deux sources indépendantes, dont une au moins dans `sources` de la fiche.
+  - Acceptées : encyclopédies à comité de rédaction (Britannica, Universalis), ONU et ses agences, décisions de justice, résultats
+    électoraux officiels, offices statistiques (`israel-palestine`, population), ouvrages d'historiens ; agences de presse (AFP,
+    Reuters, AP) pour une date ou un fait, pas pour une analyse.
+  - Jamais comme preuve : Wikipédia seule, communiqué d'un camp (sauf pour citer sa position), tribune, réseau social, réponse d'IA.
+- **Cartes historiques** : la dernière année disponible est **2010**. La légende donne l'année montrée (« en 2010, l'Ukraine
+  indépendante, avec ses frontières de 1991 », `ukraine/carte`) ; un changement postérieur se dit dans le texte, avec son statut
+  (reconnu ou non), jamais par une carte inventée ni par une carte de 2010 présentée comme actuelle.
 
 ### Relier une civilisation à la carte
 - `territories` dans la fiche = noms **anglais** des territoires sur les cartes historiques (ex. `"Kingdom of France"`).
@@ -408,3 +450,9 @@ Modèles : `content/wars/seconde-guerre-mondiale.json` (Guerres A), puis `guerre
 - **Vibrations et sons** : `haptic('success')` depuis `src/lib/haptics.js` : vibration (Android uniquement, Safari iOS ne le permet pas) + son court synthétisé (`src/lib/sons.js`, coupé si l'utilisateur l'a désactivé). `haptic('tap')` reste silencieux.
 - Frise d'une époque : `LANE_H`, `LANE_GAP`, `MIN_W`, `ZOOM_MAX` en tête de `EpochTimeline.jsx`. Les époques de plus de 20 000 ans passent automatiquement en échelle logarithmique (`LOG_THRESHOLD` dans `time.js`).
 - `trackId` : des civilisations successives d'une même piste (Ghana → Mali) restent sur la même ligne ; si elles se chevauchent nettement, elles sont séparées automatiquement.
+
+---
+
+## Journal des décisions
+- **29/12/2026** — Borne du Contemporain : 2025 au lieu de 2020 ; un fait postérieur n'est cité que s'il rend un texte faux.
+- **29/12/2026** — Seuils de biais des questions rédigées (voir « Questions de quiz ») ; contrôle par le validateur : ticket 023.

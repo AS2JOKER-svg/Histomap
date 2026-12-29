@@ -1,7 +1,7 @@
 ---
 id: 128
 titre: Guide d'édition — règles pour étendre le Contemporain à 2025 et seuils de biais des questions
-statut: en-cours
+statut: review
 executant: redacteur   # rédigé par l'agent historien (Opus), sans relais
 complexite: haute
 ux: non
@@ -35,11 +35,39 @@ Hors périmètre : toute fiche, tout chapitre, tout code, `docs/REGLES_DU_JEU.md
 - [ ] **L'utilisateur a lu et validé le texte avant la fusion.**
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 1
-- [ ] Étape 1 : section « Époque contemporaine : jusqu'en 2025 »
-- [ ] Étape 2 : seuils de biais
-- [ ] Étape 3 : découpage du 110 dans les notes, statut `review`
+Dernier moteur : historien (Opus) | Heure : - | En cours : terminé, en attente de lecture par l'utilisateur
+- [x] Étape 1 : section « Époque contemporaine : jusqu'en 2025 »
+- [x] Étape 2 : seuils de biais
+- [x] Étape 3 : découpage du 110 dans les notes, statut `review`
 
 ## Notes du développeur
+Rédigé par l'agent `historien` (Opus), sans relais, le 29/12/2026. Fichier modifié : `front/GUIDE_EDITION.md` seulement.
+- Section « Époque contemporaine : jusqu'en 2025 », marquée **(en discussion)** : la marque se retire quand l'utilisateur valide.
+- « Questions de quiz » : l'ancienne ligne sur la longueur des réponses est remplacée par les leurres et les seuils du 023.
+- « Journal des décisions » créé en fin de guide (il n'existait pas), avec les deux décisions du 29/12/2026.
+- Exemples vérifiés dans les fichiers. Seuils mesurés sur les 3 893 questions : 0 réponse nettement plus longue, 0 soufflée, 0 leurre suspect ; au plus 33 % de réponses strictement les plus longues (`provinces-unies`, 5 sur 15) ; aucune salle du tronc sous 2 « pourquoi », aucune annexe sous 1.
+- `npm --prefix front run data` : 0 erreur, 0 alerte (214 chapitres valides, 100 tests réussis). `npm test` non lancé (aucun code ni contenu modifié).
+
+### À trancher par l'utilisateur
+Le guide contient déjà la proposition, sauf pour le point 2.
+1. **Agences de presse** (AFP, Reuters, AP) : acceptées pour une date ou un fait, pas pour une analyse. Sans elles, plusieurs faits de 2024-2025 seraient difficiles à sourcer.
+2. **Gaza et le mot « génocide »** : proposition pour le 110f, citer les positions en les attribuant et en les datant (commission d'enquête de l'ONU, septembre 2025 ; rejet par Israël ; procédure devant la Cour internationale de justice), dans une carte `text`, sans question. Autre choix : ne pas citer le mot. Faits à revérifier au moment du 110f.
+3. **Deux sources indépendantes** pour chaque fait postérieur à 2020 : plus sûr, mais plus long pour les 39 fiches. Autre choix : deux sources pour les conflits et les bilans, une seule ailleurs.
+
+### Découpage du 110 (39 fiches avec `end: 2020`, chacune une seule fois : vérifié par script)
+| Lot | Zone | Fiches | Remarques |
+|---|---|---|---|
+| 110a | Asie du Sud-Est et Océanie (5) | `australie`, `indonesie`, `singapour`, `thailande`, `viet-nam` | lot calme, pour essayer les règles ; à surveiller : heurts frontaliers Thaïlande – Cambodge (2025) |
+| 110b | Europe (8) | `allemagne`, `espagne-contemp`, `france-contemp`, `italie-contemp`, `pays-nordiques`, `pologne-contemp`, `royaume-uni`, `union-europeenne` | fin de règne d'Élisabeth II (2022) et de Margrethe II (2024) |
+| 110c | Amériques (7) | `argentine`, `bresil`, `canada`, `cuba`, `etats-unis`, `haiti`, `mexique` | à surveiller : 6 janvier 2021 (États-Unis), 8 janvier 2023 (Brésil), violences des gangs (Haïti) |
+| 110d | Afrique, Méditerranée, Arabie (8) | `afrique-sud`, `algerie`, `arabie-saoudite`, `egypte-contemp`, `grece-moderne`, `kenya`, `nigeria`, `turquie` | à surveiller : bilan de la guerre du Yémen, conflit avec le PKK, violences dans le nord du Nigeria |
+| 110e | Asie de l'Est et du Sud (5) | `chine-contemp`, `coree-contemp`, `inde-contemp`, `japon`, `pakistan-bangladesh` | à surveiller : Hong Kong, Xinjiang et Taïwan, Cachemire et affrontements de mai 2025, Bangladesh en 2024 |
+| 110f | **Les plus sensibles** (6) | `ethiopie-contemp`, `iran`, `israel-palestine`, `rd-congo`, `russie`, `ukraine` | guerre ouverte entre 2020 et 2025, bilan débattu ; Russie avec Ukraine, Iran avec Israël-Palestine, pour que les textes concordent |
+
+À prévoir avant le premier lot, relevé dans les fichiers (hors périmètre du 128) :
+- `front/content/epochs.json` : l'époque contemporaine finit en 2020, à passer à 2025.
+- `front/scripts/lib/express.mjs`, ligne 16 : `LAST_YEAR = 2020` écarte les leurres de date après 2020, à passer à 2025 (ticket `dev-moteur` ; `AUJOURD_HUI` vaut déjà 2025 dans `questionsCartes.js`).
+- `iran` (110f) : le chapitre dit « de 1989 à 2026 » ; dans la fiche, `fin: 2025` et la note « en fonction fin 2025 (jusqu'en 2026) » pour que les deux concordent.
+- `israel-palestine` (110f) : le 5e point de `essentiel` donne « des dizaines de milliers de morts » à Gaza sans source ni auteur des opérations, alors que l'attaque du Hamas est attribuée ; la carte sur les intifadas donne aussi deux bilans sans source.
 
 ## Notes du testeur

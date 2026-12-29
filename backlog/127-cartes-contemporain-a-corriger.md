@@ -1,7 +1,7 @@
 ---
 id: 127
 titre: Cartes et fiches du Contemporain à corriger (signalées pendant le 108e)
-statut: review
+statut: done
 executant: redacteur
 complexite: standard
 ux: non
@@ -128,8 +128,8 @@ Règles :
 - [x] `grep` sur `front/content` et `front/src/data/revision` : plus aucune occurrence de « première assemblée européenne », « ouvre toujours le défilé », « un Turc sur cinq », « jeune homme fossile », « Indien zapotèque », « Reine à six ans », « San Salvador », « Mazeppa ».
 - [x] Aucun `id` ni `ref` changé ; chaque question liée à une carte modifiée garde sa réponse lisible sur cette carte.
 - [x] `npm run data` → 0 erreur, 0 alerte ; `npm run biais` : 0 question signalée.
-- [ ] Relecture factuelle séparée du testeur (Opus) : 0 erreur.
-- [ ] `npm test` vert.
+- [x] Relecture factuelle séparée du testeur (Opus) : 0 erreur.
+- [x] `npm test` vert.
 
 ## Journal de relais
 Dernier moteur : agy-neon | Heure : 13:59 | En cours : terminé
@@ -226,3 +226,17 @@ Dernier moteur : agy-neon | Heure : 13:59 | En cours : terminé
   - `viet-nam.js`, légende `carte` : + 41 % (règle : + 25 % au plus), texte dicté par la spec. Plus court : « Compare : en 1880, la France ne tient que la Cochinchine, au sud ; elle domine tout le pays dès 1884. En 1960, il est coupé en deux au 17e parallèle. »
 - Vérifié avec une source (Wikipédia fr, en ou de, lues le 29/12/2026) : Schuman, premier président de l'Assemblée de 1958 à 1960 ; Joseph roi après le 2 mai ; Khamenei, Guide de 1989 à sa mort le 28 février 2026 ; traités de 1813 et 1828 (Arménie, Azerbaïdjan, Géorgie orientale, Daghestan : « une partie de la Géorgie » est juste) ; Sook Ching, 25 000 à 50 000 pour Singapour, bilan contesté ; harkis, auxiliaires de l'armée française ; trois colonies, quatre provinces ; dernier pensionnat financé par l'État fédéral fermé en 1997 ; monarchie grecque abolie le 1er juin 1973, confirmé le 8 décembre 1974 ; Kurdes, 15 à 25 % ; Cochinchine, 1862 ; Tibet, octobre 1950 à octobre 1951 ; journée de Kartini, 21 avril ; KANU, parti unique de fait en 1969, légal de juin 1982 à décembre 1991 ; garçon de Turkana, 1984, 1,5 à 1,6 million d'années ; Christine, reine à cinq ans ; Texas, 29 décembre 1845 ; Grèce en tête du défilé par tradition. Bissandougou : prise en avril 1891 (fr « Bissandougou », en « Samori Ture » et « Bissandugu »), occupée par Humbert le 12 janvier 1892 (de « Bissandougou »), « juin 1892 » dans fr « Samory Touré ».
 - De mémoire seulement : Bohême et Hongrie aux Habsbourg depuis 1526 ; protectorat sur l'Annam et le Tonkin en 1884 ; Malouines revendiquées par l'Argentine ; Juárez zapotèque ; graphies « Mazepa », « São Salvador » et « Isandhlwana » (cohérentes dans tout le jeu). Aucun doute sur ces points.
+
+### Verdict du 2026-12-29 (2e revue, commit 5d904f0) : VALIDÉ
+- Tests : `npm test` → code 0 : lint 0 erreur (19 avertissements), contenu et chapitres valides, 100 tests Aventure, build, 6 e2e sur 6 (13,4 s). `npm run biais`, lancé ensuite → 3 893 questions, 0 `nettementPlusLongue`, 0 `reponseDansEnonce`, 0 `leurreSuspect`.
+- Critères : les 6 sont vérifiés ✅
+  - Points du Contexte : Christine est « reine à 5 ans » dans la fiche comme dans la carte.
+  - `grep` : 0 occurrence des 8 expressions, ni de « Prise de Bissandougou » ni de « 150 000 et 250 000 ».
+  - `id`, `ref`, `carte`, `type`, `answer` identiques à `main` dans les 20 chapitres modifiés (la 1re revue écrivait 19 par erreur) ; aucun `id` ni `ref` dans le diff des fiches.
+- Diff : depuis 660ac68, 6 fichiers de contenu, 8 lignes, toutes attendues ; tous les fichiers du ticket sont dans `fichiers`.
+- Relecture factuelle : 8 lignes relues, 0 erreur.
+  - Wassoulou : attaque dès 1891, occupation en 1892, conforme aux sources de la 1re revue ; carte, frise et fiche concordent. `raison-est` et `capitale` gardent une seule bonne réponse, lisible sur la carte `est`.
+  - Japon : même fourchette que la fiche de l'événement (110 000 à 210 000).
+  - Guerres napoléoniennes : le texte suit sa frise (2 mai, puis juin 1808), la carte `mayo` et la fiche de l'Espagne ; les 2 questions du dossier sur l'Espagne restent justes.
+  - Viêt Nam : légende raccourcie, exacte ; aucune question liée.
+- Réserve : aucune. `wars/seconde-guerre-mondiale.json` (« plus de 100 000 personnes sur le coup ») n'est pas modifié ici et relève d'un ticket à part.

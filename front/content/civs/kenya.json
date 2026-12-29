@@ -19,7 +19,7 @@
     "capitale": { "valeur": "Nairobi", "precision": "Mombasa jusqu’en 1905" },
     "regimes": {
       "valeur": "Protectorat et colonie britanniques, puis république",
-      "precision": "parti unique de 1982 à 1991"
+      "precision": "parti unique dans la loi de 1982 à 1991"
     },
     "langues": { "valeur": "Swahili et anglais", "precision": "plus de 40 langues" },
     "religion": { "valeur": "Christianisme", "precision": "minorité musulmane, surtout sur la côte" },
@@ -32,7 +32,7 @@
     "En 1895, le Royaume-Uni fait de la région un protectorat ; la construction d’un chemin de fer de Mombasa au lac Victoria entraîne la fondation de Nairobi en 1899.",
     "Des colons européens s’installent sur les terres fertiles des hauts plateaux, d’où de nombreux Kikuyus et Maasaï sont écartés.",
     "De 1952 à 1960, la révolte des Mau Mau est durement réprimée : plus de 10 000 rebelles sont tués et des dizaines de milliers de Kényans détenus dans des camps, où sont pratiquées des tortures ; les rebelles tuent environ 2 000 civils, surtout africains.",
-    "Indépendant le 12 décembre 1963, le Kenya est dirigé par [[jomo-kenyatta|Jomo Kenyatta]], puis par Daniel arap Moi, qui impose un parti unique (1982-1991).",
+    "Indépendant le 12 décembre 1963, le Kenya est dirigé par [[jomo-kenyatta|Jomo Kenyatta]], puis par Daniel arap Moi, qui inscrit le parti unique dans la loi (1982-1991).",
     "Après une élection contestée fin 2007, des violences font plus de 1 100 morts ; une nouvelle Constitution est adoptée en 2010."
   ],
   "datesCles": [
@@ -114,7 +114,7 @@
       "nom": "Kenya indépendant",
       "debut": 1963,
       "fin": 2020,
-      "note": "République depuis 1964 ; parti unique de 1982 à 1991."
+      "note": "République depuis 1964 ; parti unique dans la loi de 1982 à 1991."
     }
   ],
   "dynasties": [{ "id": "presidents", "nom": "Chefs de l’État", "debut": 1963, "fin": 2020 }],

@@ -96,7 +96,7 @@ export default {
       allies: ['Argentine'],
       vainqueur: 'Royaume-Uni',
       consequences:
-        "La junte envahit les îles Malouines, britanniques depuis 1833. Les Britanniques les reprennent ; la défaite entraîne la chute de la dictature et le retour de la démocratie en 1983.",
+        "La junte envahit les îles Malouines, britanniques depuis 1833 et revendiquées par l'Argentine. Les Britanniques les reprennent ; la défaite entraîne la chute de la dictature et le retour de la démocratie en 1983.",
     },
 
     // ── Niveau 2 ──

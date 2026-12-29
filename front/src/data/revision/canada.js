@@ -10,7 +10,7 @@ export default {
       kicker: 'Origines',
       title: 'La Confédération',
       body:
-        "Après la conquête britannique de la Nouvelle-France (1763), des colonies britanniques se forment en Amérique du Nord. Le 1er juillet 1867, quatre d'entre elles s'unissent dans une fédération : le Canada, avec Ottawa pour capitale.",
+        "Après la conquête britannique de la Nouvelle-France (1763), des colonies britanniques se forment en Amérique du Nord. Le 1er juillet 1867, trois d'entre elles s'unissent dans une fédération de quatre provinces : le Canada, avec Ottawa pour capitale.",
       highlight: { value: '1867', label: 'naissance du Canada' },
     },
     {
@@ -48,7 +48,7 @@ export default {
       kicker: 'Société',
       title: 'Les pensionnats autochtones',
       body:
-        "Jusqu'en 1996, environ 150 000 enfants autochtones sont placés dans des pensionnats pour être assimilés ; beaucoup y subissent des mauvais traitements. En 2015, une commission officielle parle de « génocide culturel ».",
+        "Jusqu'en 1997, environ 150 000 enfants autochtones sont placés dans des pensionnats pour être assimilés ; beaucoup y subissent des mauvais traitements. En 2015, une commission officielle parle de « génocide culturel ».",
     },
     {
       id: 'guerres',
@@ -165,7 +165,7 @@ export default {
   ],
 
   recap: [
-    '1867 : quatre colonies britanniques forment le Canada',
+    '1867 : trois colonies britanniques s’unissent et forment le Canada',
     'Expansion vers l’ouest : chemin de fer, Louis Riel, dépossession des autochtones',
     'Deux guerres mondiales (Vimy, Juno) ; souveraineté en 1931, Constitution en 1982',
     'Bilinguisme, multiculturalisme et question du Québec (référendums de 1980 et 1995)',

@@ -90,7 +90,7 @@ export default {
       value: '6 et 9 août 1945',
       label: 'bombes atomiques sur Hiroshima et Nagasaki',
       caption:
-        "Ce sont les seules bombes atomiques jamais utilisées dans une guerre. Elles tuent plus de 200 000 personnes d'ici la fin de 1945, selon les estimations. Le Japon capitule : la capitulation est signée le 2 septembre 1945.",
+        "Ce sont les seules bombes atomiques jamais utilisées dans une guerre. Elles tuent entre 110 000 et 210 000 personnes environ d'ici la fin de 1945, selon les estimations. Le Japon capitule : la capitulation est signée le 2 septembre 1945.",
     },
     {
       id: 'miracle',

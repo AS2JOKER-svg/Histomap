@@ -84,7 +84,7 @@ export default {
       kicker: 'Société',
       title: 'Pieds-noirs et harkis',
       body:
-        "En 1962, près d'un million de pieds-noirs, les Européens d'Algérie, partent pour la France. Des milliers, voire des dizaines de milliers selon les estimations, de harkis, Algériens ayant servi dans l'armée française, sont tués ; d'autres se réfugient en France.",
+        "En 1962, près d'un million de pieds-noirs, les Européens d'Algérie, partent pour la France. Des milliers, voire des dizaines de milliers selon les estimations, de harkis, Algériens engagés comme auxiliaires de l'armée française, sont tués ; d'autres se réfugient en France.",
     },
     {
       id: 'independante',
@@ -157,7 +157,7 @@ export default {
     { id: 'independance', carte: 'guerre', type: 'mcq', prompt: 'Quel jour l’Algérie devient-elle indépendante ?', options: ['Le 5 juillet 1962', 'Le 1er novembre 1954', 'Le 18 mars 1962', 'Le 8 mai 1945'], answer: 0 },
     { id: 'pieds-noirs', carte: 'depart', type: 'mcq', prompt: 'Comment appelle-t-on les Européens d’Algérie ?', options: ['Les pieds-noirs', 'Les métropolitains', 'Les Levantins', 'Les harkis'], answer: 0 },
     { id: 'effet-independance', carte: 'depart', type: 'mcq', prompt: 'Quelle conséquence l’indépendance a-t-elle pour les Européens d’Algérie ?', options: ['Un départ massif vers la France', 'Un regroupement à Alger et à Oran', 'Une installation en plein Sahara', 'Une attribution de nouvelles terres'], answer: 0 },
-    { id: 'harkis', carte: 'depart', type: 'mcq', prompt: 'Qui sont les harkis ?', options: ['Des Algériens ayant servi dans l’armée française', 'Des Algériens ayant combattu pour l’indépendance', 'Des soldats français opposés à la guerre d’Algérie', 'Des Européens restés en Algérie après 1962'], answer: 0 },
+    { id: 'harkis', carte: 'depart', type: 'mcq', prompt: 'Qui sont les harkis ?', options: ['Des Algériens auxiliaires de l’armée française', 'Des Algériens ayant combattu pour l’indépendance', 'Des soldats français opposés à la guerre d’Algérie', 'Des Européens restés en Algérie après 1962'], answer: 0 },
     { id: 'parti', carte: 'independante', type: 'tf', prompt: 'De l’indépendance à 1989, plusieurs partis gouvernent l’Algérie tour à tour.', answer: false, explanation: 'Un parti unique gouverne : celui qui a mené la guerre d’indépendance.' },
     { id: 'annees90', carte: 'independante', type: 'mcq', prompt: 'Qui s’affronte dans la guerre civile des années 1990 ?', options: ['L’armée et des groupes islamistes armés', 'L’armée et des séparatistes du Sahara', 'Deux partis rivaux soutenus par l’étranger', 'Des royalistes et des républicains'], answer: 0 },
     { id: 'superficie', carte: 'carte', type: 'mcq', prompt: 'Quelle particularité a l’Algérie en Afrique ?', options: ['C’est le pays le plus étendu', 'C’est le pays le plus peuplé', 'C’est le pays le plus à l’ouest', 'C’est le pays le plus au sud'], answer: 0 },

@@ -10,7 +10,7 @@ export default {
       kicker: 'Origines',
       title: 'Le 2 mai 1808',
       body:
-        "Napoléon impose son frère Joseph comme roi d'Espagne. Le 2 mai 1808, Madrid, la capitale, se soulève contre les troupes françaises : c'est le début d'une longue guerre d'indépendance.",
+        "Le 2 mai 1808, Madrid, la capitale, se soulève contre les troupes françaises. Napoléon impose ensuite son frère Joseph comme roi d'Espagne : c'est le début d'une longue guerre d'indépendance.",
       highlight: { value: '1808', label: 'soulèvement contre Napoléon' },
     },
     {

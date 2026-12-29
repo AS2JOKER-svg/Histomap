@@ -20,7 +20,7 @@ export default {
       kicker: 'Territoire',
       title: 'Une Perse qui rétrécit',
       years: [1800, 1880, 2000],
-      caption: "Compare : après deux guerres perdues contre la Russie (traités de 1813 et 1828), la Perse perd ses territoires du Caucase, qui correspondent à l'Arménie et à l'Azerbaïdjan actuels.",
+      caption: "Compare : après deux guerres perdues contre la Russie (traités de 1813 et 1828), la Perse perd ses territoires du Caucase : l'Arménie et l'Azerbaïdjan actuels, et une partie de la Géorgie.",
     },
     {
       id: 'grand-jeu',
@@ -111,7 +111,7 @@ export default {
       kicker: 'Pouvoir',
       title: 'Comment fonctionne la République islamique ?',
       body:
-        "Les Iraniens élisent un président et un Parlement, mais un Conseil des gardiens choisit qui peut être candidat. Le vrai pouvoir appartient au Guide suprême, Ali Khamenei depuis 1989. Les lois s'appuient sur l'islam chiite ; le voile est obligatoire pour les femmes depuis le début des années 1980.",
+        "Les Iraniens élisent un président et un Parlement, mais un Conseil des gardiens choisit qui peut être candidat. Le vrai pouvoir appartient au Guide suprême (Ali Khamenei de 1989 à 2026). Les lois s'appuient sur l'islam chiite ; le voile est obligatoire pour les femmes depuis le début des années 1980.",
     },
     {
       id: 'femmes',

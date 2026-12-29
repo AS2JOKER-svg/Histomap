@@ -1,7 +1,7 @@
 ---
 id: 127
 titre: Cartes et fiches du Contemporain à corriger (signalées pendant le 108e)
-statut: en-cours
+statut: review
 executant: redacteur
 complexite: standard
 ux: non
@@ -132,7 +132,7 @@ Règles :
 - [ ] `npm test` vert.
 
 ## Journal de relais
-Dernier moteur : agy-neon | Heure : 13:50 | En cours : terminé
+Dernier moteur : agy-neon | Heure : 13:59 | En cours : terminé
 - [x] Étape 1 : lot 108e1 (`union-europeenne`, `espagne-contemp`, `grece-moderne` et sa fiche)
 - [x] Étape 2 : lot 108e2 (`iran` et sa fiche, `autriche-hongrie`, `turquie`)
 - [x] Étape 3 : lot 108e3 (`viet-nam`, `japon`, `singapour`, `chine-contemp`, `indonesie`, fiches comprises)
@@ -147,7 +147,7 @@ Dernier moteur : agy-neon | Heure : 13:50 | En cours : terminé
 - [x] Étape 12 (après revue) : `front/src/data/revision/empire-wassoulou.js`. Carte `est` : « Après la prise de sa capitale, Bissandougou, en 1892, Samory déplace tout son empire » → « Les Français attaquent sa capitale, Bissandougou, dès 1891 et l'occupent en 1892. Samory déplace alors tout son empire ». Carte `chronologie`, 1892 : « Prise de Bissandougou » → « Occupation durable de Bissandougou ».
 - [x] Étape 13 (après revue) : `front/content/civs/empire-wassoulou.json`, `datesCles` 1892 : `evenement` « Prise de Bissandougou » → « Occupation de Bissandougou » ; `info` → « Déjà prise en 1891, la capitale est occupée durablement par les Français ; Samory se replie vers l’est. »
 - [x] Étape 14 (après revue) : `front/src/data/revision/viet-nam.js`, carte `carte`, `caption` → « Compare : en 1880, la France ne tient que la Cochinchine, au sud ; elle domine tout le pays dès 1884. En 1960, le Viêt Nam est coupé en deux au 17e parallèle. » Puis statut `review`. Ne lancer aucune commande.
-- [ ] Étape 15 (après revue ; fichier ajouté avec l'accord de l'utilisateur, 29/12/2026, comme `conflicts.json`) : `front/content/wars/guerres-napoleoniennes.json`, l. 271 : « En 1808, Napoléon fait abdiquer les rois d’Espagne et donne la couronne à son frère Joseph. Le 2 mai, Madrid se soulève : c’est le début d’une longue guerre, où » → « Le 2 mai 1808, Madrid se soulève. Napoléon fait abdiquer les rois d’Espagne et donne la couronne à son frère Joseph : c’est le début d’une longue guerre, où ». Rien d'autre. Puis statut `review`. Ne lancer aucune commande.
+- [x] Étape 15 (après revue ; fichier ajouté avec l'accord de l'utilisateur, 29/12/2026, comme `conflicts.json`) : `front/content/wars/guerres-napoleoniennes.json`, l. 271 : « En 1808, Napoléon fait abdiquer les rois d’Espagne et donne la couronne à son frère Joseph. Le 2 mai, Madrid se soulève : c’est le début d’une longue guerre, où » → « Le 2 mai 1808, Madrid se soulève. Napoléon fait abdiquer les rois d’Espagne et donne la couronne à son frère Joseph : c’est le début d’une longue guerre, où ». Rien d'autre. Puis statut `review`. Ne lancer aucune commande.
 
 ## Notes du développeur
 - **Moteur** : `agy-neon` (Gemini Neon High) a réalisé toutes les étapes 1 à 9 (étapes 1 à 7 lors du premier passage, étapes 8 et 9 lors de la reprise des retouches).
@@ -190,6 +190,13 @@ Dernier moteur : agy-neon | Heure : 13:50 | En cours : terminé
 - **Relecture des questions liées** : questions de `japon.js` (`hiroshima`, `ordre`) et d'`empire-wassoulou.js` (`capitale`, `est`, `raison-est`, `kong`, `capture`, `ordre`) relues — toutes restent lisibles sur les cartes modifiées et sans ambiguïté (y compris `raison-est`) ; aucune question liée à `viet-nam.js` carte `carte`.
 - **Commandes lancées** : aucune commande lancée après les étapes 10 à 14, conformément à la consigne explicite de l'étape 14 (« Ne lancer aucune commande ») ; `npm run data`, `npm test` et `npm run biais` sont à relancer par le chef de projet.
 - **Points d'attention** : le point bloquant n° 3 des Notes du testeur (`front/content/wars/guerres-napoleoniennes.json`, l. 271) ne figure ni dans le champ `fichiers` du ticket ni dans les étapes 10 à 14 du Journal de relais — non lu et non modifié, à traiter par le chef de projet si nécessaire. Les critères « Relecture factuelle séparée du testeur » et « `npm test` vert » restent non cochés.
+
+### Correction (après revue, étape 15)
+- **Moteur** : `agy-neon` (Gemini Neon High) a réalisé l'étape 15.
+- **Avant / après chiffré** : 31 fichiers de contenu modifiés au total sur le ticket (+1 : `front/content/wars/guerres-napoleoniennes.json`) ; aucun `id` ni `ref` modifié, aucun ajout ni suppression de carte ou de question.
+- **Fichier touché (1)** : `front/content/wars/guerres-napoleoniennes.json` (l. 271, chapitre `espagne`, champ `texte` : ordre chronologique corrigé — soulèvement de Madrid le 2 mai 1808, puis abdication des rois d'Espagne et couronne donnée à Joseph Bonaparte, conformément au point bloquant n° 3 du testeur).
+- **Commandes lancées** : aucune commande lancée conformément à la consigne explicite de l'étape 15 (« Ne lancer aucune commande ») ; `npm run data`, `npm test` et `npm run biais` sont à relancer par le chef de projet.
+- **Points d'attention** : les critères « Relecture factuelle séparée du testeur » et « `npm test` vert » restent non cochés (à vérifier par le chef de projet et le testeur).
 
 ## Notes du testeur
 

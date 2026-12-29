@@ -20,9 +20,9 @@ Préalable au 110 (repéré par le 128, sprint 010, 29/12/2026) : `front/content
 - Hors périmètre : les fiches (110), `questionsCartes.js` (déjà à 2025), les fichiers générés (ignorés par git ou régénérés par la commande).
 
 ## Critères d'acceptation
-- [ ] `grep -n '"end": 2020' front/content/epochs.json` → rien ; `grep -n "LAST_YEAR = 2025" front/scripts/lib/express.mjs` → 1 ligne.
+- [x] `grep -n '"end": 2020' front/content/epochs.json` → rien ; `grep -n "LAST_YEAR = 2025" front/scripts/lib/express.mjs` → 1 ligne.
 - [x] `npm run data` → 0 erreur, 0 alerte.
-- [ ] Quiz express comparés à ceux de `main` : mêmes `id` de questions, mêmes bonnes réponses, aucune date après 2025.
+- [x] Quiz express comparés à ceux de `main` : mêmes `id` de questions, mêmes bonnes réponses, aucune date après 2025.
 - [ ] La page de l'époque contemporaine et la frise affichent 2025 (testeur UX).
 - [x] `npm test` vert.
 
@@ -46,4 +46,6 @@ Dernier moteur : agy-neon | Heure : 15:16 | En cours : étape 3 (terminée)
   - Critère 1 (non coché) : `grep` interdit en relais ; vérifié par lecture directe des deux fichiers, à confirmer par Claude Code via les commandes `grep` du critère.
   - Critère 3 (non coché) : comparaison avant / après des quiz express par rapport à `main` (script / `git` interdits en relais), à vérifier par le chef de projet ou le testeur.
   - Critère 4 (non coché) : vérification visuelle dans le navigateur (page de l'époque contemporaine et frise à 2025), à vérifier par le testeur UX.
+**Vérifié par le chef de projet** : critère 1 (`grep` : rien, puis 1 ligne) ; critère 3, par script sur les 811 fiches liées : 29 fiches ont d'autres leurres ou un autre ordre d'affichage, 0 `id` changé, 0 bonne réponse changée, 0 date après 2025 ; lint (0 erreur) et `test:e2e` (contenu, 101 tests unitaires, build, 6 e2e) verts.
+
 ## Notes du testeur

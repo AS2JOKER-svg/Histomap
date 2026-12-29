@@ -1,7 +1,7 @@
 ---
 id: 110b
 titre: Europe jusqu'en 2025 (Allemagne, Espagne, France, Italie, pays nordiques, Pologne, Royaume-Uni, Union européenne)
-statut: review
+statut: done
 executant: redacteur
 complexite: standard
 ux: non
@@ -129,7 +129,7 @@ Liens que le contrôle automatique n'a pas pu ouvrir le 29/12/2026 (bloqués ou 
 - [x] Les textes ajoutés ou changés sont ceux de la spec, à la lettre ; rien d'autre n'a changé (diff).
 - [x] Aucun `id` disparu ; 4 cartes de plus (`otan` en `tier: 1` ; `ivg`, `charles-iii` et `ukraine` en `tier: 2`) et 4 questions de plus.
 - [x] `npm run data` → 0 erreur, 0 alerte ; `npm test` vert.
-- [ ] Relecture factuelle séparée (testeur sur Opus) : 0 erreur, 0 formulation partisane, règles « jusqu'en 2025 » du guide respectées.
+- [x] Relecture factuelle séparée (testeur sur Opus) : 0 erreur, 0 formulation partisane, règles « jusqu'en 2025 » du guide respectées.
 
 ## Journal de relais
 Dernier moteur : agy-neon | Heure : 16:54 | En cours : terminé
@@ -224,3 +224,16 @@ Dernier moteur : agy-neon | Heure : 16:54 | En cours : terminé
   - `charles-iii` redit la carte `elisabeth` (70 ans, règne le plus long) : sans erreur.
 - Liens : les 17 liens différents ajoutés dans les fiches répondent (200), aucun mort ni mal formé. ONS, ANSA, Fondation Robert Schuman et Banque de France s'ouvrent. Non lus : Vie publique (répond, mais page protégée par JavaScript ; faits recoupés ailleurs) et AIIA (403 ; cité dans la spec seulement).
 - De ma connaissance, sans page ouverte : le nom de la loi Veil (l'année 1975 est confirmée par HRW), Danemark, Norvège et Islande dans l'OTAN dès 1949, Pedro Sánchez et les souverains d'Espagne et de Suède en fonction fin 2025.
+
+### Verdict du 2026-12-29 (2e revue, commit 231401f) : VALIDÉ
+- Tests : `npm --prefix front run lint` → 0 erreur, 19 avertissements ; `npm --prefix front run test:e2e` → code 0 : contenu et chapitres valides (2985 cartes, 3899 questions), 101 tests unitaires, build, 6 e2e réussis (17,6 s). (À eux deux : `npm test`.)
+- Critères :
+  - `grep` « 2020 | période couverte » ✅ (aucune ligne)
+  - Textes conformes à la spec et à la section 9, rien d'autre changé ✅ (diff `e8f3fda..231401f` lu en entier)
+  - Aucun `id` disparu, +4 cartes et +4 questions, `tier` conformes ✅ (comparé à `main` par script)
+  - Contenu et tests verts ✅
+  - Relecture factuelle et règles du guide ✅ : 0 erreur ; les 3 corrections de la 1re revue sont faites, chaque nouvelle source a été ouverte et le fait lu dedans
+- Diff : conforme, 6 fichiers de contenu et le ticket depuis la 1re revue ; 16 fichiers de contenu et le ticket au total.
+- Carte `otan`, relue en entier : juste. Dates d'entrée lues sur le site de l'OTAN (Danemark, Norvège et Islande 1949, Finlande 2023, Suède 2024), demande commune du 18 mai 2022 aussi.
+- Question `candidat-2022`, nouvel énoncé : une seule bonne réponse parmi les options (la Moldavie, candidate le même jour, n'est pas proposée) ; réponse lue sur la carte `ukraine` ; aucune autre question du chapitre ne la donne. `npm run biais` (Union européenne, pays nordiques) : 0 réponse nettement plus longue, 0 dans l'énoncé, 0 leurre suspect.
+- Réserve : aucune. Limite connue : page Vie publique non lue (JavaScript exigé), faits recoupés par la BBC, CNN et le Conseil constitutionnel.

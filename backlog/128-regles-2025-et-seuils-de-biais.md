@@ -1,7 +1,7 @@
 ---
 id: 128
 titre: Guide d'édition — règles pour étendre le Contemporain à 2025 et seuils de biais des questions
-statut: review
+statut: done
 executant: redacteur   # rédigé par l'agent historien (Opus), sans relais
 complexite: haute
 ux: non
@@ -28,10 +28,10 @@ Puis les seuils de biais validés au cadrage (voir 023), à la place de la ligne
 Hors périmètre : toute fiche, tout chapitre, tout code, `docs/REGLES_DU_JEU.md`.
 
 ## Critères d'acceptation
-- [ ] Chacun des 7 points a une règle applicable, avec un exemple tiré du contenu actuel.
-- [ ] Les seuils du guide sont exactement ceux du 023.
-- [ ] Le découpage couvre les 39 fiches, chacune une seule fois.
-- [ ] Aucune contradiction avec le reste du guide ni avec les principes de `CLAUDE.md`.
+- [x] Chacun des 7 points a une règle applicable, avec un exemple tiré du contenu actuel.
+- [x] Les seuils du guide sont exactement ceux du 023.
+- [x] Le découpage couvre les 39 fiches, chacune une seule fois.
+- [x] Aucune contradiction avec le reste du guide ni avec les principes de `CLAUDE.md`.
 - [x] **L'utilisateur a lu et validé le texte avant la fusion.**
 
 ## Journal de relais
@@ -91,3 +91,12 @@ Texte du guide lu et validé (« ok pour le texte et tes deux conseils »). Agen
 - Conseillé (non bloquant) :
   - `front/GUIDE_EDITION.md:316` : les cartes `person` créent aussi une question, « Qui est-ce ? », qui cite toute la description (`turquie/erdogan`). Écrire « Les cartes `dates`, `steps`, `war` et `person` créent des questions toutes seules ».
   - `front/GUIDE_EDITION.md:234` : préciser « un mot **de la réponse**, de 5 lettres ou plus, présent dans l'énoncé… ».
+
+### Verdict du 2026-12-29 (2e revue, commit 17bc656) : VALIDÉ
+- Tests : `npm test` → code 0 (lint 0 erreur et 19 avertissements, 100 tests unitaires réussis, build, 6 e2e réussis, 35 s).
+- Correction bloquante ✅ : la ligne des seuils renvoie à `scripts/lib/biais.mjs` et dit que `plusLongue` compte les ex æquo, ce que fait la commande.
+- Conseils ✅ : « un mot de la réponse » et carte `person` ajoutés, conformes à `biais.mjs` et à `questionsCartes.js`.
+- Critères : les 5 ✅. Le guide n'a changé que sur ces trois passages depuis la 1re revue : les seuils sont toujours ceux du 023, les exemples et le découpage déjà vérifiés n'ont pas bougé.
+- Diff : conforme (guide et ticket seulement).
+- Relecture factuelle : les trois passages modifiés relus, 0 erreur.
+- Corrections demandées : aucune. Aucune réserve.

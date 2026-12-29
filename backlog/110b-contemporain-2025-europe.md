@@ -117,9 +117,9 @@ Hors périmètre : toute autre phrase, tout `id` existant, le code, le guide, le
 Liens que le contrôle automatique n'a pas pu ouvrir le 29/12/2026 (bloqués ou trop lents, à ouvrir par le testeur) : ONS, ANSA, Fondation Robert Schuman, Banque de France, AIIA.
 
 ## Critères d'acceptation
-- [ ] `grep -nE '"(end|fin)": 2020|en 2020"|période couverte' ` sur les 8 fiches → rien ; `period` se termine par 2025 partout.
-- [ ] Les textes ajoutés ou changés sont ceux de la spec, à la lettre ; rien d'autre n'a changé (diff).
-- [ ] Aucun `id` disparu ; 4 cartes de plus (`otan` en `tier: 1` ; `ivg`, `charles-iii` et `ukraine` en `tier: 2`) et 4 questions de plus.
+- [x] `grep -nE '"(end|fin)": 2020|en 2020"|période couverte' ` sur les 8 fiches → rien ; `period` se termine par 2025 partout.
+- [x] Les textes ajoutés ou changés sont ceux de la spec, à la lettre ; rien d'autre n'a changé (diff).
+- [x] Aucun `id` disparu ; 4 cartes de plus (`otan` en `tier: 1` ; `ivg`, `charles-iii` et `ukraine` en `tier: 2`) et 4 questions de plus.
 - [x] `npm run data` → 0 erreur, 0 alerte ; `npm test` vert.
 - [ ] Relecture factuelle séparée (testeur sur Opus) : 0 erreur, 0 formulation partisane, règles « jusqu'en 2025 » du guide respectées.
 
@@ -162,4 +162,7 @@ Dernier moteur : agy-neon | Heure : 16:45 | En cours : terminé
   - Dans `france-contemp.js`, il n'existe pas de question `id: 'ordre'` (seulement `id: 'regimes-ordre'` au milieu du niveau 1, liée à la carte `regimes`). La question `ivg` (niveau 2) a donc été placée en fin de `quiz`, juste après `euro` (niveau 2).
   - Dans `italie-contemp.json`, `Giorgia Meloni` (`dynastie: "gouvernement"`) a été ajoutée à la fin de `dirigeants`, juste après `Sergio Mattarella`, conformément à l'ordre de la spec (« Sergio Mattarella … ; puis Giorgia Meloni »).
   - Critères laissés décochés (commandes `grep`, `git diff`, rapports `questions-cartes` / `eclairs` / `links`, et relecture factuelle non autorisés ou hors périmètre de cette session relais) : à vérifier par Claude Code et par le testeur sur Opus (dont les liens mentionnés dans la spec comme inaccessibles au contrôle automatique : ONS, ANSA, Fondation Robert Schuman, Banque de France, AIIA).
+
+**Vérifié par le chef de projet** : diff relu en entier, conforme à la spec ; `grep` du critère 1 sans résultat ; aucun `id` disparu, 4 cartes et 4 questions de plus (2985 et 3899) ; lint à 0 erreur et `test:e2e` (contenu, 101 tests unitaires, build, 6 e2e) verts.
+
 ## Notes du testeur

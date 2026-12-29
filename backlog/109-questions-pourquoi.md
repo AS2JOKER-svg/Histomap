@@ -1,7 +1,7 @@
 ---
 id: 109
 titre: Au moins une question « pourquoi » par salle (cause, conséquence, rôle)
-statut: en-cours
+statut: review
 executant: redacteur
 complexite: haute
 ux: non
@@ -74,6 +74,8 @@ Dernier moteur : agy-carbon | Heure : 13:26 | En cours : étape 12
 - Fichiers modifiés : `front/src/data/revision/megalithes-europe.js` (question `territoire` : énoncé « selon des archéologues » ; 3e choix « Il servait à cuire les poteries du village »), `front/src/data/revision/mesopotamie-prehist.js` (question `jetons-ecriture` : bonne réponse « Ils sont sans doute de lointains ancêtres de l'écriture » avec apostrophe droite du fichier), `backlog/109-questions-pourquoi.md`.
 - Longueurs après corrections : sur les 10 questions ajoutées, la bonne réponse est strictement la plus courte dans 2 (au lieu de 3) et strictement la plus longue dans 2 (au lieu de 1). Aucun `id` modifié.
 - Commandes et statut : aucune commande lancée et `statut: en-cours` conservé conformément à la consigne de l'étape 12 (le chef de projet relance les tests, rapports `biais` / `eclairs` / `questions-cartes` et passe en `review`). Critère « Relecture factuelle séparée du testeur (Opus) » laissé non coché.
+
+**Corrections après la 1re revue** (`agy-carbon`) : les deux textes des étapes 11 et 12. La retouche conseillée sur `neandertal-froid` n'est pas reprise : l'énoncé dit déjà « selon les chercheurs ». Sur les 10 questions : bonne réponse strictement la plus courte dans 2, strictement la plus longue dans 2. `npm test` → code 0 (100 tests unitaires, 6 e2e).
 
 ## Notes du testeur
 

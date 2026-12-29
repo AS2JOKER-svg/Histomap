@@ -1,7 +1,7 @@
 ---
 id: 023
 titre: Transformer les signaux de biais en alertes du validateur (après la passe 108)
-statut: review
+statut: done
 executant: dev-moteur
 complexite: standard
 ux: non
@@ -73,3 +73,11 @@ Dernier moteur : agy-neon | Heure : 14:32 | En cours : terminé
     - `npm test` → code 0 (32 s) : `eslint .` 0 erreur, `data`/`validate` vert (214 chapitres, 3893 questions, 0 erreur), `Aventure : 101 tests réussis`, `vite build` ✓ built in 5.12s, `playwright test` 6 passed (15.6s).
 
 ## Notes du testeur
+
+### Verdict du 2026-12-29 : VALIDÉ
+- Tests : `npm test` → code 0 (lint 0 erreur / 19 warnings, 214 chapitres et 3893 questions valides sans erreur, 101 tests unitaires réussis, build OK, 6 e2e passed) ; `npm run test:unit` → 7,7 s ; `npm run data` → code 0.
+- Critères : contenu actuel 0 erreur, `EXCEPTIONS_BIAIS` vide ✅ (`npm run data`) ; chaque règle fautive échoue en nommant la salle (ou l'époque) ✅ (10 essais du chef rejoués + anachronisme dans `rome/romulus`, aussi via `npm run validate`, + époque Antiquité à 0/140 « vrai » ; une exception utile fait bien taire le signal) ; `validate-revision.mjs src/data/revision/rome.js` → code 0, sans contrôle par époque, et signale bien une question fautive ✅ ; `npm test` vert, unitaires ≤ 15 s ✅.
+- Diff : conforme (les 3 fichiers du ticket + le ticket) ; seuils identiques au ticket et au guide, ex æquo exclus des 35 %, bornes 40 / 60 % incluses ; rapport `npm run biais` identique octet pour octet avec `biais.mjs` de `main` et de la branche ; aucun test supprimé ni affaibli (plafond 24 → 0).
+- Relecture factuelle (contenu) : sans objet.
+- Bloquant : rien.
+- Conseillé (non bloquant) : le garde-fou `reponseDansEnonce` de `test-aventure.mjs` (plafond 0) redit désormais le validateur ; à retirer par un ticket d'allègement. `CLAUDE.md` annonce 98 tests unitaires (101 aujourd'hui).

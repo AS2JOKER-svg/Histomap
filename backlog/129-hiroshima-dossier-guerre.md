@@ -1,7 +1,7 @@
 ---
 id: 129
 titre: Dossier Seconde Guerre mondiale — bilan immédiat d'Hiroshima et Nagasaki
-statut: ready
+statut: en-cours
 executant: redacteur
 complexite: standard
 ux: non

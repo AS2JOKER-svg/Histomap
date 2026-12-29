@@ -148,7 +148,7 @@ export default {
 
   quiz: [
     { id: 'pays', carte: 'aujourdhui', type: 'mcq', prompt: 'Dans quel pays actuel se trouve l’ancien royaume zoulou ?', options: ['L’Afrique du Sud', 'Le Botswana', 'La Namibie', 'La République du Congo'], answer: 0 },
-    { id: 'fondateur', carte: 'chaka', type: 'mcq', prompt: 'Qui fait des Zoulous une grande puissance à partir d’environ 1816 ?', options: ['Chaka', 'Mpande', 'Dingane', 'Cetshwayo'], answer: 0 },
+    { id: 'fondateur', carte: 'chaka', type: 'mcq', prompt: 'Quel roi, arrivé au pouvoir vers 1816, fait des Zoulous une grande puissance ?', options: ['Chaka', 'Mpande', 'Dingane', 'Cetshwayo'], answer: 0 },
     { id: 'lance', carte: 'armee', type: 'mcq', prompt: 'Selon la tradition, quelle arme remplace les longues sagaies de jet dans l’armée zouloue ?', options: ['Une lance courte', 'Une hache de guerre', 'Un sabre recourbé', 'Un arc en bois'], answer: 0 },
     { id: 'formation', carte: 'armee', type: 'mcq', prompt: 'Comment s’appelle la formation d’attaque zouloue ?', options: ['Les cornes du buffle', 'La phalange macédonienne', 'Le carré d’infanterie', 'La tortue romaine'], answer: 0 },
     { id: 'regiments', carte: 'armee', type: 'mcq', prompt: 'Comment s’appellent les régiments zoulous ?', options: ['Les amabutho', 'Les légions', 'Les sofas', 'Les janissaires'], answer: 0 },

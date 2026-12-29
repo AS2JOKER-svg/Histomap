@@ -154,7 +154,7 @@ export default {
     { id: 'isandlwana', carte: 'or', type: 'tf', prompt: 'Le royaume zoulou sort vainqueur de la guerre de 1879.', answer: false, explanation: 'Les Zoulous gagnent la bataille d’Isandlwana, mais leur royaume est vaincu la même année.' },
     { id: 'johannesburg', carte: 'or', type: 'mcq', prompt: 'Quelle ville naît de la découverte de l’or en 1886 ?', options: ['Johannesburg', 'East London', 'Kimberley', 'Pretoria'], answer: 0 },
     { id: 'guerre-boers', carte: 'boers', type: 'mcq', prompt: 'Qui gagne la seconde guerre des Boers (1899-1902) ?', options: ['L’Empire britannique', 'L’Empire allemand', 'Le royaume zoulou', 'Le Transvaal'], answer: 0 },
-    { id: 'apartheid-sens', carte: 'apartheid', type: 'mcq', prompt: 'Que signifie le mot « apartheid » en afrikaans ?', options: ['Séparation', 'Réunification', 'Tradition', 'Frontière'], answer: 0 },
+    { id: 'apartheid-sens', carte: 'apartheid', type: 'mcq', prompt: 'Que signifie le mot « apartheid » en afrikaans ?', options: ['Séparation', 'Réunification', 'Frontière', 'Nation'], answer: 0 },
     { id: 'apartheid-date', carte: 'apartheid', type: 'mcq', prompt: 'En quelle année le Parti national met-il en place l’apartheid ?', options: ['1948', '1910', '1931', '1960'], answer: 0 },
     { id: 'vote', carte: 'apartheid', type: 'tf', prompt: 'Sous l’apartheid, les Noirs sont majoritaires, mais ils n’ont pas le droit de vote.', answer: true, explanation: 'Des millions d’entre eux votent pour la première fois après la fin de l’apartheid.' },
     { id: 'anc', carte: 'mandela', type: 'mcq', prompt: 'Quel mouvement Nelson Mandela dirige-t-il ?', options: ['Le Congrès national africain', 'Le Front de libération nationale', 'Le Congrès panafricaniste', 'Le Parti national'], answer: 0, explanation: 'On l’appelle souvent par son sigle anglais, ANC.' },
@@ -162,9 +162,9 @@ export default {
     { id: 'role-mandela', carte: 'mandela', type: 'mcq', prompt: 'Quel rôle Nelson Mandela joue-t-il après sa sortie de prison ?', options: ['Il négocie la fin de l’apartheid', 'Il se retire de la vie politique', 'Il devient secrétaire général de l’ONU', 'Il part vivre en exil aux États-Unis'], answer: 0 },
     { id: 'soweto', carte: 'sharpeville', type: 'mcq', prompt: 'Que contestent les élèves de Soweto en 1976 ?', options: ['L’enseignement en afrikaans', 'La fermeture de leurs écoles', 'Le service militaire obligatoire', 'La hausse du prix des transports'], answer: 0 },
     { id: 'nobel', carte: 'de-klerk', type: 'mcq', prompt: 'Avec qui Mandela partage-t-il le prix Nobel de la paix en 1993 ?', options: ['Frederik de Klerk', 'Pieter W. Botha', 'Albert Luthuli', 'Desmond Tutu'], answer: 0 },
-    { id: 'president', carte: 'elections', type: 'mcq', prompt: 'En quelle année Mandela devient-il président ?', options: ['1994', '1989', '1991', '1999'], answer: 0 },
+    { id: 'president', carte: 'elections', type: 'mcq', prompt: 'En quelle année Mandela devient-il président du pays ?', options: ['1994', '1989', '1996', '1999'], answer: 0 },
     { id: 'barnard', carte: 'barnard', type: 'mcq', prompt: 'Quelle première médicale a lieu au Cap en 1967 ?', options: ['La première greffe du cœur', 'La première greffe du rein', 'La première fécondation in vitro', 'Le premier scanner'], answer: 0 },
-    { id: 'ordre', carte: ['chaka', 'or', 'carte', 'apartheid', 'elections'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Assassinat de Chaka', 'Découverte de l’or au Witwatersrand', 'Naissance de l’Union sud-africaine', 'Début de l’apartheid', 'Élection de Mandela à la présidence'] },
+    { id: 'ordre', carte: ['chaka', 'or', 'carte', 'apartheid', 'elections'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Assassinat de Chaka', 'Découverte de l’or au Witwatersrand', 'Naissance de l’Union sud-africaine', 'Début de l’apartheid', 'Mandela devient président du pays'] },
   ],
 
   recap: [

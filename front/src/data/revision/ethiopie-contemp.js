@@ -168,7 +168,7 @@ export default {
     { id: 'derg', carte: 'derg', type: 'mcq', prompt: 'Comment s’appelle la junte militaire qui renverse l’empereur en 1974 ?', options: ['Le Derg', 'Le Baas', 'Les Colonels', 'Les Khmers rouges'], answer: 0 },
     { id: 'mengistu', carte: 'derg', type: 'mcq', prompt: 'À quel pays le régime de Mengistu s’allie-t-il pendant la guerre froide ?', options: ['L’URSS', 'L’Égypte', 'La Chine', 'Les États-Unis'], answer: 0 },
     { id: 'erythree', carte: 'depuis-1991', type: 'mcq', prompt: "Quel pays devient indépendant de l'Éthiopie en 1993 ?", options: ["L'Érythrée", 'La Somalie', 'Djibouti', 'Le Soudan du Sud'], answer: 0 },
-    { id: 'ua', carte: 'oua', type: 'mcq', prompt: 'Quelle organisation a son siège à Addis-Abeba depuis 2002 ?', options: ['L’Union africaine', 'Le Commonwealth', 'La Ligue arabe', 'La CEDEAO'], answer: 0 },
+    { id: 'ua', carte: 'oua', type: 'mcq', prompt: 'Quelle organisation a son siège dans la capitale de l’Éthiopie depuis 2002 ?', options: ['L’Union africaine', 'Le Commonwealth', 'La Ligue arabe', 'La CEDEAO'], answer: 0 },
     { id: 'bikila', carte: 'culture', type: 'mcq', prompt: 'Comment Abebe Bikila gagne-t-il le marathon olympique de 1960 ?', options: ['Pieds nus', 'En sandales', 'À 18 ans', 'Après une chute'], answer: 0 },
     { id: 'ordre', carte: ['tewodros', 'adoua', 'haile', 'derg', 'depuis-1991'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Bataille de Magdala', 'Bataille d’Adoua', 'Couronnement d’Haïlé Sélassié', 'Renversement du dernier empereur', 'Naissance de la République fédérale démocratique'] },
   ],

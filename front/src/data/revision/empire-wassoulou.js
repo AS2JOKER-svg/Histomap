@@ -144,15 +144,15 @@ export default {
   ],
 
   quiz: [
-    { id: 'fondateur', carte: 'samory', type: 'mcq', prompt: 'Quel métier Samory exerce-t-il avant de devenir chef de guerre et de fonder son empire ?', options: ['Marchand', 'Forgeron', 'Enseignant', 'Griot'], answer: 0 },
+    { id: 'fondateur', carte: 'samory', type: 'mcq', prompt: 'Quel métier Samory exerce-t-il avant de devenir chef de guerre et de fonder son empire ?', options: ['Marchand', 'Forgeron', 'Tisserand', 'Griot'], answer: 0 },
     { id: 'region', carte: 'france', type: 'mcq', prompt: 'Dans quelle région d’Afrique se trouve l’empire wassoulou ?', options: ['L’Afrique de l’Ouest', 'L’Afrique australe', 'L’Afrique de l’Est', 'L’Afrique du Nord'], answer: 0 },
     { id: 'peuple', carte: 'samory', type: 'mcq', prompt: 'À quel peuple appartient Samory ?', options: ['Les Malinkés', 'Les Sénoufos', 'Les Bambaras', 'Les Peuls'], answer: 0 },
     { id: 'capitale', carte: 'est', type: 'mcq', prompt: 'Quelle est la capitale de Samory avant le déplacement de son empire ?', options: ['Bissandougou', 'Ouagadougou', 'Tombouctou', 'Sikasso'], answer: 0 },
     { id: 'sofas', carte: 'armee', type: 'mcq', prompt: 'Comment s’appellent les soldats permanents de Samory ?', options: ['Les sofas', 'Les spahis', 'Les amabutho', 'Les janissaires'], answer: 0 },
     { id: 'fusils', carte: 'armee', type: 'mcq', prompt: 'Où Samory achète-t-il des fusils à répétition ?', options: ['En Sierra Leone', 'En Afrique du Sud', 'En Algérie', 'En Égypte'], answer: 0 },
     { id: 'almamy', carte: 'islam', type: 'mcq', prompt: 'Quel titre religieux Samory prend-il en 1884 ?', options: ['Almamy', 'Calife', 'Mahdi', 'Grand mufti'], answer: 0 },
-    { id: 'ennemi', carte: 'france', type: 'mcq', prompt: 'Contre quel pays européen Samory combat-il ?', options: ['La France', 'L’Allemagne', 'Le Portugal', 'L’Italie'], answer: 0 },
-    { id: 'duree', carte: 'france', type: 'mcq', prompt: 'Pendant combien de temps environ Samory résiste-t-il à la conquête coloniale ?', options: ['Seize ans', 'Trente ans', 'Six ans', 'Dix ans'], answer: 0 },
+    { id: 'ennemi', carte: 'france', type: 'mcq', prompt: 'Contre quel pays européen Samory combat-il ?', options: ['La France', 'Le Portugal', 'L’Espagne', 'L’Italie'], answer: 0 },
+    { id: 'duree', carte: 'france', type: 'mcq', prompt: 'Pendant combien de temps environ Samory résiste-t-il à la conquête coloniale ?', options: ['Seize ans', 'Trente ans', 'Deux ans', 'Dix ans'], answer: 0 },
     { id: 'est', carte: 'est', type: 'tf', prompt: 'Samory déplace son empire vers l’ouest, au bord de l’océan.', answer: false, explanation: 'Il le déplace vers l’est, dans le nord de la Côte d’Ivoire actuelle.' },
     { id: 'raison-est', carte: 'est', type: 'mcq', prompt: 'Pourquoi Samory déplace-t-il son empire à partir de 1891 ?', options: ['Sa capitale vient d’être prise', 'Une sécheresse ruine ses terres', 'Un traité lui donne un royaume', 'Ses soldats refusent le combat'], answer: 0 },
     { id: 'kong', carte: 'est', type: 'mcq', prompt: 'Quelle ville Samory détruit-il en 1897 ?', options: ['Kong', 'Ségou', 'Djenné', 'Gao'], answer: 0 },

@@ -1,7 +1,7 @@
 ---
 id: 129
 titre: Dossier Seconde Guerre mondiale — bilan immédiat d'Hiroshima et Nagasaki
-statut: review
+statut: done
 executant: redacteur
 complexite: standard
 ux: non
@@ -51,3 +51,13 @@ Dernier moteur : agy-neon | Heure : 15:23 | En cours : terminé
 **Vérifié par le chef de projet** : `grep -c "sur le coup"` → 0 ; texte identique à la spec ; la fiche (« Environ 110 000 à 210 000 personnes meurent d’ici la fin de 1945 ») et la carte `japon/atome` concordent ; lint et `test:e2e` (contenu, 101 tests unitaires, build, 6 e2e) verts.
 
 ## Notes du testeur
+
+### Verdict du 2026-12-29 : VALIDÉ
+- Tests : `npm --prefix front run lint` → exit 0, 0 erreur, 19 avertissements (`.jsx` non touchés) ; `npm --prefix front run test:e2e` → exit 0 : `npm run data` 0 erreur, 0 alerte (214 civilisations, 811 fiches, 5 dossiers de guerre, 214 chapitres, 3893 questions), 101 tests unitaires réussis, build OK, `6 passed (14.5s)`. À elles deux, ces commandes couvrent tout `npm test`.
+- Critères :
+  - « sur le coup » disparu, texte à la lettre ✅ (`grep -c` → 0 ; `resume` comparé par script au texte de la spec : identique)
+  - même fourchette et même période partout ✅ (dossier, fiche `bombardements-d-hiroshima-et-nagasaki` et carte `japon/atome` : 110 000 à 210 000, d’ici la fin de 1945)
+  - `npm run data` et tests verts ✅ (voir ci-dessus)
+- Diff : conforme. Comparaison du JSON avec `main` champ par champ : seuls `batailles[14].resume` et une 4e entrée de `sources` changent ; aucun `id` touché, aucun test modifié, aucun `.env`.
+- Relecture factuelle (contenu) : 2 éléments relus (texte, source), 0 erreur. Page source ouverte (HTTP 200, titre exact) : estimation basse 110 000 (70 000 + 40 000), haute 210 000 (140 000 + 70 000), presque tous les décès avant la fin de 1945. Recherche dans toutes les fiches, dossiers et chapitres (Japon et États-Unis compris) : aucun autre bilan, aucune contradiction.
+- Remarque non bloquante (hors périmètre, déjà présente) : la fiche dit « Le Japon capitule le 15 août », la carte `japon/atome` parle de la signature du 2 septembre ; le dossier explique les deux dates (annonce le 15 août, signature le 2 septembre). La fiche pourrait dire « annonce sa capitulation le 15 août ».

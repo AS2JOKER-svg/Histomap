@@ -1,7 +1,7 @@
 ---
 id: 110a
 titre: Australie, Indonésie, Singapour, Thaïlande et Viêt Nam jusqu'en 2025
-statut: review
+statut: ready
 executant: redacteur
 complexite: standard
 ux: non
@@ -145,3 +145,21 @@ Dernier moteur : agy-neon | Heure : 15:29 | En cours : terminé
 **Vérifié par le chef de projet** : `grep` du critère 1 → rien ; diff relu en entier, conforme à la spec ; aucun `id` retiré ; questions générées inchangées (2 104), donc aucune sur `frontiere-cambodge` ; lint et `test:e2e` (contenu à 0 erreur, 101 tests unitaires, build, 6 e2e) verts. Liens des sources ajoutées : 200, sauf PEO, ABS, CSIS, Istana et Population in Brief, qui bloquent les visites automatiques (trouvés par recherche, page non ouverte).
 
 ## Notes du testeur
+
+### Verdict du 2026-12-29 : RENVOYÉ
+- Tests : `npm --prefix front run lint` → 0 erreur, 19 avertissements ; `npm --prefix front run test:e2e` → code 0, 6 e2e réussis (17,8 s) ; `npm run data` → contenu et chapitres valides, 0 erreur, 101 tests réussis. (`npm test` = ces deux premières commandes.)
+- Critères :
+  - `grep` « 2020 | période couverte » ✅ (aucune ligne)
+  - Textes conformes à la spec, rien d'autre changé ✅ (diff lu en entier)
+  - Aucun `id` disparu, +3 cartes `tier: 2`, +2 questions, 0 question sur `frontiere-cambodge` ✅ (comparé à `main` par script, questions générées comprises)
+  - `npm run data` et tests verts ✅
+  - Relecture factuelle : 0 erreur ❌ (2 corrections ci-dessous, venues de la spec et d'une phrase ancienne, pas du rédacteur)
+- Diff : conforme, 10 fichiers de contenu et le ticket.
+- Relecture factuelle : 5 fiches et 5 chapitres lus en entier (3 cartes et 2 questions nouvelles comprises), 2 points à corriger. Carte `frontiere-cambodge` : neutre, sans bilan. Les 2 questions ont une seule bonne réponse, lue sur leur carte.
+- Progression : rien n'est retiré au joueur (état d'une salle à ★★★ identique avant et après, vérifié avec `panneauSalle`).
+- Corrections demandées :
+  1. `front/content/civs/viet-nam.json:31` — « Environ 101 millions en 2025 » : l'ONU donne 101,6 millions (mi-2025) et l'office statistique vietnamien 102,3 ; les deux s'arrondissent à 102 (la Thaïlande, 71,6, est bien arrondie à 72) — attendu : `"population": { "valeur": "Environ 102 millions en 2025" },`
+  2. `front/content/civs/indonesie.json:13` — fin de `description`, non datée : « l’Indonésie est devenue le pays qui compte le plus de musulmans au monde ». La carte `pancasila` a été datée de 2020 parce que le Pakistan est tout près (239 millions contre 227 en 2020, Pew, chiffres de la spec) et grandit plus vite ; la fiche va maintenant jusqu'en 2025 — attendu : « l’Indonésie est devenue l’un des pays qui comptent le plus de musulmans au monde. » (sans « 2020 », pour garder le critère 1 vrai)
+- À trancher par l'utilisateur (hors correction) : les 5 salles sont des **annexes**, où Approfondir n'existe pas (`aventure.js`, `etapeAccessible`). Les 3 cartes `tier: 2` n'apparaissent donc dans aucune séance. `voix` et `nusantara` ne se voient qu'après une erreur, en défi ou à l'entraînement ; `frontiere-cambodge`, sans question, ne se voit jamais. Les faits restent lisibles dans les fiches.
+- Remarques non bloquantes, hors `fichiers` : `front/content/people/lee-kuan-yew.json` dit encore « au pouvoir depuis 1959 » (contraire au guide) ; `aborigenes-australie` donne « environ 3 % » (recensement de 2021) et `australie` « près de 4 % » (estimation de 2021) : deux mesures justes, mais qui peuvent surprendre.
+- Non vérifié sur la source citée : pages ABS, AIHW, CSIS et Population in Brief inaccessibles, PEO et Istana non ouvertes. Faits recoupés sur d'autres pages, sauf les 3,8 % d'Aborigènes, les 27,6 millions d'Australiens (Wikipédia : 27,8 en 2025) et les 227 millions de musulmans du Pakistan.

@@ -12,6 +12,16 @@ fichiers: [à préciser au cadrage : front/content/civs/<fiches contemporaines>.
 ## Contexte
 Les fiches contemporaines s'arrêtent en 2020 (`"period": "… à 2020"` : `france-contemp`, `etats-unis`, `israel-palestine`, `ukraine`…) sans que l'app le dise ; `israel-palestine` s'arrête en 2014 dans les cartes, `ukraine` évoque 2022 « après la période couverte » (`docs/ETAT_DES_LIEUX.md` §5.10). Décision du 01/12/2026 : étendre jusqu'à 2025. À faire après : règles de l'historien dans `front/GUIDE_EDITION.md` (borne 2025, traitement des conflits en cours et des chiffres de victimes encore débattus, sources acceptées pour l'actualité récente).
 
+**Mise à jour du 29/12/2026 (128, sprint 010)** : règles écrites dans `front/GUIDE_EDITION.md`, « Époque contemporaine : jusqu'en 2025 ». Lots (points à surveiller : notes du 128) :
+- 110a (5, lot calme, pour essayer les règles) : `australie`, `indonesie`, `singapour`, `thailande`, `viet-nam` ;
+- 110b (8) : `allemagne`, `espagne-contemp`, `france-contemp`, `italie-contemp`, `pays-nordiques`, `pologne-contemp`, `royaume-uni`, `union-europeenne` ;
+- 110c (7) : `argentine`, `bresil`, `canada`, `cuba`, `etats-unis`, `haiti`, `mexique` ;
+- 110d (8) : `afrique-sud`, `algerie`, `arabie-saoudite`, `egypte-contemp`, `grece-moderne`, `kenya`, `nigeria`, `turquie` ;
+- 110e (5) : `chine-contemp`, `coree-contemp`, `inde-contemp`, `japon`, `pakistan-bangladesh` ;
+- 110f (6, les plus sensibles) : `ethiopie-contemp`, `iran`, `israel-palestine`, `rd-congo`, `russie`, `ukraine`. À trancher avec l'utilisateur au cadrage : le mot « génocide » à propos de Gaza.
+
+Avant le premier lot, ticket technique (`dev-moteur`, S) : fin de l'époque contemporaine à 2025 (`front/content/epochs.json`) et `LAST_YEAR` (`front/scripts/lib/express.mjs`).
+
 ## Spec
 - Lister les fiches contemporaines concernées (époque contemporaine dont `end` = 2020) au cadrage ; découper en lots de 5 à 8 fiches (110a, 110b…), les plus sensibles à part (Israël-Palestine, Ukraine, Russie).
 - Par fiche : `end` / `period` à 2025, dates clés, guerres et textes complétés jusqu'à 2025 ; chapitre : cartes mises à jour ou ajoutées (même `id` pour une carte existante prolongée), questions nouvelles sur ces cartes ; ton strictement factuel, chiffres attribués et prudents (« selon l'ONU », « selon les autorités de… »).

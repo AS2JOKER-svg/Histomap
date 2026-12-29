@@ -33,3 +33,10 @@
 - Périmètre élargi à `conflicts.json` et `guerres-napoleoniennes.json` avec l'accord de l'utilisateur (le premier avait été modifié sur la branche avant l'accord).
 - Tests : vert (100 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : 19a348c.
 - Idée créée : 129 (bilan immédiat d'Hiroshima dans le dossier de la Seconde Guerre mondiale).
+
+### 128 — Guide : règles pour 2025 et seuils de biais (`historien` sur Opus, sans relais)
+- Nouvelle section du guide « Époque contemporaine : jusqu'en 2025 » (borne, dirigeants en fonction, conflits récents, bilans humains, questions, sources, cartes), seuils de biais, journal des décisions.
+- **Texte lu et validé par l'utilisateur** : agences de presse acceptées pour une date ou un fait, pas pour une analyse ; deux sources indépendantes pour chaque fait postérieur à 2020 ; le mot « génocide » à propos de Gaza se tranchera avec lui au cadrage du 110f.
+- Découpage du 110 en 6 lots (39 fiches), reporté dans le ticket 110.
+- 1re revue (Opus) : **renvoyé** pour une précision technique (`npm run biais` compte les ex æquo, pas le seuil de 35 %). 2e revue : **validé sans réserve**.
+- Tests : vert (100 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : 493aff3.

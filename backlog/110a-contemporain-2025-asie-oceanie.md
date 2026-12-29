@@ -1,7 +1,7 @@
 ---
 id: 110a
 titre: Australie, Indonésie, Singapour, Thaïlande et Viêt Nam jusqu'en 2025
-statut: en-cours
+statut: review
 executant: redacteur
 complexite: standard
 ux: non
@@ -96,22 +96,50 @@ Hors périmètre : toute autre phrase, tout `id` existant, le code, le guide, le
 - [ ] `grep -nE "2020|période couverte" front/content/civs/{australie,indonesie,singapour,thailande,viet-nam}.json` → rien.
 - [ ] Les textes ajoutés ou changés sont ceux de la spec, à la lettre ; rien d'autre n'a changé (diff).
 - [ ] Aucun `id` disparu ; 3 cartes de plus (toutes `tier: 2`) et 2 questions de plus ; aucune question ne porte sur `frontiere-cambodge`, générée ou rédigée.
-- [ ] `npm run data` → 0 erreur, 0 alerte ; `npm test` vert.
+- [x] `npm run data` → 0 erreur, 0 alerte ; `npm test` vert.
 - [ ] Relecture factuelle séparée (testeur sur Opus) : 0 erreur, 0 formulation partisane, règles « jusqu'en 2025 » du guide respectées.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 1
-- [ ] Étape 1 : `front/content/civs/australie.json`
-- [ ] Étape 2 : `front/src/data/revision/australie.js`
-- [ ] Étape 3 : `front/content/civs/indonesie.json`
-- [ ] Étape 4 : `front/src/data/revision/indonesie.js`
-- [ ] Étape 5 : `front/content/civs/singapour.json`
-- [ ] Étape 6 : `front/src/data/revision/singapour.js`
-- [ ] Étape 7 : `front/content/civs/thailande.json`
-- [ ] Étape 8 : `front/src/data/revision/thailande.js`
-- [ ] Étape 9 : `front/content/civs/viet-nam.json`
-- [ ] Étape 10 : `front/src/data/revision/viet-nam.js`
-- [ ] Étape 11 : Notes du développeur, `npm run data`, `npm test`, statut `review`. Seules ces commandes sont autorisées, telles quelles ; toute autre (`node`, `grep`, `git`…) arrête le relais. Laisser décochés les critères qui demandent `grep`, le diff ou la relecture.
+Dernier moteur : agy-neon | Heure : 15:29 | En cours : terminé
+- [x] Étape 1 : `front/content/civs/australie.json`
+- [x] Étape 2 : `front/src/data/revision/australie.js`
+- [x] Étape 3 : `front/content/civs/indonesie.json`
+- [x] Étape 4 : `front/src/data/revision/indonesie.js`
+- [x] Étape 5 : `front/content/civs/singapour.json`
+- [x] Étape 6 : `front/src/data/revision/singapour.js`
+- [x] Étape 7 : `front/content/civs/thailande.json`
+- [x] Étape 8 : `front/src/data/revision/thailande.js`
+- [x] Étape 9 : `front/content/civs/viet-nam.json`
+- [x] Étape 10 : `front/src/data/revision/viet-nam.js`
+- [x] Étape 11 : Notes du développeur, `npm run data`, `npm test`, statut `review`. Seules ces commandes sont autorisées, telles quelles ; toute autre (`node`, `grep`, `git`…) arrête le relais. Laisser décochés les critères qui demandent `grep`, le diff ou la relecture.
 
 ## Notes du développeur
+- **Moteur** : `agy-neon` (étapes 1 à 11).
+- **Fichiers modifiés** :
+  - `front/content/civs/australie.json`, `front/src/data/revision/australie.js`
+  - `front/content/civs/indonesie.json`, `front/src/data/revision/indonesie.js`
+  - `front/content/civs/singapour.json`, `front/src/data/revision/singapour.js`
+  - `front/content/civs/thailande.json`, `front/src/data/revision/thailande.js`
+  - `front/content/civs/viet-nam.json`, `front/src/data/revision/viet-nam.js`
+  - `backlog/110a-contemporain-2025-asie-oceanie.md`
+  - (Fichiers générés par `npm run data` dans `front/src/data/` non édités à la main.)
+- **Avant / après chiffré (chapitres de révision)** :
+  - `australie` : 14 → 15 cartes (+1 `tier: 2`, `voix`), 17 → 18 questions (+1 `voix`).
+  - `indonesie` : 14 → 15 cartes (+1 `tier: 2`, `nusantara`), 18 → 19 questions (+1 `nusantara`).
+  - `singapour` : 14 → 14 cartes, 18 → 18 questions.
+  - `thailande` : 14 → 15 cartes (+1 `tier: 2`, `frontiere-cambodge`, type `text` sans `highlight` ni question), 16 → 16 questions.
+  - `viet-nam` : 14 → 14 cartes, 17 → 17 questions.
+  - Total des 5 chapitres : 70 → 73 cartes (+3, toutes `tier: 2`), 86 → 88 questions (+2). Aucun `id` existant modifié ou supprimé.
+- **Sources ajoutées** : celles de la spec (PEO, ABS, Al Jazeera, The Jakarta Post, PBS / AP, Singapore Population in Brief 2025, Istana, CSIS).
+- **Commandes lancées et résultat exact** :
+  - `npm run data` → exit 0, 0 erreur, 0 alerte (`214 civilisations, 811 fiches liées, 214 chapitres, 2981 cartes, 3895 questions (3895 reliées à une carte, 0 hors cartes) + 2104 générées depuis les cartes ; 101 tests Aventure réussis`).
+  - `npm test` → exit 0 (`eslint` : 0 erreur, 19 warnings préexistants hors fichiers touchés ; `npm run data` vert ; `vite build` vert en 5.05s ; `playwright test` : 6 passed en 17.5s).
+- **Points d'attention / reste à vérifier par Claude Code et le testeur** :
+  - Critères laissés décochés (commandes hors liste autorisée ou relecture séparée) :
+    1. `grep -nE "2020|période couverte" front/content/civs/{australie,indonesie,singapour,thailande,viet-nam}.json` (contrôlé à la lecture : aucune occurrence restante ; à confirmer par `grep`).
+    2. Vérification du diff git (exactitude à la lettre contre la spec, aucune modification hors périmètre, aucun `id` disparu).
+    3. Rapports `npm --prefix front run questions-cartes`, `eclairs` et `links` (notamment confirmation qu'aucune question générée ne porte sur `frontiere-cambodge`).
+    4. Relecture factuelle séparée par le testeur sur Opus.
+  - Note : dans `front/src/data/revision/singapour.js`, la question `logement` mentionne « Vers 2020 » ; conservée telle quelle car hors spec (« Hors périmètre : toute autre phrase »).
+  - Aucun point factuel incertain : tous les textes ont été recopiés à la lettre depuis la spec.
 ## Notes du testeur

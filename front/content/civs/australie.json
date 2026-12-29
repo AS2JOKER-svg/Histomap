@@ -5,9 +5,9 @@
   "label": "Australie",
   "tier": 2,
   "region": "australasie",
-  "period": "1788 à 2020",
+  "period": "1788 à 2025",
   "start": 1788,
-  "end": 2020,
+  "end": 2025,
   "trackId": "australie",
   "row": 2,
   "isRiver": false,
@@ -34,11 +34,11 @@
       "precision": "nombreuses autres religions ; environ un tiers des habitants se disent sans religion"
     },
     "population": {
-      "valeur": "Environ 25 millions en 2020",
-      "precision": "dont environ 3 % d’Aborigènes et d’insulaires du détroit de Torres"
+      "valeur": "Environ 27,6 millions en 2025",
+      "precision": "dont près de 4 % d’Aborigènes et d’insulaires du détroit de Torres (estimation de 2021)"
     },
     "monnaie": { "valeur": "Livre australienne, puis dollar australien (1966)" },
-    "duree": { "valeur": "Environ 230 ans dans cette fiche" },
+    "duree": { "valeur": "Environ 240 ans dans cette fiche" },
     "aujourdhui": { "valeur": "Australie" }
   },
   "essentiel": [
@@ -46,7 +46,7 @@
     "La colonisation dépossède les peuples aborigènes de leurs terres : violences, massacres, épidémies et déplacements font chuter fortement leur population.",
     "La ruée vers l’or des années 1850 attire des centaines de milliers d’immigrants ; en 1901, les six colonies s’unissent dans le Commonwealth d’Australie, qui adopte la politique de l’« Australie blanche » pour limiter l’immigration non européenne.",
     "Les soldats australiens et néo-zélandais (ANZAC) combattent à Gallipoli en 1915 ; pendant la Seconde Guerre mondiale, l’Australie affronte le Japon, qui bombarde Darwin en 1942.",
-    "Après 1945, l’immigration venue d’Europe puis d’Asie transforme le pays. Les Aborigènes obtiennent de nouveaux droits (référendum de 1967, reconnaissance de droits sur leurs terres en 1992), et le gouvernement présente en 2008 des excuses officielles aux « générations volées »."
+    "Après 1945, l’immigration venue d’Europe puis d’Asie transforme le pays. Les Aborigènes obtiennent de nouveaux droits (référendum de 1967, reconnaissance de droits sur leurs terres en 1992), et le gouvernement présente en 2008 des excuses officielles aux « générations volées ». En 2023, un projet de « Voix » aborigène auprès du Parlement est rejeté par référendum."
   ],
   "datesCles": [
     {
@@ -100,6 +100,11 @@
       "annee": 2008,
       "evenement": "Excuses officielles",
       "info": "Le Premier ministre présente ses excuses aux « générations volées »."
+    },
+    {
+      "annee": 2023,
+      "evenement": "Référendum sur la « Voix »",
+      "info": "Les Australiens refusent d’inscrire dans la Constitution un conseil représentant les Aborigènes et les insulaires du détroit de Torres."
     }
   ],
   "periodes": [
@@ -128,12 +133,13 @@
     {
       "nom": "Une société multiculturelle",
       "debut": 1945,
-      "fin": 2020,
+      "fin": 2025,
       "resume": "Immigration de masse, rapprochement avec l’Asie et reconnaissance progressive des droits aborigènes.",
       "evenements": [
         { "annee": 1967, "evenement": "Référendum" },
         { "annee": 1992, "evenement": "Arrêt Mabo" },
-        { "annee": 2008, "evenement": "Excuses officielles" }
+        { "annee": 2008, "evenement": "Excuses officielles" },
+        { "annee": 2023, "evenement": "Référendum sur la « Voix »" }
       ]
     }
   ],
@@ -143,7 +149,7 @@
       "id": "federation",
       "nom": "Commonwealth d’Australie",
       "debut": 1901,
-      "fin": 2020,
+      "fin": 2025,
       "note": "Monarchie constitutionnelle fédérale."
     }
   ],
@@ -155,7 +161,7 @@
       "fin": 1901,
       "note": "Sélection."
     },
-    { "id": "premiers", "nom": "Premiers ministres", "debut": 1901, "fin": 2020, "note": "Sélection." }
+    { "id": "premiers", "nom": "Premiers ministres", "debut": 1901, "fin": 2025, "note": "Sélection." }
   ],
   "dirigeants": [
     {
@@ -212,13 +218,14 @@
       "dynastie": "premiers",
       "note": "présente les excuses de 2008 ; de nouveau en 2013"
     },
+    { "nom": "Scott Morrison", "titre": "Premier ministre", "debut": 2018, "fin": 2022, "dynastie": "premiers" },
     {
-      "nom": "Scott Morrison",
+      "nom": "Anthony Albanese",
       "titre": "Premier ministre",
-      "debut": 2018,
-      "fin": 2020,
+      "debut": 2022,
+      "fin": 2025,
       "dynastie": "premiers",
-      "note": "toujours en fonction à la fin de la période couverte (2020)"
+      "note": "en fonction fin 2025"
     }
   ],
   "personnages": [
@@ -309,6 +316,14 @@
     {
       "titre": "Encyclopædia Britannica — Australia, History",
       "url": "https://www.britannica.com/place/Australia/History"
+    },
+    {
+      "titre": "Australian Parliament (PEO) — Aboriginal and Torres Strait Islander Voice referendum",
+      "url": "https://peo.gov.au/understand-our-parliament/history-of-parliament/history-milestones/australian-parliament-history-timeline/events/aboriginal-and-torres-strait-islander-voice-referendum"
+    },
+    {
+      "titre": "Australian Bureau of Statistics — Population, June 2025",
+      "url": "https://www.abs.gov.au/media-centre/media-releases/population-15-june-2025"
     }
   ]
 }

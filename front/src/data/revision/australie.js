@@ -1,4 +1,4 @@
-/** Chapitre rédigé : Australie (1788 – 2020). */
+/** Chapitre rédigé : Australie (1788 – 2025). */
 export default {
   readingTime: 4,
   cards: [
@@ -145,6 +145,15 @@ export default {
       body:
         "Le grand rocher sacré d'Uluru a été rendu à ses propriétaires aborigènes, les Anangu, en 1985. Depuis 2019, il est interdit de l'escalader.",
     },
+    {
+      id: 'voix',
+      tier: 2,
+      type: 'text',
+      kicker: 'Droits',
+      title: 'Le référendum sur la « Voix »',
+      body:
+        "En 2023, les Australiens votent sur la « Voix » : un conseil inscrit dans la Constitution, qui aurait donné l'avis des Aborigènes et des insulaires du détroit de Torres au Parlement et au gouvernement. Environ 60 % des votants disent non : le projet est rejeté.",
+    },
   ],
 
   quiz: [
@@ -164,6 +173,7 @@ export default {
     { id: 'mabo', carte: 'droits', type: 'mcq', prompt: 'Que reconnaît l’arrêt Mabo aux Aborigènes, en 1992 ?', options: ['Des droits sur leurs terres', 'Le droit de vote aux élections', 'Des sièges réservés au Parlement', 'Une langue officielle'], answer: 0 },
     { id: 'opera', carte: 'opera', type: 'mcq', prompt: 'Quel bâtiment de Sydney, inauguré en 1973, a des toits en forme de voiles ?', options: ['L’opéra', 'Le musée', 'Le stade', 'La cathédrale'], answer: 0 },
     { id: 'uluru', carte: 'uluru', type: 'mcq', prompt: 'Qu’est-ce qu’Uluru ?', options: ['Un rocher sacré', 'Un lac salé', 'Une île corallienne', 'Une ville minière'], answer: 0, explanation: 'Il a été rendu en 1985 à ses propriétaires aborigènes, les Anangu.' },
+    { id: 'voix', carte: 'voix', type: 'mcq', prompt: 'Que décident les Australiens lors du référendum de 2023 ?', options: ['Ils rejettent la « Voix » aborigène', 'Ils remplacent le roi par un président', 'Ils quittent le Commonwealth britannique', 'Ils adoptent un nouveau drapeau'], answer: 0 },
     { id: 'ordre', carte: ['chronologie', 'gallipoli'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Arrivée de la Première Flotte', 'Union des colonies en une fédération', 'Bataille des Dardanelles', 'Référendum sur les Aborigènes'] },
   ],
 

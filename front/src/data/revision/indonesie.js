@@ -1,4 +1,4 @@
-/** Chapitre rédigé : des Indes orientales néerlandaises à l'Indonésie (1789 – aujourd'hui). */
+/** Chapitre rédigé : des Indes orientales néerlandaises à l'Indonésie (1789 – 2025). */
 export default {
   readingTime: 5,
   cards: [
@@ -20,7 +20,7 @@ export default {
       kicker: 'Territoire',
       value: '≈ 17 000',
       label: 'îles, sur plus de 5 000 km d’ouest en est',
-      caption: "Java, Sumatra, Bornéo (en partie), Célèbes, Bali… L'Indonésie compte aujourd'hui environ 280 millions d'habitants : c'est le 4e pays le plus peuplé du monde.",
+      caption: "Java, Sumatra, Bornéo (en partie), Célèbes, Bali… En 2025, l'Indonésie compte environ 285 millions d'habitants : c'est le 4e pays le plus peuplé du monde.",
     },
     {
       id: 'carte',
@@ -111,7 +111,7 @@ export default {
       kicker: 'Croyances',
       title: 'Pancasila : cinq principes pour une nation',
       body:
-        "L'Indonésie compte plus de musulmans que tout autre pays, mais l'islam n'est pas religion d'État. La Pancasila, proclamée en 1945, réunit les citoyens autour de cinq principes, dont la croyance en un Dieu unique et l'unité du pays. Bali est majoritairement hindoue.",
+        "En 2020, l'Indonésie compte plus de musulmans que tout autre pays, mais l'islam n'est pas religion d'État. La Pancasila, proclamée en 1945, réunit les citoyens autour de cinq principes, dont la croyance en un Dieu unique et l'unité du pays. Bali est majoritairement hindoue.",
     },
     {
       id: 'krakatoa',
@@ -143,6 +143,15 @@ export default {
       body:
         "En 1998, une grave crise économique et des manifestations étudiantes poussent Suharto à démissionner. C'est la « Reformasi » : depuis 2004, les Indonésiens élisent directement leur président. L'Indonésie est aujourd'hui l'une des plus grandes démocraties du monde.",
     },
+    {
+      id: 'nusantara',
+      tier: 2,
+      type: 'text',
+      kicker: 'Territoire',
+      title: 'Nusantara, une capitale à construire',
+      body:
+        "Jakarta est surpeuplée et s'enfonce dans le sol. En 2022, le Parlement vote une loi pour construire une nouvelle capitale, Nusantara, dans la forêt de l'île de Bornéo. Fin 2025, le chantier continue et Jakarta reste la capitale.",
+    },
   ],
 
   quiz: [
@@ -163,6 +172,7 @@ export default {
     { id: 'musulmans', carte: 'pancasila', type: 'tf', prompt: 'En 2020, l’Indonésie compte plus de musulmans que tout autre pays.', answer: true },
     { id: 'bali', carte: 'pancasila', type: 'mcq', prompt: 'Quelle île indonésienne est majoritairement hindoue ?', options: ['Bali', 'Java', 'Sumatra', 'Bornéo'], answer: 0 },
     { id: 'timor', carte: 'timor', type: 'mcq', prompt: 'Quel territoire, envahi par l’Indonésie en 1975, devient indépendant en 2002 ?', options: ['Le Timor oriental', 'Les îles Moluques', 'La province d’Aceh', 'La Papouasie occidentale'], answer: 0 },
+    { id: 'nusantara', carte: 'nusantara', type: 'mcq', prompt: 'Sur quelle île la loi de 2022 prévoit-elle de construire une nouvelle capitale ?', options: ['Bornéo', 'Sumatra', 'Célèbes', 'Java'], answer: 0 },
     { id: 'ordre', carte: ['java', 'cultures', 'conquete', 'independance', 'suharto'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Guerre de Java', 'Publication du roman « Max Havelaar »', '« Serment de la jeunesse »', 'Proclamation de l’indépendance', 'Le général Suharto prend le pouvoir'] },
   ],
 

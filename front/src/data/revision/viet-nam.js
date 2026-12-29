@@ -1,4 +1,4 @@
-/** Chapitre rédigé : Viêt Nam (1858 – 2020). */
+/** Chapitre rédigé : Viêt Nam (1858 – 2025). */
 export default {
   readingTime: 4,
   cards: [

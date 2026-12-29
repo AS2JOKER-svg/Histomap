@@ -5,9 +5,9 @@
   "label": "Viêt Nam",
   "tier": 1,
   "region": "asie-sud-est-continentale",
-  "period": "1858 à 2020",
+  "period": "1858 à 2025",
   "start": 1858,
-  "end": 2020,
+  "end": 2025,
   "trackId": "vietnam",
   "row": 9,
   "isRiver": false,
@@ -28,9 +28,9 @@
       "valeur": "Bouddhisme et culte des ancêtres",
       "precision": "minorité catholique ; religions nouvelles comme le caodaïsme"
     },
-    "population": { "valeur": "Environ 97 millions en 2020" },
+    "population": { "valeur": "Environ 101 millions en 2025" },
     "monnaie": { "valeur": "Piastre indochinoise, puis dông" },
-    "duree": { "valeur": "Environ 160 ans dans cette fiche" },
+    "duree": { "valeur": "Près de 170 ans dans cette fiche" },
     "aujourdhui": { "valeur": "Viêt Nam" }
   },
   "essentiel": [
@@ -112,7 +112,7 @@
     {
       "nom": "Le Viêt Nam réunifié",
       "debut": 1975,
-      "fin": 2020,
+      "fin": 2025,
       "resume": "Régime communiste, guerres avec le Cambodge et la Chine, puis ouverture économique.",
       "evenements": [
         { "annee": 1976, "evenement": "Réunification" },
@@ -137,11 +137,11 @@
       "fin": 1976,
       "note": "République démocratique au Nord (Hanoï) ; État, puis République du Viêt Nam au Sud (Saïgon)."
     },
-    { "id": "rsv", "nom": "République socialiste du Viêt Nam", "debut": 1976, "fin": 2020 }
+    { "id": "rsv", "nom": "République socialiste du Viêt Nam", "debut": 1976, "fin": 2025 }
   ],
   "dynasties": [
     { "id": "nguyen", "nom": "Empereurs Nguyễn", "debut": 1858, "fin": 1945, "note": "Sélection." },
-    { "id": "communistes", "nom": "Dirigeants communistes", "debut": 1945, "fin": 2020, "note": "Sélection." },
+    { "id": "communistes", "nom": "Dirigeants communistes", "debut": 1945, "fin": 2025, "note": "Sélection." },
     { "id": "sud", "nom": "Présidents du Sud Viêt Nam", "debut": 1955, "fin": 1975 }
   ],
   "dirigeants": [
@@ -209,9 +209,17 @@
       "nom": "Nguyễn Phú Trọng",
       "titre": "Secrétaire général du Parti communiste",
       "debut": 2011,
-      "fin": 2020,
+      "fin": 2024,
       "dynastie": "communistes",
-      "note": "aussi président à partir de 2018 ; toujours en fonction à la fin de la période couverte (2020)"
+      "note": "aussi président de 2018 à 2021 ; mort en fonction"
+    },
+    {
+      "nom": "Tô Lâm",
+      "titre": "Secrétaire général du Parti communiste",
+      "debut": 2024,
+      "fin": 2025,
+      "dynastie": "communistes",
+      "note": "aussi président de mai à octobre 2024 ; en fonction fin 2025"
     }
   ],
   "personnages": [
@@ -314,6 +322,10 @@
     {
       "titre": "Encyclopædia Britannica — Vietnam, History",
       "url": "https://www.britannica.com/place/Vietnam/History"
+    },
+    {
+      "titre": "PBS / AP — Vietnam’s president confirmed as new Communist Party chief (2024)",
+      "url": "https://www.pbs.org/newshour/world/vietnams-president-confirmed-as-new-communist-party-chief-in-wake-of-predecessors-death"
     }
   ]
 }

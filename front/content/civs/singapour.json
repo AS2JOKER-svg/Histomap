@@ -3,9 +3,9 @@
   "label": "Singapour",
   "tier": 1,
   "region": "asie-sud-est-insulaire",
-  "period": "1819 à 2020",
+  "period": "1819 à 2025",
   "start": 1819,
-  "end": 2020,
+  "end": 2025,
   "color": "#e53935",
   "trackId": "singapour",
   "row": 8,
@@ -44,6 +44,11 @@
       "annee": 1965,
       "evenement": "Indépendance forcée",
       "info": "À la suite de tensions politiques et entre communautés, Singapour est exclue de la Malaisie et doit survivre seule."
+    },
+    {
+      "annee": 2024,
+      "evenement": "Lawrence Wong, Premier ministre",
+      "info": "Il succède à Lee Hsien Loong, au pouvoir pendant vingt ans."
     }
   ],
   "dirigeants": [
@@ -85,10 +90,18 @@
       "nom": "Lee Hsien Loong",
       "titre": "Premier ministre",
       "debut": 2004,
-      "fin": 2020,
+      "fin": 2024,
       "dynastie": "premiers-ministres",
-      "note": "fils de Lee Kuan Yew ; en fonction en 2020",
+      "note": "fils de Lee Kuan Yew",
       "cle": true
+    },
+    {
+      "nom": "Lawrence Wong",
+      "titre": "Premier ministre",
+      "debut": 2024,
+      "fin": 2025,
+      "dynastie": "premiers-ministres",
+      "note": "en fonction fin 2025"
     },
     {
       "nom": "Yusof Ishak",
@@ -103,9 +116,17 @@
       "nom": "Halimah Yacob",
       "titre": "Présidente",
       "debut": 2017,
-      "fin": 2020,
+      "fin": 2023,
       "dynastie": "presidents",
       "note": "première femme présidente"
+    },
+    {
+      "nom": "Tharman Shanmugaratnam",
+      "titre": "Président",
+      "debut": 2023,
+      "fin": 2025,
+      "dynastie": "presidents",
+      "note": "en fonction fin 2025"
     }
   ],
   "personnages": [
@@ -152,7 +173,7 @@
     "capitale": { "valeur": "Singapour", "precision": "cité-État" },
     "regimes": {
       "valeur": "Colonie britannique, puis république parlementaire",
-      "precision": "dominée depuis 1959 par le Parti d’action populaire"
+      "precision": "dominée à partir de 1959 par le Parti d’action populaire"
     },
     "langues": { "valeur": "Anglais, malais, mandarin et tamoul", "precision": "quatre langues officielles" },
     "religion": {
@@ -160,7 +181,7 @@
       "precision": "un cinquième des habitants se déclarent sans religion"
     },
     "apogee": { "valeur": "Depuis les années 1990", "precision": "grand centre financier et portuaire" },
-    "population": { "valeur": "Environ 5,7 millions en 2020", "precision": "environ 1,9 million en 1965" },
+    "population": { "valeur": "Environ 6,1 millions en 2025", "precision": "environ 1,9 million en 1965" },
     "monnaie": { "valeur": "Dollar de Singapour", "precision": "depuis 1967" },
     "duree": { "valeur": "Environ 200 ans dans cette fiche" },
     "aujourdhui": { "valeur": "Singapour" }
@@ -200,7 +221,7 @@
     {
       "nom": "La cité-État",
       "debut": 1965,
-      "fin": 2020,
+      "fin": 2025,
       "resume": "Industrialisation, logements publics, port géant et finance font de Singapour un pays très riche, gouverné sans alternance par le même parti.",
       "evenements": [
         { "annee": 1965, "evenement": "Indépendance" },
@@ -217,16 +238,16 @@
       "note": "Occupation japonaise de 1942 à 1945."
     },
     { "id": "autonomie", "nom": "État autonome, puis membre de la Malaisie", "debut": 1959, "fin": 1965 },
-    { "id": "republique", "nom": "République de Singapour", "debut": 1965, "fin": 2020 }
+    { "id": "republique", "nom": "République de Singapour", "debut": 1965, "fin": 2025 }
   ],
   "dynasties": [
     { "id": "fondateurs", "nom": "Les fondateurs britanniques", "debut": 1819, "fin": 1823, "regime": "colonie" },
-    { "id": "premiers-ministres", "nom": "Premiers ministres", "debut": 1959, "fin": 2020 },
+    { "id": "premiers-ministres", "nom": "Premiers ministres", "debut": 1959, "fin": 2025 },
     {
       "id": "presidents",
       "nom": "Présidents (rôle surtout symbolique)",
       "debut": 1965,
-      "fin": 2020,
+      "fin": 2025,
       "regime": "republique",
       "note": "Sélection."
     }
@@ -251,6 +272,18 @@
     {
       "titre": "Encyclopædia Britannica — Singapore, history",
       "url": "https://www.britannica.com/place/Singapore/History"
+    },
+    {
+      "titre": "PBS / AP — Singapore election (2025)",
+      "url": "https://www.pbs.org/newshour/world/singapores-long-ruling-party-wins-another-election-landslide-in-boost-for-new-prime-minister"
+    },
+    {
+      "titre": "Singapore — Population in Brief 2025",
+      "url": "https://www.population.gov.sg/population-in-brief-2025-key-trends/"
+    },
+    {
+      "titre": "Istana — Swearing-in of President Tharman (2023)",
+      "url": "https://www.istana.gov.sg/newsroom/speech-by-president-tharman-shanmugaratnam-at-the-swearing-in-ceremony/"
     }
   ]
 }

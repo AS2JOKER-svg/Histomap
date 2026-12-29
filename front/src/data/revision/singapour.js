@@ -1,4 +1,4 @@
-/** Chapitre rédigé : Singapour, du comptoir britannique à la cité-État (1819 – aujourd'hui). */
+/** Chapitre rédigé : Singapour, du comptoir britannique à la cité-État (1819 – 2025). */
 export default {
   readingTime: 4,
   cards: [
@@ -79,7 +79,7 @@ export default {
       nom: 'Lee Kuan Yew',
       role: 'Premier ministre de Singapour',
       dates: '1923 – 2015 (au pouvoir de 1959 à 1990)',
-      description: "Avocat formé en Angleterre, il fonde le Parti d'action populaire (PAP), toujours au pouvoir depuis 1959. Il transforme la petite île sans ressources en pays riche, mais gouverne de façon autoritaire : presse contrôlée, opposition limitée.",
+      description: "Avocat formé en Angleterre, il fonde le Parti d'action populaire (PAP), au pouvoir sans interruption de 1959 à 2025 au moins. Il transforme la petite île sans ressources en pays riche, mais gouverne de façon autoritaire : presse contrôlée, opposition limitée.",
     },
     {
       id: 'miracle',
@@ -157,7 +157,7 @@ export default {
     { id: 'independance', carte: 'independance', type: 'mcq', prompt: 'En quelle année Singapour devient-elle indépendante ?', options: ['1965', '1945', '1959', '1963'], answer: 0 },
     { id: 'guerre', carte: 'independance', type: 'tf', prompt: 'Singapour obtient son indépendance au terme d’une longue guerre contre le Royaume-Uni.', answer: false, explanation: 'Elle devient indépendante en quittant une fédération, après de fortes tensions.' },
     { id: 'lky', carte: 'lky', type: 'mcq', prompt: 'Qui est Premier ministre de Singapour de 1959 à 1990 ?', options: ['Lee Kuan Yew', 'Goh Chok Tong', 'Tunku Abdul Rahman', 'Lee Hsien Loong'], answer: 0 },
-    { id: 'pap', carte: 'lky', type: 'mcq', prompt: 'Quel parti gouverne Singapour sans interruption de 1959 à 2020 ?', options: ['Le Parti d’action populaire', 'Le Parti des travailleurs', 'Le Parti démocratique de Singapour', 'Le Front socialiste'], answer: 0 },
+    { id: 'pap', carte: 'lky', type: 'mcq', prompt: 'Quel parti gouverne Singapour sans interruption de 1959 à 2025 ?', options: ['Le Parti d’action populaire', 'Le Parti des travailleurs', 'Le Parti démocratique de Singapour', 'Le Front socialiste'], answer: 0 },
     { id: 'logement', carte: 'logement', type: 'mcq', prompt: 'Vers 2020, quelle part des habitants de Singapour vit dans des logements publics ?', options: ['Environ 80 %', 'Environ 10 %', 'Environ 30 %', 'Environ 50 %'], answer: 0 },
     { id: 'eau', carte: 'eau', type: 'mcq', prompt: 'Comment Singapour lutte-t-elle contre le manque d’eau douce ?', options: ['Elle recycle les eaux usées', 'Elle puise dans un lac naturel', 'Elle rationne l’eau chaque été', 'Elle fait venir l’eau d’Australie'], answer: 0 },
     { id: 'ordre', carte: ['raffles', 'carrefour', 'chute', 'independance'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Fondation du comptoir britannique', 'Singapour et Penang réunies dans une colonie de la Couronne', 'Capitulation de la base britannique', 'Entrée dans une fédération voisine', 'Indépendance'] },

@@ -1,4 +1,4 @@
-/** Chapitre rédigé : Thaïlande (Siam) (1782 – 2020). */
+/** Chapitre rédigé : Thaïlande (Siam) (1782 – 2025). */
 export default {
   readingTime: 4,
   cards: [
@@ -140,6 +140,15 @@ export default {
       title: 'La cité des anges',
       body:
         "Les Thaïlandais appellent leur capitale Krung Thep, « la cité des anges » : c'est le début de l'un des noms de ville les plus longs du monde.",
+    },
+    {
+      id: 'frontiere-cambodge',
+      tier: 2,
+      type: 'text',
+      kicker: 'Guerre',
+      title: 'Une frontière contestée',
+      body:
+        "La frontière avec le Cambodge, tracée à l'époque de l'Indochine française, reste contestée par endroits, surtout autour d'anciens temples khmers. En 2025, les deux armées s'y affrontent, et chaque pays accuse l'autre. Un premier cessez-le-feu est conclu en juillet, mais les combats reprennent en décembre. Un nouveau cessez-le-feu est signé le 27 décembre.",
     },
   ],
 

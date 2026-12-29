@@ -1,7 +1,7 @@
 ---
 id: 108e5
 titre: Questions du Contemporain, lot 5 — Afrique (10 salles)
-statut: ready
+statut: done
 executant: redacteur
 complexite: haute
 ux: non
@@ -80,32 +80,166 @@ Salles du tronc : `afrique-sud`. Les autres sont des annexes.
 - Hors périmètre : cartes, fiches, autres salles, code.
 
 ## Critères d'acceptation
-- [ ] `npm run biais` : au plus 5 questions encore signalées sur les 10 salles, chacune justifiée dans les notes ; 0 leurre suspect ; 0 réponse dans l'énoncé.
-- [ ] Bonne réponse la plus longue (ex æquo compris) : moins de 30 % des QCM du lot (avant : 53,7 %).
-- [ ] Bonne réponse strictement la plus courte : au plus 30 % des QCM du lot, et pas plus de la moitié dans une salle.
-- [ ] Pas d'indice de longueur : écarter l'option la plus longue et la plus courte, puis tirer au sort, donne au plus 35 % de bonnes réponses sur les QCM du lot (chiffre et méthode dans les notes).
-- [ ] Vrai / faux du lot : entre 40 % et 60 % de « vrai ».
-- [ ] « Pourquoi » : au moins 1 par annexe et 2 par salle du tronc.
-- [ ] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
-- [ ] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
-- [ ] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
-- [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
+- [x] `npm run biais` : au plus 5 questions encore signalées sur les 10 salles, chacune justifiée dans les notes ; 0 leurre suspect ; 0 réponse dans l'énoncé.
+- [x] Bonne réponse la plus longue (ex æquo compris) : moins de 30 % des QCM du lot (avant : 53,7 %).
+- [x] Bonne réponse strictement la plus courte : au plus 30 % des QCM du lot, et pas plus de la moitié dans une salle.
+- [x] Pas d'indice de longueur : écarter l'option la plus longue et la plus courte, puis tirer au sort, donne au plus 35 % de bonnes réponses sur les QCM du lot (chiffre et méthode dans les notes).
+- [x] Vrai / faux du lot : entre 40 % et 60 % de « vrai ».
+- [x] « Pourquoi » : au moins 1 par annexe et 2 par salle du tronc.
+- [x] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
+- [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
+- [x] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
+- [x] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 1
-- [ ] Étape 1 : `afrique-sud.js`
-- [ ] Étape 2 : `ethiopie-contemp.js`
-- [ ] Étape 3 : `algerie.js`
-- [ ] Étape 4 : `dahomey.js`
-- [ ] Étape 5 : `califat-de-sokoto.js`
-- [ ] Étape 6 : `nigeria.js`
-- [ ] Étape 7 : `rd-congo.js`
-- [ ] Étape 8 : `kenya.js`
-- [ ] Étape 9 : `royaume-zoulou.js`
-- [ ] Étape 10 : `empire-wassoulou.js`
-- [ ] Étape 11 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte ; longueurs dans les deux sens, réponses soufflées, limite de 2020, sujets sensibles
-- [ ] Étape 12 : comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
+Dernier moteur : - | Heure : - | En cours : terminé, en revue
+- [x] Étape 1 : `afrique-sud.js`
+- [x] Étape 2 : `ethiopie-contemp.js`
+- [x] Étape 3 : `algerie.js`
+- [x] Étape 4 : `dahomey.js`
+- [x] Étape 5 : `califat-de-sokoto.js`
+- [x] Étape 6 : `nigeria.js`
+- [x] Étape 7 : `rd-congo.js`
+- [x] Étape 8 : `kenya.js`
+- [x] Étape 9 : `royaume-zoulou.js`
+- [x] Étape 10 : `empire-wassoulou.js`
+- [x] Étape 11 : relecture de **toutes** les questions du lot, modifiées ou non, face à leur carte ; longueurs dans les deux sens, réponses soufflées, limite de 2020, sujets sensibles
+- [x] Étape 12 : comparaison des `id`, Notes du développeur, `npm run data`, `npm test`, statut `review`
 
 ## Notes du développeur
+- **Agent** : `redacteur` (Opus). **Fichiers** : les 10 chapitres et ce ticket. `cards` et `recap` identiques à `main`.
+- Écart avec la méthode : les 10 salles ont été rédigées d'une traite, avec un seul commit `wip`, puis relues ensemble ; le journal a été coché à la fin.
+
+### Chiffres avant → après (lot)
+- Questions : 167 → **177** (136 → 146 QCM, 21 vrai / faux, 10 questions d'ordre) ; 145 modifiées, 22 inchangées, 10 ajoutées. Total du site : 3873 → 3883.
+- Signalées par `biais` : 26 → **0** ; leurre suspect 1 → 0 ; réponse dans l'énoncé 2 → 0. Aucune question à justifier.
+- Bonne réponse la plus longue, ex æquo compris : 53,7 % → **26,7 %** ; strictement : 39,0 % → **15,8 %**.
+- Bonne réponse strictement la plus courte : 14,7 % → **13,7 %** (au plus 3 par salle).
+- Stratégie « écarter la plus longue et la plus courte, puis tirer au sort » : 20,0 % → **32,4 %** (`lot.mjs`, scratchpad : toutes les options de longueur maximale ou minimale sont écartées ; 25 % compté quand il ne reste rien).
+- Écart visible (au moins 4 caractères et 15 %) : 28 → **0**.
+- Vrai / faux : 17 « vrai » sur 21 → **12 sur 21 (57,1 %)**. Passées à « faux » : `afrique-sud/isandlwana`, `algerie/parti`, `califat-de-sokoto/emirats`, `nigeria/peuple`, `royaume-zoulou/ulundi`, `empire-wassoulou/est`. Passée à « vrai » : `afrique-sud/vote`.
+- « Pourquoi » (compte de `lot.mjs`) : 2 → **12**, 2 pour `afrique-sud`, au moins 1 par annexe, toutes sur des cartes `tier: 1`. Le compte inclut `nigeria/famine`, un vrai / faux repéré par le mot « cause ».
+
+### `id` ajoutés (10 QCM), aucun retiré
+`afrique-sud/raison-trek` (carte `trek`) et `role-mandela` (`mandela`), `ethiopie-contemp/raison-magdala` (`tewodros`), `algerie/effet-independance` (`depart`), `dahomey/effet-port` (`origines`), `califat-de-sokoto/raison-djihad` (`usman`) et `barth` (`barth`), `nigeria/effet-delta` (`petrole`), `rd-congo/raison-reprise` (`caoutchouc`), `empire-wassoulou/raison-est` (`est`).
+`barth` n'est pas un « pourquoi » : elle garde 5 questions en Approfondir à Sokoto, car `fondateur` passe sur une carte de Découvrir.
+
+### Champ `carte` changé
+- `afrique-sud/vote` : `elections` → `apartheid` ; `president` : `mandela` → `elections`. `kenya/colonisateur` : `mau-mau` → `protectorat`.
+- `califat-de-sokoto/fondateur` : `bello` → `usman` (l'ancienne carte ne dit pas qui fonde le califat).
+- Questions d'ordre : éléments nouveaux dans les 10 salles, toutes les cartes en Découvrir.
+- `eclairs` et `questions-cartes`, comparés à `main` : aucune baisse, Approfondir identique partout ; Découvrir : `afrique-sud` 15 → 17, `califat-de-sokoto` 11 → 13, `ethiopie-contemp`, `algerie`, `dahomey`, `nigeria`, `rd-congo`, `empire-wassoulou` + 1 ; `kenya` et `royaume-zoulou` identiques.
+
+### Même `id`, fait demandé différent (à regarder de près)
+- `algerie/conquete` : l'année de la prise d'Alger (le pays était donné par trois autres énoncés).
+- `empire-wassoulou/fondateur` : le métier de Samory avant l'empire (son nom est dans presque tous les autres énoncés).
+- `nigeria/fleuve` : d'où vient le nom (« Du nom d'un fleuve ») ; l'ancien énoncé contenait « Niger ».
+- `rd-congo/guerre-mondiale` : quelle guerre porte ce surnom (sens inversé).
+- `kenya/mpesa` : à quoi sert M-Pesa. `nigeria/peuple` : comparaison avec l'Égypte. `afrique-sud/isandlwana` : issue de la guerre et non de la bataille.
+- `afrique-sud/britanniques` : la cession de 1814, écrite sur la carte. `ethiopie-contemp/invasion` : « qui dirige le pays qui envahit » (la carte ne dit pas « ordonne »).
+
+### Sujets sensibles
+- **Apartheid** : le « faux » sur le vote devient un « vrai » avec les mots de la carte. `raison-trek` dit que les Boers refusent l'abolition de l'esclavage ; l'autre cause de la carte (le refus de la domination britannique) est dans l'explication, sans nommer les Britanniques, qui sont la réponse d'une autre question.
+- **Guerre d'Algérie** : Sétif garde la formulation de `main` ; aucun bilan demandé ; harkis définis comme sur la carte, leurres neutres ; `effet-independance` constate le départ sans en donner la cause.
+- **Traite et esclavage** : l'explication d'`effet-port` rappelle que ce commerce comprend la traite ; `esclaves` (Sokoto) reprend les mots de la carte, sans « l'économie repose sur », plus fort qu'elle.
+- **État indépendant du Congo** : aucun chiffre ; `raison-reprise` parle du scandale, l'explication cite les violences écrites sur la carte. **Lumumba** : seulement le fait et la date, aucun responsable désigné.
+- **Biafra** : la famine sans bilan ; pas de « pourquoi » sur la sécession. **Conflits du Congo** : le surnom, sans bilan ni pays accusé.
+- **Mau Mau** : « vrai » sur les camps et les tortures, mots de la carte.
+- **Éthiopie** : les gaz toxiques n'ont pas de question, comme sur `main` ; l'occupation est datée 1936-1941.
+- **Samori, Chaka** : `memoire` garde les deux mémoires ; `deplacements` ne désigne plus les seuls Zoulous et rappelle le débat des historiens.
+- **Personnes vivantes** : Uhuru Kenyatta et Joseph Kabila ne sont plus des leurres.
+
+### Limite de 2020
+- Datées : `nigeria/civils`, `rd-congo/cobalt`, `califat-de-sokoto/sultan`, `royaume-zoulou/reconciliation` (« En 2020 ») ; `ethiopie-contemp/ua` (« depuis 2002 »).
+- Au présent, car encore vraies : les capitales, les langues officielles du Kenya, l'Algérie pays le plus étendu, le Nigeria pays le plus peuplé, le zoulou langue maternelle la plus parlée.
+- `dahomey/restitution` porte sur 2021 : elle existe sur `main`, sa carte aussi ; gardée, à voir avec le ticket 110.
+
+### Réponses soufflées corrigées (principales)
+- Les 10 listes d'ordre : Grand Trek, Tewodros, Italie, Érythrée, Abd el-Kader, Ouidah, Ghézo, Béhanzin, Muhammad Bello, conquête britannique, Biafra, Congo belge, Mobutu, protectorat britannique, Mau Mau, Chaka, almamy, Bissandougou.
+- Énoncés : Néerlandais (`boers`), 1994 (`vote`), 1896 (`adoua`), Addis-Abeba (`ua`), Bénin, Abomey et la France (`restitution`), Ghézo (`tribut`), Béhanzin (`exil`), Usman dan Fodio (cinq énoncés), Nigeria (`sultan`), Biafra (`famine`), Kinshasa (`francophone`), Mobutu (`zaire`), Lumumba (`assassinat`), Nairobi (`nairobi`), Mau Mau (`camps`), Afrique du Sud (`reconciliation`, `aujourdhui`), Chaka (`lance`, `mort`), Cetshwayo (`victoria`), les Français (`est`).
+
+### Leurres écartés parce que défendables (principaux)
+- `algerie/setif` : Alger et Oran (manifestations réprimées le 1er mai 1945, de mémoire). `ethiopie-contemp/ua` : l'ONU, dont une commission siège à Addis-Abeba. `ethiopie-contemp/independants` : l'Égypte.
+- `rd-congo/independance` : toutes les dates sont de 1960 ; le 15 août 1960 (l'autre Congo) est exclu. `rd-congo/katanga` : le Sud-Kasaï, qui fait aussi sécession.
+- `afrique-sud/president` : 1991, année où Mandela prend la tête de l'ANC. `kenya/safari` : « Chasse », sens courant en français.
+- `kenya/constitution` : 2005, année d'un référendum rejeté.
+
+### Points moins sûrs
+- `algerie/evian` : « met fin à la guerre », comme sur `main` ; des violences continuent après mars 1962.
+- `algerie/fln` : le MTLD et l'UDMA sont des partis d'avant la guerre ; le MNA, qui combat aussi, est écarté.
+- `afrique-sud/boers` : « premiers colons » au lieu de « colons néerlandais », pour ne pas souffler `fondation`.
+- `algerie/capitale` : Alger est cité dans d'autres énoncés, jamais comme capitale ; déjà le cas sur `main`.
+- `empire-wassoulou/ennemi` : les autres énoncés ne nomment plus la France, sauf le leurre « En France » d'`exil`.
+
+### Commandes (sur le texte final)
+- `npm run data` → code 0, 0 erreur, 0 alerte (214 chapitres, 2978 cartes, 3883 questions, 100 tests unitaires).
+- `biais`, `questions-cartes`, `eclairs` → code 0 ; aucune des 10 salles dans le rapport de `biais` ; 0 salle sous le seuil.
+- `verif.sh` (équivalent de `npm test`, étapes en parallèle ; `npm test` lui-même n'a pas été lancé) → code 0 : lint 0 erreur et 19 avertissements, contenu et deux validateurs, 100 tests unitaires, build, 6 e2e réussis (31,8 s).
+- `id`, `cards`, `recap` : `lot.mjs`, « structure : OK ». Réponses soufflées : `souffle-e1.mjs`, tri à la main.
+
+### Sources
+- Les cartes des 10 salles. Phrases filtrées par mots-clés (Wikipédia, API, client générique, pas les articles entiers) : « Massacres de Sétif, Guelma et Kherrata », « Great Trek », « Tewodros II », « Battle of Magdala », « Harki », « African Development Bank », « Abebe Bikila », « Rorke's Drift », « Elections in Nigeria », « Turkana Boy », « Day of Reconciliation », « Kidney transplantation », « Samori Ture », « Oyo Empire », « Heinrich Barth », « Joseph Kasa-Vubu ». Deux autres requêtes (« Algerian nationalism », « Second Boer War ») ont échoué et n'ont pas été relancées.
+- Tout le reste (leurres, dates hors cartes) est vérifié **de mémoire**.
+
+### Cartes à corriger plus tard (signalé, non corrigé)
+- `kenya/turkana` : « un jeune homme fossile » est imprécis ; c'est un enfant ou un adolescent d'une espèce humaine ancienne (de mémoire). Texte proposé : « le squelette presque complet d'un jeune garçon, un humain fossile vieux d'environ 1,5 million d'années ».
+- `kenya/independance` : le parti unique existe de fait dès 1969 (de mémoire). Texte proposé : « Daniel arap Moi inscrit le parti unique dans la loi, de 1982 à 1991 ».
+- `algerie/depart` : les harkis sont surtout des supplétifs (source lue). Texte proposé : « harkis, Algériens engagés comme auxiliaires de l'armée française ».
+- `dahomey/restitution` (2021), `ethiopie-contemp/depuis-1991` (2022) et `afrique-sud/de-klerk` (mort en 2021) dépassent la limite de 2020 : à voir avec le ticket 110.
+- `empire-wassoulou/est` et `chronologie` : date de la prise de Bissandougou à contrôler (1891 ou 1892 selon les sources).
+- Orthographe à unifier : « Isandlwana » (`afrique-sud`) et « Isandhlwana » (`royaume-zoulou`).
+
+### Corrections après revue
+- Les 2 bloquantes et les 3 retouches sont appliquées mot pour mot : `algerie/harkis`, `kenya/turkana`, `algerie/fln`, `ethiopie-contemp/occupation`, `royaume-zoulou/formation`. Pour `turkana`, l'explication et les leurres restent accordés (32 caractères contre 33, 33 et 30).
+- Mêmes défauts cherchés dans les 177 questions ; 6 cas nets corrigés, bonnes réponses inchangées :
+  - leurre d'une tout autre époque : `ethiopie-contemp/princes` (« Les Royaumes combattants », « La dynastie des Zagwé », « Le Grand Interrègne » → « Le siècle des Lumières », « L'ère des Tulipes », « L'époque d'Edo » ; l'énoncé précise « l'empereur d'Éthiopie », car le Japon d'Edo a aussi un empereur sans pouvoir) ; `royaume-zoulou/regiments` (« Les légions » → « Les askaris ») ;
+  - leurre éliminé par son seul adjectif : `kenya/mau-mau` (« L'insurrection malgache » → « La rébellion Simba », au Congo, dans les années 1960) ; `ethiopie-contemp/sdn` (« L'Union panaméricaine » → « La Petite Entente » ; « Le Commonwealth britannique » → « Le Commonwealth ») ;
+  - formulation inexacte ou fragile : `rd-congo/ebola` (« identifié au Congo en 1976 » → « identifié en 1976, après une épidémie dans le nord du pays », comme la carte) ; `empire-wassoulou/raison-est` (« à partir de 1891 » retiré, la date étant à contrôler) ;
+  - leurre ou explication qui contient la réponse d'une autre question : aucun autre cas net trouvé.
+- Sources lues (extraits) : « Rébellion Simba », « Petite Entente », « Askari », « Ebola virus disease ». Les autres nouveaux leurres sont vérifiés de mémoire.
+- Chiffres finaux (`lot.mjs`) : 177 questions, 0 signalée ; plus longue 26,0 %, strictement 15,1 % ; plus courte 13,7 % (au plus 3 par salle) ; stratégie 32,4 % ; « vrai » 12 sur 21 ; « structure : OK ».
+- `npm run data` → code 0, 0 erreur, 0 alerte ; `biais`, `eclairs`, `questions-cartes` → code 0, aucune des 10 salles signalée, `eclairs` et `questions-cartes` identiques à avant les corrections ; `verif.sh` → code 0 (lint 0 erreur et 19 avertissements, 100 tests unitaires, build, 6 e2e réussis en 53,1 s).
 
 ## Notes du testeur
+
+### Verdict du 2026-12-29 : RENVOYÉ
+- Tests : `npm run data`, `biais`, `questions-cartes`, `eclairs` → code 0 (0 erreur, 0 alerte, 3883 questions, 100 tests unitaires) ; `verif.sh` → code 0 (lint 0 erreur et 19 avertissements, contenu, deux validateurs, 100 tests unitaires, build, 6 e2e). Script lu : il couvre toutes les étapes de `npm test`, qui n'a donc pas été relancé en plus.
+- Critères :
+  - `biais` ✅ (0 signalée sur les 10 salles, 0 leurre suspect, 0 réponse dans l'énoncé)
+  - Longueurs ✅ (recalcul par un script séparé : plus longue 26,7 %, strictement 15,8 % ; plus courte 13,7 %, au plus 3 par salle ; stratégie 32,4 %)
+  - Vrai / faux ✅ (12 sur 21, 57,1 %) ; « pourquoi » ✅ (2 pour `afrique-sud`, au moins 1 par annexe)
+  - Structure ✅ (tous les `id` de `main` présents, 10 ajoutés ; tout le chapitre hors `quiz` identique à `main`)
+  - `questions-cartes`, `eclairs` ✅ (comparés à une copie de `main` : 0 salle sous le seuil, aucune baisse, Approfondir identique)
+  - Relecture factuelle ❌ (2 erreurs, voir plus bas)
+- Diff : conforme (10 chapitres et le ticket).
+- Relecture factuelle : 177 questions relues face à leur carte, 2 erreurs. Neutralité et sujets sensibles : rien à redire.
+- Corrections demandées (bloquantes) :
+  1. `algerie/harkis` — le leurre « Des Algériens ayant combattu dans les rangs du FLN » donne la réponse de `algerie/fln` — le remplacer par « Des Algériens ayant combattu pour l’indépendance » (48 caractères, comme la bonne réponse ; un autre leurre en a 50).
+  2. `kenya/turkana` — « jeune homme » est inexact : l'individu avait de 7 à 12 ans environ selon les estimations (vérifié en ligne) — bonne réponse : « Le squelette d’un garçon fossile » (se lit sur la carte, titrée « Le garçon de Turkana »).
+- Retouches conseillées (non bloquantes) :
+  1. `algerie/fln` — remplacer « Le MTLD » par « L’Istiqlal » (parti marocain). Le MTLD est dissous le 5 novembre 1954 et une partie de ses membres rejoint le FLN (vérifié) : le leurre est faux, mais discutable.
+  2. `ethiopie-contemp/occupation`, explication — « Elle dure cinq ans : en 1941, des résistants éthiopiens, les « patriotes », et des troupes alliées libèrent le pays. » (ne nomme pas le Royaume-Uni, réponse de `magdala`).
+  3. `royaume-zoulou/formation` — « macédonienne » et « romaine » éliminent deux leurres : « La ligne de tirailleurs » et « La charge en colonne » à la place.
+  - Chiffres simulés : les 2 corrections seules → plus longue 26,0 %, stratégie 32,7 % ; avec les retouches → 26,0 % et 32,4 %.
+- Points tranchés, à garder tels quels :
+  - `algerie/evian` : formulation courante, une seule réponse possible.
+  - `afrique-sud/raison-trek` : l'autre cause est dans l'explication, les trois leurres sont faux.
+  - `rd-congo/guerre-mondiale` : garder « commencée en 1998 », car la première guerre du Congo porte parfois un surnom proche (vérifié) ; aucun surnom de ce genre trouvé pour la guerre Éthiopie-Érythrée.
+  - `dahomey/restitution` : exacte et stable, déjà sur `main` ; à voir avec le ticket 110.
+  - `empire-wassoulou/duree` et l'ordre : aucune date dans la liste, la durée ne s'y lit pas.
+  - `royaume-zoulou/isandhlwana` : la liste d'ordre nomme trois des quatre options, sans dire laquelle est la victoire.
+- Vérifié en ligne (Wikipédia, extraits) : Sétif (Mascara, Tiaret, Ouargla, Ghardaïa, Laghouat et Adrar absents de l'article), MTLD, garçon de Turkana, Samory, guerres du Congo, guerre Éthiopie-Érythrée, Magdala, Debre Berhan, Dahomey, Béhanzin, Agoli-agbo. Le site a ensuite limité l'accès (12 requêtes sans réponse, non relancées) : Sokoto, royaume zoulou, Grand Trek et tout le reste sont vérifiés **de mémoire**.
+- Cartes, pour un autre ticket : celles des notes du développeur (`kenya/turkana` en premier). À contrôler aussi : `empire-wassoulou/est` et `chronologie` datent la prise de Bissandougou de 1891 (exact de mémoire), l'article français de Wikipédia dit juin 1892. Orthographe à unifier : « Isandlwana » (`afrique-sud`) et « Isandhlwana » (`royaume-zoulou`).
+
+### Verdict du 2026-12-29 (deuxième revue, commit `e2dcbad`) : VALIDÉ
+- Tests : `npm run data`, `biais`, `eclairs`, `questions-cartes` → code 0 (0 erreur, 0 alerte) ; `verif.sh` → code 0 (lint 0 erreur et 19 avertissements, contenu, deux validateurs, 100 tests unitaires, build, 6 e2e). `npm test` lui-même n'a pas été lancé (mêmes étapes).
+- Critères : tous ✅. Recalcul séparé : plus longue 26,0 %, strictement 15,1 % ; plus courte 13,7 %, au plus 3 par salle ; stratégie 32,4 % ; « vrai » 12 sur 21 ; `id` de `main` tous présents, `cards` et `recap` identiques ; `eclairs` et `questions-cartes` identiques à la première revue.
+- Diff depuis `52bb16f` : les 2 corrections et les 3 retouches sont mot pour mot ; le reste correspond aux 6 cas listés dans « Corrections après revue », rien d'autre.
+- Relecture factuelle : 11 questions changées relues dans leur chapitre, 0 erreur ; les 166 autres sont inchangées depuis la première revue.
+  - `ethiopie-contemp/princes` : trois vrais noms de périodes du XVIIIe siècle ailleurs (Europe, Empire ottoman, Japon) ; « d'Éthiopie » écarte le Japon.
+  - `ethiopie-contemp/sdn` : la Petite Entente et le Commonwealth existent en 1936, l'appel de Genève ne s'adresse pas à eux.
+  - `royaume-zoulou/regiments` : les askaris sont des soldats africains des armées coloniales.
+  - `kenya/mau-mau` : la rébellion Simba a lieu au Congo, dans les années 1960.
+  - `rd-congo/ebola` et `empire-wassoulou/raison-est` : énoncés conformes à la carte, une seule réponse possible.
+  - Aucune réponse soufflée par ces textes. Aucun point douteux : pas de nouvelle recherche en ligne, ces faits sont vérifiés **de mémoire**.
+- Corrections demandées : aucune. Les cartes signalées à la première revue restent pour un autre ticket.

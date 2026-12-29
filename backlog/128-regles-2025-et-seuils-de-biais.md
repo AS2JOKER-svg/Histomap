@@ -1,7 +1,7 @@
 ---
 id: 128
 titre: Guide d'édition — règles pour étendre le Contemporain à 2025 et seuils de biais des questions
-statut: review
+statut: ready
 executant: redacteur   # rédigé par l'agent historien (Opus), sans relais
 complexite: haute
 ux: non
@@ -74,3 +74,19 @@ Le guide contient déjà la proposition, sauf pour le point 2.
 Texte du guide lu et validé (« ok pour le texte et tes deux conseils »). Agences de presse acceptées pour une date ou un fait, pas pour une analyse ; deux sources indépendantes pour chaque fait postérieur à 2020. Le mot « génocide » à propos de Gaza se tranchera avec lui au cadrage du 110f. Mention « (en discussion) » retirée par le chef de projet.
 
 ## Notes du testeur
+
+### Verdict du 2026-12-29 : RENVOYÉ
+- Tests : `npm test` → code 0 (lint 0 erreur et 19 avertissements, 100 tests unitaires réussis, build, 6 e2e réussis, 35 s).
+- Critère « 7 points, règle et exemple » ✅ : les 9 exemples des fiches et des chapitres existent au bon `id`, dans le bon fichier ; les citations entre guillemets sont exactes (`iran/regime`, `bresil/lula`, `turquie/erdogan`, `ukraine/donbass`, `ukraine/crimee`, `ukraine/carte`, Guerre du Donbass, `canada/pensionnats`, `algerie/morts`), comme la population d'`israel-palestine` et le leurre des mégalithes (ticket 109).
+- Critère « seuils du 023 » ✅ : les 6 seuils sont identiques ; les définitions par question suivent `biais.mjs`. ❌ en revanche pour la façon de les mesurer (correction 1).
+- Critère « découpage » ✅ (script) : 39 fiches `end: 2020`, 39 dans les lots (5 + 8 + 7 + 8 + 5 + 6), aucun manque, aucun doublon.
+- Critère « aucune contradiction » : ✅ avec `CLAUDE.md`, `docs/REGLES_DU_JEU.md` et le reste du guide ; seule la correction 1 contredit l'outil.
+- Critère « validé par l'utilisateur » ✅ (noté le 29/12/2026).
+- Affirmations techniques ✅ : `dates`, `steps` et `war` créent des questions ; carte `donbass` essayée avec `vainqueur: 'Aucun (conflit non résolu fin 2025)'` et `fin: 2025` → pas de question sur le vainqueur, aucun leurre entre 2014 et 2025 ; dernière carte : 2010.
+- Diff : conforme (guide et ticket seulement), `git status` propre après les essais.
+- Relecture factuelle : toute la section, les seuils, le journal et les notes relus, 0 erreur historique. Mesures des notes confirmées (3 893 questions ; 0, 0 et 0 ; aucune salle sous le seuil de « pourquoi » ; « vrai » de 46 à 53 % par époque).
+- Corrections demandées (bloquant) :
+  1. `front/GUIDE_EDITION.md:232` — « **Seuils de biais** (mesurés par `npm run biais`) » est faux pour le seuil de 35 % : la commande compte les ex æquo (`plusLongue`), et le 023 laisse ce rapport hors périmètre. `npm run biais -- provinces-unies` affiche 40,0 % alors que la valeur stricte est 33 % ; 27 salles paraîtraient en faute, aucune ne l'est. La commande ne donne pas non plus le « vrai » par époque. — Attendu : « **Seuils de biais** (signaux définis dans `scripts/lib/biais.mjs` ; dans `npm run biais`, `plusLongue` compte aussi les ex æquo : son pourcentage ne se compare pas au seuil de 35 %) ».
+- Conseillé (non bloquant) :
+  - `front/GUIDE_EDITION.md:316` : les cartes `person` créent aussi une question, « Qui est-ce ? », qui cite toute la description (`turquie/erdogan`). Écrire « Les cartes `dates`, `steps`, `war` et `person` créent des questions toutes seules ».
+  - `front/GUIDE_EDITION.md:234` : préciser « un mot **de la réponse**, de 5 lettres ou plus, présent dans l'énoncé… ».

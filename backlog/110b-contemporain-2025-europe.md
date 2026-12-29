@@ -95,6 +95,14 @@ Les textes ci-dessous sont **exacts : les recopier à la lettre**, sans rien ajo
   > En février 2022, la Russie envahit l'Ukraine, un pays voisin de l'Union. L'Union prend des sanctions contre la Russie et aide l'Ukraine. En juin 2022, elle accorde à l'Ukraine et à la Moldavie le statut de pays candidat. En 2025, plus de quatre millions de personnes qui ont fui l'Ukraine sont protégées dans l'Union.
 - Chapitre, nouvelle question : `id: 'candidat-2022'`, `carte: 'ukraine'`, `type: 'mcq'`, prompt « En juin 2022, quel pays attaqué par la Russie devient candidat à l’entrée dans l’Union européenne ? », options `['L’Ukraine', 'La Turquie', 'La Biélorussie', 'La Norvège']`, `answer: 0`.
 
+### 9. Corrections après la 1re revue (remplacent les textes des sections 3 à 8 ; sources ouvertes le 29/12/2026)
+- `pays-nordiques.js`, carte `otan`, 1re phrase seulement : « L'OTAN est une alliance militaire entre l'Amérique du Nord et des pays d'Europe. » → « L'OTAN est une alliance militaire entre les États-Unis, le Canada et des pays d'Europe. »
+- `france-contemp.json` : `reperes.population.valeur` → « Environ 69 millions en 2025 » ; dans `sources`, remplacer « Insee — Bilan démographique 2024 » et son lien par « Insee — Population au 1er janvier (1990-2026) », https://www.insee.fr/fr/statistiques/5225246 ; ajouter à la fin de `sources` « PBS / AP — Macron wins reelection (2022) », https://www.pbs.org/newshour/world/macron-is-the-projected-winner-in-frances-presidential-runoff-winning-a-second-term
+- `italie-contemp.json`, à la fin de `sources` : « Stars and Stripes / Washington Post — Meloni sworn in as Italy’s first female prime minister (2022) », https://www.stripes.com/theaters/europe/2022-10-22/meloni-first-female-prime-minister-italy-7773278.html
+- `royaume-uni.json`, à la fin de `sources` : « Westminster Abbey — The King and Queen crowned at the Abbey (2023) », https://www.westminster-abbey.org/abbey-news/their-majesties-the-king-and-queen-crowned-at-the-abbey-during-coronation
+- `union-europeenne.json`, à la fin de `sources` : « Banque nationale de Croatie — Croatia to introduce the euro on 1 January 2023 », https://hnb.hr/en/-/croatia-to-introduce-the-euro-on-1-january-2023
+- `union-europeenne.js`, question `candidat-2022`, `prompt` seulement : « En juin 2022, quel pays devient candidat à l’entrée dans l’Union européenne ? »
+
 Hors périmètre : toute autre phrase, tout `id` existant, le code, le guide, les autres fiches.
 
 ### Deuxième source de chaque fait postérieur à 2020 (pour la relecture)
@@ -118,13 +126,13 @@ Liens que le contrôle automatique n'a pas pu ouvrir le 29/12/2026 (bloqués ou 
 
 ## Critères d'acceptation
 - [x] `grep -nE '"(end|fin)": 2020|en 2020"|période couverte' ` sur les 8 fiches → rien ; `period` se termine par 2025 partout.
-- [x] Les textes ajoutés ou changés sont ceux de la spec, à la lettre ; rien d'autre n'a changé (diff).
+- [ ] Les textes ajoutés ou changés sont ceux de la spec, à la lettre ; rien d'autre n'a changé (diff).
 - [x] Aucun `id` disparu ; 4 cartes de plus (`otan` en `tier: 1` ; `ivg`, `charles-iii` et `ukraine` en `tier: 2`) et 4 questions de plus.
 - [x] `npm run data` → 0 erreur, 0 alerte ; `npm test` vert.
 - [ ] Relecture factuelle séparée (testeur sur Opus) : 0 erreur, 0 formulation partisane, règles « jusqu'en 2025 » du guide respectées.
 
 ## Journal de relais
-Dernier moteur : agy-neon | Heure : 16:45 | En cours : terminé
+Dernier moteur : agy-neon | Heure : 16:45 | En cours : étape 14 (corrections, section 9)
 - [x] Étape 1 : `allemagne.json`, puis `allemagne.js`
 - [x] Étape 2 : `espagne-contemp.json`, puis `espagne-contemp.js`
 - [x] Étape 3 : `france-contemp.json`
@@ -138,6 +146,13 @@ Dernier moteur : agy-neon | Heure : 16:45 | En cours : terminé
 - [x] Étape 11 : `union-europeenne.json`
 - [x] Étape 12 : `union-europeenne.js`
 - [x] Étape 13 : Notes du développeur, `npm run data`, `npm test`, statut `review`. Seules ces commandes sont autorisées, telles quelles ; toute autre (`node`, `grep`, `git`…) arrête le relais. Laisser décochés les critères qui demandent `grep`, le diff ou la relecture.
+- [ ] Étape 14 : `front/src/data/revision/pays-nordiques.js`, carte `otan` (section 9)
+- [ ] Étape 15 : `front/content/civs/france-contemp.json` (section 9)
+- [ ] Étape 16 : `front/content/civs/italie-contemp.json` (section 9)
+- [ ] Étape 17 : `front/content/civs/royaume-uni.json` (section 9)
+- [ ] Étape 18 : `front/content/civs/union-europeenne.json` (section 9)
+- [ ] Étape 19 : `front/src/data/revision/union-europeenne.js`, question `candidat-2022` (section 9)
+- [ ] Étape 20 : compléter les Notes du développeur, `npm run data`, `npm test`, statut `review` (mêmes commandes autorisées qu'à l'étape 13)
 
 ## Notes du développeur
 - **Moteur / relais** : `agy-neon` (Gemini Neon) a réalisé l'ensemble des étapes 1 à 13.

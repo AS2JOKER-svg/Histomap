@@ -1,7 +1,7 @@
 ---
 id: 109
 titre: Au moins une question « pourquoi » par salle (cause, conséquence, rôle)
-statut: ready
+statut: en-cours
 executant: redacteur
 complexite: haute
 ux: non
@@ -34,14 +34,14 @@ Antiquité : fait dans les lots 108b1 à 108b5 (sprint 006). Moyen Âge, Temps m
 - [ ] `npm test` vert.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 1
-- [ ] Étape 1 : `europe-paleo.js`
-- [ ] Étape 2 : `gobekli-tepe.js`
-- [ ] Étape 3 : `hominides-est.js`
-- [ ] Étape 4 : `mesopotamie-prehist.js`
-- [ ] Étape 5 : `caral-supe.js`
-- [ ] Étape 6 : `chine-neo.js`
-- [ ] Étape 7 : `megalithes-europe.js`
+Dernier moteur : agy-claude | Heure : 13:20 | En cours : étape 8
+- [x] Étape 1 : `europe-paleo.js`
+- [x] Étape 2 : `gobekli-tepe.js`
+- [x] Étape 3 : `hominides-est.js`
+- [x] Étape 4 : `mesopotamie-prehist.js`
+- [x] Étape 5 : `caral-supe.js`
+- [x] Étape 6 : `chine-neo.js`
+- [x] Étape 7 : `megalithes-europe.js`
 - [ ] Étape 8 : Notes du développeur, `npm run data` (0 erreur, 0 alerte), `npm test`, statut `review`
 
 ## Notes du développeur

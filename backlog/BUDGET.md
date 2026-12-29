@@ -86,3 +86,4 @@
 | 29/12/2026 | 108e4 | `redacteur` sur Opus, sans relais | environ 241 000 tokens ; testeur (Opus) environ 128 000 | renvoyé une fois, puis validé sans réserve |
 | 29/12/2026 | 108e5 | `redacteur` sur Opus, sans relais | environ 249 000 tokens ; testeur (Opus) environ 151 000 | renvoyé une fois, puis validé sans réserve |
 | 29/12/2026 | 109 | relais → `agy-claude` (2 passages), puis `agy-carbon` (corrections) | réserve Claude/GPT : 100 % → 59 % sur la semaine et 100 % → 19 % sur 5 h **pour ces 2 passages** ; Gemini : 100 % → 99 % ; testeur (Opus) environ 116 000 tokens à la 1re revue, 2e non relevée | renvoyé une fois (1 leurre), puis validé sans réserve ; `agy-claude` coûte très cher et s'arrête sur toute commande non autorisée |
+| 29/12/2026 | 127 | relais → `agy-neon` (4 passages) | testeur (Opus) environ 137 000 tokens à la 1re revue, 2e non relevée | `agy-claude` sauté (19 % sur 5 h) ; textes exacts dans la spec ; renvoyé une fois, puis validé sans réserve |

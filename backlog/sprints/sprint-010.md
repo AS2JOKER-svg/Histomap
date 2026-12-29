@@ -25,3 +25,11 @@
 - 1re revue (Opus) : **renvoyé** pour un leurre des mégalithes trop proche d'une hypothèse publiée. 2e revue : **validé sans réserve**.
 - `agy-claude` s'est arrêté deux fois sur une commande non autorisée : notes remplies par le chef de projet.
 - Tests : vert (100 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : ebca58b.
+
+### 127 — Cartes et fiches du Contemporain à corriger (relais : `agy-neon`)
+- Une quarantaine de textes corrigés dans 31 fichiers de contenu : par exemple Schuman, la Grèce de 1974, le Canada de 1867, le garçon de Turkana, « Ali Khamenei de 1989 à 2026 », Christine de Suède reine à 5 ans. Aucun `id` changé.
+- Textes exacts et sources écrits dans la spec par le chef de projet : `agy-neon` les a appliqués du premier coup.
+- 1re revue (Opus) : **renvoyé** pour 3 contradictions avec d'autres textes du jeu (Christine de Suède, Hiroshima, Espagne de 1808) et une date trop simplifiée (Bissandougou, attaquée dès 1891, occupée en 1892). 2e revue : **validé sans réserve**.
+- Périmètre élargi à `conflicts.json` et `guerres-napoleoniennes.json` avec l'accord de l'utilisateur (le premier avait été modifié sur la branche avant l'accord).
+- Tests : vert (100 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : 19a348c.
+- Idée créée : 129 (bilan immédiat d'Hiroshima dans le dossier de la Seconde Guerre mondiale).

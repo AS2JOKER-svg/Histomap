@@ -5,9 +5,9 @@
   "label": "Thaïlande (Siam)",
   "tier": 2,
   "region": "asie-sud-est-continentale",
-  "period": "1782 à 2020",
+  "period": "1782 à 2025",
   "start": 1782,
-  "end": 2020,
+  "end": 2025,
   "trackId": "siam",
   "row": 10,
   "isRiver": false,
@@ -22,7 +22,7 @@
     },
     "langues": { "valeur": "Thaï" },
     "religion": { "valeur": "Bouddhisme theravada", "precision": "minorité musulmane dans le sud" },
-    "population": { "valeur": "Environ 70 millions en 2020" },
+    "population": { "valeur": "Environ 72 millions en 2025" },
     "monnaie": { "valeur": "Baht" },
     "duree": { "valeur": "Environ 240 ans dans cette fiche" },
     "aujourdhui": { "valeur": "Thaïlande" }
@@ -32,7 +32,7 @@
     "Les rois Mongkut (Rama IV) et [[chulalongkorn|Chulalongkorn]] (Rama V) modernisent le pays et signent des traités avec les Européens ; en cédant des territoires à la France et au Royaume-Uni, le Siam reste le seul pays d’Asie du Sud-Est à n’avoir jamais été colonisé.",
     "En 1932, une révolution met fin à la monarchie absolue ; en 1939, le pays prend le nom de Thaïlande.",
     "Allié du Japon pendant la Seconde Guerre mondiale, puis des États-Unis pendant la guerre froide, le pays connaît une douzaine de coups d’État militaires réussis, dont ceux de 2006 et de 2014.",
-    "Le roi Bhumibol Adulyadej (Rama IX), qui règne de 1946 à 2016, est le monarque au plus long règne de l’histoire du pays ; la Thaïlande devient une grande destination touristique."
+    "Le roi Bhumibol Adulyadej (Rama IX), qui règne de 1946 à 2016, est le monarque au plus long règne de l’histoire du pays ; la Thaïlande devient une grande destination touristique. En 2025, des combats opposent la Thaïlande et le Cambodge le long de leur frontière, contestée par endroits."
   ],
   "datesCles": [
     {
@@ -69,7 +69,12 @@
       "evenement": "Tsunami de la mer d’Andaman",
       "info": "Un tsunami frappe les côtes de la mer d’Andaman."
     },
-    { "annee": 2014, "evenement": "Coup d’État", "info": "L’armée prend le pouvoir." }
+    { "annee": 2014, "evenement": "Coup d’État", "info": "L’armée prend le pouvoir." },
+    {
+      "annee": 2025,
+      "evenement": "Combats à la frontière du Cambodge",
+      "info": "Les deux armées s’affrontent en juillet, puis en décembre ; un cessez-le-feu est signé le 27 décembre."
+    }
   ],
   "periodes": [
     {
@@ -96,13 +101,14 @@
     {
       "nom": "Militaires et monarchie constitutionnelle",
       "debut": 1932,
-      "fin": 2020,
+      "fin": 2025,
       "resume": "Coups d’État, alliances avec le Japon puis les États-Unis, essor économique et touristique.",
       "evenements": [
         { "annee": 1932, "evenement": "Révolution" },
         { "annee": 1939, "evenement": "Le Siam devient la Thaïlande" },
         { "annee": 1992, "evenement": "Manifestations du « Mai noir »" },
-        { "annee": 2014, "evenement": "Coup d’État" }
+        { "annee": 2014, "evenement": "Coup d’État" },
+        { "annee": 2025, "evenement": "Combats à la frontière du Cambodge" }
       ]
     }
   ],
@@ -112,13 +118,13 @@
       "id": "constitutionnelle",
       "nom": "Monarchie constitutionnelle",
       "debut": 1932,
-      "fin": 2020,
+      "fin": 2025,
       "note": "Souvent dirigée par des militaires."
     }
   ],
   "dynasties": [
-    { "id": "chakri", "nom": "Dynastie Chakri", "debut": 1782, "fin": 2020, "note": "Sélection." },
-    { "id": "premiers", "nom": "Chefs de gouvernement", "debut": 1938, "fin": 2020, "note": "Sélection." }
+    { "id": "chakri", "nom": "Dynastie Chakri", "debut": 1782, "fin": 2025, "note": "Sélection." },
+    { "id": "premiers", "nom": "Chefs de gouvernement", "debut": 1938, "fin": 2025, "note": "Sélection." }
   ],
   "dirigeants": [
     {
@@ -169,17 +175,41 @@
       "nom": "Prayut Chan-o-cha",
       "titre": "Premier ministre",
       "debut": 2014,
-      "fin": 2020,
+      "fin": 2023,
       "dynastie": "premiers",
-      "note": "général, auteur du coup d’État de 2014 ; toujours en fonction à la fin de la période couverte (2020)"
+      "note": "général, auteur du coup d’État de 2014"
     },
     {
       "nom": "Vajiralongkorn (Rama X)",
       "titre": "Roi",
       "debut": 2016,
-      "fin": 2020,
+      "fin": 2025,
       "dynastie": "chakri",
-      "note": "toujours roi à la fin de la période couverte (2020)"
+      "note": "en fonction fin 2025"
+    },
+    {
+      "nom": "Srettha Thavisin",
+      "titre": "Premier ministre",
+      "debut": 2023,
+      "fin": 2024,
+      "dynastie": "premiers",
+      "note": "démis par la Cour constitutionnelle"
+    },
+    {
+      "nom": "Paetongtarn Shinawatra",
+      "titre": "Première ministre",
+      "debut": 2024,
+      "fin": 2025,
+      "dynastie": "premiers",
+      "note": "démise par la Cour constitutionnelle"
+    },
+    {
+      "nom": "Anutin Charnvirakul",
+      "titre": "Premier ministre",
+      "debut": 2025,
+      "fin": 2025,
+      "dynastie": "premiers",
+      "note": "en fonction fin 2025"
     }
   ],
   "personnages": [
@@ -260,6 +290,18 @@
     {
       "titre": "Encyclopædia Britannica — Thailand, History",
       "url": "https://www.britannica.com/place/Thailand/History"
+    },
+    {
+      "titre": "Al Jazeera — Thailand and Cambodia agree on ceasefire (27/12/2025)",
+      "url": "https://www.aljazeera.com/news/2025/12/27/thailand-and-cambodia-agree-on-ceasefire-cambodia-defence-ministry-says"
+    },
+    {
+      "titre": "PBS / AP — Thailand and Cambodia sign new ceasefire agreement",
+      "url": "https://www.pbs.org/newshour/world/thailand-and-cambodia-sign-new-ceasefire-agreement-to-end-fighting-over-border-disputes"
+    },
+    {
+      "titre": "CSIS — New Thai prime minister (2025)",
+      "url": "https://www.csis.org/analysis/new-thai-prime-minister-and-fall-shinawatras"
     }
   ]
 }

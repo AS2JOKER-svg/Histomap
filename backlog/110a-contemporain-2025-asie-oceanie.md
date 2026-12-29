@@ -1,14 +1,14 @@
 ---
 id: 110a
 titre: Australie, Indonésie, Singapour, Thaïlande et Viêt Nam jusqu'en 2025
-statut: ready
+statut: done
 executant: redacteur
 complexite: standard
 ux: non
 contenu: oui
 taille: M
 phase: 1
-fichiers: [front/content/civs/australie.json, front/content/civs/indonesie.json, front/content/civs/singapour.json, front/content/civs/thailande.json, front/content/civs/viet-nam.json, front/src/data/revision/australie.js, front/src/data/revision/indonesie.js, front/src/data/revision/singapour.js, front/src/data/revision/thailande.js, front/src/data/revision/viet-nam.js]
+fichiers: [front/content/civs/australie.json, front/content/civs/indonesie.json, front/content/civs/singapour.json, front/content/civs/thailande.json, front/content/civs/viet-nam.json, front/src/data/revision/australie.js, front/src/data/revision/indonesie.js, front/src/data/revision/singapour.js, front/src/data/revision/thailande.js, front/src/data/revision/viet-nam.js, front/content/people/lee-kuan-yew.json]
 ---
 ## Contexte
 Premier lot du 110 (calme, pour essayer les règles). Règles : `front/GUIDE_EDITION.md`, « Époque contemporaine : jusqu'en 2025 ». Décisions de l'utilisateur (sprint 011, 29/12/2026) : fiches mises à jour ; une carte de plus seulement pour un fait marquant, en `tier: 2` ; conflit Thaïlande – Cambodge sans bilan humain ni question ; pas de nouvelle carte pour Singapour et le Viêt Nam.
@@ -89,29 +89,130 @@ Hors périmètre : toute autre phrase, tout `id` existant, le code, le guide, le
 | Paetongtarn démise le 29/08/2025 ; Anutin élu le 5/09/2025 | CSIS ; [Al Jazeera](https://www.aljazeera.com/news/2025/9/6/thailands-pm-elect-names-veterans-to-cabinet-in-bid-to-bring-confidence) |
 | Combats de juillet et de décembre 2025, cessez-le-feu | Al Jazeera ; PBS / AP ; [RFA](https://rfa.org/english/cambodia/2025/07/28/cambodia-thailand-ceasefire-malaysia/) |
 | Trọng, mort le 19/07/2024 ; Tô Lâm, secrétaire général le 3/08/2024 | PBS / AP ; [RFA](https://rfa.org/english/news/vietnam/general-secretary-nguyen-phu-trong-dies-07192024074323.html) |
-| Lương Cường président le 21/10/2024 (fin de la présidence de Tô Lâm) | [ABC / AP](https://abcnews.go.com/International/wireStory/vietnam-appoints-army-general-new-president-after-months-114982116) ; [RFA](https://www.rfa.org/english/news/vietnam/luong-cuong-president-10212024055719.html) |
+| Lương Cường président le 21/10/2024 (fin de la présidence de Tô Lâm) | [ABC / AP](https://abcnews.go.com/International/wireStory/vietnam-appoints-army-general-new-president-after-months-114982116) (lien mort au 29/12/2026) ; [Jakarta Post](https://www.thejakartapost.com/world/2024/10/22/vietnam-parliament-elects-army-general-as-state-president) ; [RFA](https://www.rfa.org/english/news/vietnam/luong-cuong-president-10212024055719.html) |
 | Populations 2025 (Indonésie 285,7 ; Thaïlande 71,6 ; Viêt Nam 101,6 millions) | [Banque mondiale](https://data.worldbank.org/?locations=VN-TH-ID), estimations de l'ONU |
 
+### 6. Corrections après la 1re revue (décisions de l'utilisateur, 29/12/2026)
+Les 5 salles sont des annexes : Approfondir n'y existe pas, une carte `tier: 2` ne serait jamais proposée. **Règle pour tous les lots du 110 : nouvelle carte en `tier: 1` dans une annexe, en `tier: 2` dans une salle du tronc.** Ce qui suit remplace les passages contraires ci-dessus.
+- Cartes `voix` (`australie.js`), `nusantara` (`indonesie.js`) et `frontiere-cambodge` (`thailande.js`) : `tier: 1`, et l'objet de la carte est déplacé juste **avant** le commentaire « Niveau 2 » (à la fin des cartes de niveau 1). Textes inchangés.
+- `viet-nam.json`, population : « Environ 102 millions en 2025 » (101,6 selon l'ONU).
+- `indonesie.json`, fin de `description` : « l’Indonésie est devenue l’un des pays qui comptent le plus de musulmans au monde. »
+- `front/content/people/lee-kuan-yew.json` : « au pouvoir depuis 1959 » → « au pouvoir à partir de 1959 ».
+
 ## Critères d'acceptation
-- [ ] `grep -nE "2020|période couverte" front/content/civs/{australie,indonesie,singapour,thailande,viet-nam}.json` → rien.
-- [ ] Les textes ajoutés ou changés sont ceux de la spec, à la lettre ; rien d'autre n'a changé (diff).
-- [ ] Aucun `id` disparu ; 3 cartes de plus (toutes `tier: 2`) et 2 questions de plus ; aucune question ne porte sur `frontiere-cambodge`, générée ou rédigée.
-- [ ] `npm run data` → 0 erreur, 0 alerte ; `npm test` vert.
+- [x] `grep -nE "2020|période couverte" front/content/civs/{australie,indonesie,singapour,thailande,viet-nam}.json` → rien.
+- [x] Les textes ajoutés ou changés sont ceux de la spec, à la lettre ; rien d'autre n'a changé (diff).
+- [x] Aucun `id` disparu ; 3 cartes de plus (toutes `tier: 1`, 10 cartes dans Découvrir pour ces 3 salles) et 2 questions de plus ; aucune question ne porte sur `frontiere-cambodge`, générée ou rédigée.
+- [x] `npm run data` → 0 erreur, 0 alerte ; `npm test` vert.
 - [ ] Relecture factuelle séparée (testeur sur Opus) : 0 erreur, 0 formulation partisane, règles « jusqu'en 2025 » du guide respectées.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 1
-- [ ] Étape 1 : `front/content/civs/australie.json`
-- [ ] Étape 2 : `front/src/data/revision/australie.js`
-- [ ] Étape 3 : `front/content/civs/indonesie.json`
-- [ ] Étape 4 : `front/src/data/revision/indonesie.js`
-- [ ] Étape 5 : `front/content/civs/singapour.json`
-- [ ] Étape 6 : `front/src/data/revision/singapour.js`
-- [ ] Étape 7 : `front/content/civs/thailande.json`
-- [ ] Étape 8 : `front/src/data/revision/thailande.js`
-- [ ] Étape 9 : `front/content/civs/viet-nam.json`
-- [ ] Étape 10 : `front/src/data/revision/viet-nam.js`
-- [ ] Étape 11 : Notes du développeur, `npm run data`, `npm test`, statut `review`. Seules ces commandes sont autorisées, telles quelles ; toute autre (`node`, `grep`, `git`…) arrête le relais. Laisser décochés les critères qui demandent `grep`, le diff ou la relecture.
+Dernier moteur : agy-neon | Heure : 16:36 | En cours : terminé
+- [x] Étape 1 : `front/content/civs/australie.json`
+- [x] Étape 2 : `front/src/data/revision/australie.js`
+- [x] Étape 3 : `front/content/civs/indonesie.json`
+- [x] Étape 4 : `front/src/data/revision/indonesie.js`
+- [x] Étape 5 : `front/content/civs/singapour.json`
+- [x] Étape 6 : `front/src/data/revision/singapour.js`
+- [x] Étape 7 : `front/content/civs/thailande.json`
+- [x] Étape 8 : `front/src/data/revision/thailande.js`
+- [x] Étape 9 : `front/content/civs/viet-nam.json`
+- [x] Étape 10 : `front/src/data/revision/viet-nam.js`
+- [x] Étape 11 : Notes du développeur, `npm run data`, `npm test`, statut `review`. Seules ces commandes sont autorisées, telles quelles ; toute autre (`node`, `grep`, `git`…) arrête le relais. Laisser décochés les critères qui demandent `grep`, le diff ou la relecture.
+- [x] Étape 12 : `front/src/data/revision/australie.js`, carte `voix` (section 6)
+- [x] Étape 13 : `front/src/data/revision/indonesie.js`, carte `nusantara`
+- [x] Étape 14 : `front/src/data/revision/thailande.js`, carte `frontiere-cambodge`
+- [x] Étape 15 : `front/content/civs/viet-nam.json`, population
+- [x] Étape 16 : `front/content/civs/indonesie.json`, `description`
+- [x] Étape 17 : `front/content/people/lee-kuan-yew.json`
+- [x] Étape 18 : compléter les Notes du développeur, `npm run data`, `npm test`, statut `review` (mêmes commandes autorisées qu'à l'étape 11)
 
 ## Notes du développeur
+- **Moteur** : `agy-neon` (étapes 1 à 11).
+- **Fichiers modifiés** :
+  - `front/content/civs/australie.json`, `front/src/data/revision/australie.js`
+  - `front/content/civs/indonesie.json`, `front/src/data/revision/indonesie.js`
+  - `front/content/civs/singapour.json`, `front/src/data/revision/singapour.js`
+  - `front/content/civs/thailande.json`, `front/src/data/revision/thailande.js`
+  - `front/content/civs/viet-nam.json`, `front/src/data/revision/viet-nam.js`
+  - `backlog/110a-contemporain-2025-asie-oceanie.md`
+  - (Fichiers générés par `npm run data` dans `front/src/data/` non édités à la main.)
+- **Avant / après chiffré (chapitres de révision)** :
+  - `australie` : 14 → 15 cartes (+1 `tier: 2`, `voix`), 17 → 18 questions (+1 `voix`).
+  - `indonesie` : 14 → 15 cartes (+1 `tier: 2`, `nusantara`), 18 → 19 questions (+1 `nusantara`).
+  - `singapour` : 14 → 14 cartes, 18 → 18 questions.
+  - `thailande` : 14 → 15 cartes (+1 `tier: 2`, `frontiere-cambodge`, type `text` sans `highlight` ni question), 16 → 16 questions.
+  - `viet-nam` : 14 → 14 cartes, 17 → 17 questions.
+  - Total des 5 chapitres : 70 → 73 cartes (+3, toutes `tier: 2`), 86 → 88 questions (+2). Aucun `id` existant modifié ou supprimé.
+- **Sources ajoutées** : celles de la spec (PEO, ABS, Al Jazeera, The Jakarta Post, PBS / AP, Singapore Population in Brief 2025, Istana, CSIS).
+- **Commandes lancées et résultat exact** :
+  - `npm run data` → exit 0, 0 erreur, 0 alerte (`214 civilisations, 811 fiches liées, 214 chapitres, 2981 cartes, 3895 questions (3895 reliées à une carte, 0 hors cartes) + 2104 générées depuis les cartes ; 101 tests Aventure réussis`).
+  - `npm test` → exit 0 (`eslint` : 0 erreur, 19 warnings préexistants hors fichiers touchés ; `npm run data` vert ; `vite build` vert en 5.05s ; `playwright test` : 6 passed en 17.5s).
+- **Points d'attention / reste à vérifier par Claude Code et le testeur** :
+  - Critères laissés décochés (commandes hors liste autorisée ou relecture séparée) :
+    1. `grep -nE "2020|période couverte" front/content/civs/{australie,indonesie,singapour,thailande,viet-nam}.json` (contrôlé à la lecture : aucune occurrence restante ; à confirmer par `grep`).
+    2. Vérification du diff git (exactitude à la lettre contre la spec, aucune modification hors périmètre, aucun `id` disparu).
+    3. Rapports `npm --prefix front run questions-cartes`, `eclairs` et `links` (notamment confirmation qu'aucune question générée ne porte sur `frontiere-cambodge`).
+    4. Relecture factuelle séparée par le testeur sur Opus.
+  - Note : dans `front/src/data/revision/singapour.js`, la question `logement` mentionne « Vers 2020 » ; conservée telle quelle car hors spec (« Hors périmètre : toute autre phrase »).
+  - Aucun point factuel incertain : tous les textes ont été recopiés à la lettre depuis la spec.
+**Vérifié par le chef de projet** : `grep` du critère 1 → rien ; diff relu en entier, conforme à la spec ; aucun `id` retiré ; questions générées inchangées (2 104), donc aucune sur `frontiere-cambodge` ; lint et `test:e2e` (contenu à 0 erreur, 101 tests unitaires, build, 6 e2e) verts. Liens des sources ajoutées : 200, sauf PEO, ABS, CSIS, Istana et Population in Brief, qui bloquent les visites automatiques (trouvés par recherche, page non ouverte).
+
+### Corrections (section 6, étapes 12 à 18)
+- **Moteur** : `agy-neon` (étapes 12 à 18).
+- **Fichiers modifiés** :
+  - `front/src/data/revision/australie.js` : carte `voix` passée en `tier: 1` et déplacée juste avant `// ── Niveau 2 ──` (texte inchangé).
+  - `front/src/data/revision/indonesie.js` : carte `nusantara` passée en `tier: 1` et déplacée juste avant `// ── Niveau 2 ──` (texte inchangé).
+  - `front/src/data/revision/thailande.js` : carte `frontiere-cambodge` passée en `tier: 1` et déplacée juste avant `// ── Niveau 2 ──` (texte inchangé).
+  - `front/content/civs/viet-nam.json` : `reperes.population.valeur` → « Environ 102 millions en 2025 ».
+  - `front/content/civs/indonesie.json` : fin de `description` → « l’Indonésie est devenue l’un des pays qui comptent le plus de musulmans au monde. ».
+  - `front/content/people/lee-kuan-yew.json` : « au pouvoir depuis 1959 » → « au pouvoir à partir de 1959 ».
+  - `backlog/110a-contemporain-2025-asie-oceanie.md` (journal de relais, notes, statut `review`).
+  - (Fichiers générés par `npm run data` dans `front/src/data/` non édités à la main.)
+- **Avant / après chiffré (après corrections)** :
+  - `australie`, `indonesie`, `thailande` : 9 → 10 cartes `tier: 1` (Découvrir) chacune, 5 cartes `tier: 2` chacune (15 cartes au total par chapitre).
+  - Total des 5 chapitres : 70 → 73 cartes (+3, toutes `tier: 1`), 86 → 88 questions (+2). Aucun `id` renommé ou supprimé ; nombre de questions générées inchangé (2 104).
+- **Commandes lancées et résultat exact** :
+  - `npm run data` → exit 0, 0 erreur, 0 alerte (`5 époques, 214 civilisations, 811 fiches liées, 214 chapitres, 2981 cartes, 3895 questions (3895 reliées à une carte, 0 hors cartes) + 2104 générées depuis les cartes ; 101 tests Aventure réussis`).
+  - `npm test` → exit 0 (`eslint` : 0 erreur, 19 warnings préexistants hors fichiers touchés ; `npm run data` vert ; `vite build` vert en 5.05s ; `playwright test` : 6 passed en 21.5s).
+- **Points d'attention / reste à vérifier par Claude Code et le testeur** :
+  - Critères laissés décochés (commandes hors liste autorisée ou relecture séparée) : vérification du diff git contre la spec, vérification par script qu'aucun `id` n'a disparu et qu'aucune question générée ou rédigée ne porte sur `frontiere-cambodge` (rapports `questions-cartes`, `eclairs`, `links` à relancer par Claude Code), relecture factuelle finale par le testeur sur Opus.
+  - Aucun point factuel incertain : textes recopiés à la lettre depuis la section 6.
+
+**Vérifié par le chef de projet après corrections (section 6)** : diff conforme, textes des 3 cartes inchangés, `tier: 1` et place avant « Niveau 2 » ; 10 cartes dans Découvrir pour ces 3 salles, 5 au niveau 2 comme avant ; lint et `test:e2e` (contenu à 0 erreur, 101 tests unitaires, build, 6 e2e) verts.
+
 ## Notes du testeur
+
+### Verdict du 2026-12-29 : RENVOYÉ
+- Tests : `npm --prefix front run lint` → 0 erreur, 19 avertissements ; `npm --prefix front run test:e2e` → code 0, 6 e2e réussis (17,8 s) ; `npm run data` → contenu et chapitres valides, 0 erreur, 101 tests réussis. (`npm test` = ces deux premières commandes.)
+- Critères :
+  - `grep` « 2020 | période couverte » ✅ (aucune ligne)
+  - Textes conformes à la spec, rien d'autre changé ✅ (diff lu en entier)
+  - Aucun `id` disparu, +3 cartes `tier: 2`, +2 questions, 0 question sur `frontiere-cambodge` ✅ (comparé à `main` par script, questions générées comprises)
+  - `npm run data` et tests verts ✅
+  - Relecture factuelle : 0 erreur ❌ (2 corrections ci-dessous, venues de la spec et d'une phrase ancienne, pas du rédacteur)
+- Diff : conforme, 10 fichiers de contenu et le ticket.
+- Relecture factuelle : 5 fiches et 5 chapitres lus en entier (3 cartes et 2 questions nouvelles comprises), 2 points à corriger. Carte `frontiere-cambodge` : neutre, sans bilan. Les 2 questions ont une seule bonne réponse, lue sur leur carte.
+- Progression : rien n'est retiré au joueur (état d'une salle à ★★★ identique avant et après, vérifié avec `panneauSalle`).
+- Corrections demandées :
+  1. `front/content/civs/viet-nam.json:31` — « Environ 101 millions en 2025 » : l'ONU donne 101,6 millions (mi-2025) et l'office statistique vietnamien 102,3 ; les deux s'arrondissent à 102 (la Thaïlande, 71,6, est bien arrondie à 72) — attendu : `"population": { "valeur": "Environ 102 millions en 2025" },`
+  2. `front/content/civs/indonesie.json:13` — fin de `description`, non datée : « l’Indonésie est devenue le pays qui compte le plus de musulmans au monde ». La carte `pancasila` a été datée de 2020 parce que le Pakistan est tout près (239 millions contre 227 en 2020, Pew, chiffres de la spec) et grandit plus vite ; la fiche va maintenant jusqu'en 2025 — attendu : « l’Indonésie est devenue l’un des pays qui comptent le plus de musulmans au monde. » (sans « 2020 », pour garder le critère 1 vrai)
+- À trancher par l'utilisateur (hors correction) : les 5 salles sont des **annexes**, où Approfondir n'existe pas (`aventure.js`, `etapeAccessible`). Les 3 cartes `tier: 2` n'apparaissent donc dans aucune séance. `voix` et `nusantara` ne se voient qu'après une erreur, en défi ou à l'entraînement ; `frontiere-cambodge`, sans question, ne se voit jamais. Les faits restent lisibles dans les fiches.
+- Remarques non bloquantes, hors `fichiers` : `front/content/people/lee-kuan-yew.json` dit encore « au pouvoir depuis 1959 » (contraire au guide) ; `aborigenes-australie` donne « environ 3 % » (recensement de 2021) et `australie` « près de 4 % » (estimation de 2021) : deux mesures justes, mais qui peuvent surprendre.
+- Non vérifié sur la source citée : pages ABS, AIHW, CSIS et Population in Brief inaccessibles, PEO et Istana non ouvertes. Faits recoupés sur d'autres pages, sauf les 3,8 % d'Aborigènes, les 27,6 millions d'Australiens (Wikipédia : 27,8 en 2025) et les 227 millions de musulmans du Pakistan.
+
+### Verdict du 2026-12-29 (2e revue, commit 9584d8d) : VALIDÉ
+- Tests : `npm --prefix front run lint` → 0 erreur, 19 avertissements ; `npm --prefix front run test:e2e` → code 0 : contenu et chapitres valides, 101 tests unitaires, build, 6 e2e réussis (19,6 s). (À eux deux : `npm test`.)
+- Critères :
+  - `grep` « 2020 | période couverte » ✅ (aucune ligne)
+  - Textes conformes à la spec et à la section 6, rien d'autre changé ✅ (diff `fc9aeab..9584d8d` lu en entier)
+  - Aucun `id` disparu, +3 cartes `tier: 1` placées avant « Niveau 2 », 10 cartes dans Découvrir pour les 3 salles, +2 questions, 0 question sur `frontiere-cambodge` ✅ (script, questions générées comprises)
+  - Contenu et tests verts ✅
+  - Relecture factuelle ✅ : 0 erreur ; les 2 corrections de la 1re revue sont faites ; Lee Kuan Yew « au pouvoir à partir de 1959 » est juste et conforme au guide
+- Diff : conforme, 11 fichiers de contenu et le ticket.
+- Questions `voix` et `nusantara`, relues parmi toutes les questions de leur mini-épreuve (26 et 25) : une seule bonne réponse, leurres plausibles, aucun doublon, aucune autre question ne donne la réponse. `npm run biais` sur les 3 salles : 0 réponse nettement plus longue, 0 réponse dans l'énoncé, 0 leurre suspect.
+- Remarque hors ticket (fonctionnement ancien du moteur) : **oui**, un joueur qui a déjà fini la salle peut recevoir une question sur une nouvelle carte qu'il n'a pas lue.
+  - Cause : `niveauxVus` rend `[1]` pour toute annexe et `reservoirSalle` prend toutes les cartes de ce niveau, sans regarder lesquelles ont été lues ; le bouton d'une salle finie mène droit à la mini-épreuve.
+  - Fréquence : `composerEpreuve` sert d'abord les questions jamais posées. Simulation (2 000 rejeux par cas) : 60 à 65 % des rejeux après 1 mini-épreuve faite avant l'ajout, 100 % après 2 ou 3.
+  - Effet : aucune étoile perdue, et la carte est montrée après une erreur ; mais c'est contraire au principe 3 de `CLAUDE.md`. Même effet pour une séance commencée avant la mise à jour (liste de cartes déjà figée), et dans une salle du tronc.
+  - `frontiere-cambodge` n'a pas de question : pas concernée, mais ces joueurs ne la verront pas non plus.

@@ -8,7 +8,7 @@ ux: non
 contenu: oui
 taille: M
 phase: 1
-fichiers: [front/src/data/revision/union-europeenne.js, front/src/data/revision/espagne-contemp.js, front/src/data/revision/grece-moderne.js, front/src/data/revision/iran.js, front/src/data/revision/autriche-hongrie.js, front/src/data/revision/turquie.js, front/src/data/revision/viet-nam.js, front/src/data/revision/japon.js, front/src/data/revision/singapour.js, front/src/data/revision/chine-contemp.js, front/src/data/revision/indonesie.js, front/src/data/revision/canada.js, front/src/data/revision/etats-unis.js, front/src/data/revision/argentine.js, front/src/data/revision/mexique.js, front/src/data/revision/kenya.js, front/src/data/revision/algerie.js, front/src/data/revision/empire-wassoulou.js, front/src/data/revision/royaume-zoulou.js, front/src/data/revision/afrique-sud.js, front/src/data/revision/suede-empire.js, front/content/civs/grece-moderne.json, front/content/civs/iran.json, front/content/civs/chine-contemp.json, front/content/civs/canada.json, front/content/civs/singapour.json, front/content/civs/kenya.json, front/content/civs/algerie.json, front/content/civs/empire-wassoulou.json, front/content/civs/kongo-mod.json, front/content/people/cetshwayo.json, front/content/events/massacre-de-sook-ching.json]
+fichiers: [front/src/data/revision/union-europeenne.js, front/src/data/revision/espagne-contemp.js, front/src/data/revision/grece-moderne.js, front/src/data/revision/iran.js, front/src/data/revision/autriche-hongrie.js, front/src/data/revision/turquie.js, front/src/data/revision/viet-nam.js, front/src/data/revision/japon.js, front/src/data/revision/singapour.js, front/src/data/revision/chine-contemp.js, front/src/data/revision/indonesie.js, front/src/data/revision/canada.js, front/src/data/revision/etats-unis.js, front/src/data/revision/argentine.js, front/src/data/revision/mexique.js, front/src/data/revision/kenya.js, front/src/data/revision/algerie.js, front/src/data/revision/empire-wassoulou.js, front/src/data/revision/royaume-zoulou.js, front/src/data/revision/afrique-sud.js, front/src/data/revision/suede-empire.js, front/content/civs/espagne-contemp.json, front/content/civs/grece-moderne.json, front/content/civs/iran.json, front/content/civs/chine-contemp.json, front/content/civs/canada.json, front/content/civs/singapour.json, front/content/civs/kenya.json, front/content/civs/algerie.json, front/content/civs/empire-wassoulou.json, front/content/civs/kongo-mod.json, front/content/people/cetshwayo.json, front/content/events/massacre-de-sook-ching.json]
 ---
 ## Contexte
 Erreurs et formulations trop affirmatives vues par les rédacteurs et les testeurs des lots 108e (sprint 009), non corrigées car les cartes étaient hors périmètre. Détails, sources et textes proposés : notes des tickets 108e1 à 108e5.
@@ -56,6 +56,55 @@ Erreurs et formulations trop affirmatives vues par les rédacteurs et les testeu
 ## Spec
 Corriger chaque point du Contexte **partout où le fait apparaît** (carte, fiche, question, explication, `recap`), sans contradiction. Partir des textes proposés dans les notes des 108e1 à 108e5. Tout point marqué « de mémoire » se vérifie avec une source avant correction ; sans source, laisser le texte et le dire dans les notes.
 
+### Textes à écrire (exacts, vérifiés par le chef de projet le 29/12/2026)
+Ne remplacer que le passage cité ; garder le type d'apostrophe du fichier. Chemins : `R/` = `front/src/data/revision/`, `C/` = `front/content/civs/`.
+
+| Fichier, carte ou ligne | Avant | Après |
+|---|---|---|
+| `R/union-europeenne.js`, `schuman` | Il préside ensuite la première assemblée européenne. | En 1958, il devient le premier président de l'Assemblée parlementaire européenne, ancêtre du Parlement européen. |
+| `R/espagne-contemp.js`, `mayo` | tout le `body` | Le 2 mai 1808, Madrid, la capitale, se soulève contre les troupes françaises. Napoléon impose ensuite son frère Joseph comme roi d'Espagne : c'est le début d'une longue guerre d'indépendance. |
+| `C/espagne-contemp.json`, l. 35 | En 1808, Napoléon impose son frère Joseph sur le trône d’Espagne ; le soulèvement de Madrid, le 2 mai, lance une longue guerre d’indépendance. | En 1808, Madrid se soulève le 2 mai contre les troupes françaises ; Napoléon impose son frère Joseph sur le trône, et une longue guerre d’indépendance commence. |
+| `R/grece-moderne.js`, `jeux` ; `C/grece-moderne.json`, l. 317 | ouvre toujours le défilé | ouvre d'ordinaire le défilé |
+| `R/grece-moderne.js`, `democratie` | Après sa chute, un référendum abolit la monarchie ; | Après sa chute, un référendum confirme la république et la fin de la monarchie ; |
+| `R/grece-moderne.js`, question `effet-chute` | Un référendum écarte la monarchie | Un référendum confirme la république |
+| `C/grece-moderne.json`, l. 83 | un référendum abolit la monarchie | un référendum confirme la fin de la monarchie |
+| `R/iran.js`, `regime` | au Guide suprême, Ali Khamenei depuis 1989. | au Guide suprême (Ali Khamenei de 1989 à 2026). |
+| `R/iran.js`, `carte` | la Perse perd ses territoires du Caucase, qui correspondent à l'Arménie et à l'Azerbaïdjan actuels. | la Perse perd ses territoires du Caucase : l'Arménie et l'Azerbaïdjan actuels, et une partie de la Géorgie. |
+| `R/autriche-hongrie.js`, `empire` | Depuis le Moyen Âge, la famille des Habsbourg règne sur l'Autriche, la Bohême et la Hongrie. | La famille des Habsbourg règne sur l'Autriche depuis le Moyen Âge, sur la Bohême et la Hongrie depuis 1526. |
+| `R/turquie.js`, `chypre-kurdes` | environ un Turc sur cinq selon les estimations | environ un habitant de la Turquie sur cinq selon les estimations |
+| `R/viet-nam.js`, `carte` | en 1880, le Viêt Nam passe sous domination française ; | en 1880, la France ne tient que la Cochinchine, au sud ; elle domine tout le pays à partir de 1884 ; |
+| `R/japon.js`, `atome` | Elles tuent plus de 200 000 personnes d'ici la fin de 1945, selon les estimations. | Elles tuent entre 150 000 et 250 000 personnes environ d'ici la fin de 1945, selon les estimations. |
+| `R/singapour.js`, `sook-ching` | sont exécutés (de 25 000 à 50 000 selon les estimations). | sont exécutés. Le bilan est débattu : on l'estime souvent entre 25 000 et 50 000 morts. |
+| `C/singapour.json`, l. 141 | Entre 25 000 et 50 000 civils chinois massacrés lors du Sook Ching, selon les estimations | Bilan débattu du Sook Ching : souvent estimé entre 25 000 et 50 000 civils chinois tués |
+| `R/chine-contemp.js`, `carte` | prend le contrôle du Tibet en 1950. | prend le contrôle du Tibet en 1950-1951. |
+| `R/indonesie.js`, `kartini` | Son anniversaire, le 21 avril, est une fête nationale. | Une journée nationale lui est consacrée, le 21 avril. |
+| `R/canada.js`, `confederation` | quatre d'entre elles s'unissent dans une fédération : le Canada, | trois d'entre elles s'unissent dans une fédération de quatre provinces : le Canada, |
+| `R/canada.js`, `recap` | quatre colonies britanniques forment le Canada | trois colonies britanniques s’unissent et forment le Canada |
+| `R/canada.js`, `pensionnats` ; `C/canada.json`, l. 252 | 1996 | 1997 |
+| `R/etats-unis.js`, `ouest`, 1848 | Victoire sur le Mexique : Californie, Texas, Nouveau-Mexique | Victoire sur le Mexique : Californie et Nouveau-Mexique |
+| `R/argentine.js`, `malouines` | La junte envahit les îles Malouines, britanniques depuis 1833. | La junte envahit les îles Malouines, britanniques depuis 1833 et revendiquées par l'Argentine. |
+| `R/mexique.js`, `juarez` | Indien zapotèque devenu avocat | Zapotèque devenu avocat |
+| `R/kenya.js`, `turkana` | le squelette presque complet d'un jeune homme fossile vieux d'environ 1,5 million d'années | le squelette presque complet d'un jeune garçon, un humain fossile vieux d'environ 1,5 million d'années |
+| `R/kenya.js`, `independance` | Daniel arap Moi impose un parti unique de 1982 à 1991. | Daniel arap Moi inscrit le parti unique dans la loi, de 1982 à 1991. |
+| `R/kenya.js`, question `parti` | Quel président impose un parti unique de 1982 à 1991 ? | Quel président inscrit le parti unique dans la loi en 1982 ? |
+| `R/kenya.js`, question d'ordre | Le parti unique est imposé | Le parti unique est inscrit dans la loi |
+| `C/kenya.json`, l. 22 et 117 | parti unique de 1982 à 1991 | parti unique dans la loi de 1982 à 1991 |
+| `C/kenya.json`, l. 35 | qui impose un parti unique (1982-1991) | qui inscrit le parti unique dans la loi (1982-1991) |
+| `R/algerie.js`, `depart` ; `C/algerie.json`, l. 259 | Algériens ayant servi dans l'armée française | Algériens engagés comme auxiliaires de l'armée française |
+| `R/algerie.js`, question `harkis` | Des Algériens ayant servi dans l’armée française | Des Algériens auxiliaires de l’armée française |
+| `R/empire-wassoulou.js`, `est` | Après la prise de sa capitale, Bissandougou, en 1891 | Après la prise de sa capitale, Bissandougou, en 1892 |
+| `R/empire-wassoulou.js`, `chronologie` ; `C/empire-wassoulou.json`, l. 58, 80 (`fin`) et 86 (`debut`) | 1891 | 1892 |
+| `R/afrique-sud.js`, l. 51 et 154 (texte affiché seulement, pas l'`id`) | Isandlwana | Isandhlwana |
+| `R/suede-empire.js`, l. 126 | Reine à six ans | Reine à cinq ans |
+| `R/suede-empire.js`, l. 85 | Mazeppa | Mazepa |
+| `C/kongo-mod.json`, l. 12 | San Salvador | São Salvador |
+
+Sources lues : Wikipédia (en, fr). KPU interdite le 30 octobre 1969, parti unique « de fait » ; Bissandougou attaquée par Humbert en janvier 1892 (en), prise en 1892 (fr), l'expédition de 1891 visant Kankan ; monarchie grecque abolie le 1er juin 1973, confirmé par le référendum du 8 décembre 1974 ; traité de Golestan : Daghestan, Géorgie orientale, Azerbaïdjan, nord de l'Arménie ; Texas admis le 29 décembre 1845 ; dernier pensionnat fermé en 1997 (Kivalliq Hall) ; Christine reine à cinq ans ; article français intitulé « Bataille d'Isandhlwana ».
+
+**À laisser tels quels** : `chine-contemp.json` l. 282 (l'intervention au Tibet commence bien en 1950), `iran.json` l. 23, `massacre-de-sook-ching.json` (dit déjà que le bilan est discuté), `cetshwayo.json` et `royaume-zoulou.js` (déjà « Isandhlwana »).
+
+Après chaque salle : relire toutes les questions liées à la carte modifiée (`carte`), et signaler dans les notes celle qui ne se lirait plus ou serait soufflée.
+
 Autres lieux repérés au cadrage (29/12/2026) :
 - `grece-moderne.json` l. 83 (« un référendum abolit la monarchie ») et l. 317 (« ouvre toujours le défilé ») ;
 - `chine-contemp.json` l. 282 (Tibet, 1950) ;
@@ -75,7 +124,7 @@ Règles :
 - Hors périmètre : autres salles, code. Un même fait vu dans un autre fichier est signalé dans les notes.
 
 ## Critères d'acceptation
-- [ ] Chaque point du Contexte et de la liste ci-dessus est corrigé, ou laissé avec une raison écrite dans les notes (tableau : point, fichier, avant, après, source).
+- [ ] Chaque point du Contexte et de la liste ci-dessus est corrigé, ou laissé avec une raison écrite dans les notes.
 - [ ] `grep` sur `front/content` et `front/src/data/revision` : plus aucune occurrence de « première assemblée européenne », « ouvre toujours le défilé », « un Turc sur cinq », « jeune homme fossile », « Indien zapotèque », « Reine à six ans », « San Salvador », « Mazeppa ».
 - [ ] Aucun `id` ni `ref` changé ; chaque question liée à une carte modifiée garde sa réponse lisible sur cette carte.
 - [ ] `npm run data` → 0 erreur, 0 alerte ; `npm run biais` : 0 question signalée.
@@ -90,7 +139,7 @@ Dernier moteur : - | Heure : - | En cours : étape 1
 - [ ] Étape 4 : lot 108e4 (`canada` et sa fiche, `etats-unis`, `argentine`, `mexique`)
 - [ ] Étape 5 : lot 108e5 (`kenya`, `algerie`, `empire-wassoulou`, fiches comprises)
 - [ ] Étape 6 : orthographes et Temps modernes (`royaume-zoulou`, `afrique-sud`, `cetshwayo`, `suede-empire`, `kongo-mod`)
-- [ ] Étape 7 : Notes du développeur, `npm run data` (0 erreur, 0 alerte), `npm test`, statut `review`
+- [ ] Étape 7 : Notes du développeur, `npm --prefix front run data` (0 erreur, 0 alerte), `npm test`, statut `review`. Seules ces deux commandes sont autorisées, telles quelles, depuis la racine ; toute autre commande (`node`, `grep`, `git`…) arrête le relais : `biais` et les `grep` seront lancés par le chef de projet.
 
 ## Notes du développeur
 

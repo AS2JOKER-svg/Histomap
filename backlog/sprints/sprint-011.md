@@ -1,0 +1,23 @@
+# Sprint 011 — L'histoire jusqu'en 2025, premiers lots (29/12/2026)
+
+## Cadrage
+- Tickets validés par l'utilisateur (« ok reco de tout, go », 29/12/2026), dans cet ordre : **130** (fin de l'époque contemporaine à 2025, `dev-moteur`, `standard`, S), **129** (bilan d'Hiroshima dans le dossier de guerre, `redacteur`, `standard`, S), **110a** (Australie, Indonésie, Singapour, Thaïlande, Viêt Nam, `redacteur`, `standard`, M), **110b** (8 fiches d'Europe, `redacteur`, `standard`, M à L).
+- Testeur sur Sonnet et testeur UX pour le 130 ; testeur sur Opus pour les trois autres.
+- Décisions de l'utilisateur :
+  - **arrêt après le 110a** : il lit le résultat avant le 110b ;
+  - lots du 110 : chaque fiche mise à jour (dirigeants, population, dates clés) ; une carte de plus seulement pour un fait marquant, dans « Approfondir » (`tier: 2`), pour ne pas rallonger « Découvrir » ;
+  - nouvelles cartes du 110a : Australie (référendum de 2023 sur la « Voix »), Indonésie (projet de nouvelle capitale, Nusantara), Thaïlande (conflit frontalier de 2025 avec le Cambodge) ; aucune pour Singapour et le Viêt Nam ;
+  - conflit Thaïlande – Cambodge : dates et cessez-le-feu de juillet et de décembre 2025, **sans bilan humain ni question** ;
+  - textes exacts et sources écrits dans la spec par le chef de projet, appliqués par le relais, sans lecture préalable par l'utilisateur ;
+  - `agy-claude` en pause pendant le sprint (il coûte trop cher) ;
+  - si le relais s'arrête, passage à Claude Code sans redemander (`CONFIRM_QUOTA_CLAUDE` accepté pour ce sprint) ;
+  - deuxième renvoi venu uniquement d'un texte proposé par le testeur : correction et nouveau contrôle sans arrêt ; pour toute autre raison, arrêt ;
+  - push de `main` à la fin du sprint, `npm test` vert.
+- Validation : fusion automatique sur `main` si `done` sans réserve.
+- Les specs du 110a puis du 110b sont complétées sur `main` pendant le sprint, avant leur lancement (faits vérifiés, deux sources par fait postérieur à 2020).
+
+## Budget au cadrage
+- Claude : marge non précisée par l'utilisateur ; relevé automatique absent.
+- Antigravity : Gemini 96 % sur la semaine et 83 % sur 5 h ; Claude/GPT 59 % et 19 %. `agy-claude` en pause.
+
+## Comptes rendus des tickets

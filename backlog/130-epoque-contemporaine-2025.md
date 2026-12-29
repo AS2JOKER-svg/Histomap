@@ -1,7 +1,7 @@
 ---
 id: 130
 titre: Fin de l'époque contemporaine à 2025 (données et générateur du quiz express)
-statut: review
+statut: done
 executant: dev-moteur
 complexite: standard
 ux: oui
@@ -49,3 +49,10 @@ Dernier moteur : agy-neon | Heure : 15:16 | En cours : étape 3 (terminée)
 **Vérifié par le chef de projet** : critère 1 (`grep` : rien, puis 1 ligne) ; critère 3, par script sur les 811 fiches liées : 29 fiches ont d'autres leurres ou un autre ordre d'affichage, 0 `id` changé, 0 bonne réponse changée, 0 date après 2025 ; lint (0 erreur) et `test:e2e` (contenu, 101 tests unitaires, build, 6 e2e) verts.
 
 ## Notes du testeur
+
+### Verdict du 2026-12-29 : VALIDÉ
+- Tests : `npm --prefix front run lint` → exit 0, 0 erreur, 19 avertissements ; `npm --prefix front run test:e2e` → exit 0 (contenu valide, 101 tests unitaires réussis, build, 6 e2e passés en 16,8 s) ; lancés séparément, équivalents à `npm test`. `npm run data` → 0 erreur, 0 alerte.
+- Critères : 1 `grep` (`"end": 2020` : rien ; `LAST_YEAR = 2025` : l. 16) ✅ ; 2 `npm run data` propre ✅ ; 3 comparaison avec le contenu de `main` sur les 811 fiches / 2294 questions : mêmes `id`, mêmes énoncés et bonnes réponses, année maximale des options de date = 2025 ✅ ; 4 affichage : non vérifié ici, relève du testeur UX ; 5 tests verts ✅.
+- Diff : conforme (les deux fichiers de `fichiers` + le ticket) ; aucun test ni validateur touché, aucun `.env`, arbre propre après les commandes. Aucun autre « 2020 » en dur dans `src/` (hors contenu et fichiers générés), `sw/`, `scripts/`.
+- Relecture factuelle (contenu) : sans objet.
+- Remarque non bloquante : le détail des 29 fiches qui diffèrent est de 9 questions `x-date` aux leurres différents et 22 `x-epoque` où seule l'explication change (« de 1789 à 2025 »), pas 29 fiches aux leurres différents comme l'écrit le contexte.

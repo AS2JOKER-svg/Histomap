@@ -229,10 +229,11 @@ Pour ajouter des questions rédigées à la main, compléter le tableau `quiz` d
   couronne en 1526 ? »). Vérifier aussi qu'aucun leurre n'est vrai d'après une autre carte.
 - **Leurres** : plausibles, du même type et de la même époque que la bonne réponse. Aucun ne reprend une hypothèse défendue
   par des chercheurs, même minoritaire : il pourrait être vrai (ticket 109 : « Il protégeait le village des crues de la mer », retiré des mégalithes).
-- **Seuils de biais** (mesurés par `npm run biais`) :
+- **Seuils de biais** (signaux définis dans `scripts/lib/biais.mjs` ; dans `npm run biais`, `plusLongue` compte aussi les
+  ex æquo : son pourcentage ne se compare pas au seuil de 35 %) :
   - par question : la bonne réponse n'est pas **nettement plus longue** (1,3 fois le plus long leurre ou
-    davantage) ; elle n'est pas **soufflée par l'énoncé** (un mot de 5 lettres ou plus, présent dans l'énoncé et dans aucun
-    leurre) ; aucun **leurre suspect** (« Aucun », « uniquement… », réponse fantaisiste ou anachronique) ;
+    davantage) ; elle n'est pas **soufflée par l'énoncé** (un mot de la réponse, de 5 lettres ou plus, présent dans
+    l'énoncé et dans aucun leurre) ; aucun **leurre suspect** (« Aucun », « uniquement… », réponse fantaisiste ou anachronique) ;
   - par salle : au plus **35 %** de QCM où la bonne réponse est **strictement** la plus longue (les ex æquo ne comptent pas) ;
     au moins **2** questions « pourquoi » (cause, conséquence, rôle) dans une salle du tronc, **1** dans une annexe ;
   - par époque : **40 à 60 %** des vrai / faux ont pour réponse « vrai ».
@@ -313,8 +314,8 @@ Pour les fiches et les chapitres qui vont jusqu'à nos jours. Le but : un texte 
   tel. Pas de source solide : pas de chiffre. Donner le bilan de chaque camp, avec la même précision.
 - **Questions** : ne jamais demander un bilan débattu, qui est en fonction, l'issue ou la durée d'un conflit en cours, une
   qualification débattue, ni un fait non stabilisé (date, auteur ou déroulement encore contesté). Demander un fait daté et
-  établi : « Quelle région la Russie annexe-t-elle en 2014 ? » (`ukraine/crimee`). Les cartes `dates`, `steps` et `war` créent des
-  questions toutes seules : un fait non stabilisé va dans une carte `text`.
+  établi : « Quelle région la Russie annexe-t-elle en 2014 ? » (`ukraine/crimee`). Les cartes `dates`, `steps`, `war` et `person`
+  créent des questions toutes seules : un fait non stabilisé va dans une carte `text`.
 - **Sources** pour un fait postérieur à 2020 : deux sources indépendantes, dont une au moins dans `sources` de la fiche.
   - Acceptées : encyclopédies à comité de rédaction (Britannica, Universalis), ONU et ses agences, décisions de justice, résultats
     électoraux officiels, offices statistiques (`israel-palestine`, population), ouvrages d'historiens ; agences de presse (AFP,

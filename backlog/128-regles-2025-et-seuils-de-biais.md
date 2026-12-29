@@ -1,7 +1,7 @@
 ---
 id: 128
 titre: Guide d'édition — règles pour étendre le Contemporain à 2025 et seuils de biais des questions
-statut: ready
+statut: review
 executant: redacteur   # rédigé par l'agent historien (Opus), sans relais
 complexite: haute
 ux: non
@@ -47,6 +47,7 @@ Rédigé par l'agent `historien` (Opus), sans relais, le 29/12/2026. Fichier mod
 - « Journal des décisions » créé en fin de guide (il n'existait pas), avec les deux décisions du 29/12/2026.
 - Exemples vérifiés dans les fichiers. Seuils mesurés sur les 3 893 questions : 0 réponse nettement plus longue, 0 soufflée, 0 leurre suspect ; au plus 33 % de réponses strictement les plus longues (`provinces-unies`, 5 sur 15) ; aucune salle du tronc sous 2 « pourquoi », aucune annexe sous 1.
 - `npm --prefix front run data` : 0 erreur, 0 alerte (214 chapitres valides, 100 tests réussis). `npm test` non lancé (aucun code ni contenu modifié).
+- Corrections après revue (29/12/2026) : les trois du testeur (mesure des seuils, « un mot de la réponse », cartes `person`) ; rien d'autre n'a changé dans le guide.
 
 ### À trancher par l'utilisateur
 Le guide contient déjà la proposition, sauf pour le point 2.

@@ -101,8 +101,8 @@ Les 5 salles sont des annexes : Approfondir n'y existe pas, une carte `tier: 2` 
 
 ## Critères d'acceptation
 - [x] `grep -nE "2020|période couverte" front/content/civs/{australie,indonesie,singapour,thailande,viet-nam}.json` → rien.
-- [ ] Les textes ajoutés ou changés sont ceux de la spec, à la lettre ; rien d'autre n'a changé (diff).
-- [ ] Aucun `id` disparu ; 3 cartes de plus (toutes `tier: 1`, 10 cartes dans Découvrir pour ces 3 salles) et 2 questions de plus ; aucune question ne porte sur `frontiere-cambodge`, générée ou rédigée.
+- [x] Les textes ajoutés ou changés sont ceux de la spec, à la lettre ; rien d'autre n'a changé (diff).
+- [x] Aucun `id` disparu ; 3 cartes de plus (toutes `tier: 1`, 10 cartes dans Découvrir pour ces 3 salles) et 2 questions de plus ; aucune question ne porte sur `frontiere-cambodge`, générée ou rédigée.
 - [x] `npm run data` → 0 erreur, 0 alerte ; `npm test` vert.
 - [ ] Relecture factuelle séparée (testeur sur Opus) : 0 erreur, 0 formulation partisane, règles « jusqu'en 2025 » du guide respectées.
 
@@ -178,6 +178,8 @@ Dernier moteur : agy-neon | Heure : 16:36 | En cours : terminé
 - **Points d'attention / reste à vérifier par Claude Code et le testeur** :
   - Critères laissés décochés (commandes hors liste autorisée ou relecture séparée) : vérification du diff git contre la spec, vérification par script qu'aucun `id` n'a disparu et qu'aucune question générée ou rédigée ne porte sur `frontiere-cambodge` (rapports `questions-cartes`, `eclairs`, `links` à relancer par Claude Code), relecture factuelle finale par le testeur sur Opus.
   - Aucun point factuel incertain : textes recopiés à la lettre depuis la section 6.
+
+**Vérifié par le chef de projet après corrections (section 6)** : diff conforme, textes des 3 cartes inchangés, `tier: 1` et place avant « Niveau 2 » ; 10 cartes dans Découvrir pour ces 3 salles, 5 au niveau 2 comme avant ; lint et `test:e2e` (contenu à 0 erreur, 101 tests unitaires, build, 6 e2e) verts.
 
 ## Notes du testeur
 

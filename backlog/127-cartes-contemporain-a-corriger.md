@@ -125,9 +125,9 @@ Règles :
 
 ## Critères d'acceptation
 - [x] Chaque point du Contexte et de la liste ci-dessus est corrigé, ou laissé avec une raison écrite dans les notes.
-- [ ] `grep` sur `front/content` et `front/src/data/revision` : plus aucune occurrence de « première assemblée européenne », « ouvre toujours le défilé », « un Turc sur cinq », « jeune homme fossile », « Indien zapotèque », « Reine à six ans », « San Salvador », « Mazeppa ».
+- [x] `grep` sur `front/content` et `front/src/data/revision` : plus aucune occurrence de « première assemblée européenne », « ouvre toujours le défilé », « un Turc sur cinq », « jeune homme fossile », « Indien zapotèque », « Reine à six ans », « San Salvador », « Mazeppa ».
 - [x] Aucun `id` ni `ref` changé ; chaque question liée à une carte modifiée garde sa réponse lisible sur cette carte.
-- [ ] `npm run data` → 0 erreur, 0 alerte ; `npm run biais` : 0 question signalée.
+- [x] `npm run data` → 0 erreur, 0 alerte ; `npm run biais` : 0 question signalée.
 - [ ] Relecture factuelle séparée du testeur (Opus) : 0 erreur.
 - [ ] `npm test` vert.
 
@@ -169,5 +169,7 @@ Dernier moteur : agy-neon | Heure : 13:38 | En cours : terminé
 - **Points d'attention / vérifications restantes (hors commandes autorisées en relais)** :
   - `front/content/people/christine-de-suede.json` est mentionné dans le Contexte (Reports du 126), mais absent du champ `fichiers` et du tableau des textes à écrire : non lu ni modifié ; à vérifier par Claude Code.
   - Critères laissés non cochés à vérifier par Claude Code / testeur : `grep` global sur `front/content` et `front/src/data/revision` pour les 8 expressions listées ; `npm run biais` (non autorisé en relais) ; relance de `npm run data` et `npm test` après les retouches 8 et 9 ; vérification `git diff` sur les `id`/`ref` ; relecture factuelle séparée par le testeur (Opus).
+
+**Contrôle du chef de projet** : 41 remplacements du tableau comparés par script (texte d'arrivée présent, texte de départ absent) ; `grep` des 8 expressions et de « Isandlwana » : 0 occurrence affichée ; étapes 8 et 9 (`conflicts.json`, légende du Viêt Nam) par `agy-neon` ; lint, `validate`, build et 6 e2e → code 0 ; `biais` : 0 question signalée.
 
 ## Notes du testeur

@@ -1,7 +1,7 @@
 ---
 id: 108e5
 titre: Questions du Contemporain, lot 5 — Afrique (10 salles)
-statut: review
+statut: ready
 executant: redacteur
 complexite: haute
 ux: non
@@ -189,3 +189,32 @@ Dernier moteur : - | Heure : - | En cours : terminé, en revue
 - `dahomey/restitution` (2021), `ethiopie-contemp/depuis-1991` (2022) et `afrique-sud/de-klerk` (mort en 2021) dépassent la limite de 2020 : à voir avec le ticket 110.
 
 ## Notes du testeur
+
+### Verdict du 2026-12-29 : RENVOYÉ
+- Tests : `npm run data`, `biais`, `questions-cartes`, `eclairs` → code 0 (0 erreur, 0 alerte, 3883 questions, 100 tests unitaires) ; `verif.sh` → code 0 (lint 0 erreur et 19 avertissements, contenu, deux validateurs, 100 tests unitaires, build, 6 e2e). Script lu : il couvre toutes les étapes de `npm test`, qui n'a donc pas été relancé en plus.
+- Critères :
+  - `biais` ✅ (0 signalée sur les 10 salles, 0 leurre suspect, 0 réponse dans l'énoncé)
+  - Longueurs ✅ (recalcul par un script séparé : plus longue 26,7 %, strictement 15,8 % ; plus courte 13,7 %, au plus 3 par salle ; stratégie 32,4 %)
+  - Vrai / faux ✅ (12 sur 21, 57,1 %) ; « pourquoi » ✅ (2 pour `afrique-sud`, au moins 1 par annexe)
+  - Structure ✅ (tous les `id` de `main` présents, 10 ajoutés ; tout le chapitre hors `quiz` identique à `main`)
+  - `questions-cartes`, `eclairs` ✅ (comparés à une copie de `main` : 0 salle sous le seuil, aucune baisse, Approfondir identique)
+  - Relecture factuelle ❌ (2 erreurs, voir plus bas)
+- Diff : conforme (10 chapitres et le ticket).
+- Relecture factuelle : 177 questions relues face à leur carte, 2 erreurs. Neutralité et sujets sensibles : rien à redire.
+- Corrections demandées (bloquantes) :
+  1. `algerie/harkis` — le leurre « Des Algériens ayant combattu dans les rangs du FLN » donne la réponse de `algerie/fln` — le remplacer par « Des Algériens ayant combattu pour l’indépendance » (48 caractères, comme la bonne réponse ; un autre leurre en a 50).
+  2. `kenya/turkana` — « jeune homme » est inexact : l'individu avait de 7 à 12 ans environ selon les estimations (vérifié en ligne) — bonne réponse : « Le squelette d’un garçon fossile » (se lit sur la carte, titrée « Le garçon de Turkana »).
+- Retouches conseillées (non bloquantes) :
+  1. `algerie/fln` — remplacer « Le MTLD » par « L’Istiqlal » (parti marocain). Le MTLD est dissous le 5 novembre 1954 et une partie de ses membres rejoint le FLN (vérifié) : le leurre est faux, mais discutable.
+  2. `ethiopie-contemp/occupation`, explication — « Elle dure cinq ans : en 1941, des résistants éthiopiens, les « patriotes », et des troupes alliées libèrent le pays. » (ne nomme pas le Royaume-Uni, réponse de `magdala`).
+  3. `royaume-zoulou/formation` — « macédonienne » et « romaine » éliminent deux leurres : « La ligne de tirailleurs » et « La charge en colonne » à la place.
+  - Chiffres simulés : les 2 corrections seules → plus longue 26,0 %, stratégie 32,7 % ; avec les retouches → 26,0 % et 32,4 %.
+- Points tranchés, à garder tels quels :
+  - `algerie/evian` : formulation courante, une seule réponse possible.
+  - `afrique-sud/raison-trek` : l'autre cause est dans l'explication, les trois leurres sont faux.
+  - `rd-congo/guerre-mondiale` : garder « commencée en 1998 », car la première guerre du Congo porte parfois un surnom proche (vérifié) ; aucun surnom de ce genre trouvé pour la guerre Éthiopie-Érythrée.
+  - `dahomey/restitution` : exacte et stable, déjà sur `main` ; à voir avec le ticket 110.
+  - `empire-wassoulou/duree` et l'ordre : aucune date dans la liste, la durée ne s'y lit pas.
+  - `royaume-zoulou/isandhlwana` : la liste d'ordre nomme trois des quatre options, sans dire laquelle est la victoire.
+- Vérifié en ligne (Wikipédia, extraits) : Sétif (Mascara, Tiaret, Ouargla, Ghardaïa, Laghouat et Adrar absents de l'article), MTLD, garçon de Turkana, Samory, guerres du Congo, guerre Éthiopie-Érythrée, Magdala, Debre Berhan, Dahomey, Béhanzin, Agoli-agbo. Le site a ensuite limité l'accès (12 requêtes sans réponse, non relancées) : Sokoto, royaume zoulou, Grand Trek et tout le reste sont vérifiés **de mémoire**.
+- Cartes, pour un autre ticket : celles des notes du développeur (`kenya/turkana` en premier). À contrôler aussi : `empire-wassoulou/est` et `chronologie` datent la prise de Bissandougou de 1891 (exact de mémoire), l'article français de Wikipédia dit juin 1892. Orthographe à unifier : « Isandlwana » (`afrique-sud`) et « Isandhlwana » (`royaume-zoulou`).

@@ -5,9 +5,9 @@
   "label": "Espagne contemporaine",
   "tier": 2,
   "region": "peninsule-iberique",
-  "period": "1808 à 2020",
+  "period": "1808 à 2025",
   "start": 1808,
-  "end": 2020,
+  "end": 2025,
   "trackId": "espagne",
   "row": 1,
   "isRiver": false,
@@ -26,9 +26,9 @@
     },
     "religion": { "valeur": "Catholicisme", "precision": "plus de religion officielle depuis 1978" },
     "apogee": { "valeur": "Années 1980-2000", "precision": "démocratie, entrée dans l’Europe (1986) et forte croissance" },
-    "population": { "valeur": "Environ 47 millions en 2020", "precision": "environ 11 millions vers 1800" },
+    "population": { "valeur": "Environ 49 millions en 2025", "precision": "environ 11 millions vers 1800" },
     "monnaie": { "valeur": "Peseta (1868), puis euro (2002)" },
-    "duree": { "valeur": "Environ 210 ans dans cette fiche" },
+    "duree": { "valeur": "Près de 220 ans dans cette fiche" },
     "aujourdhui": { "valeur": "Espagne" }
   },
   "essentiel": [
@@ -121,7 +121,7 @@
     {
       "nom": "La démocratie",
       "debut": 1975,
-      "fin": 2020,
+      "fin": 2025,
       "resume": "Transition démocratique, autonomie des régions et intégration européenne.",
       "evenements": [
         { "annee": 1978, "evenement": "Constitution démocratique" },
@@ -149,17 +149,17 @@
     },
     { "id": "republique2", "nom": "Seconde République", "debut": 1931, "fin": 1939 },
     { "id": "franquisme", "nom": "Dictature de Franco", "debut": 1939, "fin": 1975 },
-    { "id": "monarchie-parlementaire", "nom": "Monarchie parlementaire", "debut": 1975, "fin": 2020 }
+    { "id": "monarchie-parlementaire", "nom": "Monarchie parlementaire", "debut": 1975, "fin": 2025 }
   ],
   "dynasties": [
     {
       "id": "bourbons",
       "nom": "Les rois (Bourbons)",
       "debut": 1814,
-      "fin": 2020,
+      "fin": 2025,
       "note": "Sélection ; pas de Bourbon sur le trône de 1868 à 1874 ni de 1931 à 1975."
     },
-    { "id": "chefs", "nom": "Chefs de l’État et de gouvernement", "debut": 1936, "fin": 1996, "note": "Sélection." }
+    { "id": "chefs", "nom": "Chefs de l’État et de gouvernement", "debut": 1936, "fin": 2025, "note": "Sélection." }
   ],
   "dirigeants": [
     {
@@ -222,9 +222,17 @@
       "nom": "Philippe VI",
       "titre": "Roi",
       "debut": 2014,
-      "fin": 2020,
+      "fin": 2025,
       "dynastie": "bourbons",
-      "note": "toujours roi à la fin de la période couverte (2020)"
+      "note": "en fonction fin 2025"
+    },
+    {
+      "nom": "Pedro Sánchez",
+      "titre": "Président du gouvernement",
+      "debut": 2018,
+      "fin": 2025,
+      "dynastie": "chefs",
+      "note": "en fonction fin 2025"
     }
   ],
   "personnages": [
@@ -300,7 +308,7 @@
   "heritage": [
     {
       "titre": "La Sagrada Família",
-      "texte": "Commencée en 1882 à Barcelone, la basilique à laquelle Antoni Gaudí a consacré plus de quarante ans de sa vie est toujours en construction."
+      "texte": "Commencée en 1882 à Barcelone, la basilique à laquelle Antoni Gaudí a consacré plus de quarante ans de sa vie est encore en construction fin 2025."
     },
     {
       "titre": "Le mot « guérilla »",
@@ -315,6 +323,10 @@
     {
       "titre": "Encyclopædia Britannica — Spain, History",
       "url": "https://www.britannica.com/place/Spain/History"
+    },
+    {
+      "titre": "INE — Censo anual de población 2025",
+      "url": "https://www.ine.es/dyngs/Prensa/CensoVariables2025.htm"
     }
   ]
 }

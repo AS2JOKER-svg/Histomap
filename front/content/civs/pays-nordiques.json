@@ -5,9 +5,9 @@
   "label": "Pays nordiques",
   "tier": 2,
   "region": "europe-nord",
-  "period": "1814 à 2020",
+  "period": "1814 à 2025",
   "start": 1814,
-  "end": 2020,
+  "end": 2025,
   "trackId": "scandinavie",
   "row": 6,
   "isRiver": false,
@@ -23,9 +23,9 @@
     "langues": { "valeur": "Danois, suédois, norvégien, finnois, islandais", "precision": "langues sames dans le nord" },
     "religion": { "valeur": "Protestantisme luthérien" },
     "apogee": { "valeur": "Depuis les années 1950", "precision": "l’« État-providence » nordique" },
-    "population": { "valeur": "Environ 27 millions en 2020", "precision": "pour les cinq pays" },
+    "population": { "valeur": "Environ 28 millions en 2025", "precision": "pour les cinq pays" },
     "monnaie": { "valeur": "Couronnes", "precision": "la Finlande adopte l’euro en 2002" },
-    "duree": { "valeur": "Environ 200 ans dans cette fiche" },
+    "duree": { "valeur": "Environ 210 ans dans cette fiche" },
     "aujourdhui": {
       "valeur": "Danemark, Suède, Norvège, Finlande, Islande",
       "precision": "ainsi que le Groenland et les îles Féroé, autonomes au sein du royaume de Danemark"
@@ -72,6 +72,11 @@
       "annee": 1952,
       "evenement": "Conseil nordique",
       "info": "Les pays nordiques créent une assemblée de coopération."
+    },
+    {
+      "annee": 2023,
+      "evenement": "La Finlande dans l’OTAN",
+      "info": "Après l’invasion de l’Ukraine par la Russie, la Finlande entre dans l’alliance ; la Suède la suit en 2024."
     }
   ],
   "periodes": [
@@ -101,21 +106,23 @@
     {
       "nom": "Le modèle nordique",
       "debut": 1945,
-      "fin": 2020,
+      "fin": 2025,
       "resume": "Démocraties prospères, État-providence et coopération entre voisins.",
       "evenements": [
         { "annee": 1952, "evenement": "Conseil nordique" },
         { "annee": 1973, "evenement": "Le Danemark entre dans la Communauté européenne" },
-        { "annee": 1995, "evenement": "La Suède et la Finlande entrent dans l’Union européenne" }
+        { "annee": 1995, "evenement": "La Suède et la Finlande entrent dans l’Union européenne" },
+        { "annee": 2023, "evenement": "La Finlande entre dans l’OTAN" },
+        { "annee": 2024, "evenement": "La Suède entre dans l’OTAN" }
       ]
     }
   ],
-  "regimes": [{ "id": "etats", "nom": "Monarchies et républiques", "debut": 1814, "fin": 2020 }],
+  "regimes": [{ "id": "etats", "nom": "Monarchies et républiques", "debut": 1814, "fin": 2025 }],
   "dynasties": [
-    { "id": "suede", "nom": "Rois de Suède (maison Bernadotte)", "debut": 1818, "fin": 2020, "note": "Sélection." },
-    { "id": "danemark", "nom": "Souverains de Danemark", "debut": 1863, "fin": 2020, "note": "Sélection." },
-    { "id": "norvege", "nom": "Rois de Norvège", "debut": 1905, "fin": 2020, "note": "Sélection." },
-    { "id": "finlande", "nom": "Présidents de Finlande", "debut": 1919, "fin": 2020, "note": "Sélection." }
+    { "id": "suede", "nom": "Rois de Suède (maison Bernadotte)", "debut": 1818, "fin": 2025, "note": "Sélection." },
+    { "id": "danemark", "nom": "Souverains de Danemark", "debut": 1863, "fin": 2025, "note": "Sélection." },
+    { "id": "norvege", "nom": "Rois de Norvège", "debut": 1905, "fin": 2025, "note": "Sélection." },
+    { "id": "finlande", "nom": "Présidents de Finlande", "debut": 1919, "fin": 2025, "note": "Sélection." }
   ],
   "dirigeants": [
     {
@@ -167,18 +174,26 @@
       "nom": "Margrethe II",
       "titre": "Reine de Danemark",
       "debut": 1972,
-      "fin": 2020,
+      "fin": 2024,
       "dynastie": "danemark",
-      "note": "toujours reine à la fin de la période couverte (2020)",
+      "note": "abdique en 2024",
       "cle": true
     },
     {
       "nom": "Charles XVI Gustave",
       "titre": "Roi de Suède",
       "debut": 1973,
-      "fin": 2020,
+      "fin": 2025,
       "dynastie": "suede",
-      "note": "toujours roi à la fin de la période couverte (2020)"
+      "note": "en fonction fin 2025"
+    },
+    {
+      "nom": "Frederik X",
+      "titre": "Roi de Danemark",
+      "debut": 2024,
+      "fin": 2025,
+      "dynastie": "danemark",
+      "note": "fils de Margrethe II ; en fonction fin 2025"
     }
   ],
   "personnages": [
@@ -246,7 +261,7 @@
   ],
   "sciences": "Le chimiste suédois Alfred Nobel invente la dynamite (1867) et lègue sa fortune pour créer les prix Nobel, remis depuis 1901. Le physicien danois Niels Bohr propose en 1913 un nouveau modèle de l’atome. En 1991, l’étudiant finlandais Linus Torvalds crée le noyau du système d’exploitation Linux.",
   "croyancesText": "Les pays nordiques sont de tradition protestante luthérienne, avec des Églises d’État ; la Suède sépare l’Église et l’État en 2000. La pratique religieuse y est aujourd’hui parmi les plus faibles d’Europe. Les Sames, peuple autochtone du nord, ont longtemps subi des politiques d’assimilation.",
-  "diplomatie": "Les pays nordiques choisissent des voies différentes : la Suède reste neutre pendant les deux guerres mondiales ; le Danemark, la Norvège et l’Islande entrent dans l’OTAN en 1949, tandis que la Finlande garde une neutralité prudente face à l’URSS. Ils coopèrent au sein du Conseil nordique, créé en 1952, et suppriment les passeports entre eux dans les années 1950.",
+  "diplomatie": "Les pays nordiques choisissent des voies différentes : la Suède reste neutre pendant les deux guerres mondiales ; le Danemark, la Norvège et l’Islande entrent dans l’OTAN en 1949, tandis que la Finlande garde une neutralité prudente face à l’URSS. Ils coopèrent au sein du Conseil nordique, créé en 1952, et suppriment les passeports entre eux dans les années 1950. Après l’invasion de l’Ukraine par la Russie, la Finlande (2023) et la Suède (2024) entrent à leur tour dans l’OTAN.",
   "societe": "Les pays nordiques construisent au XXe siècle des sociétés très égalitaires, avec des impôts élevés et une protection sociale pour tous. Les femmes y obtiennent tôt le droit de vote : en Finlande en 1906, en Norvège en 1913, au Danemark et en Islande en 1915, en Suède en 1919.",
   "economie": "Bois, fer et industrie en Suède, pêche puis pétrole de la mer du Nord en Norvège (depuis les années 1970), agriculture et commerce maritime au Danemark, forêts et électronique en Finlande.",
   "arts": "Contes d’Andersen, théâtre d’Ibsen et de Strindberg, peinture d’Edvard Munch (Le Cri), musique de Grieg et de Sibelius, design scandinave.",
@@ -266,6 +281,18 @@
   ],
   "sources": [
     "https://fr.wikipedia.org/wiki/Pays_nordiques",
-    { "titre": "Encyclopædia Britannica — Scandinavia", "url": "https://www.britannica.com/place/Scandinavia" }
+    { "titre": "Encyclopædia Britannica — Scandinavia", "url": "https://www.britannica.com/place/Scandinavia" },
+    {
+      "titre": "PBS / AP — Sweden officially joins NATO (2024)",
+      "url": "https://www.pbs.org/newshour/world/sweden-officially-joins-nato"
+    },
+    {
+      "titre": "PBS / AP — Frederik X proclaimed king of Denmark (2024)",
+      "url": "https://www.pbs.org/newshour/world/frederik-x-proclaimed-king-of-denmark-after-his-mother-queen-margrethe-ii-abdicates"
+    },
+    {
+      "titre": "Nordic Statistics — The Nordic population 2025",
+      "url": "https://nordicstatistics.org/news/the-nordic-population-2025/"
+    }
   ]
 }

@@ -1,4 +1,4 @@
-/** Chapitre rédigé : Pays nordiques (1814 – 2020). */
+/** Chapitre rédigé : Pays nordiques (1814 – 2025). */
 export default {
   readingTime: 4,
   cards: [
@@ -97,6 +97,15 @@ export default {
       body:
         "Au XXe siècle, les pays nordiques construisent un « État-providence » : les impôts sont élevés, mais l'école, les soins et les aides sociales sont garantis à tous.",
     },
+    {
+      id: 'otan',
+      tier: 1,
+      type: 'text',
+      kicker: 'Diplomatie',
+      title: 'La Suède et la Finlande dans l’OTAN',
+      body:
+        "L'OTAN est une alliance militaire entre les États-Unis, le Canada et des pays d'Europe. Le Danemark, la Norvège et l'Islande en font partie dès 1949 ; la Suède et la Finlande restent longtemps à l'écart. En 2022, la Russie envahit l'Ukraine : elles demandent alors à y entrer. La Finlande devient membre en 2023, la Suède en 2024.",
+    },
 
     // ── Niveau 2 ──
     {
@@ -142,7 +151,7 @@ export default {
       kicker: 'Pouvoir',
       title: 'Un maréchal devenu roi',
       body:
-        "Jean-Baptiste Bernadotte, maréchal de Napoléon né à Pau, est choisi comme héritier du trône de Suède en 1810. Il devient roi en 1818 : ses descendants règnent toujours.",
+        "Jean-Baptiste Bernadotte, maréchal de Napoléon né à Pau, est choisi comme héritier du trône de Suède en 1810. Il devient roi en 1818 : ses descendants règnent encore en 2025.",
     },
   ],
 
@@ -163,6 +172,7 @@ export default {
     { id: 'providence', carte: 'modele', type: 'mcq', prompt: 'Quel nom donne-t-on au système de protection sociale des pays nordiques ?', options: ['L’État-providence', 'L’État de droit', 'L’État fédéral', 'L’État laïque'], answer: 0 },
     { id: 'amundsen', carte: 'amundsen', type: 'mcq', prompt: 'Quel explorateur atteint le premier le pôle Sud, en 1911 ?', options: ['Roald Amundsen', 'Robert Scott', 'Fridtjof Nansen', 'Ernest Shackleton'], answer: 0 },
     { id: 'andersen', carte: 'cinq', type: 'mcq', prompt: 'Qui a écrit le conte La Petite Sirène ?', options: ['Andersen', 'Perrault', 'Ibsen', 'Kierkegaard'], answer: 0 },
+    { id: 'raison-otan', carte: 'otan', type: 'mcq', prompt: 'Pourquoi la Suède et la Finlande demandent-elles à entrer dans l’OTAN en 2022 ?', options: ['La Russie vient d’envahir l’Ukraine', 'L’Union européenne les y oblige', 'Le Danemark vient de quitter l’alliance', 'Elles sortent de l’Union européenne'], answer: 0 },
     { id: 'ordre', carte: ['chronologie', 'nobel'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Guerre des Duchés', 'Première remise des prix Nobel', 'Indépendance de la Finlande', 'Indépendance de l’Islande'] },
   ],
 

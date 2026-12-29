@@ -1,4 +1,4 @@
-/** Chapitre rédigé : Espagne contemporaine (1808 – 2020). */
+/** Chapitre rédigé : Espagne contemporaine (1808 – 2025). */
 export default {
   readingTime: 4,
   cards: [

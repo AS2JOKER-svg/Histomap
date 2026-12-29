@@ -1,4 +1,4 @@
-/** Chapitre rédigé : Royaume-Uni contemporain (1789 – aujourd'hui). */
+/** Chapitre rédigé : Royaume-Uni contemporain (1789 – 2025). */
 export default {
   readingTime: 5,
   cards: [
@@ -139,6 +139,15 @@ export default {
       dates: 'règne 1952 – 2022',
       description: "Son règne de 70 ans est le plus long de l'histoire britannique. Elle voit l'empire se transformer en Commonwealth, une association d'États souverains, pour la plupart d'anciennes colonies.",
     },
+    {
+      id: 'charles-iii',
+      tier: 2,
+      type: 'text',
+      kicker: 'Pouvoir',
+      title: 'Un nouveau roi',
+      body:
+        "Élisabeth II meurt le 8 septembre 2022, après 70 ans de règne, le plus long de l'histoire britannique. Son fils aîné devient aussitôt roi sous le nom de Charles III. Il est couronné à l'abbaye de Westminster, à Londres, le 6 mai 2023.",
+    },
   ],
 
   quiz: [
@@ -160,6 +169,7 @@ export default {
     { id: 'suffragettes', carte: 'esclavage', type: 'mcq', prompt: 'Que réclament les suffragettes au début du XXe siècle ?', options: ['Le droit de vote des femmes', 'L’indépendance de l’Irlande', 'La fin du travail des enfants', 'L’abolition de la monarchie'], answer: 0 },
     { id: 'turing', carte: 'turing', type: 'mcq', prompt: 'Quel code secret allemand Alan Turing aide-t-il à casser ?', options: ['Enigma', 'Colossus', 'Purple', 'Morse'], answer: 0 },
     { id: 'irlande', carte: 'irlande', type: 'tf', prompt: "Toute l'Irlande devient indépendante en 1922.", answer: false, explanation: "Le sud devient indépendant ; l'Irlande du Nord reste britannique." },
+    { id: 'charles-iii', carte: 'charles-iii', type: 'mcq', prompt: 'Qui succède à Élisabeth II en 2022 ?', options: ['Charles III', 'Édouard VIII', 'George VI', 'Guillaume IV'], answer: 0 },
     { id: 'ordre', carte: ['union', 'waterloo', 'guerres', 'brexit'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Union avec l’Irlande', 'Bataille de Waterloo', 'Bataille de la Somme', 'Débarquement de Normandie', 'Sortie de l’Union européenne'] },
     { id: 'brexit', carte: 'brexit', type: 'mcq', prompt: 'En quelle année le référendum sur le Brexit a-t-il lieu ?', options: ['2016', '2020', '1973', '2008'], answer: 0 },
     { id: 'elisabeth', carte: 'elisabeth', type: 'mcq', prompt: "Combien d'années dure le règne d'Élisabeth II ?", options: ['70 ans', '63 ans', '50 ans', '45 ans'], answer: 0 },

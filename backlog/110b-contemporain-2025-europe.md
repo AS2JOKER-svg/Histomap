@@ -1,7 +1,7 @@
 ---
 id: 110b
 titre: Europe jusqu'en 2025 (Allemagne, Espagne, France, Italie, pays nordiques, Pologne, Royaume-Uni, Union européenne)
-statut: ready
+statut: done
 executant: redacteur
 complexite: standard
 ux: non
@@ -95,6 +95,14 @@ Les textes ci-dessous sont **exacts : les recopier à la lettre**, sans rien ajo
   > En février 2022, la Russie envahit l'Ukraine, un pays voisin de l'Union. L'Union prend des sanctions contre la Russie et aide l'Ukraine. En juin 2022, elle accorde à l'Ukraine et à la Moldavie le statut de pays candidat. En 2025, plus de quatre millions de personnes qui ont fui l'Ukraine sont protégées dans l'Union.
 - Chapitre, nouvelle question : `id: 'candidat-2022'`, `carte: 'ukraine'`, `type: 'mcq'`, prompt « En juin 2022, quel pays attaqué par la Russie devient candidat à l’entrée dans l’Union européenne ? », options `['L’Ukraine', 'La Turquie', 'La Biélorussie', 'La Norvège']`, `answer: 0`.
 
+### 9. Corrections après la 1re revue (remplacent les textes des sections 3 à 8 ; sources ouvertes le 29/12/2026)
+- `pays-nordiques.js`, carte `otan`, 1re phrase seulement : « L'OTAN est une alliance militaire entre l'Amérique du Nord et des pays d'Europe. » → « L'OTAN est une alliance militaire entre les États-Unis, le Canada et des pays d'Europe. »
+- `france-contemp.json` : `reperes.population.valeur` → « Environ 69 millions en 2025 » ; dans `sources`, remplacer « Insee — Bilan démographique 2024 » et son lien par « Insee — Population au 1er janvier (1990-2026) », https://www.insee.fr/fr/statistiques/5225246 ; ajouter à la fin de `sources` « PBS / AP — Macron wins reelection (2022) », https://www.pbs.org/newshour/world/macron-is-the-projected-winner-in-frances-presidential-runoff-winning-a-second-term
+- `italie-contemp.json`, à la fin de `sources` : « Stars and Stripes / Washington Post — Meloni sworn in as Italy’s first female prime minister (2022) », https://www.stripes.com/theaters/europe/2022-10-22/meloni-first-female-prime-minister-italy-7773278.html
+- `royaume-uni.json`, à la fin de `sources` : « Westminster Abbey — The King and Queen crowned at the Abbey (2023) », https://www.westminster-abbey.org/abbey-news/their-majesties-the-king-and-queen-crowned-at-the-abbey-during-coronation
+- `union-europeenne.json`, à la fin de `sources` : « Banque nationale de Croatie — Croatia to introduce the euro on 1 January 2023 », https://hnb.hr/en/-/croatia-to-introduce-the-euro-on-1-january-2023
+- `union-europeenne.js`, question `candidat-2022`, `prompt` seulement : « En juin 2022, quel pays devient candidat à l’entrée dans l’Union européenne ? »
+
 Hors périmètre : toute autre phrase, tout `id` existant, le code, le guide, les autres fiches.
 
 ### Deuxième source de chaque fait postérieur à 2020 (pour la relecture)
@@ -117,27 +125,115 @@ Hors périmètre : toute autre phrase, tout `id` existant, le code, le guide, le
 Liens que le contrôle automatique n'a pas pu ouvrir le 29/12/2026 (bloqués ou trop lents, à ouvrir par le testeur) : ONS, ANSA, Fondation Robert Schuman, Banque de France, AIIA.
 
 ## Critères d'acceptation
-- [ ] `grep -nE '"(end|fin)": 2020|en 2020"|période couverte' ` sur les 8 fiches → rien ; `period` se termine par 2025 partout.
-- [ ] Les textes ajoutés ou changés sont ceux de la spec, à la lettre ; rien d'autre n'a changé (diff).
-- [ ] Aucun `id` disparu ; 4 cartes de plus (`otan` en `tier: 1` ; `ivg`, `charles-iii` et `ukraine` en `tier: 2`) et 4 questions de plus.
-- [ ] `npm run data` → 0 erreur, 0 alerte ; `npm test` vert.
-- [ ] Relecture factuelle séparée (testeur sur Opus) : 0 erreur, 0 formulation partisane, règles « jusqu'en 2025 » du guide respectées.
+- [x] `grep -nE '"(end|fin)": 2020|en 2020"|période couverte' ` sur les 8 fiches → rien ; `period` se termine par 2025 partout.
+- [x] Les textes ajoutés ou changés sont ceux de la spec, à la lettre ; rien d'autre n'a changé (diff).
+- [x] Aucun `id` disparu ; 4 cartes de plus (`otan` en `tier: 1` ; `ivg`, `charles-iii` et `ukraine` en `tier: 2`) et 4 questions de plus.
+- [x] `npm run data` → 0 erreur, 0 alerte ; `npm test` vert.
+- [x] Relecture factuelle séparée (testeur sur Opus) : 0 erreur, 0 formulation partisane, règles « jusqu'en 2025 » du guide respectées.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 1
-- [ ] Étape 1 : `allemagne.json`, puis `allemagne.js`
-- [ ] Étape 2 : `espagne-contemp.json`, puis `espagne-contemp.js`
-- [ ] Étape 3 : `france-contemp.json`
-- [ ] Étape 4 : `france-contemp.js`
-- [ ] Étape 5 : `italie-contemp.json`, puis `italie-contemp.js`
-- [ ] Étape 6 : `pays-nordiques.json`
-- [ ] Étape 7 : `pays-nordiques.js`
-- [ ] Étape 8 : `pologne-contemp.json`, puis `pologne-contemp.js`
-- [ ] Étape 9 : `royaume-uni.json`
-- [ ] Étape 10 : `royaume-uni.js`
-- [ ] Étape 11 : `union-europeenne.json`
-- [ ] Étape 12 : `union-europeenne.js`
-- [ ] Étape 13 : Notes du développeur, `npm run data`, `npm test`, statut `review`. Seules ces commandes sont autorisées, telles quelles ; toute autre (`node`, `grep`, `git`…) arrête le relais. Laisser décochés les critères qui demandent `grep`, le diff ou la relecture.
+Dernier moteur : agy-neon | Heure : 16:54 | En cours : terminé
+- [x] Étape 1 : `allemagne.json`, puis `allemagne.js`
+- [x] Étape 2 : `espagne-contemp.json`, puis `espagne-contemp.js`
+- [x] Étape 3 : `france-contemp.json`
+- [x] Étape 4 : `france-contemp.js`
+- [x] Étape 5 : `italie-contemp.json`, puis `italie-contemp.js`
+- [x] Étape 6 : `pays-nordiques.json`
+- [x] Étape 7 : `pays-nordiques.js`
+- [x] Étape 8 : `pologne-contemp.json`, puis `pologne-contemp.js`
+- [x] Étape 9 : `royaume-uni.json`
+- [x] Étape 10 : `royaume-uni.js`
+- [x] Étape 11 : `union-europeenne.json`
+- [x] Étape 12 : `union-europeenne.js`
+- [x] Étape 13 : Notes du développeur, `npm run data`, `npm test`, statut `review`. Seules ces commandes sont autorisées, telles quelles ; toute autre (`node`, `grep`, `git`…) arrête le relais. Laisser décochés les critères qui demandent `grep`, le diff ou la relecture.
+- [x] Étape 14 : `front/src/data/revision/pays-nordiques.js`, carte `otan` (section 9)
+- [x] Étape 15 : `front/content/civs/france-contemp.json` (section 9)
+- [x] Étape 16 : `front/content/civs/italie-contemp.json` (section 9)
+- [x] Étape 17 : `front/content/civs/royaume-uni.json` (section 9)
+- [x] Étape 18 : `front/content/civs/union-europeenne.json` (section 9)
+- [x] Étape 19 : `front/src/data/revision/union-europeenne.js`, question `candidat-2022` (section 9)
+- [x] Étape 20 : compléter les Notes du développeur, `npm run data`, `npm test`, statut `review` (mêmes commandes autorisées qu'à l'étape 13)
 
 ## Notes du développeur
+- **Moteur / relais** : `agy-neon` (Gemini Neon) a réalisé l'ensemble des étapes 1 à 13.
+- **Fichiers modifiés (16 fichiers du ticket + le ticket)** :
+  - `front/content/civs/allemagne.json`, `front/src/data/revision/allemagne.js`
+  - `front/content/civs/espagne-contemp.json`, `front/src/data/revision/espagne-contemp.js`
+  - `front/content/civs/france-contemp.json`, `front/src/data/revision/france-contemp.js`
+  - `front/content/civs/italie-contemp.json`, `front/src/data/revision/italie-contemp.js`
+  - `front/content/civs/pays-nordiques.json`, `front/src/data/revision/pays-nordiques.js`
+  - `front/content/civs/pologne-contemp.json`, `front/src/data/revision/pologne-contemp.js`
+  - `front/content/civs/royaume-uni.json`, `front/src/data/revision/royaume-uni.js`
+  - `front/content/civs/union-europeenne.json`, `front/src/data/revision/union-europeenne.js`
+- **Chiffres avant → après** :
+  - Cartes (total dépôt) : 2981 → 2985 (+4 : `otan` en `tier: 1` dans `pays-nordiques.js` ; `ivg` en `tier: 2` dans `france-contemp.js` ; `charles-iii` en `tier: 2` dans `royaume-uni.js` ; `ukraine` en `tier: 2` dans `union-europeenne.js`).
+  - Questions (total dépôt) : 3895 → 3899 (+4 : `ivg` dans `france-contemp.js` [21 → 22], `raison-otan` dans `pays-nordiques.js` [17 → 18], `charles-iii` dans `royaume-uni.js` [21 → 22], `candidat-2022` dans `union-europeenne.js` [20 → 21]).
+  - `allemagne.js`, `espagne-contemp.js`, `italie-contemp.js`, `pologne-contemp.js` : commentaire d'en-tête uniquement (cartes et questions inchangées).
+- **Commandes lancées et résultats exacts** :
+  - `npm run data` : code 0 ; 0 erreur, 0 alerte — `Contenu valide : 5 époques, 214 civilisations, 811 fiches liées (348 personnes, 269 événements, 194 découvertes), 5 dossier(s) de guerre` ; `Chapitres rédigés valides : 214 chapitres, 2985 cartes, 3899 questions (3899 reliées à une carte, 0 hors cartes) + 2104 générées depuis les cartes` ; `Aventure : 101 tests réussis`.
+  - `npm test` : code 0 — `eslint .` : 0 erreur (19 warnings JSX préexistants hors périmètre) ; `npm run build` (inclut `npm run data`) : vert en 5.00s ; `playwright test` : 6 passed (14.7s).
+- **Sources principales ajoutées** : celles fournies dans la spec (Bundesregierung, PBS / AP, INE, Vie publique, Insee, ANSA, Foreign Policy, Eurostat, Nordic Statistics, Notes from Poland, Institute for Government, ONS, NBC News, Commission européenne).
+- **Points d'attention et vérifications restantes (Claude Code / testeur)** :
+  - Dans `france-contemp.js`, il n'existe pas de question `id: 'ordre'` (seulement `id: 'regimes-ordre'` au milieu du niveau 1, liée à la carte `regimes`). La question `ivg` (niveau 2) a donc été placée en fin de `quiz`, juste après `euro` (niveau 2).
+  - Dans `italie-contemp.json`, `Giorgia Meloni` (`dynastie: "gouvernement"`) a été ajoutée à la fin de `dirigeants`, juste après `Sergio Mattarella`, conformément à l'ordre de la spec (« Sergio Mattarella … ; puis Giorgia Meloni »).
+  - Critères laissés décochés (commandes `grep`, `git diff`, rapports `questions-cartes` / `eclairs` / `links`, et relecture factuelle non autorisés ou hors périmètre de cette session relais) : à vérifier par Claude Code et par le testeur sur Opus (dont les liens mentionnés dans la spec comme inaccessibles au contrôle automatique : ONS, ANSA, Fondation Robert Schuman, Banque de France, AIIA).
+
+**Vérifié par le chef de projet** : diff relu en entier, conforme à la spec ; `grep` du critère 1 sans résultat ; aucun `id` disparu, 4 cartes et 4 questions de plus (2985 et 3899) ; lint à 0 erreur et `test:e2e` (contenu, 101 tests unitaires, build, 6 e2e) verts.
+
+### Corrections (section 9 — étapes 14 à 20)
+- **Moteur / relais** : `agy-neon` (Gemini Neon) a réalisé les étapes 14 à 20.
+- **Fichiers modifiés (6 fichiers du ticket + le ticket)** :
+  - `front/src/data/revision/pays-nordiques.js` : 1re phrase de la carte `otan` corrigée (« entre les États-Unis, le Canada et des pays d'Europe »).
+  - `front/content/civs/france-contemp.json` : `reperes.population.valeur` passé à « Environ 69 millions en 2025 » ; source Insee remplacée par « Insee — Population au 1er janvier (1990-2026) » ; source « PBS / AP — Macron wins reelection (2022) » ajoutée en fin de `sources`.
+  - `front/content/civs/italie-contemp.json` : source « Stars and Stripes / Washington Post — Meloni sworn in as Italy’s first female prime minister (2022) » ajoutée en fin de `sources`.
+  - `front/content/civs/royaume-uni.json` : source « Westminster Abbey — The King and Queen crowned at the Abbey (2023) » ajoutée en fin de `sources`.
+  - `front/content/civs/union-europeenne.json` : source « Banque nationale de Croatie — Croatia to introduce the euro on 1 January 2023 » ajoutée en fin de `sources`.
+  - `front/src/data/revision/union-europeenne.js` : `prompt` de la question `candidat-2022` corrigé (« En juin 2022, quel pays devient candidat à l’entrée dans l’Union européenne ? »).
+- **Chiffres avant → après** : inchangés par rapport à la 1re passe (total dépôt : 2985 cartes, 3899 questions ; toujours +4 cartes et +4 questions par rapport à `main`, aucun `id` renommé ni supprimé).
+- **Commandes lancées et résultats exacts** :
+  - `npm run data` : code 0 ; 0 erreur, 0 alerte — `Contenu valide : 5 époques, 214 civilisations, 811 fiches liées (348 personnes, 269 événements, 194 découvertes), 5 dossier(s) de guerre` ; `Chapitres rédigés valides : 214 chapitres, 2985 cartes, 3899 questions (3899 reliées à une carte, 0 hors cartes) + 2104 générées depuis les cartes` ; `Aventure : 101 tests réussis`.
+  - `npm test` : code 0 — `eslint .` : 0 erreur, 19 warnings JSX préexistants ; `npm run build` (inclut `npm run data`) : vert en 5.08s ; `playwright test` : 6 passed (16.3s).
+- **Points d'attention / vérifications restantes** : les critères demandant la relecture du diff complet, les rapports non autorisés en relais (`questions-cartes`, `eclairs`, `links`, `biais`) et la 2e relecture factuelle (testeur sur Opus) restent décochés pour Claude Code et le testeur.
+
+**Vérifié par le chef de projet après corrections (section 9)** : diff conforme, rien d'autre n'a changé ; cinq nouvelles sources ouvertes, faits lus dedans ; lint à 0 erreur et `test:e2e` (contenu, 101 tests unitaires, build, 6 e2e) verts.
+
 ## Notes du testeur
+
+### Verdict du 2026-12-29 : RENVOYÉ
+- Tests : `npm --prefix front run lint` → 0 erreur, 19 avertissements ; `npm --prefix front run test:e2e` → contenu et chapitres valides (214 chapitres, 2985 cartes, 3899 questions), 101 tests unitaires, build, 6 e2e réussis (16,3 s). (À eux deux : `npm test`.)
+- Critères :
+  - `grep` « 2020 | période couverte » ✅ (aucune ligne ; `period` et `end` à 2025 dans les 8 fiches)
+  - Textes de la spec à la lettre, rien d'autre changé ✅ (diff lu en entier ; cartes et questions comparées à la spec par script)
+  - Aucun `id` disparu, +4 cartes et +4 questions, `tier` conformes ✅ (comparé à `main` par script ; seule carte ancienne modifiée : `bernadotte`, prévue ; France, Royaume-Uni et Union européenne sont bien du tronc, pays nordiques une annexe)
+  - Contenu et tests verts ✅
+  - Relecture factuelle et règles du guide ❌ (3 points ci-dessous, tous venus de la spec, pas du rédacteur)
+- Diff : conforme, 16 fichiers de contenu et le ticket.
+- Relecture factuelle : tous les ajouts des 8 fiches, 4 cartes, 4 questions, plus les autres cartes et questions des chapitres concernés ; 3 points à corriger.
+- Corrections demandées :
+  1. `front/src/data/revision/pays-nordiques.js:107` (carte `otan`) — « entre l'Amérique du Nord et des pays d'Europe » : faux pris à la lettre, le Mexique n'est pas membre ; en Amérique du Nord, seuls les États-Unis et le Canada le sont — attendu, 1re phrase : `L'OTAN est une alliance militaire entre les États-Unis, le Canada et des pays d'Europe.` (reste de la carte inchangé)
+  2. `front/content/civs/france-contemp.json:438` — « Environ 68,6 millions en 2025 » : chiffre provisoire de janvier 2025, révisé par l'Insee en janvier 2026 (68 852 milliers au 1er janvier 2025, 69 082 au 1er janvier 2026) — attendu : `"valeur": "Environ 69 millions en 2025"` ; et, lignes 588-589, remplacer la source « Insee — Bilan démographique 2024 » par `"titre": "Insee — Population au 1er janvier (1990-2026)"`, `"url": "https://www.insee.fr/fr/statistiques/5225246"`
+  3. Règle du guide « deux sources, dont une au moins dans `sources` de la fiche » non respectée pour 4 faits postérieurs à 2020. À ajouter à la fin de `sources` (liens ouverts, fait lu dans la page) :
+     - `france-contemp.json`, Macron réélu en 2022 : « PBS / AP — Macron wins reelection (2022) », https://www.pbs.org/newshour/world/macron-is-the-projected-winner-in-frances-presidential-runoff-winning-a-second-term
+     - `italie-contemp.json`, Meloni « première femme » (l'article de Foreign Policy cité ne le dit pas) : « Stars and Stripes / Washington Post — Meloni sworn in as Italy’s first female prime minister (2022) », https://www.stripes.com/theaters/europe/2022-10-22/meloni-first-female-prime-minister-italy-7773278.html
+     - `royaume-uni.json`, couronnement du 6 mai 2023 (l'article de NBC est de 2022) : « Westminster Abbey — The King and Queen crowned at the Abbey (2023) », https://www.westminster-abbey.org/abbey-news/their-majesties-the-king-and-queen-crowned-at-the-abbey-during-coronation
+     - `union-europeenne.json`, 20 États dans la zone euro : « Banque nationale de Croatie — Croatia to introduce the euro on 1 January 2023 », https://hnb.hr/en/-/croatia-to-introduce-the-euro-on-1-january-2023
+- Points sensibles, justes et à garder : `ivg` (« premier pays […] explicitement » : BBC et Amnesty ; 780 contre 72 : BBC et CNN ; texte de l'article 34 lu au Conseil constitutionnel) ; `ukraine` (Eurostat : près de 4,3 millions en janvier 2025, 4,37 en août) ; réfugiés en Pologne (Eurostat : 1,2 à 1,37 million à l'été 2022, 957 000 fin 2022, 993 000 en janvier 2025) ; Pologne « environ 37 millions » (GUS 37,3, Eurostat 36,5 : juste pour les deux) ; Royaume-Uni 69,48 millions (ONS) ; « fin de l’ère Merkel » (expression courante, sans jugement).
+- Questions : une seule bonne réponse chacune, lue sur sa carte ; aucun doublon, aucune réponse donnée par une autre question ; `npm run biais` sur les 4 salles : 0 réponse nettement plus longue, 0 dans l'énoncé, 0 leurre suspect.
+- Remarques non bloquantes :
+  - `candidat-2022` : « attaqué par la Russie » rend la réponse évidente. Au choix : `En juin 2022, quel pays devient candidat à l’entrée dans l’Union européenne ?` (toujours une seule bonne réponse : la Moldavie n'est pas proposée, la Turquie est candidate depuis 1999).
+  - `charles-iii` redit la carte `elisabeth` (70 ans, règne le plus long) : sans erreur.
+- Liens : les 17 liens différents ajoutés dans les fiches répondent (200), aucun mort ni mal formé. ONS, ANSA, Fondation Robert Schuman et Banque de France s'ouvrent. Non lus : Vie publique (répond, mais page protégée par JavaScript ; faits recoupés ailleurs) et AIIA (403 ; cité dans la spec seulement).
+- De ma connaissance, sans page ouverte : le nom de la loi Veil (l'année 1975 est confirmée par HRW), Danemark, Norvège et Islande dans l'OTAN dès 1949, Pedro Sánchez et les souverains d'Espagne et de Suède en fonction fin 2025.
+
+### Verdict du 2026-12-29 (2e revue, commit 231401f) : VALIDÉ
+- Tests : `npm --prefix front run lint` → 0 erreur, 19 avertissements ; `npm --prefix front run test:e2e` → code 0 : contenu et chapitres valides (2985 cartes, 3899 questions), 101 tests unitaires, build, 6 e2e réussis (17,6 s). (À eux deux : `npm test`.)
+- Critères :
+  - `grep` « 2020 | période couverte » ✅ (aucune ligne)
+  - Textes conformes à la spec et à la section 9, rien d'autre changé ✅ (diff `e8f3fda..231401f` lu en entier)
+  - Aucun `id` disparu, +4 cartes et +4 questions, `tier` conformes ✅ (comparé à `main` par script)
+  - Contenu et tests verts ✅
+  - Relecture factuelle et règles du guide ✅ : 0 erreur ; les 3 corrections de la 1re revue sont faites, chaque nouvelle source a été ouverte et le fait lu dedans
+- Diff : conforme, 6 fichiers de contenu et le ticket depuis la 1re revue ; 16 fichiers de contenu et le ticket au total.
+- Carte `otan`, relue en entier : juste. Dates d'entrée lues sur le site de l'OTAN (Danemark, Norvège et Islande 1949, Finlande 2023, Suède 2024), demande commune du 18 mai 2022 aussi.
+- Question `candidat-2022`, nouvel énoncé : une seule bonne réponse parmi les options (la Moldavie, candidate le même jour, n'est pas proposée) ; réponse lue sur la carte `ukraine` ; aucune autre question du chapitre ne la donne. `npm run biais` (Union européenne, pays nordiques) : 0 réponse nettement plus longue, 0 dans l'énoncé, 0 leurre suspect.
+- Réserve : aucune. Limite connue : page Vie publique non lue (JavaScript exigé), faits recoupés par la BBC, CNN et le Conseil constitutionnel.

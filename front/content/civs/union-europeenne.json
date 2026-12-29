@@ -3,9 +3,9 @@
   "label": "Union Européenne (Projet Politique)",
   "tier": 1,
   "region": "europe-ouest",
-  "period": "1951 à 2020",
+  "period": "1951 à 2025",
   "start": 1951,
-  "end": 2020,
+  "end": 2025,
   "color": "#003399",
   "trackId": "europe_unie",
   "row": 7,
@@ -57,6 +57,11 @@
       "evenement": "Sortie du Royaume-Uni",
       "info": "Le Royaume-Uni est le premier pays à quitter l’Union.",
       "ref": "brexit"
+    },
+    {
+      "annee": 2022,
+      "evenement": "L’Ukraine et la Moldavie candidates",
+      "info": "Quatre mois après l’invasion de l’Ukraine par la Russie, l’Union leur accorde le statut de pays candidat."
     }
   ],
   "dirigeants": [
@@ -113,9 +118,9 @@
       "nom": "Ursula von der Leyen",
       "titre": "Présidente de la Commission",
       "debut": 2019,
-      "fin": 2020,
+      "fin": 2025,
       "dynastie": "commission",
-      "note": "première femme à ce poste ; toujours en fonction en 2020",
+      "note": "première femme à ce poste ; en fonction fin 2025",
       "cle": true
     },
     {
@@ -183,9 +188,9 @@
       "precision": "tradition chrétienne majoritaire et diversité religieuse"
     },
     "apogee": { "valeur": "Années 2000", "precision": "euro et élargissement à l’Europe de l’Est" },
-    "population": { "valeur": "Environ 447 millions en 2020", "precision": "27 États membres" },
-    "monnaie": { "valeur": "Euro", "precision": "adopté par 19 États en 2020" },
-    "duree": { "valeur": "Environ 70 ans" },
+    "population": { "valeur": "Environ 450 millions en 2025", "precision": "27 États membres" },
+    "monnaie": { "valeur": "Euro", "precision": "adopté par 20 États en 2025" },
+    "duree": { "valeur": "Près de 75 ans" },
     "aujourdhui": { "valeur": "27 États d’Europe" }
   },
   "essentiel": [
@@ -193,7 +198,7 @@
     "Six pays fondent la CECA (1951), puis la Communauté économique européenne par le [[traite-de-rome|traité de Rome]] (1957).",
     "Des « pères de l’Europe », comme [[jean-monnet|Jean Monnet]] et [[robert-schuman|Robert Schuman]], portent ce projet.",
     "Le [[traite-de-maastricht|traité de Maastricht]] (1992) crée l’Union européenne, puis l’[[euro|euro]] devient la monnaie commune.",
-    "L’Union s’élargit à 28 membres, dont les pays de l’Est en 2004, avant la sortie du Royaume-Uni en 2020."
+    "L’Union s’élargit à 28 membres, dont les pays de l’Est en 2004, avant la sortie du Royaume-Uni en 2020. En 2022, l’Ukraine, envahie par la Russie, et la Moldavie deviennent candidates à l’entrée."
   ],
   "periodes": [
     {
@@ -210,12 +215,13 @@
     {
       "nom": "L’Union européenne",
       "debut": 1992,
-      "fin": 2020,
+      "fin": 2025,
       "resume": "L’Union adopte une monnaie commune, s’élargit à l’Est et traverse plusieurs crises (dette, migrations, Brexit).",
       "evenements": [
         { "annee": 1992, "evenement": "Maastricht", "ref": "traite-de-maastricht" },
         { "annee": 2002, "evenement": "Euro" },
-        { "annee": 2012, "evenement": "Prix Nobel de la paix" }
+        { "annee": 2012, "evenement": "Prix Nobel de la paix" },
+        { "annee": 2022, "evenement": "L’Ukraine et la Moldavie candidates" }
       ]
     }
   ],
@@ -224,7 +230,7 @@
       "id": "union",
       "nom": "Communautés, puis Union européenne",
       "debut": 1951,
-      "fin": 2020,
+      "fin": 2025,
       "note": "Les États restent souverains mais exercent ensemble certaines compétences ; la Commission propose les lois, que votent le Parlement et le Conseil."
     }
   ],
@@ -234,7 +240,7 @@
       "id": "commission",
       "nom": "Présidents de la Commission européenne",
       "debut": 1958,
-      "fin": 2020,
+      "fin": 2025,
       "note": "Sélection."
     },
     { "id": "parlement", "nom": "Présidence du Parlement élu", "debut": 1979, "fin": 1982 }
@@ -259,6 +265,22 @@
   ],
   "sources": [
     "https://fr.wikipedia.org/wiki/Union_europ%C3%A9enne",
-    "https://fr.wikipedia.org/wiki/Construction_europ%C3%A9enne"
+    "https://fr.wikipedia.org/wiki/Construction_europ%C3%A9enne",
+    {
+      "titre": "Commission européenne — European Council conclusions, 23 June 2022",
+      "url": "https://enlargement.ec.europa.eu/news/european-council-conclusions-ukraine-membership-applications-ukraine-republic-moldova-and-georgia-2022-06-24_en"
+    },
+    {
+      "titre": "Eurostat — EU population, 1 January 2025",
+      "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20250711-1"
+    },
+    {
+      "titre": "Eurostat — Temporary protection (2025)",
+      "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20250310-2"
+    },
+    {
+      "titre": "Banque nationale de Croatie — Croatia to introduce the euro on 1 January 2023",
+      "url": "https://hnb.hr/en/-/croatia-to-introduce-the-euro-on-1-january-2023"
+    }
   ]
 }

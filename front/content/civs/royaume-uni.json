@@ -3,9 +3,9 @@
   "label": "Royaume-Uni",
   "tier": 1,
   "region": "iles-britanniques",
-  "period": "1789 à 2020",
+  "period": "1789 à 2025",
   "start": 1789,
-  "end": 2020,
+  "end": 2025,
   "trackId": "angleterre",
   "row": 2,
   "isRiver": false,
@@ -56,6 +56,11 @@
       "evenement": "Sortie de l’Union européenne (Brexit)",
       "info": "Le Royaume-Uni quitte l’Union européenne le 31 janvier 2020.",
       "ref": "brexit"
+    },
+    {
+      "annee": 2022,
+      "evenement": "Mort d’Élisabeth II",
+      "info": "Après 70 ans de règne, son fils Charles III lui succède."
     }
   ],
   "dirigeants": [
@@ -94,10 +99,18 @@
       "nom": "Élisabeth II",
       "titre": "Reine",
       "debut": 1952,
-      "fin": 2020,
+      "fin": 2022,
       "dynastie": "souverains",
-      "note": "toujours sur le trône à la fin de la période couverte (2020) ; morte en 2022",
+      "note": "le plus long règne de l’histoire britannique",
       "cle": true
+    },
+    {
+      "nom": "Charles III",
+      "titre": "Roi",
+      "debut": 2022,
+      "fin": 2025,
+      "dynastie": "souverains",
+      "note": "couronné en 2023 ; en fonction fin 2025"
     },
     {
       "nom": "William Pitt le Jeune",
@@ -158,7 +171,15 @@
       "note": "première femme Première ministre",
       "cle": true
     },
-    { "nom": "Tony Blair", "titre": "Premier ministre", "debut": 1997, "fin": 2007, "dynastie": "premiers-ministres" }
+    { "nom": "Tony Blair", "titre": "Premier ministre", "debut": 1997, "fin": 2007, "dynastie": "premiers-ministres" },
+    {
+      "nom": "Keir Starmer",
+      "titre": "Premier ministre",
+      "debut": 2024,
+      "fin": 2025,
+      "dynastie": "premiers-ministres",
+      "note": "en fonction fin 2025"
+    }
   ],
   "personnages": [
     {
@@ -223,7 +244,7 @@
     "langues": { "valeur": "Anglais", "precision": "avec le gallois, le gaélique écossais et l’irlandais" },
     "religion": { "valeur": "Anglicanisme", "precision": "Église d’Angleterre ; grande diversité religieuse aujourd’hui" },
     "apogee": { "valeur": "Vers 1900-1920", "precision": "l’empire couvre un quart des terres émergées" },
-    "population": { "valeur": "Environ 67 millions en 2020", "precision": "contre environ 16 millions en 1801" },
+    "population": { "valeur": "Environ 69 millions en 2025", "precision": "contre environ 16 millions en 1801" },
     "monnaie": { "valeur": "Livre sterling" },
     "duree": { "valeur": "Plus de 230 ans dans cette fiche" },
     "aujourdhui": { "valeur": "Royaume-Uni", "precision": "Angleterre, Écosse, pays de Galles, Irlande du Nord" }
@@ -272,12 +293,13 @@
     {
       "nom": "Après l’empire",
       "debut": 1945,
-      "fin": 2020,
+      "fin": 2025,
       "resume": "Décolonisation, État-providence, entrée dans la Communauté européenne (1973), réformes de Margaret Thatcher, puis sortie de l’Union européenne.",
       "evenements": [
         { "annee": 1947, "evenement": "Indépendance de l’Inde" },
         { "annee": 1973, "evenement": "Entrée dans la CEE" },
-        { "annee": 2020, "evenement": "Brexit", "ref": "brexit" }
+        { "annee": 2020, "evenement": "Brexit", "ref": "brexit" },
+        { "annee": 2022, "evenement": "Mort d’Élisabeth II" }
       ]
     }
   ],
@@ -286,7 +308,7 @@
       "id": "parlementaire",
       "nom": "Monarchie parlementaire",
       "debut": 1789,
-      "fin": 2020,
+      "fin": 2025,
       "note": "Le Parlement, élu par un nombre croissant de citoyens au fil des réformes, contrôle le gouvernement ; le monarque a un rôle surtout symbolique."
     }
   ],
@@ -295,14 +317,14 @@
       "id": "souverains",
       "nom": "Les souverains (Hanovre, Saxe-Cobourg puis Windsor)",
       "debut": 1760,
-      "fin": 2020,
+      "fin": 2025,
       "note": "Liste complète."
     },
     {
       "id": "premiers-ministres",
-      "nom": "Quelques grands Premiers ministres",
+      "nom": "Quelques Premiers ministres",
       "debut": 1783,
-      "fin": 2007,
+      "fin": 2025,
       "note": "Ce sont eux qui gouvernent ; sélection."
     }
   ],
@@ -333,6 +355,22 @@
     {
       "titre": "Encyclopædia Britannica — United Kingdom, history",
       "url": "https://www.britannica.com/place/United-Kingdom/History"
+    },
+    {
+      "titre": "Institute for Government — Keir Starmer timeline",
+      "url": "https://www.instituteforgovernment.org.uk/sites/default/files/2026-07/keir-starmer-timeline-2024-26.pdf"
+    },
+    {
+      "titre": "ONS — UK population, mid-2025",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/annualmidyearpopulationestimates/mid2025"
+    },
+    {
+      "titre": "NBC News — Queen Elizabeth II (2022)",
+      "url": "https://www.nbcnews.com/news/world/queen-elizabeth-dead-are-plans-mourning-funeral-rcna46889"
+    },
+    {
+      "titre": "Westminster Abbey — The King and Queen crowned at the Abbey (2023)",
+      "url": "https://www.westminster-abbey.org/abbey-news/their-majesties-the-king-and-queen-crowned-at-the-abbey-during-coronation"
     }
   ]
 }

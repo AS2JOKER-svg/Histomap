@@ -1,7 +1,7 @@
 ---
 id: 108e5
 titre: Questions du Contemporain, lot 5 — Afrique (10 salles)
-statut: review
+statut: done
 executant: redacteur
 complexite: haute
 ux: non
@@ -89,7 +89,7 @@ Salles du tronc : `afrique-sud`. Les autres sont des annexes.
 - [x] Tous les `id` de `main` sont encore présents ; les `id` ajoutés sont listés dans les notes ; `cards` et `recap` identiques à `main` (script de comparaison cité).
 - [x] `npm run data` : 0 erreur, 0 alerte ; `npm test` vert.
 - [x] `npm run questions-cartes` et `npm run eclairs` : aucune salle sous le seuil, pas de régression.
-- [ ] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
+- [x] Relecture factuelle séparée du testeur (Opus) sur **toutes** les questions du lot : 0 erreur, une seule bonne réponse possible par question.
 
 ## Journal de relais
 Dernier moteur : - | Heure : - | En cours : terminé, en revue
@@ -230,3 +230,16 @@ Dernier moteur : - | Heure : - | En cours : terminé, en revue
   - `royaume-zoulou/isandhlwana` : la liste d'ordre nomme trois des quatre options, sans dire laquelle est la victoire.
 - Vérifié en ligne (Wikipédia, extraits) : Sétif (Mascara, Tiaret, Ouargla, Ghardaïa, Laghouat et Adrar absents de l'article), MTLD, garçon de Turkana, Samory, guerres du Congo, guerre Éthiopie-Érythrée, Magdala, Debre Berhan, Dahomey, Béhanzin, Agoli-agbo. Le site a ensuite limité l'accès (12 requêtes sans réponse, non relancées) : Sokoto, royaume zoulou, Grand Trek et tout le reste sont vérifiés **de mémoire**.
 - Cartes, pour un autre ticket : celles des notes du développeur (`kenya/turkana` en premier). À contrôler aussi : `empire-wassoulou/est` et `chronologie` datent la prise de Bissandougou de 1891 (exact de mémoire), l'article français de Wikipédia dit juin 1892. Orthographe à unifier : « Isandlwana » (`afrique-sud`) et « Isandhlwana » (`royaume-zoulou`).
+
+### Verdict du 2026-12-29 (deuxième revue, commit `e2dcbad`) : VALIDÉ
+- Tests : `npm run data`, `biais`, `eclairs`, `questions-cartes` → code 0 (0 erreur, 0 alerte) ; `verif.sh` → code 0 (lint 0 erreur et 19 avertissements, contenu, deux validateurs, 100 tests unitaires, build, 6 e2e). `npm test` lui-même n'a pas été lancé (mêmes étapes).
+- Critères : tous ✅. Recalcul séparé : plus longue 26,0 %, strictement 15,1 % ; plus courte 13,7 %, au plus 3 par salle ; stratégie 32,4 % ; « vrai » 12 sur 21 ; `id` de `main` tous présents, `cards` et `recap` identiques ; `eclairs` et `questions-cartes` identiques à la première revue.
+- Diff depuis `52bb16f` : les 2 corrections et les 3 retouches sont mot pour mot ; le reste correspond aux 6 cas listés dans « Corrections après revue », rien d'autre.
+- Relecture factuelle : 11 questions changées relues dans leur chapitre, 0 erreur ; les 166 autres sont inchangées depuis la première revue.
+  - `ethiopie-contemp/princes` : trois vrais noms de périodes du XVIIIe siècle ailleurs (Europe, Empire ottoman, Japon) ; « d'Éthiopie » écarte le Japon.
+  - `ethiopie-contemp/sdn` : la Petite Entente et le Commonwealth existent en 1936, l'appel de Genève ne s'adresse pas à eux.
+  - `royaume-zoulou/regiments` : les askaris sont des soldats africains des armées coloniales.
+  - `kenya/mau-mau` : la rébellion Simba a lieu au Congo, dans les années 1960.
+  - `rd-congo/ebola` et `empire-wassoulou/raison-est` : énoncés conformes à la carte, une seule réponse possible.
+  - Aucune réponse soufflée par ces textes. Aucun point douteux : pas de nouvelle recherche en ligne, ces faits sont vérifiés **de mémoire**.
+- Corrections demandées : aucune. Les cartes signalées à la première revue restent pour un autre ticket.

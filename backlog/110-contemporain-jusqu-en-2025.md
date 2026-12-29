@@ -17,7 +17,7 @@ Les fiches contemporaines s'arrêtent en 2020 (`"period": "… à 2020"` : `fran
 - 110b (8) : `allemagne`, `espagne-contemp`, `france-contemp`, `italie-contemp`, `pays-nordiques`, `pologne-contemp`, `royaume-uni`, `union-europeenne` ;
 - 110c (7) : `argentine`, `bresil`, `canada`, `cuba`, `etats-unis`, `haiti`, `mexique` ;
 - 110d (8) : `afrique-sud`, `algerie`, `arabie-saoudite`, `egypte-contemp`, `grece-moderne`, `kenya`, `nigeria`, `turquie` ;
-- 110e (5) : `chine-contemp`, `coree-contemp`, `inde-contemp`, `japon`, `pakistan-bangladesh` ;
+- 110e (5) : `chine-contemp`, `coree-contemp`, `inde-contemp`, `japon`, `pakistan-bangladesh` ; y ajouter `front/content/events/bombardements-d-hiroshima-et-nagasaki.json` (« Le Japon capitule le 15 août » → annonce de la capitulation le 15 août, signature le 2 septembre ; remarque du testeur sur le 129) ;
 - 110f (6, les plus sensibles) : `ethiopie-contemp`, `iran`, `israel-palestine`, `rd-congo`, `russie`, `ukraine`. À trancher avec l'utilisateur au cadrage : le mot « génocide » à propos de Gaza.
 
 Avant le premier lot, ticket technique 130 (`dev-moteur`, S) : fin de l'époque contemporaine à 2025 (`front/content/epochs.json`) et `LAST_YEAR` (`front/scripts/lib/express.mjs`).

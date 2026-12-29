@@ -27,3 +27,9 @@
 - Revue (Sonnet) : **validé sans réserve** du premier coup. UX : rien de bloquant, majeur ni mineur causé par le ticket. Les fiches encore à 2020 laissent environ 16 px vides à droite, le temps des lots du 110.
 - Tests : vert (101 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : 42110a7.
 - Idée créée : 131 (frise d'une époque : noms coupés au bord, petites dates).
+
+### 129 — Bilan d'Hiroshima et Nagasaki dans le dossier de guerre (relais : `agy-neon`)
+- Le dossier de la Seconde Guerre mondiale donne la même fourchette que la fiche et la carte du Japon : 110 000 à 210 000 morts environ d'ici la fin de 1945. Source ajoutée (*Bulletin of the Atomic Scientists*, 2020).
+- Revue (Opus) : **validé sans réserve** du premier coup, source ouverte et vérifiée.
+- Tests : vert (101 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : 93a1698.
+- Remarque non bloquante reportée dans le 110 (lot 110e) : la fiche de l'événement dit « capitule le 15 août », jour de l'annonce.

@@ -621,7 +621,7 @@
       "coords": [132.45, 34.39],
       "vainqueur": "allies",
       "ref": "bombardements-d-hiroshima-et-nagasaki",
-      "resume": "Les 6 et 9 août 1945, les États-Unis lancent deux bombes atomiques, qui tuent plus de 100 000 personnes sur le coup et beaucoup d’autres dans les mois suivants. Le Japon capitule.",
+      "resume": "Les 6 et 9 août 1945, les États-Unis lancent deux bombes atomiques, qui tuent entre 110 000 et 210 000 personnes environ d’ici la fin de 1945, selon les estimations. Le Japon capitule.",
       "wikiUrl": "https://fr.wikipedia.org/wiki/Bombardements_atomiques_d%27Hiroshima_et_Nagasaki"
     }
   ],
@@ -971,6 +971,7 @@
   "sources": [
     "https://fr.wikipedia.org/wiki/Seconde_Guerre_mondiale",
     { "titre": "Encyclopædia Britannica — World War II", "url": "https://www.britannica.com/event/World-War-II" },
-    { "titre": "Mémorial de la Shoah", "url": "https://www.memorialdelashoah.org/" }
+    { "titre": "Mémorial de la Shoah", "url": "https://www.memorialdelashoah.org/" },
+    { "titre": "Bulletin of the Atomic Scientists — Counting the dead at Hiroshima and Nagasaki", "url": "https://thebulletin.org/2020/08/counting-the-dead-at-hiroshima-and-nagasaki/" }
   ]
 }

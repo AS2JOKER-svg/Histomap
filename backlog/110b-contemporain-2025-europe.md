@@ -1,7 +1,7 @@
 ---
 id: 110b
 titre: Europe jusqu'en 2025 (Allemagne, Espagne, France, Italie, pays nordiques, Pologne, Royaume-Uni, Union européenne)
-statut: review
+statut: ready
 executant: redacteur
 complexite: standard
 ux: non
@@ -166,3 +166,29 @@ Dernier moteur : agy-neon | Heure : 16:45 | En cours : terminé
 **Vérifié par le chef de projet** : diff relu en entier, conforme à la spec ; `grep` du critère 1 sans résultat ; aucun `id` disparu, 4 cartes et 4 questions de plus (2985 et 3899) ; lint à 0 erreur et `test:e2e` (contenu, 101 tests unitaires, build, 6 e2e) verts.
 
 ## Notes du testeur
+
+### Verdict du 2026-12-29 : RENVOYÉ
+- Tests : `npm --prefix front run lint` → 0 erreur, 19 avertissements ; `npm --prefix front run test:e2e` → contenu et chapitres valides (214 chapitres, 2985 cartes, 3899 questions), 101 tests unitaires, build, 6 e2e réussis (16,3 s). (À eux deux : `npm test`.)
+- Critères :
+  - `grep` « 2020 | période couverte » ✅ (aucune ligne ; `period` et `end` à 2025 dans les 8 fiches)
+  - Textes de la spec à la lettre, rien d'autre changé ✅ (diff lu en entier ; cartes et questions comparées à la spec par script)
+  - Aucun `id` disparu, +4 cartes et +4 questions, `tier` conformes ✅ (comparé à `main` par script ; seule carte ancienne modifiée : `bernadotte`, prévue ; France, Royaume-Uni et Union européenne sont bien du tronc, pays nordiques une annexe)
+  - Contenu et tests verts ✅
+  - Relecture factuelle et règles du guide ❌ (3 points ci-dessous, tous venus de la spec, pas du rédacteur)
+- Diff : conforme, 16 fichiers de contenu et le ticket.
+- Relecture factuelle : tous les ajouts des 8 fiches, 4 cartes, 4 questions, plus les autres cartes et questions des chapitres concernés ; 3 points à corriger.
+- Corrections demandées :
+  1. `front/src/data/revision/pays-nordiques.js:107` (carte `otan`) — « entre l'Amérique du Nord et des pays d'Europe » : faux pris à la lettre, le Mexique n'est pas membre ; en Amérique du Nord, seuls les États-Unis et le Canada le sont — attendu, 1re phrase : `L'OTAN est une alliance militaire entre les États-Unis, le Canada et des pays d'Europe.` (reste de la carte inchangé)
+  2. `front/content/civs/france-contemp.json:438` — « Environ 68,6 millions en 2025 » : chiffre provisoire de janvier 2025, révisé par l'Insee en janvier 2026 (68 852 milliers au 1er janvier 2025, 69 082 au 1er janvier 2026) — attendu : `"valeur": "Environ 69 millions en 2025"` ; et, lignes 588-589, remplacer la source « Insee — Bilan démographique 2024 » par `"titre": "Insee — Population au 1er janvier (1990-2026)"`, `"url": "https://www.insee.fr/fr/statistiques/5225246"`
+  3. Règle du guide « deux sources, dont une au moins dans `sources` de la fiche » non respectée pour 4 faits postérieurs à 2020. À ajouter à la fin de `sources` (liens ouverts, fait lu dans la page) :
+     - `france-contemp.json`, Macron réélu en 2022 : « PBS / AP — Macron wins reelection (2022) », https://www.pbs.org/newshour/world/macron-is-the-projected-winner-in-frances-presidential-runoff-winning-a-second-term
+     - `italie-contemp.json`, Meloni « première femme » (l'article de Foreign Policy cité ne le dit pas) : « Stars and Stripes / Washington Post — Meloni sworn in as Italy’s first female prime minister (2022) », https://www.stripes.com/theaters/europe/2022-10-22/meloni-first-female-prime-minister-italy-7773278.html
+     - `royaume-uni.json`, couronnement du 6 mai 2023 (l'article de NBC est de 2022) : « Westminster Abbey — The King and Queen crowned at the Abbey (2023) », https://www.westminster-abbey.org/abbey-news/their-majesties-the-king-and-queen-crowned-at-the-abbey-during-coronation
+     - `union-europeenne.json`, 20 États dans la zone euro : « Banque nationale de Croatie — Croatia to introduce the euro on 1 January 2023 », https://hnb.hr/en/-/croatia-to-introduce-the-euro-on-1-january-2023
+- Points sensibles, justes et à garder : `ivg` (« premier pays […] explicitement » : BBC et Amnesty ; 780 contre 72 : BBC et CNN ; texte de l'article 34 lu au Conseil constitutionnel) ; `ukraine` (Eurostat : près de 4,3 millions en janvier 2025, 4,37 en août) ; réfugiés en Pologne (Eurostat : 1,2 à 1,37 million à l'été 2022, 957 000 fin 2022, 993 000 en janvier 2025) ; Pologne « environ 37 millions » (GUS 37,3, Eurostat 36,5 : juste pour les deux) ; Royaume-Uni 69,48 millions (ONS) ; « fin de l’ère Merkel » (expression courante, sans jugement).
+- Questions : une seule bonne réponse chacune, lue sur sa carte ; aucun doublon, aucune réponse donnée par une autre question ; `npm run biais` sur les 4 salles : 0 réponse nettement plus longue, 0 dans l'énoncé, 0 leurre suspect.
+- Remarques non bloquantes :
+  - `candidat-2022` : « attaqué par la Russie » rend la réponse évidente. Au choix : `En juin 2022, quel pays devient candidat à l’entrée dans l’Union européenne ?` (toujours une seule bonne réponse : la Moldavie n'est pas proposée, la Turquie est candidate depuis 1999).
+  - `charles-iii` redit la carte `elisabeth` (70 ans, règne le plus long) : sans erreur.
+- Liens : les 17 liens différents ajoutés dans les fiches répondent (200), aucun mort ni mal formé. ONS, ANSA, Fondation Robert Schuman et Banque de France s'ouvrent. Non lus : Vie publique (répond, mais page protégée par JavaScript ; faits recoupés ailleurs) et AIIA (403 ; cité dans la spec seulement).
+- De ma connaissance, sans page ouverte : le nom de la loi Veil (l'année 1975 est confirmée par HRW), Danemark, Norvège et Islande dans l'OTAN dès 1949, Pedro Sánchez et les souverains d'Espagne et de Suède en fonction fin 2025.

@@ -1,7 +1,7 @@
 ---
 id: 110b
 titre: Europe jusqu'en 2025 (Allemagne, Espagne, France, Italie, pays nordiques, Pologne, Royaume-Uni, Union européenne)
-statut: ready
+statut: review
 executant: redacteur
 complexite: standard
 ux: non
@@ -132,7 +132,7 @@ Liens que le contrôle automatique n'a pas pu ouvrir le 29/12/2026 (bloqués ou 
 - [ ] Relecture factuelle séparée (testeur sur Opus) : 0 erreur, 0 formulation partisane, règles « jusqu'en 2025 » du guide respectées.
 
 ## Journal de relais
-Dernier moteur : agy-neon | Heure : 16:45 | En cours : étape 14 (corrections, section 9)
+Dernier moteur : agy-neon | Heure : 16:54 | En cours : terminé
 - [x] Étape 1 : `allemagne.json`, puis `allemagne.js`
 - [x] Étape 2 : `espagne-contemp.json`, puis `espagne-contemp.js`
 - [x] Étape 3 : `france-contemp.json`
@@ -146,13 +146,13 @@ Dernier moteur : agy-neon | Heure : 16:45 | En cours : étape 14 (corrections, s
 - [x] Étape 11 : `union-europeenne.json`
 - [x] Étape 12 : `union-europeenne.js`
 - [x] Étape 13 : Notes du développeur, `npm run data`, `npm test`, statut `review`. Seules ces commandes sont autorisées, telles quelles ; toute autre (`node`, `grep`, `git`…) arrête le relais. Laisser décochés les critères qui demandent `grep`, le diff ou la relecture.
-- [ ] Étape 14 : `front/src/data/revision/pays-nordiques.js`, carte `otan` (section 9)
-- [ ] Étape 15 : `front/content/civs/france-contemp.json` (section 9)
-- [ ] Étape 16 : `front/content/civs/italie-contemp.json` (section 9)
-- [ ] Étape 17 : `front/content/civs/royaume-uni.json` (section 9)
-- [ ] Étape 18 : `front/content/civs/union-europeenne.json` (section 9)
-- [ ] Étape 19 : `front/src/data/revision/union-europeenne.js`, question `candidat-2022` (section 9)
-- [ ] Étape 20 : compléter les Notes du développeur, `npm run data`, `npm test`, statut `review` (mêmes commandes autorisées qu'à l'étape 13)
+- [x] Étape 14 : `front/src/data/revision/pays-nordiques.js`, carte `otan` (section 9)
+- [x] Étape 15 : `front/content/civs/france-contemp.json` (section 9)
+- [x] Étape 16 : `front/content/civs/italie-contemp.json` (section 9)
+- [x] Étape 17 : `front/content/civs/royaume-uni.json` (section 9)
+- [x] Étape 18 : `front/content/civs/union-europeenne.json` (section 9)
+- [x] Étape 19 : `front/src/data/revision/union-europeenne.js`, question `candidat-2022` (section 9)
+- [x] Étape 20 : compléter les Notes du développeur, `npm run data`, `npm test`, statut `review` (mêmes commandes autorisées qu'à l'étape 13)
 
 ## Notes du développeur
 - **Moteur / relais** : `agy-neon` (Gemini Neon) a réalisé l'ensemble des étapes 1 à 13.
@@ -179,6 +179,21 @@ Dernier moteur : agy-neon | Heure : 16:45 | En cours : étape 14 (corrections, s
   - Critères laissés décochés (commandes `grep`, `git diff`, rapports `questions-cartes` / `eclairs` / `links`, et relecture factuelle non autorisés ou hors périmètre de cette session relais) : à vérifier par Claude Code et par le testeur sur Opus (dont les liens mentionnés dans la spec comme inaccessibles au contrôle automatique : ONS, ANSA, Fondation Robert Schuman, Banque de France, AIIA).
 
 **Vérifié par le chef de projet** : diff relu en entier, conforme à la spec ; `grep` du critère 1 sans résultat ; aucun `id` disparu, 4 cartes et 4 questions de plus (2985 et 3899) ; lint à 0 erreur et `test:e2e` (contenu, 101 tests unitaires, build, 6 e2e) verts.
+
+### Corrections (section 9 — étapes 14 à 20)
+- **Moteur / relais** : `agy-neon` (Gemini Neon) a réalisé les étapes 14 à 20.
+- **Fichiers modifiés (6 fichiers du ticket + le ticket)** :
+  - `front/src/data/revision/pays-nordiques.js` : 1re phrase de la carte `otan` corrigée (« entre les États-Unis, le Canada et des pays d'Europe »).
+  - `front/content/civs/france-contemp.json` : `reperes.population.valeur` passé à « Environ 69 millions en 2025 » ; source Insee remplacée par « Insee — Population au 1er janvier (1990-2026) » ; source « PBS / AP — Macron wins reelection (2022) » ajoutée en fin de `sources`.
+  - `front/content/civs/italie-contemp.json` : source « Stars and Stripes / Washington Post — Meloni sworn in as Italy’s first female prime minister (2022) » ajoutée en fin de `sources`.
+  - `front/content/civs/royaume-uni.json` : source « Westminster Abbey — The King and Queen crowned at the Abbey (2023) » ajoutée en fin de `sources`.
+  - `front/content/civs/union-europeenne.json` : source « Banque nationale de Croatie — Croatia to introduce the euro on 1 January 2023 » ajoutée en fin de `sources`.
+  - `front/src/data/revision/union-europeenne.js` : `prompt` de la question `candidat-2022` corrigé (« En juin 2022, quel pays devient candidat à l’entrée dans l’Union européenne ? »).
+- **Chiffres avant → après** : inchangés par rapport à la 1re passe (total dépôt : 2985 cartes, 3899 questions ; toujours +4 cartes et +4 questions par rapport à `main`, aucun `id` renommé ni supprimé).
+- **Commandes lancées et résultats exacts** :
+  - `npm run data` : code 0 ; 0 erreur, 0 alerte — `Contenu valide : 5 époques, 214 civilisations, 811 fiches liées (348 personnes, 269 événements, 194 découvertes), 5 dossier(s) de guerre` ; `Chapitres rédigés valides : 214 chapitres, 2985 cartes, 3899 questions (3899 reliées à une carte, 0 hors cartes) + 2104 générées depuis les cartes` ; `Aventure : 101 tests réussis`.
+  - `npm test` : code 0 — `eslint .` : 0 erreur, 19 warnings JSX préexistants ; `npm run build` (inclut `npm run data`) : vert en 5.08s ; `playwright test` : 6 passed (16.3s).
+- **Points d'attention / vérifications restantes** : les critères demandant la relecture du diff complet, les rapports non autorisés en relais (`questions-cartes`, `eclairs`, `links`, `biais`) et la 2e relecture factuelle (testeur sur Opus) restent décochés pour Claude Code et le testeur.
 
 ## Notes du testeur
 

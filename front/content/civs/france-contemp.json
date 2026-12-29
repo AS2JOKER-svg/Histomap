@@ -435,7 +435,7 @@
       "valeur": "Plusieurs moments",
       "precision": "empire napoléonien, empire colonial vers 1930, « Trente Glorieuses »"
     },
-    "population": { "valeur": "Environ 68,6 millions en 2025", "precision": "contre 28 millions en 1789" },
+    "population": { "valeur": "Environ 69 millions en 2025", "precision": "contre 28 millions en 1789" },
     "monnaie": { "valeur": "Franc (1795), puis euro (2002)" },
     "duree": { "valeur": "Plus de 230 ans dans cette fiche" },
     "aujourdhui": { "valeur": "France", "precision": "avec ses territoires d’outre-mer" }
@@ -585,8 +585,12 @@
       "url": "https://www.vie-publique.fr/loi/292357-liberte-recours-ivg-dans-la-constitution-avortement-loi-du-8-mars-2024"
     },
     {
-      "titre": "Insee — Bilan démographique 2024",
-      "url": "https://www.insee.fr/fr/statistiques/8327319"
+      "titre": "Insee — Population au 1er janvier (1990-2026)",
+      "url": "https://www.insee.fr/fr/statistiques/5225246"
+    },
+    {
+      "titre": "PBS / AP — Macron wins reelection (2022)",
+      "url": "https://www.pbs.org/newshour/world/macron-is-the-projected-winner-in-frances-presidential-runoff-winning-a-second-term"
     }
   ]
 }

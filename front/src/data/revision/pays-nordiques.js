@@ -104,7 +104,7 @@ export default {
       kicker: 'Diplomatie',
       title: 'La Suède et la Finlande dans l’OTAN',
       body:
-        "L'OTAN est une alliance militaire entre l'Amérique du Nord et des pays d'Europe. Le Danemark, la Norvège et l'Islande en font partie dès 1949 ; la Suède et la Finlande restent longtemps à l'écart. En 2022, la Russie envahit l'Ukraine : elles demandent alors à y entrer. La Finlande devient membre en 2023, la Suède en 2024.",
+        "L'OTAN est une alliance militaire entre les États-Unis, le Canada et des pays d'Europe. Le Danemark, la Norvège et l'Islande en font partie dès 1949 ; la Suède et la Finlande restent longtemps à l'écart. En 2022, la Russie envahit l'Ukraine : elles demandent alors à y entrer. La Finlande devient membre en 2023, la Suède en 2024.",
     },
 
     // ── Niveau 2 ──

@@ -1,0 +1,143 @@
+---
+id: 110b
+titre: Europe jusqu'en 2025 (Allemagne, Espagne, France, Italie, pays nordiques, Pologne, Royaume-Uni, Union européenne)
+statut: ready
+executant: redacteur
+complexite: standard
+ux: non
+contenu: oui
+taille: M
+phase: 1
+fichiers: [front/content/civs/allemagne.json, front/content/civs/espagne-contemp.json, front/content/civs/france-contemp.json, front/content/civs/italie-contemp.json, front/content/civs/pays-nordiques.json, front/content/civs/pologne-contemp.json, front/content/civs/royaume-uni.json, front/content/civs/union-europeenne.json, front/src/data/revision/allemagne.js, front/src/data/revision/espagne-contemp.js, front/src/data/revision/france-contemp.js, front/src/data/revision/italie-contemp.js, front/src/data/revision/pays-nordiques.js, front/src/data/revision/pologne-contemp.js, front/src/data/revision/royaume-uni.js, front/src/data/revision/union-europeenne.js]
+---
+## Contexte
+Deuxième lot du 110. Règles : `front/GUIDE_EDITION.md`, « Époque contemporaine : jusqu'en 2025 ». Décisions de l'utilisateur (sprint 011, 29/12/2026) : fiches mises à jour ; une carte de plus seulement pour un fait marquant, en `tier: 1` dans une annexe (Espagne, Italie, pays nordiques, Pologne) et en `tier: 2` dans une salle du tronc (Allemagne, France, Royaume-Uni, Union européenne).
+À faire après : 110a.
+
+Les textes ci-dessous sont **exacts : les recopier à la lettre**, sans rien ajouter. Dans les fiches, apostrophes courbes (’) ; dans les cartes (`body`, `caption`), garder l'apostrophe droite dans une chaîne entre guillemets doubles, comme le reste du fichier. Une question ajoutée se place juste avant la question `ordre` ; une source ajoutée, à la fin de `sources`, au format `{ "titre": …, "url": … }`.
+
+## Spec
+### Règle commune aux 8 fiches (`content/civs/<id>.json`)
+`"period"` : « … à 2025 » ; `"end": 2025` ; chaque `"fin": 2020` d'une période, d'un régime ou d'une dynastie devient `"fin": 2025`. Les dirigeants suivent les listes ci-dessous. En tête des chapitres (`src/data/revision/<id>.js`), « – 2020 » ou « – aujourd'hui » devient « – 2025 ».
+
+### 1. `allemagne` (tronc, pas de nouvelle carte)
+- `reperes.population.valeur` : « Environ 83,6 millions en 2025 ».
+- `datesCles`, à la fin : 2021, « Fin de l’ère Merkel », info « Olaf Scholz succède à Angela Merkel, chancelière pendant seize ans. »
+- `dirigeants` : Angela Merkel `fin: 2021`, note « première femme chancelière » (garder `cle`) ; puis Olaf Scholz, « Chancelier », 2021 → 2025, `dynastie: "rfa"` ; puis Friedrich Merz, « Chancelier », 2025 → 2025, `dynastie: "rfa"`, note « en fonction fin 2025 ».
+- `sources` : « Bundesregierung — The new Federal Government (2021) », https://www.bundesregierung.de/breg-en/service/archive/election-appointment-swearing-in-the-new-federal-government-1990064 ; « PBS / AP — Friedrich Merz becomes Germany’s chancellor (2025) », https://www.pbs.org/newshour/world/friedrich-merz-wins-on-second-ballot-to-become-germanys-chancellor
+- Chapitre : commentaire d'en-tête seulement.
+
+### 2. `espagne-contemp` (annexe, pas de nouvelle carte)
+- `reperes.population.valeur` : « Environ 49 millions en 2025 » ; `reperes.duree` : « Près de 220 ans dans cette fiche ».
+- dynastie `chefs` : `"fin": 2025`.
+- `dirigeants` : Philippe VI `fin: 2025`, note « en fonction fin 2025 » ; puis Pedro Sánchez, « Président du gouvernement », 2018 → 2025, `dynastie: "chefs"`, note « en fonction fin 2025 ».
+- Texte sur la Sagrada Família : « est toujours en construction. » → « est encore en construction fin 2025. »
+- `sources` : « INE — Censo anual de población 2025 », https://www.ine.es/dyngs/Prensa/CensoVariables2025.htm
+- Chapitre : commentaire d'en-tête seulement.
+
+### 3. `france-contemp` (tronc)
+- `reperes.population.valeur` : « Environ 68,6 millions en 2025 ».
+- `datesCles`, à la fin : 2024, « L’IVG dans la Constitution », info « La liberté de recourir à l’avortement est inscrite dans la Constitution. »
+- période « IVe et Ve Républiques », `evenements` : `{ "annee": 2024, "evenement": "L’IVG dans la Constitution" }`.
+- `dirigeants` : Emmanuel Macron `fin: 2025`, note « réélu en 2022 ; en fonction fin 2025 ».
+- `sources` : « Vie publique — Loi constitutionnelle du 8 mars 2024 », https://www.vie-publique.fr/loi/292357-liberte-recours-ivg-dans-la-constitution-avortement-loi-du-8-mars-2024 ; « Insee — Bilan démographique 2024 », https://www.insee.fr/fr/statistiques/8327319
+- Chapitre, nouvelle carte à la fin de `cards` : `id: 'ivg'`, `tier: 2`, `type: 'text'`, `kicker: 'Droits'`, `title: 'L’IVG dans la Constitution'`, body :
+  > En 1975, la loi Veil autorise l'avortement, ou interruption volontaire de grossesse (IVG). Le 4 mars 2024, députés et sénateurs, réunis à Versailles, votent l'inscription dans la Constitution de la liberté d'y avoir recours, par 780 voix contre 72. La France est le premier pays du monde à le faire explicitement.
+- Chapitre, nouvelle question : `id: 'ivg'`, `carte: 'ivg'`, `type: 'mcq'`, prompt « Quelle liberté la France inscrit-elle dans sa Constitution en 2024 ? », options `['Le recours à l’IVG', 'La liberté de la presse', 'Le mariage pour tous', 'La liberté de réunion']`, `answer: 0`.
+
+### 4. `italie-contemp` (annexe, pas de nouvelle carte)
+- `reperes.population.valeur` : « Environ 59 millions en 2025 ».
+- dynastie `gouvernement` : `"nom": "Quelques chefs de gouvernement"`, `"fin": 2025`.
+- `datesCles`, à la fin : 2022, « Giorgia Meloni, présidente du Conseil », info « Elle est la première femme à diriger le gouvernement italien. »
+- `dirigeants` : Sergio Mattarella `fin: 2025`, note « réélu en 2022 ; en fonction fin 2025 » ; puis Giorgia Meloni, « Présidente du Conseil », 2022 → 2025, `dynastie: "gouvernement"`, note « première femme à ce poste ; en fonction fin 2025 ».
+- `sources` : « ANSA — Mattarella re-elected (2022) », https://ansa.it/english/news/2022/01/29/mattarella-re-elected-italian-president-for-second-term_fcdf68d7-b38a-4707-a99d-11adbe7939ef.html ; « Foreign Policy — Giorgia Meloni (2025) », https://foreignpolicy.com/2025/10/22/meloni-italy-politics-economy-eu-trump-far-right-france/ ; « Eurostat — EU population, 1 January 2025 », https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20250711-1
+- Chapitre : commentaire d'en-tête seulement (« unification – aujourd'hui » → « unification – 2025 »).
+
+### 5. `pays-nordiques` (annexe)
+- `reperes.population.valeur` : « Environ 28 millions en 2025 » ; `reperes.duree` : « Environ 210 ans dans cette fiche ».
+- `datesCles`, à la fin : 2023, « La Finlande dans l’OTAN », info « Après l’invasion de l’Ukraine par la Russie, la Finlande entre dans l’alliance ; la Suède la suit en 2024. »
+- période « Le modèle nordique », `evenements` : `{ "annee": 2023, "evenement": "La Finlande entre dans l’OTAN" }, { "annee": 2024, "evenement": "La Suède entre dans l’OTAN" }`.
+- `dirigeants` : Margrethe II `fin: 2024`, note « abdique en 2024 » (garder `cle`) ; Charles XVI Gustave `fin: 2025`, note « en fonction fin 2025 » ; puis Frederik X, « Roi de Danemark », 2024 → 2025, `dynastie: "danemark"`, note « fils de Margrethe II ; en fonction fin 2025 ».
+- `diplomatie`, à la fin : ajouter « Après l’invasion de l’Ukraine par la Russie, la Finlande (2023) et la Suède (2024) entrent à leur tour dans l’OTAN. »
+- `sources` : « PBS / AP — Sweden officially joins NATO (2024) », https://www.pbs.org/newshour/world/sweden-officially-joins-nato ; « PBS / AP — Frederik X proclaimed king of Denmark (2024) », https://www.pbs.org/newshour/world/frederik-x-proclaimed-king-of-denmark-after-his-mother-queen-margrethe-ii-abdicates ; « Nordic Statistics — The Nordic population 2025 », https://nordicstatistics.org/news/the-nordic-population-2025/
+- Chapitre, carte `bernadotte` : « ses descendants règnent toujours. » → « ses descendants règnent encore en 2025. »
+- Chapitre, nouvelle carte juste avant le commentaire « Niveau 2 » : `id: 'otan'`, `tier: 1`, `type: 'text'`, `kicker: 'Diplomatie'`, `title: 'La Suède et la Finlande dans l’OTAN'`, body :
+  > L'OTAN est une alliance militaire entre l'Amérique du Nord et des pays d'Europe. Le Danemark, la Norvège et l'Islande en font partie dès 1949 ; la Suède et la Finlande restent longtemps à l'écart. En 2022, la Russie envahit l'Ukraine : elles demandent alors à y entrer. La Finlande devient membre en 2023, la Suède en 2024.
+- Chapitre, nouvelle question : `id: 'raison-otan'`, `carte: 'otan'`, `type: 'mcq'`, prompt « Pourquoi la Suède et la Finlande demandent-elles à entrer dans l’OTAN en 2022 ? », options `['La Russie vient d’envahir l’Ukraine', 'L’Union européenne les y oblige', 'Le Danemark vient de quitter l’alliance', 'Elles sortent de l’Union européenne']`, `answer: 0`.
+
+### 6. `pologne-contemp` (annexe, pas de nouvelle carte)
+- `reperes.population.valeur` : « Environ 37 millions en 2025 » ; `reperes.duree` : « Un peu plus de 100 ans dans cette fiche ».
+- `datesCles`, à la fin : 2022, « Accueil de réfugiés ukrainiens », info « Après l’invasion de l’Ukraine par la Russie, la Pologne accueille environ un million de réfugiés. »
+- période « La démocratie », `evenements` : `{ "annee": 2022, "evenement": "Accueil de réfugiés ukrainiens" }`.
+- `dirigeants` : Andrzej Duda `fin: 2025`, sans `note` ; puis Karol Nawrocki, « Président », 2025 → 2025, `dynastie: "chefs"`, note « en fonction fin 2025 ».
+- `sources` : « Notes from Poland — President Karol Nawrocki (2025) », https://notesfrompoland.com/2025/08/06/poland-swears-in-new-president-karol-nawrocki/ ; « Eurostat — Temporary protection (2025) », https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20250310-2
+- Chapitre : commentaire d'en-tête seulement.
+
+### 7. `royaume-uni` (tronc)
+- `reperes.population.valeur` : « Environ 69 millions en 2025 ».
+- `datesCles`, à la fin : 2022, « Mort d’Élisabeth II », info « Après 70 ans de règne, son fils Charles III lui succède. »
+- période « Après l’empire », `evenements` : `{ "annee": 2022, "evenement": "Mort d’Élisabeth II" }`.
+- dynastie `premiers-ministres` : `"nom": "Quelques Premiers ministres"`, `"fin": 2025`.
+- `dirigeants` : Élisabeth II `fin: 2022`, note « le plus long règne de l’histoire britannique » (garder `cle`) ; juste après, Charles III, « Roi », 2022 → 2025, `dynastie: "souverains"`, note « couronné en 2023 ; en fonction fin 2025 » ; à la fin, Keir Starmer, « Premier ministre », 2024 → 2025, `dynastie: "premiers-ministres"`, note « en fonction fin 2025 ».
+- `sources` : « Institute for Government — Keir Starmer timeline », https://www.instituteforgovernment.org.uk/sites/default/files/2026-07/keir-starmer-timeline-2024-26.pdf ; « ONS — UK population, mid-2025 », https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/annualmidyearpopulationestimates/mid2025 ; « NBC News — Queen Elizabeth II (2022) », https://www.nbcnews.com/news/world/queen-elizabeth-dead-are-plans-mourning-funeral-rcna46889
+- Chapitre, nouvelle carte à la fin de `cards` : `id: 'charles-iii'`, `tier: 2`, `type: 'text'`, `kicker: 'Pouvoir'`, `title: 'Un nouveau roi'`, body :
+  > Élisabeth II meurt le 8 septembre 2022, après 70 ans de règne, le plus long de l'histoire britannique. Son fils aîné devient aussitôt roi sous le nom de Charles III. Il est couronné à l'abbaye de Westminster, à Londres, le 6 mai 2023.
+- Chapitre, nouvelle question : `id: 'charles-iii'`, `carte: 'charles-iii'`, `type: 'mcq'`, prompt « Qui succède à Élisabeth II en 2022 ? », options `['Charles III', 'Édouard VIII', 'George VI', 'Guillaume IV']`, `answer: 0`.
+
+### 8. `union-europeenne` (tronc)
+- `reperes.population.valeur` : « Environ 450 millions en 2025 » ; `reperes.monnaie.precision` : « adopté par 20 États en 2025 » ; `reperes.duree` : « Près de 75 ans ».
+- `essentiel`, dernier point : ajouter à la fin « En 2022, l’Ukraine, envahie par la Russie, et la Moldavie deviennent candidates à l’entrée. »
+- `datesCles`, à la fin : 2022, « L’Ukraine et la Moldavie candidates », info « Quatre mois après l’invasion de l’Ukraine par la Russie, l’Union leur accorde le statut de pays candidat. »
+- période « L’Union européenne », `evenements` : `{ "annee": 2022, "evenement": "L’Ukraine et la Moldavie candidates" }`.
+- `dirigeants` : Ursula von der Leyen `fin: 2025`, note « première femme à ce poste ; en fonction fin 2025 » (garder `cle`).
+- `sources` : « Commission européenne — European Council conclusions, 23 June 2022 », https://enlargement.ec.europa.eu/news/european-council-conclusions-ukraine-membership-applications-ukraine-republic-moldova-and-georgia-2022-06-24_en ; « Eurostat — EU population, 1 January 2025 », https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20250711-1 ; « Eurostat — Temporary protection (2025) », https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20250310-2
+- Chapitre, nouvelle carte à la fin de `cards` : `id: 'ukraine'`, `tier: 2`, `type: 'text'`, `kicker: 'Monde'`, `title: 'Face à la guerre en Ukraine'`, body :
+  > En février 2022, la Russie envahit l'Ukraine, un pays voisin de l'Union. L'Union prend des sanctions contre la Russie et aide l'Ukraine. En juin 2022, elle accorde à l'Ukraine et à la Moldavie le statut de pays candidat. En 2025, plus de quatre millions de personnes qui ont fui l'Ukraine sont protégées dans l'Union.
+- Chapitre, nouvelle question : `id: 'candidat-2022'`, `carte: 'ukraine'`, `type: 'mcq'`, prompt « En juin 2022, quel pays attaqué par la Russie devient candidat à l’entrée dans l’Union européenne ? », options `['L’Ukraine', 'La Turquie', 'La Biélorussie', 'La Norvège']`, `answer: 0`.
+
+Hors périmètre : toute autre phrase, tout `id` existant, le code, le guide, les autres fiches.
+
+### Deuxième source de chaque fait postérieur à 2020 (pour la relecture)
+| Fait | Sources |
+|---|---|
+| Scholz élu le 8/12/2021 ; Merz le 6/05/2025 | Bundesregierung ; [Bundestag](https://www.bundestag.de/dokumente/textarchiv/2021/kw49-de-kanzlerwahl-870142) ; PBS / AP ; [NPR](https://www.npr.org/2025/05/06/nx-s1-5387525/friedrich-merz-chancellor-germany-parliament) |
+| IVG : Congrès du 4/03/2024 (780 contre 72), loi du 8/03/2024, premier pays à l'inscrire explicitement | Vie publique ; [Amnesty](https://www.amnesty.fr/droits-sexuels/actualites/france-avortement-ivg-constitution-victoire-premier-pays-monde-liberte) ; [HRW](https://www.hrw.org/fr/news/2024/03/05/la-france-consacre-lavortement-comme-une-liberte-garantie-dans-sa-constitution) |
+| Macron réélu le 24/04/2022 | [PBS](https://www.pbs.org/newshour/world/macron-is-the-projected-winner-in-frances-presidential-runoff-winning-a-second-term) ; [Fondation Robert Schuman](https://www.robert-schuman.eu/en/monitor/1920) |
+| Mattarella réélu le 29/01/2022 ; Meloni, octobre 2022, première femme | ANSA ; [CBC](https://www.cbc.ca/lite/story/1.6332558) ; Foreign Policy ; [AIIA](https://www.internationalaffairs.org.au/australianoutlook/three-years-on-giorgia-melonis-blueprint-on-italian-domestic-and-international-outlooks/) |
+| Finlande dans l'OTAN le 4/04/2023, Suède le 7/03/2024 | PBS / AP ; [CNBC](https://www.cnbc.com/amp/2023/04/04/finland-officially-becomes-a-member-of-the-military-alliance-nato.html) |
+| Abdication de Margrethe II le 14/01/2024 | PBS / AP ; [ministère danois](https://um.dk/graekenland/en/news/proclamation-of-hm-king-frederik-x-on-14-january-2024/) |
+| Nawrocki, 6/08/2025 | Notes from Poland ; [RTÉ](https://www.rte.ie/news/2025/0806/1527203-polish-president) |
+| Réfugiés : environ 1 million en Pologne, 4,3 millions dans l'Union (protection temporaire) | [Eurostat, janvier 2025](https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20250310-2) ; [Eurostat, août 2025](https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20251010-1) |
+| Mort d'Élisabeth II le 8/09/2022, couronnement le 6/05/2023 | NBC ; [BBC](https://bbc.in/3d8OP7S) |
+| Starmer : 5/07/2024 – 20/07/2026 (la fiche s'arrête à 2025) | Institute for Government ; [KPBS / NPR](https://www.kpbs.org/news/international/2026/07/20/keir-starmer-resigns-andy-burnham-becomes-u-k-prime-minister) |
+| Ukraine et Moldavie candidates le 23/06/2022 | Commission européenne ; [SEAE](https://www.eeas.europa.eu/delegations/australia/european-council-grants-eu-candidate-status-ukraine_en) |
+| 20 pays dans la zone euro en 2025 (Croatie en 2023, Bulgarie au 1/01/2026) | [Banque de Croatie](https://hnb.hr/en/-/croatia-to-introduce-the-euro-on-1-january-2023) ; [Banque de France](https://www.banque-france.fr/en/news/21st-member-euro-area-2026-bulgaria) |
+| Pologne : 37,3 millions fin 2025 (GUS), 36,5 selon Eurostat | [Notes from Poland](https://notesfrompoland.com/2026/02/01/polands-population-decline-accelerated-in-2025-with-168000-more-deaths-than-births/) |
+
+Liens que le contrôle automatique n'a pas pu ouvrir le 29/12/2026 (bloqués ou trop lents, à ouvrir par le testeur) : ONS, ANSA, Fondation Robert Schuman, Banque de France, AIIA.
+
+## Critères d'acceptation
+- [ ] `grep -nE '"(end|fin)": 2020|en 2020"|période couverte' ` sur les 8 fiches → rien ; `period` se termine par 2025 partout.
+- [ ] Les textes ajoutés ou changés sont ceux de la spec, à la lettre ; rien d'autre n'a changé (diff).
+- [ ] Aucun `id` disparu ; 4 cartes de plus (`otan` en `tier: 1` ; `ivg`, `charles-iii` et `ukraine` en `tier: 2`) et 4 questions de plus.
+- [ ] `npm run data` → 0 erreur, 0 alerte ; `npm test` vert.
+- [ ] Relecture factuelle séparée (testeur sur Opus) : 0 erreur, 0 formulation partisane, règles « jusqu'en 2025 » du guide respectées.
+
+## Journal de relais
+Dernier moteur : - | Heure : - | En cours : étape 1
+- [ ] Étape 1 : `allemagne.json`, puis `allemagne.js`
+- [ ] Étape 2 : `espagne-contemp.json`, puis `espagne-contemp.js`
+- [ ] Étape 3 : `france-contemp.json`
+- [ ] Étape 4 : `france-contemp.js`
+- [ ] Étape 5 : `italie-contemp.json`, puis `italie-contemp.js`
+- [ ] Étape 6 : `pays-nordiques.json`
+- [ ] Étape 7 : `pays-nordiques.js`
+- [ ] Étape 8 : `pologne-contemp.json`, puis `pologne-contemp.js`
+- [ ] Étape 9 : `royaume-uni.json`
+- [ ] Étape 10 : `royaume-uni.js`
+- [ ] Étape 11 : `union-europeenne.json`
+- [ ] Étape 12 : `union-europeenne.js`
+- [ ] Étape 13 : Notes du développeur, `npm run data`, `npm test`, statut `review`. Seules ces commandes sont autorisées, telles quelles ; toute autre (`node`, `grep`, `git`…) arrête le relais. Laisser décochés les critères qui demandent `grep`, le diff ou la relecture.
+
+## Notes du développeur
+## Notes du testeur

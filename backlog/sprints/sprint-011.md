@@ -33,3 +33,11 @@
 - Revue (Opus) : **validé sans réserve** du premier coup, source ouverte et vérifiée.
 - Tests : vert (101 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : 93a1698.
 - Remarque non bloquante reportée dans le 110 (lot 110e) : la fiche de l'événement dit « capitule le 15 août », jour de l'annonce.
+
+### 110a — Australie, Indonésie, Singapour, Thaïlande et Viêt Nam jusqu'en 2025 (relais : `agy-neon`, deux passages)
+- Cinq fiches à jour fin 2025 (dirigeants, population, dates clés) et trois cartes de plus : référendum sur la « Voix » (Australie), Nusantara (Indonésie), frontière contestée avec le Cambodge (Thaïlande, sans bilan humain ni question).
+- **Décision de l'utilisateur après lecture (« ok pour tout », 29/12/2026)** : les trois cartes passent dans « Découvrir ». Le choix du cadrage (`tier: 2`), conseillé par le chef de projet, était mauvais : ces salles sont des annexes, sans étape Approfondir, et les cartes n'auraient presque jamais été vues. **Règle pour tous les lots du 110 : nouvelle carte en `tier: 1` dans une annexe, en `tier: 2` dans une salle du tronc.**
+- Revue (Opus) : renvoyé une fois (population du Viêt Nam arrondie à 101 au lieu de 102 millions ; Indonésie « l'un des pays qui comptent le plus de musulmans »), puis **validé sans réserve**. Fiche de Lee Kuan Yew corrigée au passage (« au pouvoir à partir de 1959 »).
+- Sources que le testeur n'a pas pu ouvrir : listées dans son verdict.
+- Tests : vert (101 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : ebef4e8.
+- Idée créée : 132 (question possible sur une carte ajoutée après coup et jamais lue ; à trancher par l'utilisateur).

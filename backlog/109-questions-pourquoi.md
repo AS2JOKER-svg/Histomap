@@ -34,7 +34,7 @@ Antiquité : fait dans les lots 108b1 à 108b5 (sprint 006). Moyen Âge, Temps m
 - [ ] `npm test` vert.
 
 ## Journal de relais
-Dernier moteur : agy-claude | Heure : 13:20 | En cours : étape 8
+Dernier moteur : agy-claude | Heure : 13:30 | En cours : étape 10
 - [x] Étape 1 : `europe-paleo.js`
 - [x] Étape 2 : `gobekli-tepe.js`
 - [x] Étape 3 : `hominides-est.js`
@@ -42,8 +42,8 @@ Dernier moteur : agy-claude | Heure : 13:20 | En cours : étape 8
 - [x] Étape 5 : `caral-supe.js`
 - [x] Étape 6 : `chine-neo.js`
 - [x] Étape 7 : `megalithes-europe.js`
-- [ ] Étape 8 : corriger la longueur des réponses dans les 10 questions ajoutées. Aujourd'hui la bonne réponse est presque toujours la plus courte des quatre : raccourcir des leurres (ou étoffer un peu la bonne réponse) pour qu'elle soit strictement la plus courte dans **3 questions au plus sur 10**, et strictement la plus longue dans 3 au plus. Aucun `id` changé.
-- [ ] Étape 9 : `europe-paleo/neandertal-froid` : remplacer le leurre « Il passe l'hiver endormi dans les grottes » (une hypothèse d'hibernation a été publiée pour des ancêtres de Néandertal : le leurre n'est pas sûrement faux). `caral-supe/abandon` : les Incas et les épidémies venues d'Europe sont anachroniques et s'éliminent seuls : en garder un au plus, l'autre remplacé par une cause crédible mais absente de la carte et non retenue par les chercheurs.
+- [x] Étape 8 : corriger la longueur des réponses dans les 10 questions ajoutées. Aujourd'hui la bonne réponse est presque toujours la plus courte des quatre : raccourcir des leurres (ou étoffer un peu la bonne réponse) pour qu'elle soit strictement la plus courte dans **3 questions au plus sur 10**, et strictement la plus longue dans 3 au plus. Aucun `id` changé.
+- [x] Étape 9 : `europe-paleo/neandertal-froid` : remplacer le leurre « Il passe l'hiver endormi dans les grottes » (une hypothèse d'hibernation a été publiée pour des ancêtres de Néandertal : le leurre n'est pas sûrement faux). `caral-supe/abandon` : les Incas et les épidémies venues d'Europe sont anachroniques et s'éliminent seuls : en garder un au plus, l'autre remplacé par une cause crédible mais absente de la carte et non retenue par les chercheurs.
 - [ ] Étape 10 : Notes du développeur (tableau des 10 questions avec la carte et la phrase qui donne la réponse), `npm --prefix front run data` (0 erreur, 0 alerte), `npm test`, statut `review`. Commandes autorisées : seulement `npm --prefix front run data`, `npm --prefix front run questions-cartes` et `npm test`, lancées telles quelles depuis la racine ; toute autre commande (`node`, `grep`, `wc`, `git`…) arrête le relais. `biais` et `eclairs` seront lancés par le chef de projet.
 
 ## Notes du développeur

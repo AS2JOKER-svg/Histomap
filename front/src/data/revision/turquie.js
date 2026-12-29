@@ -143,7 +143,7 @@ export default {
       kicker: 'Crise',
       title: 'Chypre et la question kurde',
       body:
-        "En 1974, après un coup d'État visant à rattacher Chypre à la Grèce, l'armée turque intervient : l'île reste divisée. Les Kurdes, environ un Turc sur cinq selon les estimations, réclament des droits. Le conflit entre l'État et la guérilla du PKK, commencé en 1984, fait plus de 40 000 morts ; en 2025, le PKK annonce sa dissolution.",
+        "En 1974, après un coup d'État visant à rattacher Chypre à la Grèce, l'armée turque intervient : l'île reste divisée. Les Kurdes, environ un habitant de la Turquie sur cinq selon les estimations, réclament des droits. Le conflit entre l'État et la guérilla du PKK, commencé en 1984, fait plus de 40 000 morts ; en 2025, le PKK annonce sa dissolution.",
     },
   ],
 

@@ -40,7 +40,7 @@ export default {
       nom: 'Benito Juárez',
       role: 'Président du Mexique',
       dates: '1806 – 1872',
-      description: "Indien zapotèque devenu avocat, il est le premier président d'origine indigène. Ses « lois de Réforme » séparent l'Église et l'État. Il résiste à l'intervention française et reste un héros national.",
+      description: "Zapotèque devenu avocat, il est le premier président d'origine indigène. Ses « lois de Réforme » séparent l'Église et l'État. Il résiste à l'intervention française et reste un héros national.",
     },
     {
       id: 'maximilien',

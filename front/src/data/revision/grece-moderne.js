@@ -93,7 +93,7 @@ export default {
       kicker: 'Démocratie',
       title: 'Des colonels à l’Europe',
       body:
-        "De 1967 à 1974, une dictature militaire, celle des « colonels », gouverne le pays. Après sa chute, un référendum abolit la monarchie ; la Grèce démocratique entre dans la Communauté européenne en 1981.",
+        "De 1967 à 1974, une dictature militaire, celle des « colonels », gouverne le pays. Après sa chute, un référendum confirme la république et la fin de la monarchie ; la Grèce démocratique entre dans la Communauté européenne en 1981.",
     },
 
     // ── Niveau 2 ──
@@ -131,7 +131,7 @@ export default {
       kicker: 'Héritage',
       title: 'Les Jeux olympiques',
       body:
-        "Les premiers Jeux olympiques modernes ont lieu à Athènes en 1896. Lors des cérémonies d'ouverture, la délégation grecque ouvre toujours le défilé.",
+        "Les premiers Jeux olympiques modernes ont lieu à Athènes en 1896. Lors des cérémonies d'ouverture, la délégation grecque ouvre d'ordinaire le défilé.",
     },
     {
       id: 'crise',
@@ -159,7 +159,7 @@ export default {
     { id: 'occupation', carte: 'guerres', type: 'mcq', prompt: 'Quel pays occupe la Grèce avec l’Italie et la Bulgarie de 1941 à 1944 ?', options: ['L’Allemagne', 'La Turquie', 'La Hongrie', 'L’URSS'], answer: 0 },
     { id: 'civile', carte: 'guerres', type: 'tf', prompt: 'Après la Seconde Guerre mondiale, les communistes remportent la guerre civile grecque.', answer: false, explanation: 'La guerre civile (1946-1949) se termine par la victoire du gouvernement.' },
     { id: 'colonels', carte: 'democratie', type: 'mcq', prompt: 'Comment surnomme-t-on les militaires qui dirigent la Grèce de 1967 à 1974 ?', options: ['Les colonels', 'Les maréchaux', 'Les capitaines', 'Les amiraux'], answer: 0 },
-    { id: 'effet-chute', carte: 'democratie', type: 'mcq', prompt: 'Quelle est la conséquence de la chute de la dictature militaire, en 1974 ?', options: ['Un référendum écarte la monarchie', 'Le roi Constantin reprend son trône', 'Une nouvelle guerre civile commence', 'La Grèce devient une alliée de l’URSS'], answer: 0 },
+    { id: 'effet-chute', carte: 'democratie', type: 'mcq', prompt: 'Quelle est la conséquence de la chute de la dictature militaire, en 1974 ?', options: ['Un référendum confirme la république', 'Le roi Constantin reprend son trône', 'Une nouvelle guerre civile commence', 'La Grèce devient une alliée de l’URSS'], answer: 0 },
     { id: 'europe', carte: 'chronologie', type: 'mcq', prompt: 'En quelle année la Grèce entre-t-elle dans la Communauté européenne ?', options: ['1981', '1957', '1830', '2004'], answer: 0 },
     { id: 'ordre', carte: 'chronologie', type: 'order', prompt: 'Remets dans l’ordre.', items: ['Début de la guerre d’indépendance', 'Indépendance reconnue', 'Échange de populations', 'Entrée dans la Communauté européenne'] },
   ],

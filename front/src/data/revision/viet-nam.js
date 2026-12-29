@@ -20,7 +20,7 @@ export default {
       kicker: 'Territoire',
       title: 'Le Viêt Nam',
       years: [1880, 1960],
-      caption: 'Compare : en 1880, le Viêt Nam passe sous domination française ; en 1960, il est en réalité coupé en deux au 17e parallèle.',
+      caption: 'Compare : en 1880, la France ne tient que la Cochinchine, au sud ; elle domine tout le pays à partir de 1884 ; en 1960, il est en réalité coupé en deux au 17e parallèle.',
     },
     {
       id: 'indochine',

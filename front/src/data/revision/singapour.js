@@ -58,7 +58,7 @@ export default {
       kicker: 'Crise',
       title: "L'occupation japonaise",
       body:
-        "Rebaptisée Syonan (« Lumière du Sud »), l'île vit trois ans et demi sous une occupation très dure. Lors du massacre de Sook Ching, en février-mars 1942, des dizaines de milliers d'habitants d'origine chinoise sont exécutés (de 25 000 à 50 000 selon les estimations).",
+        "Rebaptisée Syonan (« Lumière du Sud »), l'île vit trois ans et demi sous une occupation très dure. Lors du massacre de Sook Ching, en février-mars 1942, des dizaines de milliers d'habitants d'origine chinoise sont exécutés. Le bilan est débattu : on l'estime souvent entre 25 000 et 50 000 morts.",
     },
     {
       id: 'independance',

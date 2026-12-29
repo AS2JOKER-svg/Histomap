@@ -95,7 +95,7 @@ export default {
       nom: 'Robert Schuman',
       role: 'Ministre français, « père de l’Europe »',
       dates: '1886 – 1963',
-      description: "Né au Luxembourg, il a connu une Lorraine tantôt allemande, tantôt française. Ministre des Affaires étrangères, il lance en 1950 l'idée d'une Europe construite pas à pas, par des « réalisations concrètes ». Il préside ensuite la première assemblée européenne.",
+      description: "Né au Luxembourg, il a connu une Lorraine tantôt allemande, tantôt française. Ministre des Affaires étrangères, il lance en 1950 l'idée d'une Europe construite pas à pas, par des « réalisations concrètes ». En 1958, il devient le premier président de l'Assemblée parlementaire européenne, ancêtre du Parlement européen.",
     },
 
     // ── Niveau 2 ──

@@ -55,7 +55,7 @@
       "info": "Samory signe un traité avec la France, qui reste fragile."
     },
     {
-      "annee": 1891,
+      "annee": 1892,
       "evenement": "Prise de Bissandougou",
       "info": "Les Français prennent la capitale ; Samory se replie vers l’est."
     },
@@ -77,13 +77,13 @@
     {
       "nom": "Face à la France",
       "debut": 1882,
-      "fin": 1891,
+      "fin": 1892,
       "resume": "Samory combat et négocie avec les Français tout en consolidant son empire.",
       "evenements": [{ "annee": 1884, "evenement": "Titre d’almamy" }, { "annee": 1887, "evenement": "Traité de Bissandougou" }]
     },
     {
       "nom": "Le second empire",
-      "debut": 1891,
+      "debut": 1892,
       "fin": 1898,
       "resume": "Chassé de l’ouest, Samory reconstitue un empire plus à l’est, au prix de grandes destructions, avant d’être capturé.",
       "evenements": [

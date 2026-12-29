@@ -74,7 +74,7 @@ export default {
       kicker: 'Indépendance',
       title: 'L’indépendance',
       body:
-        "Le Kenya devient indépendant le 12 décembre 1963. Après Jomo Kenyatta, Daniel arap Moi impose un parti unique de 1982 à 1991.",
+        "Le Kenya devient indépendant le 12 décembre 1963. Après Jomo Kenyatta, Daniel arap Moi inscrit le parti unique dans la loi, de 1982 à 1991.",
     },
     {
       id: 'crise',
@@ -112,7 +112,7 @@ export default {
       kicker: 'Sciences',
       title: 'Le garçon de Turkana',
       body:
-        "En 1984, près du lac Turkana, des chercheurs découvrent le squelette presque complet d'un jeune homme fossile vieux d'environ 1,5 million d'années.",
+        "En 1984, près du lac Turkana, des chercheurs découvrent le squelette presque complet d'un jeune garçon, un humain fossile vieux d'environ 1,5 million d'années.",
     },
     {
       id: 'coureurs',
@@ -152,14 +152,14 @@ export default {
     { id: 'camps', carte: 'mau-mau', type: 'tf', prompt: 'Pendant la révolte de 1952, des dizaines de milliers de Kényans sont détenus dans des camps, où sont pratiquées des tortures.', answer: true },
     { id: 'independance', carte: 'independance', type: 'mcq', prompt: 'En quelle année le Kenya devient-il indépendant ?', options: ['1963', '1957', '1960', '1968'], answer: 0 },
     { id: 'kenyatta', carte: 'kenyatta', type: 'mcq', prompt: 'Qui est le premier dirigeant du Kenya indépendant ?', options: ['Jomo Kenyatta', 'Daniel arap Moi', 'Julius Nyerere', 'Tom Mboya'], answer: 0 },
-    { id: 'parti', carte: 'independance', type: 'mcq', prompt: 'Quel président impose un parti unique de 1982 à 1991 ?', options: ['Daniel arap Moi', 'Julius Nyerere', 'Jomo Kenyatta', 'Mwai Kibaki'], answer: 0 },
+    { id: 'parti', carte: 'independance', type: 'mcq', prompt: 'Quel président inscrit le parti unique dans la loi en 1982 ?', options: ['Daniel arap Moi', 'Julius Nyerere', 'Jomo Kenyatta', 'Mwai Kibaki'], answer: 0 },
     { id: 'langues', carte: 'safari', type: 'mcq', prompt: 'Quelles sont les langues officielles du Kenya ?', options: ['Le swahili et l’anglais', 'Le swahili et le français', 'L’anglais et le portugais', 'Le kikuyu et l’anglais'], answer: 0 },
     { id: 'constitution', carte: 'crise', type: 'mcq', prompt: 'En quelle année une nouvelle Constitution est-elle adoptée par référendum ?', options: ['2010', '1991', '1997', '2003'], answer: 0 },
     { id: 'maathai', carte: 'maathai', type: 'mcq', prompt: 'Pour quelle action Wangari Maathai est-elle célèbre ?', options: ['Elle fait planter des millions d’arbres', 'Elle fait interdire la chasse aux éléphants', 'Elle dirige les fouilles du lac Turkana', 'Elle crée les parcs nationaux du pays'], answer: 0 },
     { id: 'turkana', carte: 'turkana', type: 'mcq', prompt: 'Que découvrent des chercheurs près du lac Turkana en 1984 ?', options: ['Le squelette d’un garçon fossile', 'Le squelette d’un dinosaure géant', 'La tombe d’un ancien roi de Nubie', 'Les ruines d’une cité swahilie'], answer: 0, explanation: 'Ce squelette presque complet a environ 1,5 million d’années.' },
     { id: 'mpesa', carte: 'economie', type: 'mcq', prompt: 'À quoi sert M-Pesa, lancé au Kenya en 2007 ?', options: ['À payer par téléphone', 'À suivre des cours à distance', 'À protéger les éléphants', 'À prévoir la météo'], answer: 0 },
     { id: 'safari', carte: 'safari', type: 'mcq', prompt: 'Que signifie le mot swahili « safari » ?', options: ['Voyage', 'Savane', 'Troupeau', 'Lion'], answer: 0 },
-    { id: 'ordre', carte: ['chronologie', 'independance', 'economie'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Début du protectorat', 'Indépendance du Kenya', 'Le parti unique est imposé', 'Lancement de M-Pesa', 'Constitution adoptée par référendum'] },
+    { id: 'ordre', carte: ['chronologie', 'independance', 'economie'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Début du protectorat', 'Indépendance du Kenya', 'Le parti unique est inscrit dans la loi', 'Lancement de M-Pesa', 'Constitution adoptée par référendum'] },
   ],
 
   recap: [

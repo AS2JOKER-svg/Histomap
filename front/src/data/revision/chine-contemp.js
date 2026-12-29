@@ -32,7 +32,7 @@ export default {
       title: 'Un immense territoire',
       years: [1800, 1914, 1960],
       caption:
-        "Compare : la Mongolie extérieure se détache de la Chine au début du XXe siècle ; la République populaire prend le contrôle du Tibet en 1950.",
+        "Compare : la Mongolie extérieure se détache de la Chine au début du XXe siècle ; la République populaire prend le contrôle du Tibet en 1950-1951.",
     },
     {
       id: 'republique',

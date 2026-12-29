@@ -102,7 +102,7 @@ export default {
       nom: 'Kartini',
       role: 'Pionnière des droits des femmes',
       dates: '1879 – 1904',
-      description: "Fille d'un noble javanais, elle réclame dans ses lettres l'éducation des filles et ouvre une école pour elles. Ses lettres sont publiées après sa mort. Son anniversaire, le 21 avril, est une fête nationale.",
+      description: "Fille d'un noble javanais, elle réclame dans ses lettres l'éducation des filles et ouvre une école pour elles. Ses lettres sont publiées après sa mort. Une journée nationale lui est consacrée, le 21 avril.",
     },
     {
       id: 'pancasila',

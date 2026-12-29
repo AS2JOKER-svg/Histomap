@@ -82,7 +82,7 @@ export default {
       nom: 'Bataille de Poltava',
       annee: 1709,
       adversaires: ['Russie de Pierre le Grand'],
-      allies: ['Suède (Charles XII)', 'Cosaques de Mazeppa'],
+      allies: ['Suède (Charles XII)', 'Cosaques de Mazepa'],
       vainqueur: 'La Russie',
       consequences: "En Ukraine, l'armée suédoise, épuisée par un hiver terrible, est détruite. C'est le tournant de la grande guerre du Nord (1700-1721) : la Russie remplace la Suède comme puissance dominante de la Baltique.",
     },
@@ -123,7 +123,7 @@ export default {
       nom: 'Christine de Suède',
       role: 'Reine',
       dates: 'règne 1632 – 1654',
-      description: "Reine à six ans, très cultivée, elle invite à Stockholm, sa capitale, le philosophe français Descartes, qui y meurt en 1650. En 1654, elle abdique, se convertit au catholicisme et s'installe à Rome.",
+      description: "Reine à cinq ans, très cultivée, elle invite à Stockholm, sa capitale, le philosophe français Descartes, qui y meurt en 1650. En 1654, elle abdique, se convertit au catholicisme et s'installe à Rome.",
     },
     {
       id: 'vasa',

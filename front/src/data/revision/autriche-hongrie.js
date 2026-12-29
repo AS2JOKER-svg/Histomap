@@ -10,7 +10,7 @@ export default {
       kicker: 'Création',
       title: "Naissance de l'Empire d'Autriche",
       body:
-        "Depuis le Moyen Âge, la famille des Habsbourg règne sur l'Autriche, la Bohême et la Hongrie. En 1804, face à Napoléon devenu empereur, François II prend le titre d'empereur d'Autriche. En 1806, il renonce au vieux Saint-Empire romain germanique, qui disparaît.",
+        "La famille des Habsbourg règne sur l'Autriche depuis le Moyen Âge, sur la Bohême et la Hongrie depuis 1526. En 1804, face à Napoléon devenu empereur, François II prend le titre d'empereur d'Autriche. En 1806, il renonce au vieux Saint-Empire romain germanique, qui disparaît.",
       highlight: { value: '1804', label: "création de l'Empire d'Autriche" },
     },
     {

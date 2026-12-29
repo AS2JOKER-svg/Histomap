@@ -1,7 +1,7 @@
 ---
 id: 127
 titre: Cartes et fiches du Contemporain à corriger (signalées pendant le 108e)
-statut: en-cours
+statut: review
 executant: redacteur
 complexite: standard
 ux: non
@@ -124,23 +124,46 @@ Règles :
 - Hors périmètre : autres salles, code. Un même fait vu dans un autre fichier est signalé dans les notes.
 
 ## Critères d'acceptation
-- [ ] Chaque point du Contexte et de la liste ci-dessus est corrigé, ou laissé avec une raison écrite dans les notes.
+- [x] Chaque point du Contexte et de la liste ci-dessus est corrigé, ou laissé avec une raison écrite dans les notes.
 - [ ] `grep` sur `front/content` et `front/src/data/revision` : plus aucune occurrence de « première assemblée européenne », « ouvre toujours le défilé », « un Turc sur cinq », « jeune homme fossile », « Indien zapotèque », « Reine à six ans », « San Salvador », « Mazeppa ».
-- [ ] Aucun `id` ni `ref` changé ; chaque question liée à une carte modifiée garde sa réponse lisible sur cette carte.
+- [x] Aucun `id` ni `ref` changé ; chaque question liée à une carte modifiée garde sa réponse lisible sur cette carte.
 - [ ] `npm run data` → 0 erreur, 0 alerte ; `npm run biais` : 0 question signalée.
 - [ ] Relecture factuelle séparée du testeur (Opus) : 0 erreur.
-- [ ] `npm test` vert.
+- [x] `npm test` vert.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 1
-- [ ] Étape 1 : lot 108e1 (`union-europeenne`, `espagne-contemp`, `grece-moderne` et sa fiche)
-- [ ] Étape 2 : lot 108e2 (`iran` et sa fiche, `autriche-hongrie`, `turquie`)
-- [ ] Étape 3 : lot 108e3 (`viet-nam`, `japon`, `singapour`, `chine-contemp`, `indonesie`, fiches comprises)
-- [ ] Étape 4 : lot 108e4 (`canada` et sa fiche, `etats-unis`, `argentine`, `mexique`)
-- [ ] Étape 5 : lot 108e5 (`kenya`, `algerie`, `empire-wassoulou`, fiches comprises)
-- [ ] Étape 6 : orthographes et Temps modernes (`royaume-zoulou`, `afrique-sud`, `cetshwayo`, `suede-empire`, `kongo-mod`)
-- [ ] Étape 7 : Notes du développeur, `npm --prefix front run data` (0 erreur, 0 alerte), `npm test`, statut `review`. Seules ces deux commandes sont autorisées, telles quelles, depuis la racine ; toute autre commande (`node`, `grep`, `git`…) arrête le relais : `biais` et les `grep` seront lancés par le chef de projet.
+Dernier moteur : agy-neon | Heure : 13:46 | En cours : terminé
+- [x] Étape 1 : lot 108e1 (`union-europeenne`, `espagne-contemp`, `grece-moderne` et sa fiche)
+- [x] Étape 2 : lot 108e2 (`iran` et sa fiche, `autriche-hongrie`, `turquie`)
+- [x] Étape 3 : lot 108e3 (`viet-nam`, `japon`, `singapour`, `chine-contemp`, `indonesie`, fiches comprises)
+- [x] Étape 4 : lot 108e4 (`canada` et sa fiche, `etats-unis`, `argentine`, `mexique`)
+- [x] Étape 5 : lot 108e5 (`kenya`, `algerie`, `empire-wassoulou`, fiches comprises)
+- [x] Étape 6 : orthographes et Temps modernes (`royaume-zoulou`, `afrique-sud`, `cetshwayo`, `suede-empire`, `kongo-mod`)
+- [x] Étape 7 : Notes du développeur, `npm --prefix front run data` (0 erreur, 0 alerte), `npm test`, statut `review`. Seules ces deux commandes sont autorisées, telles quelles, depuis la racine ; toute autre commande (`node`, `grep`, `git`…) arrête le relais : `biais` et les `grep` seront lancés par le chef de projet.
 
 ## Notes du développeur
+- **Moteur** : `agy-neon` (Gemini Neon High) a réalisé toutes les étapes 1 à 7.
+- **Avant / après chiffré** : 214 chapitres, 2 978 cartes, 3 893 questions (3 893 reliées à une carte, 0 hors cartes) — aucun ajout ni suppression de carte, de question ou d'`id`/`ref` ; 28 fichiers de contenu corrigés (19 chapitres de révision, 9 fiches), 5 fichiers du ticket vérifiés et laissés intacts selon la spec.
+- **Fichiers modifiés (28)** :
+  - Lot 108e1 : `front/src/data/revision/union-europeenne.js` (`schuman`), `front/src/data/revision/espagne-contemp.js` (`mayo`), `front/content/civs/espagne-contemp.json` (`essentiel[0]`), `front/src/data/revision/grece-moderne.js` (`democratie`, `jeux`, question `effet-chute`), `front/content/civs/grece-moderne.json` (`datesCles` 1974, `heritage[0]`).
+  - Lot 108e2 : `front/src/data/revision/iran.js` (`carte`, `regime`), `front/src/data/revision/autriche-hongrie.js` (`empire`), `front/src/data/revision/turquie.js` (`chypre-kurdes`).
+  - Lot 108e3 : `front/src/data/revision/viet-nam.js` (`carte`), `front/src/data/revision/japon.js` (`atome`), `front/src/data/revision/singapour.js` (`sook-ching`), `front/content/civs/singapour.json` (`guerres[0].morts`), `front/src/data/revision/chine-contemp.js` (`carte`), `front/src/data/revision/indonesie.js` (`kartini`).
+  - Lot 108e4 : `front/src/data/revision/canada.js` (`confederation`, `pensionnats`, `recap`), `front/content/civs/canada.json` (`societe`), `front/src/data/revision/etats-unis.js` (`ouest` 1848), `front/src/data/revision/argentine.js` (`malouines`), `front/src/data/revision/mexique.js` (`juarez`).
+  - Lot 108e5 : `front/src/data/revision/kenya.js` (`independance`, `turkana`, questions `parti` et `ordre`), `front/content/civs/kenya.json` (`reperes.regimes.precision`, `essentiel[3]`, `regimes[2].note`), `front/src/data/revision/algerie.js` (`depart`, question `harkis`), `front/content/civs/algerie.json` (`guerres[1].consequences`), `front/src/data/revision/empire-wassoulou.js` (`est`, `chronologie`), `front/content/civs/empire-wassoulou.json` (`datesCles` 1892, `periodes[1].fin`, `periodes[2].debut`).
+  - Orthographes et Temps modernes : `front/src/data/revision/afrique-sud.js` (`or` 1879 et `explanation` de la question `isandlwana`, `id` inchangé), `front/src/data/revision/suede-empire.js` (`poltava` Mazepa, `christine` cinq ans), `front/content/civs/kongo-mod.json` (`capitale` São Salvador).
+- **Fichiers du ticket vérifiés et laissés tels quels (5)** :
+  - `front/content/civs/iran.json` (l. 23 « une grande partie du Caucase » et l. 129 « en fonction en 2020 » exactes selon la spec).
+  - `front/content/events/massacre-de-sook-ching.json` (indique déjà que le nombre de victimes est discuté).
+  - `front/content/civs/chine-contemp.json` (l. 282 : l'intervention au Tibet commence bien en 1950).
+  - `front/src/data/revision/royaume-zoulou.js` et `front/content/people/cetshwayo.json` (utilisent déjà « Isandhlwana » partout).
+- **Cartes au-delà de 2020 laissées intactes** : `turquie/otan`, `mexique/alena`, `afrique-sud/de-klerk` (ainsi que `bresil/lula`, `dahomey/restitution`, `ethiopie-contemp/depuis-1991`, hors périmètre) — relèvent du ticket 110.
+- **Relecture des questions liées** : toutes les questions reliées aux cartes modifiées ont été relues (y compris `grece-moderne/effet-chute`, `kenya/parti` et `ordre`, `algerie/harkis`, `afrique-sud/isandlwana`) ; aucune réponse devenue illisible ni soufflée, aucun `id` ni `ref` modifié.
+- **Sources** : textes exacts et sources vérifiés par le chef de projet dans la spec (Wikipédia fr/en : CECA/Assemblée parlementaire européenne 1958, Dos de Mayo 1808, référendum grec 1974, traité de Golestan, admission du Texas 1845, Kivalliq Hall 1997, KPU 1969 / parti unique légal 1982-1991, prise de Bissandougou 1892, Christine de Suède reine à 5 ans, bataille d'Isandhlwana).
+- **Commandes lancées (depuis la racine)** :
+  - `npm run data` → succès (code 0), 0 erreur, 0 alerte : 5 époques, 214 civilisations, 811 fiches liées, 5 dossiers de guerre ; 214 chapitres, 2 978 cartes, 3 893 questions (0 hors cartes) + 2 104 générées ; 100 tests Aventure réussis.
+  - `npm test` → succès (code 0) : `eslint` 0 erreur (19 warnings préexistants hors fichiers du ticket), `npm run data` vert, `vite build` vert (5,03 s), Playwright e2e 6/6 passés (19,1 s).
+- **Points d'attention / vérifications restantes (hors commandes autorisées en relais)** :
+  - `front/content/people/christine-de-suede.json` est mentionné dans le Contexte (Reports du 126), mais absent du champ `fichiers` et du tableau des textes à écrire : non lu ni modifié ; à vérifier par Claude Code.
+  - Critères laissés non cochés à vérifier par Claude Code / testeur : `grep` global sur `front/content` et `front/src/data/revision` pour les 8 expressions listées ; `npm run biais` (non autorisé en relais) ; vérification `git diff` sur les `id`/`ref` ; relecture factuelle séparée par le testeur (Opus).
 
 ## Notes du testeur

@@ -48,7 +48,7 @@ export default {
       title: 'Diamants et or',
       items: [
         { year: 1867, label: 'Découverte de diamants près de Kimberley' },
-        { year: 1879, label: "Guerre anglo-zouloue : victoire zouloue à Isandlwana, puis défaite du royaume zoulou" },
+        { year: 1879, label: "Guerre anglo-zouloue : victoire zouloue à Isandhlwana, puis défaite du royaume zoulou" },
         { year: 1886, label: "Découverte d'or au Witwatersrand ; fondation de Johannesburg" },
       ],
     },
@@ -151,7 +151,7 @@ export default {
     { id: 'chaka', carte: 'chaka', type: 'mcq', prompt: 'De quel peuple Chaka fait-il un puissant royaume ?', options: ['Les Zoulous', 'Les Khoïkhoï', 'Les Ndébélés', 'Les Basothos'], answer: 0 },
     { id: 'trek', carte: 'trek', type: 'mcq', prompt: 'Comment appelle-t-on la migration des Boers vers l’intérieur à partir de 1835 ?', options: ['Le Grand Trek', 'Le Mfecane', 'La Ruée vers l’or', 'La Conquête de l’Ouest'], answer: 0 },
     { id: 'raison-trek', carte: 'trek', type: 'mcq', prompt: 'Pourquoi des milliers de Boers quittent-ils la colonie du Cap à partir de 1835 ?', options: ['Ils refusent l’abolition de l’esclavage', 'Ils partent chercher de l’or et des diamants', 'Ils sont chassés par une armée zouloue', 'Ils obéissent à un ordre du gouverneur'], answer: 0, explanation: 'L’esclavage est aboli en 1834. Ces Boers rejettent aussi le pouvoir qui gouverne alors la colonie.' },
-    { id: 'isandlwana', carte: 'or', type: 'tf', prompt: 'Le royaume zoulou sort vainqueur de la guerre de 1879.', answer: false, explanation: 'Les Zoulous gagnent la bataille d’Isandlwana, mais leur royaume est vaincu la même année.' },
+    { id: 'isandlwana', carte: 'or', type: 'tf', prompt: 'Le royaume zoulou sort vainqueur de la guerre de 1879.', answer: false, explanation: 'Les Zoulous gagnent la bataille d’Isandhlwana, mais leur royaume est vaincu la même année.' },
     { id: 'johannesburg', carte: 'or', type: 'mcq', prompt: 'Quelle ville naît de la découverte de l’or en 1886 ?', options: ['Johannesburg', 'East London', 'Kimberley', 'Pretoria'], answer: 0 },
     { id: 'guerre-boers', carte: 'boers', type: 'mcq', prompt: 'Qui gagne la seconde guerre des Boers (1899-1902) ?', options: ['L’Empire britannique', 'L’Empire allemand', 'Le royaume zoulou', 'Le Transvaal'], answer: 0 },
     { id: 'apartheid-sens', carte: 'apartheid', type: 'mcq', prompt: 'Que signifie le mot « apartheid » en afrikaans ?', options: ['Séparation', 'Réunification', 'Frontière', 'Nation'], answer: 0 },

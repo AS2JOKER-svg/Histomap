@@ -30,7 +30,7 @@ export default {
       title: 'La conquête de l’Ouest',
       items: [
         { year: 1803, label: 'Achat de la Louisiane à la France de Bonaparte' },
-        { year: 1848, label: 'Victoire sur le Mexique : Californie, Texas, Nouveau-Mexique' },
+        { year: 1848, label: 'Victoire sur le Mexique : Californie et Nouveau-Mexique' },
         { year: 1869, label: 'Premier chemin de fer transcontinental' },
         { year: 1890, label: 'Massacre de Wounded Knee : fin des guerres indiennes' },
       ],

@@ -1,14 +1,14 @@
 ---
 id: 127
 titre: Cartes et fiches du Contemporain à corriger (signalées pendant le 108e)
-statut: review
+statut: en-cours
 executant: redacteur
 complexite: standard
 ux: non
 contenu: oui
 taille: M
 phase: 1
-fichiers: [front/src/data/revision/union-europeenne.js, front/src/data/revision/espagne-contemp.js, front/src/data/revision/grece-moderne.js, front/src/data/revision/iran.js, front/src/data/revision/autriche-hongrie.js, front/src/data/revision/turquie.js, front/src/data/revision/viet-nam.js, front/src/data/revision/japon.js, front/src/data/revision/singapour.js, front/src/data/revision/chine-contemp.js, front/src/data/revision/indonesie.js, front/src/data/revision/canada.js, front/src/data/revision/etats-unis.js, front/src/data/revision/argentine.js, front/src/data/revision/mexique.js, front/src/data/revision/kenya.js, front/src/data/revision/algerie.js, front/src/data/revision/empire-wassoulou.js, front/src/data/revision/royaume-zoulou.js, front/src/data/revision/afrique-sud.js, front/src/data/revision/suede-empire.js, front/content/civs/espagne-contemp.json, front/content/civs/grece-moderne.json, front/content/civs/iran.json, front/content/civs/chine-contemp.json, front/content/civs/canada.json, front/content/civs/singapour.json, front/content/civs/kenya.json, front/content/civs/algerie.json, front/content/civs/empire-wassoulou.json, front/content/civs/kongo-mod.json, front/content/conflicts.json, front/content/people/cetshwayo.json, front/content/events/massacre-de-sook-ching.json]
+fichiers: [front/src/data/revision/union-europeenne.js, front/src/data/revision/espagne-contemp.js, front/src/data/revision/grece-moderne.js, front/src/data/revision/iran.js, front/src/data/revision/autriche-hongrie.js, front/src/data/revision/turquie.js, front/src/data/revision/viet-nam.js, front/src/data/revision/japon.js, front/src/data/revision/singapour.js, front/src/data/revision/chine-contemp.js, front/src/data/revision/indonesie.js, front/src/data/revision/canada.js, front/src/data/revision/etats-unis.js, front/src/data/revision/argentine.js, front/src/data/revision/mexique.js, front/src/data/revision/kenya.js, front/src/data/revision/algerie.js, front/src/data/revision/empire-wassoulou.js, front/src/data/revision/royaume-zoulou.js, front/src/data/revision/afrique-sud.js, front/src/data/revision/suede-empire.js, front/content/civs/espagne-contemp.json, front/content/civs/grece-moderne.json, front/content/civs/iran.json, front/content/civs/chine-contemp.json, front/content/civs/canada.json, front/content/civs/singapour.json, front/content/civs/kenya.json, front/content/civs/algerie.json, front/content/civs/empire-wassoulou.json, front/content/civs/kongo-mod.json, front/content/conflicts.json, front/content/people/cetshwayo.json, front/content/people/christine-de-suede.json, front/content/events/massacre-de-sook-ching.json]
 ---
 ## Contexte
 Erreurs et formulations trop affirmatives vues par les rédacteurs et les testeurs des lots 108e (sprint 009), non corrigées car les cartes étaient hors périmètre. Détails, sources et textes proposés : notes des tickets 108e1 à 108e5.
@@ -142,6 +142,11 @@ Dernier moteur : agy-neon | Heure : 13:38 | En cours : terminé
 - [x] Étape 7 : Notes du développeur, `npm --prefix front run data` (0 erreur, 0 alerte), `npm test`, statut `review`. Seules ces deux commandes sont autorisées, telles quelles, depuis la racine ; toute autre commande (`node`, `grep`, `git`…) arrête le relais : `biais` et les `grep` seront lancés par le chef de projet.
 - [x] Étape 8 : `front/content/conflicts.json`, l. 296 : `"lieu": "Isandlwana"` → `"lieu": "Isandhlwana"` (ce seul mot).
 - [x] Étape 9 : `front/src/data/revision/viet-nam.js`, carte `carte` : « ; en 1960, il est en réalité coupé en deux » → « ; en 1960, le Viêt Nam est en réalité coupé en deux ». Puis statut `review`. Ne lancer aucune commande : le chef de projet lance les tests.
+- [ ] Étape 10 (après revue) : `front/content/people/christine-de-suede.json`, `description` : « reine à 6 ans » → « reine à 5 ans ».
+- [ ] Étape 11 (après revue) : `front/src/data/revision/japon.js`, carte `atome` : « entre 150 000 et 250 000 personnes environ » → « entre 110 000 et 210 000 personnes environ ».
+- [ ] Étape 12 (après revue) : `front/src/data/revision/empire-wassoulou.js`. Carte `est` : « Après la prise de sa capitale, Bissandougou, en 1892, Samory déplace tout son empire » → « Les Français attaquent sa capitale, Bissandougou, dès 1891 et l'occupent en 1892. Samory déplace alors tout son empire ». Carte `chronologie`, 1892 : « Prise de Bissandougou » → « Occupation durable de Bissandougou ».
+- [ ] Étape 13 (après revue) : `front/content/civs/empire-wassoulou.json`, `datesCles` 1892 : `evenement` « Prise de Bissandougou » → « Occupation de Bissandougou » ; `info` → « Déjà prise en 1891, la capitale est occupée durablement par les Français ; Samory se replie vers l’est. »
+- [ ] Étape 14 (après revue) : `front/src/data/revision/viet-nam.js`, carte `carte`, `caption` → « Compare : en 1880, la France ne tient que la Cochinchine, au sud ; elle domine tout le pays dès 1884. En 1960, le Viêt Nam est coupé en deux au 17e parallèle. » Puis statut `review`. Ne lancer aucune commande.
 
 ## Notes du développeur
 - **Moteur** : `agy-neon` (Gemini Neon High) a réalisé toutes les étapes 1 à 9 (étapes 1 à 7 lors du premier passage, étapes 8 et 9 lors de la reprise des retouches).
@@ -173,3 +178,28 @@ Dernier moteur : agy-neon | Heure : 13:38 | En cours : terminé
 **Contrôle du chef de projet** : 41 remplacements du tableau comparés par script (texte d'arrivée présent, texte de départ absent) ; `grep` des 8 expressions et de « Isandlwana » : 0 occurrence affichée ; étapes 8 et 9 (`conflicts.json`, légende du Viêt Nam) par `agy-neon` ; lint, `validate`, build et 6 e2e → code 0 ; `biais` : 0 question signalée.
 
 ## Notes du testeur
+
+### Verdict du 2026-12-29 : RENVOYÉ
+- Tests : `npm test` → code 0 : lint 0 erreur (19 avertissements), 100 tests Aventure, build, 6 e2e sur 6 (17,7 s). `npm run biais`, lancé ensuite → 3 893 questions, 0 `nettementPlusLongue`, 0 `reponseDansEnonce`, 0 `leurreSuspect`.
+- Critères :
+  - Chaque point du Contexte corrigé ou laissé avec une raison ❌ : `people/christine-de-suede.json` (nommé dans « Reports du 126 ») dit encore « reine à 6 ans ».
+  - `grep` des 8 expressions ✅ : 0 occurrence ; « Isandlwana » ne reste que dans un `id`.
+  - Aucun `id` ni `ref` changé ✅ : `id`, `ref`, `carte`, `type`, `answer` comparés par script entre `main` et la branche, 19 chapitres identiques ; aucun `id` ni `ref` dans le diff des fiches. Questions liées aux cartes modifiées relues : une seule bonne réponse, lisible sur la carte, non soufflée.
+  - `npm run data` et `biais` ✅ (compilation et validateurs passés dans `npm test`).
+  - Relecture factuelle à 0 erreur ❌ : voir les corrections.
+  - `npm test` vert ✅
+- Diff : conforme (29 fichiers de contenu, tous dans `fichiers`, plus le ticket). Aucun `.env`, aucun test ni validateur touché.
+- Relecture factuelle : toutes les lignes modifiées relues ; 3 contradictions avec un autre texte du jeu, 1 formulation à nuancer.
+- Corrections demandées (bloquantes) :
+  1. `front/content/people/christine-de-suede.json`, `description` (fichier à ajouter à `fichiers`) — contredit la carte « Reine à cinq ans » — « reine à 6 ans » → « reine à 5 ans ».
+  2. `front/src/data/revision/japon.js`, carte `atome` — « entre 150 000 et 250 000 » contredit la fiche `events/bombardements-d-hiroshima-et-nagasaki.json` (« Environ 110 000 à 210 000 »). Les deux fourchettes existent (Wikipédia en : 150 000 à 246 000 ; A. Wellerstein, Bulletin of the Atomic Scientists, 2020 : 110 000 à 210 000), mais le jeu doit n'en donner qu'une. Proposé : « Elles tuent entre 110 000 et 210 000 personnes environ d'ici la fin de 1945, selon les estimations. »
+  3. `front/content/wars/guerres-napoleoniennes.json`, l. 271 (fichier à ajouter à `fichiers`) — le texte met Joseph sur le trône avant le 2 mai, à l'inverse de la carte et de la fiche corrigées, et de sa propre frise (2 mai, puis juin 1808). Remplacer « En 1808, Napoléon fait abdiquer les rois d’Espagne et donne la couronne à son frère Joseph. Le 2 mai, Madrid se soulève : c’est le début d’une longue guerre, où » par « Le 2 mai 1808, Madrid se soulève. Napoléon fait abdiquer les rois d’Espagne et donne la couronne à son frère Joseph : c’est le début d’une longue guerre, où ».
+  4. Bissandougou — 1892 est la bonne date pour l'occupation durable, donc pour les bornes de période (à garder). Mais la ville est déjà prise par Archinard en avril 1891 : « prise en 1892 » seul laisse croire à une première prise. Les sources se contredisent sur qui l'a brûlée (Archinard en 1891, ou Samory en 1892) : ne pas en parler.
+     - `front/src/data/revision/empire-wassoulou.js`, `est` : « Après la prise de sa capitale, Bissandougou, en 1892, Samory » → « Après la prise de sa capitale, Bissandougou, attaquée dès 1891 et occupée en 1892, Samory ».
+     - même fichier, `chronologie`, 1892 : « Prise de Bissandougou » → « Occupation durable de Bissandougou ».
+     - `front/content/civs/empire-wassoulou.json`, `datesCles` 1892 : `evenement` → « Occupation de Bissandougou » ; `info` → « Déjà prise en 1891, la capitale est occupée durablement par les Français ; Samory se replie vers l’est. »
+- Conseillé (non bloquant) :
+  - `wars/seconde-guerre-mondiale.json`, l. 624 : « plus de 100 000 personnes sur le coup » s'accorde mal avec un bas de fourchette de 110 000 à la fin de 1945 ; à revoir dans un autre ticket.
+  - `viet-nam.js`, légende `carte` : + 41 % (règle : + 25 % au plus), texte dicté par la spec. Plus court : « Compare : en 1880, la France ne tient que la Cochinchine, au sud ; elle domine tout le pays dès 1884. En 1960, il est coupé en deux au 17e parallèle. »
+- Vérifié avec une source (Wikipédia fr, en ou de, lues le 29/12/2026) : Schuman, premier président de l'Assemblée de 1958 à 1960 ; Joseph roi après le 2 mai ; Khamenei, Guide de 1989 à sa mort le 28 février 2026 ; traités de 1813 et 1828 (Arménie, Azerbaïdjan, Géorgie orientale, Daghestan : « une partie de la Géorgie » est juste) ; Sook Ching, 25 000 à 50 000 pour Singapour, bilan contesté ; harkis, auxiliaires de l'armée française ; trois colonies, quatre provinces ; dernier pensionnat financé par l'État fédéral fermé en 1997 ; monarchie grecque abolie le 1er juin 1973, confirmé le 8 décembre 1974 ; Kurdes, 15 à 25 % ; Cochinchine, 1862 ; Tibet, octobre 1950 à octobre 1951 ; journée de Kartini, 21 avril ; KANU, parti unique de fait en 1969, légal de juin 1982 à décembre 1991 ; garçon de Turkana, 1984, 1,5 à 1,6 million d'années ; Christine, reine à cinq ans ; Texas, 29 décembre 1845 ; Grèce en tête du défilé par tradition. Bissandougou : prise en avril 1891 (fr « Bissandougou », en « Samori Ture » et « Bissandugu »), occupée par Humbert le 12 janvier 1892 (de « Bissandougou »), « juin 1892 » dans fr « Samory Touré ».
+- De mémoire seulement : Bohême et Hongrie aux Habsbourg depuis 1526 ; protectorat sur l'Annam et le Tonkin en 1884 ; Malouines revendiquées par l'Argentine ; Juárez zapotèque ; graphies « Mazepa », « São Salvador » et « Isandhlwana » (cohérentes dans tout le jeu). Aucun doute sur ces points.

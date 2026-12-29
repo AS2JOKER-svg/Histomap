@@ -98,6 +98,15 @@ export default {
       body:
         "En 1967, un référendum permet de compter les Aborigènes dans la population nationale. En 1992, la justice reconnaît qu'ils avaient des droits sur leurs terres avant 1788 (arrêt Mabo).",
     },
+    {
+      id: 'voix',
+      tier: 1,
+      type: 'text',
+      kicker: 'Droits',
+      title: 'Le référendum sur la « Voix »',
+      body:
+        "En 2023, les Australiens votent sur la « Voix » : un conseil inscrit dans la Constitution, qui aurait donné l'avis des Aborigènes et des insulaires du détroit de Torres au Parlement et au gouvernement. Environ 60 % des votants disent non : le projet est rejeté.",
+    },
 
     // ── Niveau 2 ──
     {
@@ -144,15 +153,6 @@ export default {
       title: 'Uluru',
       body:
         "Le grand rocher sacré d'Uluru a été rendu à ses propriétaires aborigènes, les Anangu, en 1985. Depuis 2019, il est interdit de l'escalader.",
-    },
-    {
-      id: 'voix',
-      tier: 2,
-      type: 'text',
-      kicker: 'Droits',
-      title: 'Le référendum sur la « Voix »',
-      body:
-        "En 2023, les Australiens votent sur la « Voix » : un conseil inscrit dans la Constitution, qui aurait donné l'avis des Aborigènes et des insulaires du détroit de Torres au Parlement et au gouvernement. Environ 60 % des votants disent non : le projet est rejeté.",
     },
   ],
 

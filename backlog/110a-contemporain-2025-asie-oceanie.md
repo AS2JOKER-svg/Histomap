@@ -1,7 +1,7 @@
 ---
 id: 110a
 titre: Australie, Indonésie, Singapour, Thaïlande et Viêt Nam jusqu'en 2025
-statut: en-cours
+statut: review
 executant: redacteur
 complexite: standard
 ux: non
@@ -107,7 +107,7 @@ Les 5 salles sont des annexes : Approfondir n'y existe pas, une carte `tier: 2` 
 - [ ] Relecture factuelle séparée (testeur sur Opus) : 0 erreur, 0 formulation partisane, règles « jusqu'en 2025 » du guide respectées.
 
 ## Journal de relais
-Dernier moteur : agy-neon | Heure : 15:29 | En cours : étape 12
+Dernier moteur : agy-neon | Heure : 16:36 | En cours : terminé
 - [x] Étape 1 : `front/content/civs/australie.json`
 - [x] Étape 2 : `front/src/data/revision/australie.js`
 - [x] Étape 3 : `front/content/civs/indonesie.json`
@@ -119,13 +119,13 @@ Dernier moteur : agy-neon | Heure : 15:29 | En cours : étape 12
 - [x] Étape 9 : `front/content/civs/viet-nam.json`
 - [x] Étape 10 : `front/src/data/revision/viet-nam.js`
 - [x] Étape 11 : Notes du développeur, `npm run data`, `npm test`, statut `review`. Seules ces commandes sont autorisées, telles quelles ; toute autre (`node`, `grep`, `git`…) arrête le relais. Laisser décochés les critères qui demandent `grep`, le diff ou la relecture.
-- [ ] Étape 12 : `front/src/data/revision/australie.js`, carte `voix` (section 6)
-- [ ] Étape 13 : `front/src/data/revision/indonesie.js`, carte `nusantara`
-- [ ] Étape 14 : `front/src/data/revision/thailande.js`, carte `frontiere-cambodge`
-- [ ] Étape 15 : `front/content/civs/viet-nam.json`, population
-- [ ] Étape 16 : `front/content/civs/indonesie.json`, `description`
-- [ ] Étape 17 : `front/content/people/lee-kuan-yew.json`
-- [ ] Étape 18 : compléter les Notes du développeur, `npm run data`, `npm test`, statut `review` (mêmes commandes autorisées qu'à l'étape 11)
+- [x] Étape 12 : `front/src/data/revision/australie.js`, carte `voix` (section 6)
+- [x] Étape 13 : `front/src/data/revision/indonesie.js`, carte `nusantara`
+- [x] Étape 14 : `front/src/data/revision/thailande.js`, carte `frontiere-cambodge`
+- [x] Étape 15 : `front/content/civs/viet-nam.json`, population
+- [x] Étape 16 : `front/content/civs/indonesie.json`, `description`
+- [x] Étape 17 : `front/content/people/lee-kuan-yew.json`
+- [x] Étape 18 : compléter les Notes du développeur, `npm run data`, `npm test`, statut `review` (mêmes commandes autorisées qu'à l'étape 11)
 
 ## Notes du développeur
 - **Moteur** : `agy-neon` (étapes 1 à 11).
@@ -157,6 +157,27 @@ Dernier moteur : agy-neon | Heure : 15:29 | En cours : étape 12
   - Note : dans `front/src/data/revision/singapour.js`, la question `logement` mentionne « Vers 2020 » ; conservée telle quelle car hors spec (« Hors périmètre : toute autre phrase »).
   - Aucun point factuel incertain : tous les textes ont été recopiés à la lettre depuis la spec.
 **Vérifié par le chef de projet** : `grep` du critère 1 → rien ; diff relu en entier, conforme à la spec ; aucun `id` retiré ; questions générées inchangées (2 104), donc aucune sur `frontiere-cambodge` ; lint et `test:e2e` (contenu à 0 erreur, 101 tests unitaires, build, 6 e2e) verts. Liens des sources ajoutées : 200, sauf PEO, ABS, CSIS, Istana et Population in Brief, qui bloquent les visites automatiques (trouvés par recherche, page non ouverte).
+
+### Corrections (section 6, étapes 12 à 18)
+- **Moteur** : `agy-neon` (étapes 12 à 18).
+- **Fichiers modifiés** :
+  - `front/src/data/revision/australie.js` : carte `voix` passée en `tier: 1` et déplacée juste avant `// ── Niveau 2 ──` (texte inchangé).
+  - `front/src/data/revision/indonesie.js` : carte `nusantara` passée en `tier: 1` et déplacée juste avant `// ── Niveau 2 ──` (texte inchangé).
+  - `front/src/data/revision/thailande.js` : carte `frontiere-cambodge` passée en `tier: 1` et déplacée juste avant `// ── Niveau 2 ──` (texte inchangé).
+  - `front/content/civs/viet-nam.json` : `reperes.population.valeur` → « Environ 102 millions en 2025 ».
+  - `front/content/civs/indonesie.json` : fin de `description` → « l’Indonésie est devenue l’un des pays qui comptent le plus de musulmans au monde. ».
+  - `front/content/people/lee-kuan-yew.json` : « au pouvoir depuis 1959 » → « au pouvoir à partir de 1959 ».
+  - `backlog/110a-contemporain-2025-asie-oceanie.md` (journal de relais, notes, statut `review`).
+  - (Fichiers générés par `npm run data` dans `front/src/data/` non édités à la main.)
+- **Avant / après chiffré (après corrections)** :
+  - `australie`, `indonesie`, `thailande` : 9 → 10 cartes `tier: 1` (Découvrir) chacune, 5 cartes `tier: 2` chacune (15 cartes au total par chapitre).
+  - Total des 5 chapitres : 70 → 73 cartes (+3, toutes `tier: 1`), 86 → 88 questions (+2). Aucun `id` renommé ou supprimé ; nombre de questions générées inchangé (2 104).
+- **Commandes lancées et résultat exact** :
+  - `npm run data` → exit 0, 0 erreur, 0 alerte (`5 époques, 214 civilisations, 811 fiches liées, 214 chapitres, 2981 cartes, 3895 questions (3895 reliées à une carte, 0 hors cartes) + 2104 générées depuis les cartes ; 101 tests Aventure réussis`).
+  - `npm test` → exit 0 (`eslint` : 0 erreur, 19 warnings préexistants hors fichiers touchés ; `npm run data` vert ; `vite build` vert en 5.05s ; `playwright test` : 6 passed en 21.5s).
+- **Points d'attention / reste à vérifier par Claude Code et le testeur** :
+  - Critères laissés décochés (commandes hors liste autorisée ou relecture séparée) : vérification du diff git contre la spec, vérification par script qu'aucun `id` n'a disparu et qu'aucune question générée ou rédigée ne porte sur `frontiere-cambodge` (rapports `questions-cartes`, `eclairs`, `links` à relancer par Claude Code), relecture factuelle finale par le testeur sur Opus.
+  - Aucun point factuel incertain : textes recopiés à la lettre depuis la section 6.
 
 ## Notes du testeur
 

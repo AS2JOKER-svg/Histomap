@@ -93,6 +93,15 @@ export default {
       body:
         "Après une tentative de coup d'État en 1965, l'armée du général Suharto et des milices tuent, selon les estimations, entre 500 000 et un million de personnes accusées d'être communistes. Suharto écarte Sukarno et gouverne en dictateur de 1967 à 1998. Le pays se développe, mais la corruption est forte.",
     },
+    {
+      id: 'nusantara',
+      tier: 1,
+      type: 'text',
+      kicker: 'Territoire',
+      title: 'Nusantara, une capitale à construire',
+      body:
+        "Jakarta est surpeuplée et s'enfonce dans le sol. En 2022, le Parlement vote une loi pour construire une nouvelle capitale, Nusantara, dans la forêt de l'île de Bornéo. Fin 2025, le chantier continue et Jakarta reste la capitale.",
+    },
 
     // ── Niveau 2 ──
     {
@@ -142,15 +151,6 @@ export default {
       title: 'La démocratie après 1998',
       body:
         "En 1998, une grave crise économique et des manifestations étudiantes poussent Suharto à démissionner. C'est la « Reformasi » : depuis 2004, les Indonésiens élisent directement leur président. L'Indonésie est aujourd'hui l'une des plus grandes démocraties du monde.",
-    },
-    {
-      id: 'nusantara',
-      tier: 2,
-      type: 'text',
-      kicker: 'Territoire',
-      title: 'Nusantara, une capitale à construire',
-      body:
-        "Jakarta est surpeuplée et s'enfonce dans le sol. En 2022, le Parlement vote une loi pour construire une nouvelle capitale, Nusantara, dans la forêt de l'île de Bornéo. Fin 2025, le chantier continue et Jakarta reste la capitale.",
     },
   ],
 

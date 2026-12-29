@@ -94,6 +94,15 @@ export default {
       body:
         "Le roi Bhumibol Adulyadej (Rama IX) règne de 1946 à 2016 : 70 ans, le plus long règne de l'histoire du pays. La monarchie est très respectée, et la critique du roi est sévèrement punie.",
     },
+    {
+      id: 'frontiere-cambodge',
+      tier: 1,
+      type: 'text',
+      kicker: 'Guerre',
+      title: 'Une frontière contestée',
+      body:
+        "La frontière avec le Cambodge, tracée à l'époque de l'Indochine française, reste contestée par endroits, surtout autour d'anciens temples khmers. En 2025, les deux armées s'y affrontent, et chaque pays accuse l'autre. Un premier cessez-le-feu est conclu en juillet, mais les combats reprennent en décembre. Un nouveau cessez-le-feu est signé le 27 décembre.",
+    },
 
     // ── Niveau 2 ──
     {
@@ -140,15 +149,6 @@ export default {
       title: 'La cité des anges',
       body:
         "Les Thaïlandais appellent leur capitale Krung Thep, « la cité des anges » : c'est le début de l'un des noms de ville les plus longs du monde.",
-    },
-    {
-      id: 'frontiere-cambodge',
-      tier: 2,
-      type: 'text',
-      kicker: 'Guerre',
-      title: 'Une frontière contestée',
-      body:
-        "La frontière avec le Cambodge, tracée à l'époque de l'Indochine française, reste contestée par endroits, surtout autour d'anciens temples khmers. En 2025, les deux armées s'y affrontent, et chaque pays accuse l'autre. Un premier cessez-le-feu est conclu en juillet, mais les combats reprennent en décembre. Un nouveau cessez-le-feu est signé le 27 décembre.",
     },
   ],
 

@@ -89,3 +89,7 @@
 | 29/12/2026 | 127 | relais → `agy-neon` (4 passages) | testeur (Opus) environ 137 000 tokens à la 1re revue, 2e non relevée | `agy-claude` sauté (19 % sur 5 h) ; textes exacts dans la spec ; renvoyé une fois, puis validé sans réserve |
 | 29/12/2026 | 128 | `historien` sur Opus, sans relais | environ 129 000 tokens ; testeur (Opus) environ 89 000 à la 1re revue, 2e non relevée | texte validé par l'utilisateur ; renvoyé une fois (1 ligne), puis validé sans réserve |
 | 29/12/2026 | 023 | relais → `agy-neon` (2 passages) | réserve Gemini : 100 % → 96 % sur la semaine **pour les 3 tickets du relais de ce sprint** ; testeur (Sonnet) environ 51 000 tokens | `agy-claude` sauté (19 % sur 5 h) ; validé sans réserve du premier coup |
+| 29/12/2026 | 130 | relais → `agy-neon` | réserve Gemini : 96 % → 93 % sur la semaine **pour les 4 tickets de ce sprint** ; testeur (Sonnet) environ 49 000 tokens, testeur UX environ 62 000 | `agy-claude` en pause ; validé sans réserve du premier coup |
+| 29/12/2026 | 129 | relais → `agy-neon` | testeur (Opus) environ 49 000 tokens | validé sans réserve du premier coup |
+| 29/12/2026 | 110a | relais → `agy-neon` (2 passages) | testeur (Opus) environ 219 000 tokens, toutes revues comprises | textes exacts dans la spec ; renvoyé une fois, puis validé sans réserve |
+| 29/12/2026 | 110b | relais → `agy-neon` (2 passages) | testeur (Opus) environ 179 000 tokens, toutes revues comprises | textes exacts dans la spec ; renvoyé une fois (3 corrections venues de la spec), puis validé sans réserve |

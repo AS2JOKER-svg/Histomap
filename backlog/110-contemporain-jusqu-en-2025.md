@@ -13,12 +13,14 @@ fichiers: [à préciser au cadrage : front/content/civs/<fiches contemporaines>.
 Les fiches contemporaines s'arrêtent en 2020 (`"period": "… à 2020"` : `france-contemp`, `etats-unis`, `israel-palestine`, `ukraine`…) sans que l'app le dise ; `israel-palestine` s'arrête en 2014 dans les cartes, `ukraine` évoque 2022 « après la période couverte » (`docs/ETAT_DES_LIEUX.md` §5.10). Décision du 01/12/2026 : étendre jusqu'à 2025. À faire après : règles de l'historien dans `front/GUIDE_EDITION.md` (borne 2025, traitement des conflits en cours et des chiffres de victimes encore débattus, sources acceptées pour l'actualité récente).
 
 **Mise à jour du 29/12/2026 (128, sprint 010)** : règles écrites dans `front/GUIDE_EDITION.md`, « Époque contemporaine : jusqu'en 2025 ». Lots (points à surveiller : notes du 128) :
-- 110a (5, lot calme, pour essayer les règles) : `australie`, `indonesie`, `singapour`, `thailande`, `viet-nam` ;
-- 110b (8) : `allemagne`, `espagne-contemp`, `france-contemp`, `italie-contemp`, `pays-nordiques`, `pologne-contemp`, `royaume-uni`, `union-europeenne` ;
+- **fait (sprint 011)** — 110a (5, lot calme, pour essayer les règles) : `australie`, `indonesie`, `singapour`, `thailande`, `viet-nam` ;
+- **fait (sprint 011)** — 110b (8) : `allemagne`, `espagne-contemp`, `france-contemp`, `italie-contemp`, `pays-nordiques`, `pologne-contemp`, `royaume-uni`, `union-europeenne` ;
 - 110c (7) : `argentine`, `bresil`, `canada`, `cuba`, `etats-unis`, `haiti`, `mexique` ;
 - 110d (8) : `afrique-sud`, `algerie`, `arabie-saoudite`, `egypte-contemp`, `grece-moderne`, `kenya`, `nigeria`, `turquie` ;
 - 110e (5) : `chine-contemp`, `coree-contemp`, `inde-contemp`, `japon`, `pakistan-bangladesh` ; y ajouter `front/content/events/bombardements-d-hiroshima-et-nagasaki.json` (« Le Japon capitule le 15 août » → annonce de la capitulation le 15 août, signature le 2 septembre ; remarque du testeur sur le 129) ;
 - 110f (6, les plus sensibles) : `ethiopie-contemp`, `iran`, `israel-palestine`, `rd-congo`, `russie`, `ukraine`. À trancher avec l'utilisateur au cadrage : le mot « génocide » à propos de Gaza.
+
+**Règle pour tous les lots (utilisateur, 29/12/2026)** : une carte de plus seulement pour un fait marquant, en `tier: 1` dans une annexe, en `tier: 2` dans une salle du tronc (`front/content/parcours.json`). Une source par fait postérieur à 2020 dans la fiche, notes des dirigeants comprises. Voir aussi le 132 (cartes ajoutées après coup).
 
 Avant le premier lot, ticket technique 130 (`dev-moteur`, S) : fin de l'époque contemporaine à 2025 (`front/content/epochs.json`) et `LAST_YEAR` (`front/scripts/lib/express.mjs`).
 

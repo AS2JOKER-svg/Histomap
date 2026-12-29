@@ -19,7 +19,7 @@ D'après l'analyse du 20/11/2026 (joueur lambda) :
 - anti-doublon dans l'Épreuve (même fait daté, deux questions d'ordre) — 106 ;
 - validateur des biais de questions (réponse la plus longue 49 %, vrai / faux « vrai » 70 %, réponse dans l'énoncé, leurres absurdes) — 107, puis passe de correction par époque — 108 ;
 - au moins une question « pourquoi » par salle — 109 ;
-- fiches contemporaines étendues de 2020 à 2025 — 110 ;
+- fiches contemporaines étendues de 2020 à 2025 — 110 (sprint 011, 29/12/2026 : 130 et 129 fusionnés, lots 110a et 110b faits, soit 13 fiches ; restent 110c à 110f, 26 fiches) ;
 - après une salle : « Voir sur la carte » et « Voir sur la frise » — 111.
 
 ## Phase 2 — Moteur de questions et de cartes v2

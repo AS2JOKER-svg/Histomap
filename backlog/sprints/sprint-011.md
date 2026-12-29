@@ -41,3 +41,16 @@
 - Sources que le testeur n'a pas pu ouvrir : listées dans son verdict.
 - Tests : vert (101 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : ebef4e8.
 - Idée créée : 132 (question possible sur une carte ajoutée après coup et jamais lue ; à trancher par l'utilisateur).
+
+### 110b — Huit fiches d'Europe jusqu'en 2025 (relais : `agy-neon`, deux passages)
+- Allemagne, Espagne, France, Italie, pays nordiques, Pologne, Royaume-Uni et Union européenne à jour fin 2025. Quatre cartes et quatre questions de plus : l'IVG dans la Constitution (France), la mort d'Élisabeth II et le couronnement de Charles III (Royaume-Uni), la guerre en Ukraine vue de l'Union (Union européenne), toutes trois dans « Approfondir » ; la Suède et la Finlande dans l'OTAN (pays nordiques, annexe) dans « Découvrir ».
+- Revue (Opus) : renvoyé une fois, puis **validé sans réserve**. Les trois corrections venaient de la spec du chef de projet, pas du relais : OTAN « entre l'Amérique du Nord et des pays d'Europe » (le Mexique n'est pas membre), population de la France révisée par l'Insee (environ 69 millions), quatre faits sans source dans leur fiche.
+- Tests : vert (101 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : cca3598.
+- Remarques non bloquantes : la page Vie publique citée dans la fiche France n'a pas pu être lue par le testeur (JavaScript exigé ; faits recoupés ailleurs) ; la carte `charles-iii` redit en partie la carte `elisabeth`.
+
+## Bilan
+- **4 tickets sur 4 `done` et fusionnés** : 130 (42110a7), 129 (93a1698), 110a (ebef4e8), 110b (cca3598). 13 fiches contemporaines vont jusqu'en 2025 ; 7 cartes et 6 questions de plus.
+- Idées créées : 131 (frise d'une époque), 132 (question possible sur une carte ajoutée après coup et jamais lue).
+- **À trancher par l'utilisateur avant la mise en ligne** : le 132 (mettre en ligne et le régler au sprint 012, l'attendre, ou garder le fonctionnement actuel).
+- Leçons pour les prochains lots : vérifier si une salle est du tronc ou une annexe avant de choisir le `tier` ; prendre la dernière révision d'un chiffre de population, pas la première publication ; donner dans la spec une source de fiche pour chaque fait postérieur à 2020, notes des dirigeants comprises.
+- Moteurs : `agy-neon` pour les quatre tickets, six passages, aucun arrêt ; `agy-claude` en pause sans date (à décider par l'utilisateur).

@@ -24,3 +24,5 @@ Remarque du testeur sur le 110a (sprint 011, 29/12/2026). Fonctionnement ancien,
 3. Accepter le fonctionnement actuel.
 
 Les pistes 1 et 2 demandent de savoir quelles cartes un joueur a lues : forme nouvelle de `histomap_progress`, donc `VERSION` et migration testée (principe 4), ou une date d'ajout sur la carte.
+
+**Décision de l'utilisateur (29/12/2026)** : à faire au sprint 012, recommandation du chef de projet suivie (piste 1) ; spec et détails à valider au cadrage.

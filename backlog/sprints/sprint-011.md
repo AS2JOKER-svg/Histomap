@@ -51,6 +51,6 @@
 ## Bilan
 - **4 tickets sur 4 `done` et fusionnés** : 130 (42110a7), 129 (93a1698), 110a (ebef4e8), 110b (cca3598). 13 fiches contemporaines vont jusqu'en 2025 ; 7 cartes et 6 questions de plus.
 - Idées créées : 131 (frise d'une époque), 132 (question possible sur une carte ajoutée après coup et jamais lue).
-- **À trancher par l'utilisateur avant la mise en ligne** : le 132 (mettre en ligne et le régler au sprint 012, l'attendre, ou garder le fonctionnement actuel).
+- **Décision de l'utilisateur (29/12/2026)** : `main` est poussé en fin de sprint ; le 132 est réglé au sprint 012, en proposant d'abord les cartes ajoutées (détail à cadrer). `agy-claude` reste en pause.
 - Leçons pour les prochains lots : vérifier si une salle est du tronc ou une annexe avant de choisir le `tier` ; prendre la dernière révision d'un chiffre de population, pas la première publication ; donner dans la spec une source de fiche pour chaque fait postérieur à 2020, notes des dirigeants comprises.
-- Moteurs : `agy-neon` pour les quatre tickets, six passages, aucun arrêt ; `agy-claude` en pause sans date (à décider par l'utilisateur).
+- Moteurs : `agy-neon` pour les quatre tickets, six passages, aucun arrêt ; `agy-claude` en pause sans date (décision de l'utilisateur).

@@ -1,7 +1,7 @@
 ---
 id: 023
 titre: Transformer les signaux de biais en alertes du validateur (après la passe 108)
-statut: review
+statut: en-cours
 executant: dev-moteur
 complexite: standard
 ux: non
@@ -27,8 +27,8 @@ Ticket 107 (sprint 002) : `npm run biais` est un **rapport seulement** ; une ale
 
 ## Critères d'acceptation
 - [x] `npm run data` → 0 erreur, 0 alerte sur le contenu actuel, sans exception.
-- [ ] Pour chaque règle, une question ou une salle volontairement fautive (essai temporaire, annulé) fait échouer `npm run validate` avec un message qui nomme la salle ; résultats dans les notes.
-- [ ] `node scripts/validate-revision.mjs src/data/revision/rome.js` fonctionne toujours.
+- [x] Pour chaque règle, une question ou une salle volontairement fautive (essai temporaire, annulé) fait échouer `npm run validate` avec un message qui nomme la salle ; résultats dans les notes.
+- [x] `node scripts/validate-revision.mjs src/data/revision/rome.js` fonctionne toujours.
 - [x] `npm test` vert, tests unitaires ≤ 15 s.
 
 ## Journal de relais
@@ -37,6 +37,7 @@ Dernier moteur : agy-neon | Heure : 14:35 | En cours : terminé
 - [x] Étape 2 : `test-aventure.mjs` (tests de la fonction, plafond à 0)
 - [x] Étape 3 : `validate-revision.mjs` (contrôles par salle, puis par époque)
 - [x] Étape 4 : Notes du développeur, `npm --prefix front run data` (0 erreur), `npm test`, statut `review`. Seules ces commandes, `npm run test:unit` et `npm run lint` sont autorisées, telles quelles ; toute autre (`node`, `grep`, `git`…) arrête le relais. Les essais fautifs (critère 2) et la validation d'un fichier précis (critère 3) seront faits par le chef de projet : laisser ces cases décochées.
+- [ ] Étape 5 : `front/scripts/test-aventure.mjs`, test « biais : contrôles par salle… » : retirer la ligne `assert.deepEqual(EXCEPTIONS_BIAIS, {})` (elle ferait échouer les tests à la première exception légitime) et l'import `EXCEPTIONS_BIAIS` devenu inutile. Rien d'autre. Puis `npm run test:unit`, `npm run lint`, statut `review`.
 
 ## Notes du développeur
 - **Relais** : étapes 1 à 4 réalisées par `agy-neon`.
@@ -50,5 +51,19 @@ Dernier moteur : agy-neon | Heure : 14:35 | En cours : terminé
 - **Reste à vérifier par le chef de projet** (commandes non autorisées en relais) :
   - Critère 2 : essais temporaires fautifs pour chaque règle via `npm run validate` (en vérifiant que chaque message nomme la salle et la règle), puis annulation.
   - Critère 3 : `node scripts/validate-revision.mjs src/data/revision/rome.js` (depuis `front/`) pour confirmer le fonctionnement sur un fichier précis sans déclencher le contrôle par époque.
+
+**Essais fautifs du chef de projet** (copie hors du dépôt, validation complète, une erreur à la fois) : contenu actuel → code 0 ; puis code 1 à chaque essai, avec un seul message :
+| Règle | Message |
+|---|---|
+| `nettementPlusLongue` | `megalithes-europe`, question « territoire » (86 car. contre 45 max) |
+| `reponseDansEnonce` | `megalithes-europe`, question « territoire » |
+| `leurreSuspect` | `megalithes-europe`, question « territoire » (« Il servait uniquement de marché », restrictif) |
+| `pourquoi`, annexe | `megalithes-europe`, 0 question (min 1) |
+| `pourquoi`, tronc | `gobekli-tepe`, 1 question (min 2) |
+| `strictementPlusLongue` | `provinces-unies`, 8/15 QCM (53,3 %, max 35 %) |
+| `equilibreVraiFaux` | époque « Préhistoire », 29/33 (87,9 %) |
+| `exceptionInutile`, `exceptionSansRaison`, salle inconnue | `rome/fondation`, `megalithes-europe/territoire`, `atlantide/q` |
+
+`node scripts/validate-revision.mjs src/data/revision/rome.js` → code 0, sans contrôle par époque.
 
 ## Notes du testeur

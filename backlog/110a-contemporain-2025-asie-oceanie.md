@@ -89,13 +89,13 @@ Hors périmètre : toute autre phrase, tout `id` existant, le code, le guide, le
 | Paetongtarn démise le 29/08/2025 ; Anutin élu le 5/09/2025 | CSIS ; [Al Jazeera](https://www.aljazeera.com/news/2025/9/6/thailands-pm-elect-names-veterans-to-cabinet-in-bid-to-bring-confidence) |
 | Combats de juillet et de décembre 2025, cessez-le-feu | Al Jazeera ; PBS / AP ; [RFA](https://rfa.org/english/cambodia/2025/07/28/cambodia-thailand-ceasefire-malaysia/) |
 | Trọng, mort le 19/07/2024 ; Tô Lâm, secrétaire général le 3/08/2024 | PBS / AP ; [RFA](https://rfa.org/english/news/vietnam/general-secretary-nguyen-phu-trong-dies-07192024074323.html) |
-| Lương Cường président le 21/10/2024 (fin de la présidence de Tô Lâm) | [ABC / AP](https://abcnews.go.com/International/wireStory/vietnam-appoints-army-general-new-president-after-months-114982116) ; [RFA](https://www.rfa.org/english/news/vietnam/luong-cuong-president-10212024055719.html) |
+| Lương Cường président le 21/10/2024 (fin de la présidence de Tô Lâm) | [ABC / AP](https://abcnews.go.com/International/wireStory/vietnam-appoints-army-general-new-president-after-months-114982116) (lien mort au 29/12/2026) ; [Jakarta Post](https://www.thejakartapost.com/world/2024/10/22/vietnam-parliament-elects-army-general-as-state-president) ; [RFA](https://www.rfa.org/english/news/vietnam/luong-cuong-president-10212024055719.html) |
 | Populations 2025 (Indonésie 285,7 ; Thaïlande 71,6 ; Viêt Nam 101,6 millions) | [Banque mondiale](https://data.worldbank.org/?locations=VN-TH-ID), estimations de l'ONU |
 
 ## Critères d'acceptation
-- [ ] `grep -nE "2020|période couverte" front/content/civs/{australie,indonesie,singapour,thailande,viet-nam}.json` → rien.
-- [ ] Les textes ajoutés ou changés sont ceux de la spec, à la lettre ; rien d'autre n'a changé (diff).
-- [ ] Aucun `id` disparu ; 3 cartes de plus (toutes `tier: 2`) et 2 questions de plus ; aucune question ne porte sur `frontiere-cambodge`, générée ou rédigée.
+- [x] `grep -nE "2020|période couverte" front/content/civs/{australie,indonesie,singapour,thailande,viet-nam}.json` → rien.
+- [x] Les textes ajoutés ou changés sont ceux de la spec, à la lettre ; rien d'autre n'a changé (diff).
+- [x] Aucun `id` disparu ; 3 cartes de plus (toutes `tier: 2`) et 2 questions de plus ; aucune question ne porte sur `frontiere-cambodge`, générée ou rédigée.
 - [x] `npm run data` → 0 erreur, 0 alerte ; `npm test` vert.
 - [ ] Relecture factuelle séparée (testeur sur Opus) : 0 erreur, 0 formulation partisane, règles « jusqu'en 2025 » du guide respectées.
 
@@ -142,4 +142,6 @@ Dernier moteur : agy-neon | Heure : 15:29 | En cours : terminé
     4. Relecture factuelle séparée par le testeur sur Opus.
   - Note : dans `front/src/data/revision/singapour.js`, la question `logement` mentionne « Vers 2020 » ; conservée telle quelle car hors spec (« Hors périmètre : toute autre phrase »).
   - Aucun point factuel incertain : tous les textes ont été recopiés à la lettre depuis la spec.
+**Vérifié par le chef de projet** : `grep` du critère 1 → rien ; diff relu en entier, conforme à la spec ; aucun `id` retiré ; questions générées inchangées (2 104), donc aucune sur `frontiere-cambodge` ; lint et `test:e2e` (contenu à 0 erreur, 101 tests unitaires, build, 6 e2e) verts. Liens des sources ajoutées : 200, sauf PEO, ABS, CSIS, Istana et Population in Brief, qui bloquent les visites automatiques (trouvés par recherche, page non ouverte).
+
 ## Notes du testeur

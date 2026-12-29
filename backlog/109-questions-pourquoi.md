@@ -1,13 +1,14 @@
 ---
 id: 109
 titre: Au moins une question « pourquoi » par salle (cause, conséquence, rôle)
-statut: idee
+statut: ready
 executant: redacteur
+complexite: haute
 ux: non
 contenu: oui
-taille: L
+taille: S
 phase: 1
-fichiers: [front/src/data/revision/<chapitres du lot>.js]
+fichiers: [front/src/data/revision/europe-paleo.js, front/src/data/revision/gobekli-tepe.js, front/src/data/revision/hominides-est.js, front/src/data/revision/mesopotamie-prehist.js, front/src/data/revision/caral-supe.js, front/src/data/revision/chine-neo.js, front/src/data/revision/megalithes-europe.js]
 ---
 ## Contexte
 ≈ 1 % des questions rédigées portent sur une cause, une conséquence ou un rôle (33 « pourquoi » sur 3 672) : le quiz vérifie des détails plutôt que la compréhension (`docs/ETAT_DES_LIEUX.md` §5.3). Les cartes contiennent souvent la cause (« Cette querelle de succession mène à la guerre de Cent Ans »). À faire après : 108 de la même époque (même découpage 109a à 109e, ou fusionné avec 108 au cadrage).
@@ -17,14 +18,31 @@ Antiquité : fait dans les lots 108b1 à 108b5 (sprint 006). Moyen Âge, Temps m
 **Reste** (compté le 29/12/2026) : 7 salles de la Préhistoire, 10 questions. Tronc : `europe-paleo` (2), `gobekli-tepe` (2), `hominides-est` (2), `mesopotamie-prehist` (1). Annexes : `caral-supe` (1), `chine-neo` (1), `megalithes-europe` (1). Taille réelle : S.
 
 ## Spec
-- Pour chaque salle qui n'en a pas : 1 question (tronc : 2) de cause, de conséquence ou de rôle, dont la réponse se lit sur une carte de **Découvrir** (champ `carte`), au format des questions existantes (QCM à 4 choix, leurres plausibles qui sont de vraies causes **d'autre chose** ou des causes inexactes mais crédibles).
-- Nouveaux `id` uniques ; énoncé qui ne donne la réponse d'aucune autre question du chapitre.
-- Hors périmètre : nouveaux types de questions (phase 2).
+- Écrire 10 questions de cause, de conséquence ou de rôle : `europe-paleo` 2, `gobekli-tepe` 2, `hominides-est` 2, `mesopotamie-prehist` 1, `caral-supe` 1, `chine-neo` 1, `megalithes-europe` 1.
+- QCM à 4 choix, format des questions existantes, réponse écrite sur une carte de **Découvrir** (`tier: 1`, champ `carte`). Si aucune carte de Découvrir ne donne de cause, le dire dans les notes au lieu d'inventer.
+- Leurres du même type et de la même époque, faux d'après ce qu'on sait, sans deuxième bonne réponse possible ; bonne réponse pas plus longue que les leurres.
+- Préhistoire : causes souvent débattues. Énoncé prudent si la carte l'est (« selon les chercheurs », « sans doute »).
+- L'énoncé, les leurres et l'explication ne soufflent la réponse d'aucune autre question du chapitre, et réciproquement.
+- `id` nouveaux et uniques ; aucun `id` existant renommé ni retiré.
+- Hors périmètre : cartes, fiches, questions existantes (une erreur vue est signalée dans les notes), code, nouveaux types de questions (phase 2).
 
 ## Critères d'acceptation
-- [ ] Rapport 107 : % « pourquoi » de l'époque avant → après (cible : 1 par annexe, 2 par salle du tronc), dans les notes.
-- [ ] `npm run data` → 0 erreur, 0 alerte ; `npm run eclairs` et `npm run questions-cartes` sans régression (comparaison avant / après dans les notes).
+- [ ] `npm run biais` : au moins 2 « pourquoi » dans chaque salle du tronc de la liste et 1 dans chaque annexe ; 0 question signalée sur les 7 salles.
+- [ ] `git diff main` : seules des questions ajoutées dans les 7 fichiers, aucun `id` perdu, `cards` et `recap` inchangés.
+- [ ] `npm run data` → 0 erreur, 0 alerte ; `npm run eclairs` et `npm run questions-cartes` sans régression (avant / après dans les notes).
 - [ ] Relecture factuelle séparée du testeur (Opus) : 0 erreur.
+- [ ] `npm test` vert.
+
+## Journal de relais
+Dernier moteur : - | Heure : - | En cours : étape 1
+- [ ] Étape 1 : `europe-paleo.js`
+- [ ] Étape 2 : `gobekli-tepe.js`
+- [ ] Étape 3 : `hominides-est.js`
+- [ ] Étape 4 : `mesopotamie-prehist.js`
+- [ ] Étape 5 : `caral-supe.js`
+- [ ] Étape 6 : `chine-neo.js`
+- [ ] Étape 7 : `megalithes-europe.js`
+- [ ] Étape 8 : Notes du développeur, `npm run data` (0 erreur, 0 alerte), `npm test`, statut `review`
 
 ## Notes du développeur
 

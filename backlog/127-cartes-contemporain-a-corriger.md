@@ -1,14 +1,14 @@
 ---
 id: 127
 titre: Cartes et fiches du Contemporain à corriger (signalées pendant le 108e)
-statut: idee
+statut: ready
 executant: redacteur
 complexite: standard
 ux: non
 contenu: oui
 taille: M
 phase: 1
-fichiers: [front/src/data/revision/union-europeenne.js, front/src/data/revision/espagne-contemp.js, front/src/data/revision/grece-moderne.js, front/src/data/revision/iran.js, front/src/data/revision/autriche-hongrie.js, front/src/data/revision/turquie.js, front/src/data/revision/viet-nam.js, front/src/data/revision/japon.js, front/src/data/revision/singapour.js, front/src/data/revision/chine-contemp.js, front/src/data/revision/indonesie.js, front/src/data/revision/canada.js, front/src/data/revision/etats-unis.js, front/src/data/revision/argentine.js, front/src/data/revision/mexique.js, front/src/data/revision/bresil.js, front/src/data/revision/kenya.js, front/src/data/revision/algerie.js, front/src/data/revision/empire-wassoulou.js, front/src/data/revision/afrique-sud.js, front/src/data/revision/royaume-zoulou.js, front/src/data/revision/dahomey.js, front/src/data/revision/ethiopie-contemp.js, front/src/data/revision/suede-empire.js, front/content/people/christine-de-suede.json, front/content/civs/kongo-mod.json]
+fichiers: [front/src/data/revision/union-europeenne.js, front/src/data/revision/espagne-contemp.js, front/src/data/revision/grece-moderne.js, front/src/data/revision/iran.js, front/src/data/revision/autriche-hongrie.js, front/src/data/revision/turquie.js, front/src/data/revision/viet-nam.js, front/src/data/revision/japon.js, front/src/data/revision/singapour.js, front/src/data/revision/chine-contemp.js, front/src/data/revision/indonesie.js, front/src/data/revision/canada.js, front/src/data/revision/etats-unis.js, front/src/data/revision/argentine.js, front/src/data/revision/mexique.js, front/src/data/revision/kenya.js, front/src/data/revision/algerie.js, front/src/data/revision/empire-wassoulou.js, front/src/data/revision/royaume-zoulou.js, front/src/data/revision/afrique-sud.js, front/src/data/revision/suede-empire.js, front/content/civs/grece-moderne.json, front/content/civs/iran.json, front/content/civs/chine-contemp.json, front/content/civs/canada.json, front/content/civs/singapour.json, front/content/civs/kenya.json, front/content/civs/algerie.json, front/content/civs/empire-wassoulou.json, front/content/civs/kongo-mod.json, front/content/people/cetshwayo.json, front/content/events/massacre-de-sook-ching.json]
 ---
 ## Contexte
 Erreurs et formulations trop affirmatives vues par les rédacteurs et les testeurs des lots 108e (sprint 009), non corrigées car les cartes étaient hors périmètre. Détails, sources et textes proposés : notes des tickets 108e1 à 108e5.
@@ -53,9 +53,45 @@ Erreurs et formulations trop affirmatives vues par les rédacteurs et les testeu
 - Christine de Suède, « reine à six ans » : elle en a cinq, presque six (`suede-empire.js`, `people/christine-de-suede.json`).
 - Orthographe à unifier : « Mazeppa » / « Mazepa » (`suede-empire.js`), « San Salvador » / « São Salvador » (`kongo-mod.json`).
 
-## Spec (à compléter au cadrage)
-Vérifier aussi les fiches (`front/content/civs/`) qui répètent ces faits, et les questions rattachées aux cartes modifiées.
+## Spec
+Corriger chaque point du Contexte **partout où le fait apparaît** (carte, fiche, question, explication, `recap`), sans contradiction. Partir des textes proposés dans les notes des 108e1 à 108e5. Tout point marqué « de mémoire » se vérifie avec une source avant correction ; sans source, laisser le texte et le dire dans les notes.
+
+Autres lieux repérés au cadrage (29/12/2026) :
+- `grece-moderne.json` l. 83 (« un référendum abolit la monarchie ») et l. 317 (« ouvre toujours le défilé ») ;
+- `chine-contemp.json` l. 282 (Tibet, 1950) ;
+- `canada.json` l. 252 (« à 1996 ») ; `canada.js` l. 168, `recap` (« quatre colonies britanniques forment le Canada ») et question `naissance` ;
+- `singapour.json` l. 141 et fiche `massacre-de-sook-ching` (bilan) ;
+- `kenya.json` l. 22, 35 et 117, `kenya.js` question `parti` et question d'ordre (« Le parti unique est imposé ») : parti unique inscrit dans la loi de 1982 à 1991, de fait dès 1969 si la source le confirme ;
+- `algerie.json` l. 259 (harkis) ;
+- `empire-wassoulou.json` l. 59 (prise de Bissandougou) ;
+- `kongo-mod.json` l. 12 (« San Salvador » → « São Salvador ») ;
+- `iran.json` l. 23 et 129 (traité de Turkmantchaï, Khamenei).
+
+Règles :
+- « Isandhlwana » / « Isandlwana » : garder une seule forme affichée, celle de l'usage français courant à vérifier, dans `royaume-zoulou.js`, `afrique-sud.js` et `cetshwayo.json`. **Les `id` et `ref` (`isandhlwana`, `isandlwana`) ne changent pas.** Même règle pour « Mazepa ».
+- Un texte corrigé garde à peu près sa longueur (+ 25 % au plus).
+- Cartes au-delà de 2020 (`mexique/alena`, `bresil/lula`, `dahomey/restitution`, `ethiopie-contemp/depuis-1991`, `afrique-sud/de-klerk`, `turquie/otan`) : exactes, on n'y touche pas ; elles relèvent du 110.
+- `iran/regime` : écrire « Ali Khamenei de 1989 à 2026 » (décision de l'utilisateur, 29/12/2026) : exception à la borne, car le texte actuel est devenu faux. La fiche `iran.json` (« en fonction en 2020 ») reste exacte : ne pas la changer pour ce point.
+- Hors périmètre : autres salles, code. Un même fait vu dans un autre fichier est signalé dans les notes.
+
 ## Critères d'acceptation
+- [ ] Chaque point du Contexte et de la liste ci-dessus est corrigé, ou laissé avec une raison écrite dans les notes (tableau : point, fichier, avant, après, source).
+- [ ] `grep` sur `front/content` et `front/src/data/revision` : plus aucune occurrence de « première assemblée européenne », « ouvre toujours le défilé », « un Turc sur cinq », « jeune homme fossile », « Indien zapotèque », « Reine à six ans », « San Salvador », « Mazeppa ».
+- [ ] Aucun `id` ni `ref` changé ; chaque question liée à une carte modifiée garde sa réponse lisible sur cette carte.
+- [ ] `npm run data` → 0 erreur, 0 alerte ; `npm run biais` : 0 question signalée.
+- [ ] Relecture factuelle séparée du testeur (Opus) : 0 erreur.
+- [ ] `npm test` vert.
+
 ## Journal de relais
+Dernier moteur : - | Heure : - | En cours : étape 1
+- [ ] Étape 1 : lot 108e1 (`union-europeenne`, `espagne-contemp`, `grece-moderne` et sa fiche)
+- [ ] Étape 2 : lot 108e2 (`iran` et sa fiche, `autriche-hongrie`, `turquie`)
+- [ ] Étape 3 : lot 108e3 (`viet-nam`, `japon`, `singapour`, `chine-contemp`, `indonesie`, fiches comprises)
+- [ ] Étape 4 : lot 108e4 (`canada` et sa fiche, `etats-unis`, `argentine`, `mexique`)
+- [ ] Étape 5 : lot 108e5 (`kenya`, `algerie`, `empire-wassoulou`, fiches comprises)
+- [ ] Étape 6 : orthographes et Temps modernes (`royaume-zoulou`, `afrique-sud`, `cetshwayo`, `suede-empire`, `kongo-mod`)
+- [ ] Étape 7 : Notes du développeur, `npm run data` (0 erreur, 0 alerte), `npm test`, statut `review`
+
 ## Notes du développeur
+
 ## Notes du testeur

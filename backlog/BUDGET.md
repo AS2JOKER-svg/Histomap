@@ -22,6 +22,7 @@
 - 26/12/2026 (cadrage du sprint 007) : marge Claude « très confortable », crédits doublés pendant les vacances (dit par l'utilisateur ; relevé automatique absent) ; Gemini à 67 % sur la semaine et 100 % sur 5 h ; Claude/GPT à 0 % jusqu'au 29/12.
 - 28/12/2026 (cadrage du sprint 008) : marge Claude demandée, non chiffrée par l'utilisateur (« go pour tout »), relevé automatique absent ; Gemini à 53 % sur la semaine et 100 % sur 5 h ; Claude/GPT à 0 % jusqu'au 29/12, 11 h 29 UTC.
 - 28/12/2026 au soir (cadrage du sprint 009) : marge Claude 76 % sur la semaine (dit par l'utilisateur), relevé automatique absent ; Gemini à 33 % sur la semaine et 19 % sur 5 h (recharge 5 h à 23 h 24, semaine le 29/12 à 12 h 40) ; Claude/GPT à 0 % jusqu'au 29/12, 12 h 29 (heures de Paris).
+- 29/12/2026 (cadrage du sprint 010) : marge Claude 44 % sur la fenêtre de 5 h, 1 h 25 avant la remise à zéro (dit par l'utilisateur ; semaine non précisée, relevé automatique absent) ; Antigravity à 100 % sur les deux réserves, 5 h et semaine (`agy usage`).
 - Règle : qualité avant économie ; Opus pour le chef de projet, les développeurs, le rédacteur et la relecture du contenu ; Sonnet pour la revue du code et l'UX ; haiku jamais pour du code ni du contenu. Au-delà de 80 % de la semaine consommés, le chef de projet le signale et propose de reporter les tickets lourds.
 
 ## Journal de calibrage (une ligne par ticket `agy`)

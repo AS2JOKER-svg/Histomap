@@ -3,7 +3,8 @@
 // uniques…), ids uniques, années de carte disponibles ;
 // depuis le sprint 28 : chaque question porte `carte` (cartes existantes du chapitre, ou null = hors
 // cartes), et chaque salle a assez de questions sur ses cartes de Découvrir (tronc ≥ 15, annexe ≥ 10 :
-// rédigées + générées depuis les cartes, scripts/lib/questions-cartes.mjs).
+// rédigées + générées depuis les cartes, scripts/lib/questions-cartes.mjs) ;
+// ticket 023 : contrôles de biais sur les questions rédigées (scripts/lib/biais.mjs).
 // Usage : node scripts/validate-revision.mjs  (lancé par `npm run validate`)
 //         node scripts/validate-revision.mjs src/data/revision/x.js …  (fichiers précis,
 //         même s'ils ne sont pas encore enregistrés dans index.js)
@@ -13,6 +14,7 @@ import { pathToFileURL } from 'url'
 import { HANDWRITTEN as REGISTERED } from '../src/data/revision/index.js'
 import { PATHS, assemble, loadContent } from './lib/content.mjs'
 import { SEUILS, bilanSalle, contexteQuestions } from './lib/questions-cartes.mjs'
+import { problemeBiaisEpoque, problemesBiaisSalle, problemesExceptionsBiais } from './lib/biais.mjs'
 
 const files = process.argv.slice(2)
 const HANDWRITTEN = files.length
@@ -20,7 +22,7 @@ const HANDWRITTEN = files.length
   : REGISTERED
 
 const mapYears = new Set(JSON.parse(readFileSync(PATHS.mapYears, 'utf-8')))
-const civIds = new Set(assemble(loadContent()).byId.keys())
+const { byId } = assemble(loadContent())
 
 const errors = []
 const err = (where, msg) => errors.push(`${where} — ${msg}`)
@@ -44,9 +46,11 @@ let cards = 0
 let questions = 0
 let horsCartes = 0
 let generees = 0
+const vfParEpoque = new Map()
 for (const [civId, chapter] of Object.entries(HANDWRITTEN)) {
   const w = `revision/${civId}`
-  if (!civIds.has(civId)) err(w, 'civilisation inconnue (aucun fichier content/civs/ listé dans content/epochs.json)')
+  const meta = byId.get(civId)
+  if (!meta) err(w, 'civilisation inconnue (aucun fichier content/civs/ listé dans content/epochs.json)')
   const ids = new Set()
   for (const c of chapter.cards ?? []) {
     cards++
@@ -94,7 +98,30 @@ for (const [civId, chapter] of Object.entries(HANDWRITTEN)) {
   if (bilan.manque) {
     err(w, `${bilan.decouvrir} questions sur les cartes de Découvrir (${bilan.redigees.decouvrir} rédigées + ${bilan.generees.decouvrir} générées), il en faut ${bilan.seuil} pour ${bilan.tronc ? 'une salle du tronc' : 'une annexe'} : relier ou écrire des questions (npm run questions-cartes)`)
   }
+  for (const pb of problemesBiaisSalle(chapter.quiz ?? [], { salle: civId, tronc: bilan.tronc, fin: meta?.civ.end })) {
+    err(pb.question ? `${w}/question « ${pb.question} »` : w, `biais (${pb.regle}) : ${pb.message}`)
+  }
+  if (!files.length && meta) {
+    const ep = vfParEpoque.get(meta.epoch.id) ?? { label: meta.epoch.label, reponses: [] }
+    for (const q of chapter.quiz ?? []) {
+      if (q.type === 'tf' && typeof q.answer === 'boolean') ep.reponses.push(q.answer)
+    }
+    vfParEpoque.set(meta.epoch.id, ep)
+  }
   for (const r of chapter.recap ?? []) if (!str(r)) err(w, 'point de bilan vide')
+}
+
+if (!files.length) {
+  for (const [epId, { label, reponses }] of vfParEpoque) {
+    const pb = problemeBiaisEpoque(reponses)
+    if (pb) err(`époque « ${label} » (${epId})`, `biais (${pb.regle}) : ${pb.message}`)
+  }
+  for (const pb of problemesExceptionsBiais(Object.keys(HANDWRITTEN))) {
+    const where = pb.salle
+      ? pb.question ? `revision/${pb.salle}/question « ${pb.question} »` : `revision/${pb.salle}`
+      : 'EXCEPTIONS_BIAIS'
+    err(where, `biais (${pb.regle}) : ${pb.message}`)
+  }
 }
 
 if (errors.length) {

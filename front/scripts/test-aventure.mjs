@@ -48,7 +48,7 @@ import { aRevoirParSalle, chiffresProfil, filsCollection, mondesCollection, text
 import { NUIT, ajouterJours, choisirRappel, derniereChance, etatRappels, fautInscrire, jourLocal, noterEnvoi, texteRappel } from '../src/lib/rappels.js'
 import { codeRappels, codeServiceWorker } from './lib/service-worker.mjs'
 import { analyserArguments, choisirVerifications, filtrerFichiersModifies } from './lib/test-cible.mjs'
-import { signauxBiais } from './lib/biais.mjs'
+import { EXCEPTIONS_BIAIS, SEUILS_BIAIS, problemeBiaisEpoque, problemesBiaisSalle, problemesExceptionsBiais, signauxBiais } from './lib/biais.mjs'
 import { ORDRE_REPRISE, TITRES_REPRISE } from '../src/lib/ordreReprise.js'
 import { OPACITE_TEXTE_CARTE, contrasteBlancSur, fondCarteSalle } from '../src/lib/color.js'
 import { boiteAutour, chevauche as chevaucheBoite, placerEtiquettes } from '../src/lib/etiquettes.js'
@@ -1751,8 +1751,20 @@ test('biais : longueur de la bonne réponse (plusLongue, nettementPlusLongue) et
   }
   const carthage = signauxBiais(qCarthageFondateurs)
   assert.equal(carthage.plusLongue, true)
+  assert.equal(carthage.strictementPlusLongue, true)
   assert.equal(carthage.nettementPlusLongue, false)
   assert.equal(carthage.reponseDansEnonce, false)
+
+  const qExAequo = {
+    type: 'mcq',
+    prompt: 'En quelle année tombe Constantinople ?',
+    options: ['1453', '1492', '1515', '1789'],
+    answer: 0,
+  }
+  const exAequo = signauxBiais(qExAequo)
+  assert.equal(exAequo.plusLongue, true)
+  assert.equal(exAequo.strictementPlusLongue, false)
+  assert.equal(exAequo.nettementPlusLongue, false)
 
   const qNettement = {
     type: 'mcq',
@@ -1761,6 +1773,7 @@ test('biais : longueur de la bonne réponse (plusLongue, nettementPlusLongue) et
     answer: 0,
   }
   assert.equal(signauxBiais(qNettement).plusLongue, true)
+  assert.equal(signauxBiais(qNettement).strictementPlusLongue, true)
   assert.equal(signauxBiais(qNettement).nettementPlusLongue, true)
 })
 
@@ -1871,21 +1884,156 @@ test('biais : questions « pourquoi » (motifs et exclusions) et questions vrai 
   }
   const sVf = signauxBiais(qVraiFaux, { fin: content.civs.get('carthage').data.end })
   assert.equal(sVf.plusLongue, false)
+  assert.equal(sVf.strictementPlusLongue, false)
   assert.equal(sVf.nettementPlusLongue, false)
   assert.equal(sVf.reponseDansEnonce, false)
   assert.equal(sVf.leurreSuspect, null)
   assert.equal(sVf.pourquoi, false)
 })
 
+test('biais : contrôles par salle (chaque règle passe puis échoue), exceptions et contrôle par époque', () => {
+  assert.deepEqual(EXCEPTIONS_BIAIS, {})
+  assert.deepEqual(SEUILS_BIAIS, {
+    partStrictementPlusLongueMax: 0.35,
+    pourquoiMin: { tronc: 2, annexe: 1 },
+    partVraiMin: 0.4,
+    partVraiMax: 0.6,
+  })
+
+  const qNeutre = (id) => ({
+    id,
+    type: 'mcq',
+    prompt: 'Quel fleuve traverse cette région ?',
+    options: ['Le Nil', 'Le Tigre', 'Le Danube', 'Le Gange'],
+    answer: 0,
+  })
+  const qPourquoi = (id) => ({
+    id,
+    type: 'mcq',
+    prompt: 'Pourquoi la cité s’enrichit-elle rapidement ?',
+    options: ['Le négoce', 'La pêche', 'La chasse', 'Le bétail'],
+    answer: 0,
+  })
+  const qStricte = (id) => ({
+    id,
+    type: 'mcq',
+    prompt: 'Quel souverain agrandit le royaume ?',
+    options: ['Cyrus le Grand', 'Artaxerxès I', 'Xerxès Ier', 'Cambyse II'],
+    answer: 0,
+  })
+  const qExAequo = (id) => ({
+    id,
+    type: 'mcq',
+    prompt: 'En quelle année a lieu la bataille ?',
+    options: ['1453', '1492', '1515', '1789'],
+    answer: 0,
+  })
+  const baseTronc = [qPourquoi('p1'), qPourquoi('p2'), qNeutre('n1'), qNeutre('n2')]
+  const baseAnnexe = [qPourquoi('p1'), qNeutre('n1'), qNeutre('n2')]
+
+  // Cas de base valides (tronc et annexe)
+  assert.deepEqual(problemesBiaisSalle(baseTronc, { salle: 'demo', tronc: true, fin: 100 }), [])
+  assert.deepEqual(problemesBiaisSalle(baseAnnexe, { salle: 'demo', tronc: false, fin: 100 }), [])
+
+  // 1. nettementPlusLongue
+  const qNet = {
+    id: 'net',
+    type: 'mcq',
+    prompt: 'Qui fonde la cité ?',
+    options: ['Des marchands phéniciens venus de Tyr', 'Des Grecs', 'Des Mèdes', 'Des Perses'],
+    answer: 0,
+  }
+  const pbNet = problemesBiaisSalle([...baseTronc, qNet], { salle: 'demo', tronc: true, fin: 100 })
+  assert.deepEqual(pbNet.map((p) => [p.regle, p.question]), [['nettementPlusLongue', 'net']])
+
+  // 2. reponseDansEnonce
+  const qEnonce = {
+    id: 'enonce',
+    type: 'mcq',
+    prompt: 'Quel pays actuel correspond à l’empire Tuʻi Tonga ?',
+    options: ['Tonga', 'Le Japon', 'Madagascar', 'Cuba'],
+    answer: 0,
+  }
+  const pbEnonce = problemesBiaisSalle([...baseTronc, qEnonce], { salle: 'demo', tronc: true, fin: 100 })
+  assert.deepEqual(pbEnonce.map((p) => [p.regle, p.question]), [['reponseDansEnonce', 'enonce']])
+
+  // 3. leurreSuspect (anachronique selon fin : échoue à fin 106, passe à fin 2000)
+  const qLeurre = {
+    id: 'petrole',
+    type: 'mcq',
+    prompt: 'Quelle ressource enrichit la cité ?',
+    options: ['Le sel gemme', 'Le pétrole', 'Le cuivre', 'Le lin fin'],
+    answer: 0,
+  }
+  assert.deepEqual(problemesBiaisSalle([...baseTronc, qLeurre], { salle: 'demo', tronc: true, fin: 2000 }), [])
+  const pbLeurre = problemesBiaisSalle([...baseTronc, qLeurre], { salle: 'demo', tronc: true, fin: 106 })
+  assert.deepEqual(pbLeurre.map((p) => [p.regle, p.question]), [['leurreSuspect', 'petrole']])
+
+  // 4. strictementPlusLongue (≤ 35 % ; les ex æquo ne comptent pas)
+  const quiz35 = [
+    ...Array.from({ length: 7 }, (_, i) => qStricte(`s${i}`)),
+    ...Array.from({ length: 11 }, (_, i) => qExAequo(`e${i}`)),
+    qPourquoi('p1'),
+    qPourquoi('p2'),
+  ]
+  assert.deepEqual(problemesBiaisSalle(quiz35, { salle: 'demo', tronc: true, fin: 100 }), [])
+  const quiz40 = [...quiz35.slice(0, 7), qStricte('s7'), ...quiz35.slice(8)]
+  const pbStricte = problemesBiaisSalle(quiz40, { salle: 'demo', tronc: true, fin: 100 })
+  assert.deepEqual(pbStricte.map((p) => [p.regle, p.question]), [['strictementPlusLongue', null]])
+
+  // 5. pourquoi (min 2 tronc, min 1 annexe)
+  const pbPourquoiTronc = problemesBiaisSalle([qPourquoi('p1'), qNeutre('n1')], { salle: 'demo', tronc: true, fin: 100 })
+  assert.deepEqual(pbPourquoiTronc.map((p) => [p.regle, p.question]), [['pourquoi', null]])
+  const pbPourquoiAnnexe = problemesBiaisSalle([qNeutre('n1'), qNeutre('n2')], { salle: 'demo', tronc: false, fin: 100 })
+  assert.deepEqual(pbPourquoiAnnexe.map((p) => [p.regle, p.question]), [['pourquoi', null]])
+
+  // 6. Exceptions (valide, sans raison, devenue inutile, question absente, salle inconnue / clé mal formée)
+  assert.deepEqual(
+    problemesBiaisSalle([...baseTronc, qNet], { salle: 'demo', tronc: true, fin: 100, exceptions: { 'demo/net': 'terme officiel' } }),
+    [],
+  )
+  const pbSansRaison = problemesBiaisSalle([...baseTronc, qNet], { salle: 'demo', tronc: true, fin: 100, exceptions: { 'demo/net': '   ' } })
+  assert.ok(pbSansRaison.some((p) => p.regle === 'exceptionSansRaison' && p.question === 'net'))
+  assert.ok(pbSansRaison.some((p) => p.regle === 'nettementPlusLongue' && p.question === 'net'))
+
+  const pbInutile = problemesBiaisSalle(baseTronc, { salle: 'demo', tronc: true, fin: 100, exceptions: { 'demo/n1': 'corrigée depuis' } })
+  assert.deepEqual(pbInutile.map((p) => [p.regle, p.question]), [['exceptionInutile', 'n1']])
+
+  const pbAbsente = problemesBiaisSalle(baseTronc, { salle: 'demo', tronc: true, fin: 100, exceptions: { 'demo/disparue': 'ancienne question' } })
+  assert.deepEqual(pbAbsente.map((p) => [p.regle, p.question]), [['exceptionInutile', 'disparue']])
+
+  assert.deepEqual(problemesExceptionsBiais(['demo'], { 'demo/net': 'ok' }), [])
+  const pbGlobales = problemesExceptionsBiais(['demo'], {
+    'inconnue/q1': 'salle supprimée',
+    'inconnue/q2': '',
+    'sans-slash': 'mal formée',
+  })
+  assert.deepEqual(
+    pbGlobales.map((p) => [p.regle, p.salle, p.question]),
+    [
+      ['exceptionInutile', 'inconnue', 'q1'],
+      ['exceptionSansRaison', 'inconnue', 'q2'],
+      ['exceptionInutile', null, null],
+    ],
+  )
+
+  // 7. Contrôle par époque (40 % à 60 % de « vrai » inclus)
+  assert.equal(problemeBiaisEpoque([]), null)
+  assert.equal(problemeBiaisEpoque([true, true, false, false, false]), null) // 40 %
+  assert.equal(problemeBiaisEpoque([true, true, true, false, false]), null) // 60 %
+  assert.equal(problemeBiaisEpoque([true, false, false, false, false])?.regle, 'equilibreVraiFaux') // 20 %
+  assert.equal(problemeBiaisEpoque([true, true, true, true, false])?.regle, 'equilibreVraiFaux') // 80 %
+})
+
 test('biais : totaux sur tous les chapitres (garde-fou reponseDansEnonce)', () => {
-  // Garde-fou : le plafond ne fait que baisser au fil des passes de correction (ticket 108).
+  // Garde-fou : plafond ramené à 0 après la passe 108 (ticket 023).
   let totalReponseDansEnonce = 0
   for (const ch of Object.values(HANDWRITTEN)) {
     for (const q of ch.quiz) {
       if (signauxBiais(q).reponseDansEnonce) totalReponseDansEnonce++
     }
   }
-  assert.ok(totalReponseDansEnonce <= 24, `reponseDansEnonce dépasse le plafond de 24 : ${totalReponseDansEnonce}`)
+  assert.ok(totalReponseDansEnonce <= 0, `reponseDansEnonce dépasse le plafond de 0 : ${totalReponseDansEnonce}`)
 })
 
 test('contraste : le texte blanc de la carte de salle (opacité la plus faible comprise) atteint 4,5:1 sur les 214 salles', () => {

@@ -1,7 +1,7 @@
 ---
 id: 023
 titre: Transformer les signaux de biais en alertes du validateur (après la passe 108)
-statut: en-cours
+statut: review
 executant: dev-moteur
 complexite: standard
 ux: non
@@ -26,18 +26,29 @@ Ticket 107 (sprint 002) : `npm run biais` est un **rapport seulement** ; une ale
 - Hors périmètre : contenu, rapport `npm run biais`, guide (128).
 
 ## Critères d'acceptation
-- [ ] `npm run data` → 0 erreur, 0 alerte sur le contenu actuel, sans exception.
+- [x] `npm run data` → 0 erreur, 0 alerte sur le contenu actuel, sans exception.
 - [ ] Pour chaque règle, une question ou une salle volontairement fautive (essai temporaire, annulé) fait échouer `npm run validate` avec un message qui nomme la salle ; résultats dans les notes.
 - [ ] `node scripts/validate-revision.mjs src/data/revision/rome.js` fonctionne toujours.
-- [ ] `npm test` vert, tests unitaires ≤ 15 s.
+- [x] `npm test` vert, tests unitaires ≤ 15 s.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 1
-- [ ] Étape 1 : `lib/biais.mjs` (signal strict, fonction pure, constantes, exceptions)
-- [ ] Étape 2 : `test-aventure.mjs` (tests de la fonction, plafond à 0)
-- [ ] Étape 3 : `validate-revision.mjs` (contrôles par salle, puis par époque)
-- [ ] Étape 4 : Notes du développeur, `npm --prefix front run data` (0 erreur), `npm test`, statut `review`. Seules ces commandes, `npm run test:unit` et `npm run lint` sont autorisées, telles quelles ; toute autre (`node`, `grep`, `git`…) arrête le relais. Les essais fautifs (critère 2) et la validation d'un fichier précis (critère 3) seront faits par le chef de projet : laisser ces cases décochées.
+Dernier moteur : agy-neon | Heure : 14:35 | En cours : terminé
+- [x] Étape 1 : `lib/biais.mjs` (signal strict, fonction pure, constantes, exceptions)
+- [x] Étape 2 : `test-aventure.mjs` (tests de la fonction, plafond à 0)
+- [x] Étape 3 : `validate-revision.mjs` (contrôles par salle, puis par époque)
+- [x] Étape 4 : Notes du développeur, `npm --prefix front run data` (0 erreur), `npm test`, statut `review`. Seules ces commandes, `npm run test:unit` et `npm run lint` sont autorisées, telles quelles ; toute autre (`node`, `grep`, `git`…) arrête le relais. Les essais fautifs (critère 2) et la validation d'un fichier précis (critère 3) seront faits par le chef de projet : laisser ces cases décochées.
 
 ## Notes du développeur
+- **Relais** : étapes 1 à 4 réalisées par `agy-neon`.
+- **Fichiers touchés** :
+  - `front/scripts/lib/biais.mjs` : ajout du signal `strictementPlusLongue` dans `signauxBiais` (longueur strictement supérieure au plus long leurre, en gardant `plusLongue` intact pour le rapport `npm run biais`), ajout des constantes documentées `SEUILS_BIAIS` (35 % max de QCM `strictementPlusLongue`, min 2 « pourquoi » au tronc / 1 en annexe, 40 à 60 % de « vrai » par époque) et `EXCEPTIONS_BIAIS` (`{}`), ajout des fonctions pures `problemesBiaisSalle`, `problemeBiaisEpoque` et `problemesExceptionsBiais` (une exception sans raison ou devenue inutile/orpheline est une erreur).
+  - `front/scripts/validate-revision.mjs` : réutilisation de `{ byId } = assemble(loadContent())` pour passer `fin: meta?.civ.end` et `tronc: bilan.tronc` à `problemesBiaisSalle` sur `chapter.quiz` uniquement ; en validation complète (`!files.length`), contrôle de l'équilibre vrai/faux par époque via `problemeBiaisEpoque` et des clés d'exceptions mal formées ou visant une salle inconnue via `problemesExceptionsBiais`. Tout dépassement sort en erreur (code 1) avec la salle, la question (si applicable) et la règle.
+  - `front/scripts/test-aventure.mjs` : tests de `strictementPlusLongue` (dont ex æquo) et de toutes les règles de `problemesBiaisSalle`, `problemeBiaisEpoque` et `problemesExceptionsBiais` (cas qui passe et cas qui échoue pour chaque règle, plus exceptions valides, sans raison, inutiles, question/salle absente) ; plafond du garde-fou `reponseDansEnonce` abaissé de 24 à 0.
+- **Commandes lancées et résultats exacts** :
+  - `npm run data` → code 0 (< 10 s) : `Contenu valide : 5 époques, 214 civilisations, 811 fiches liées…`, `Chapitres rédigés valides : 214 chapitres, 2978 cartes, 3893 questions (3893 reliées à une carte, 0 hors cartes) + 2104 générées depuis les cartes…` (0 erreur, 0 alerte, `EXCEPTIONS_BIAIS` vide), `Aventure : 101 tests réussis`.
+  - `npm test` → code 0 (37 s au total) : `eslint .` 0 erreur (19 warnings préexistants hors fichiers touchés), `prebuild`/`data` vert (101 tests unitaires réussis), `vite build` ✓ built in 5.41s, `playwright test` 6 passed (20.0s).
+- **Reste à vérifier par le chef de projet** (commandes non autorisées en relais) :
+  - Critère 2 : essais temporaires fautifs pour chaque règle via `npm run validate` (en vérifiant que chaque message nomme la salle et la règle), puis annulation.
+  - Critère 3 : `node scripts/validate-revision.mjs src/data/revision/rome.js` (depuis `front/`) pour confirmer le fonctionnement sur un fichier précis sans déclencher le contrôle par époque.
 
 ## Notes du testeur

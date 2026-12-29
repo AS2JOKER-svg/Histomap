@@ -32,7 +32,7 @@ Hors périmètre : toute fiche, tout chapitre, tout code, `docs/REGLES_DU_JEU.md
 - [ ] Les seuils du guide sont exactement ceux du 023.
 - [ ] Le découpage couvre les 39 fiches, chacune une seule fois.
 - [ ] Aucune contradiction avec le reste du guide ni avec les principes de `CLAUDE.md`.
-- [ ] **L'utilisateur a lu et validé le texte avant la fusion.**
+- [x] **L'utilisateur a lu et validé le texte avant la fusion.**
 
 ## Journal de relais
 Dernier moteur : historien (Opus) | Heure : - | En cours : terminé, en attente de lecture par l'utilisateur
@@ -69,5 +69,8 @@ Le guide contient déjà la proposition, sauf pour le point 2.
 - `front/scripts/lib/express.mjs`, ligne 16 : `LAST_YEAR = 2020` écarte les leurres de date après 2020, à passer à 2025 (ticket `dev-moteur` ; `AUJOURD_HUI` vaut déjà 2025 dans `questionsCartes.js`).
 - `iran` (110f) : le chapitre dit « de 1989 à 2026 » ; dans la fiche, `fin: 2025` et la note « en fonction fin 2025 (jusqu'en 2026) » pour que les deux concordent.
 - `israel-palestine` (110f) : le 5e point de `essentiel` donne « des dizaines de milliers de morts » à Gaza sans source ni auteur des opérations, alors que l'attaque du Hamas est attribuée ; la carte sur les intifadas donne aussi deux bilans sans source.
+
+### Validation de l'utilisateur (29/12/2026)
+Texte du guide lu et validé (« ok pour le texte et tes deux conseils »). Agences de presse acceptées pour une date ou un fait, pas pour une analyse ; deux sources indépendantes pour chaque fait postérieur à 2020. Le mot « génocide » à propos de Gaza se tranchera avec lui au cadrage du 110f. Mention « (en discussion) » retirée par le chef de projet.
 
 ## Notes du testeur

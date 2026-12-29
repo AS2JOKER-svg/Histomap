@@ -291,7 +291,7 @@ rédigées reliées aux cartes de niveau 1 et les questions générées depuis c
 marge, cartes de Découvrir sans question, et la liste des questions hors cartes ; `npm run questions-cartes -- <id>`
 affiche les questions générées d'une salle pour les relire.
 
-### Époque contemporaine : jusqu'en 2025 (en discussion)
+### Époque contemporaine : jusqu'en 2025
 Pour les fiches et les chapitres qui vont jusqu'à nos jours. Le but : un texte exact aujourd'hui, et encore exact dans cinq ans.
 - **Borne : fin 2025** (`end: 2025`, `period: "… à 2025"`). Un fait postérieur n'est cité que s'il rend un texte **faux**. D'abord
   dater la phrase ; si elle trompe encore, ajouter le fait, sans le raconter : « Guide suprême (Ali Khamenei de 1989 à 2026) »

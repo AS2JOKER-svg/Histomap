@@ -126,7 +126,7 @@ Liens que le contrôle automatique n'a pas pu ouvrir le 29/12/2026 (bloqués ou 
 
 ## Critères d'acceptation
 - [x] `grep -nE '"(end|fin)": 2020|en 2020"|période couverte' ` sur les 8 fiches → rien ; `period` se termine par 2025 partout.
-- [ ] Les textes ajoutés ou changés sont ceux de la spec, à la lettre ; rien d'autre n'a changé (diff).
+- [x] Les textes ajoutés ou changés sont ceux de la spec, à la lettre ; rien d'autre n'a changé (diff).
 - [x] Aucun `id` disparu ; 4 cartes de plus (`otan` en `tier: 1` ; `ivg`, `charles-iii` et `ukraine` en `tier: 2`) et 4 questions de plus.
 - [x] `npm run data` → 0 erreur, 0 alerte ; `npm test` vert.
 - [ ] Relecture factuelle séparée (testeur sur Opus) : 0 erreur, 0 formulation partisane, règles « jusqu'en 2025 » du guide respectées.
@@ -194,6 +194,8 @@ Dernier moteur : agy-neon | Heure : 16:54 | En cours : terminé
   - `npm run data` : code 0 ; 0 erreur, 0 alerte — `Contenu valide : 5 époques, 214 civilisations, 811 fiches liées (348 personnes, 269 événements, 194 découvertes), 5 dossier(s) de guerre` ; `Chapitres rédigés valides : 214 chapitres, 2985 cartes, 3899 questions (3899 reliées à une carte, 0 hors cartes) + 2104 générées depuis les cartes` ; `Aventure : 101 tests réussis`.
   - `npm test` : code 0 — `eslint .` : 0 erreur, 19 warnings JSX préexistants ; `npm run build` (inclut `npm run data`) : vert en 5.08s ; `playwright test` : 6 passed (16.3s).
 - **Points d'attention / vérifications restantes** : les critères demandant la relecture du diff complet, les rapports non autorisés en relais (`questions-cartes`, `eclairs`, `links`, `biais`) et la 2e relecture factuelle (testeur sur Opus) restent décochés pour Claude Code et le testeur.
+
+**Vérifié par le chef de projet après corrections (section 9)** : diff conforme, rien d'autre n'a changé ; cinq nouvelles sources ouvertes, faits lus dedans ; lint à 0 erreur et `test:e2e` (contenu, 101 tests unitaires, build, 6 e2e) verts.
 
 ## Notes du testeur
 

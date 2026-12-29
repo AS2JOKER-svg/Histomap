@@ -1,7 +1,7 @@
 ---
 id: 110a
 titre: Australie, Indonésie, Singapour, Thaïlande et Viêt Nam jusqu'en 2025
-statut: review
+statut: done
 executant: redacteur
 complexite: standard
 ux: non
@@ -200,3 +200,19 @@ Dernier moteur : agy-neon | Heure : 16:36 | En cours : terminé
 - À trancher par l'utilisateur (hors correction) : les 5 salles sont des **annexes**, où Approfondir n'existe pas (`aventure.js`, `etapeAccessible`). Les 3 cartes `tier: 2` n'apparaissent donc dans aucune séance. `voix` et `nusantara` ne se voient qu'après une erreur, en défi ou à l'entraînement ; `frontiere-cambodge`, sans question, ne se voit jamais. Les faits restent lisibles dans les fiches.
 - Remarques non bloquantes, hors `fichiers` : `front/content/people/lee-kuan-yew.json` dit encore « au pouvoir depuis 1959 » (contraire au guide) ; `aborigenes-australie` donne « environ 3 % » (recensement de 2021) et `australie` « près de 4 % » (estimation de 2021) : deux mesures justes, mais qui peuvent surprendre.
 - Non vérifié sur la source citée : pages ABS, AIHW, CSIS et Population in Brief inaccessibles, PEO et Istana non ouvertes. Faits recoupés sur d'autres pages, sauf les 3,8 % d'Aborigènes, les 27,6 millions d'Australiens (Wikipédia : 27,8 en 2025) et les 227 millions de musulmans du Pakistan.
+
+### Verdict du 2026-12-29 (2e revue, commit 9584d8d) : VALIDÉ
+- Tests : `npm --prefix front run lint` → 0 erreur, 19 avertissements ; `npm --prefix front run test:e2e` → code 0 : contenu et chapitres valides, 101 tests unitaires, build, 6 e2e réussis (19,6 s). (À eux deux : `npm test`.)
+- Critères :
+  - `grep` « 2020 | période couverte » ✅ (aucune ligne)
+  - Textes conformes à la spec et à la section 6, rien d'autre changé ✅ (diff `fc9aeab..9584d8d` lu en entier)
+  - Aucun `id` disparu, +3 cartes `tier: 1` placées avant « Niveau 2 », 10 cartes dans Découvrir pour les 3 salles, +2 questions, 0 question sur `frontiere-cambodge` ✅ (script, questions générées comprises)
+  - Contenu et tests verts ✅
+  - Relecture factuelle ✅ : 0 erreur ; les 2 corrections de la 1re revue sont faites ; Lee Kuan Yew « au pouvoir à partir de 1959 » est juste et conforme au guide
+- Diff : conforme, 11 fichiers de contenu et le ticket.
+- Questions `voix` et `nusantara`, relues parmi toutes les questions de leur mini-épreuve (26 et 25) : une seule bonne réponse, leurres plausibles, aucun doublon, aucune autre question ne donne la réponse. `npm run biais` sur les 3 salles : 0 réponse nettement plus longue, 0 réponse dans l'énoncé, 0 leurre suspect.
+- Remarque hors ticket (fonctionnement ancien du moteur) : **oui**, un joueur qui a déjà fini la salle peut recevoir une question sur une nouvelle carte qu'il n'a pas lue.
+  - Cause : `niveauxVus` rend `[1]` pour toute annexe et `reservoirSalle` prend toutes les cartes de ce niveau, sans regarder lesquelles ont été lues ; le bouton d'une salle finie mène droit à la mini-épreuve.
+  - Fréquence : `composerEpreuve` sert d'abord les questions jamais posées. Simulation (2 000 rejeux par cas) : 60 à 65 % des rejeux après 1 mini-épreuve faite avant l'ajout, 100 % après 2 ou 3.
+  - Effet : aucune étoile perdue, et la carte est montrée après une erreur ; mais c'est contraire au principe 3 de `CLAUDE.md`. Même effet pour une séance commencée avant la mise à jour (liste de cartes déjà figée), et dans une salle du tronc.
+  - `frontiere-cambodge` n'a pas de question : pas concernée, mais ces joueurs ne la verront pas non plus.

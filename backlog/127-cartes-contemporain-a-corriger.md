@@ -1,14 +1,14 @@
 ---
 id: 127
 titre: Cartes et fiches du Contemporain à corriger (signalées pendant le 108e)
-statut: review
+statut: en-cours
 executant: redacteur
 complexite: standard
 ux: non
 contenu: oui
 taille: M
 phase: 1
-fichiers: [front/src/data/revision/union-europeenne.js, front/src/data/revision/espagne-contemp.js, front/src/data/revision/grece-moderne.js, front/src/data/revision/iran.js, front/src/data/revision/autriche-hongrie.js, front/src/data/revision/turquie.js, front/src/data/revision/viet-nam.js, front/src/data/revision/japon.js, front/src/data/revision/singapour.js, front/src/data/revision/chine-contemp.js, front/src/data/revision/indonesie.js, front/src/data/revision/canada.js, front/src/data/revision/etats-unis.js, front/src/data/revision/argentine.js, front/src/data/revision/mexique.js, front/src/data/revision/kenya.js, front/src/data/revision/algerie.js, front/src/data/revision/empire-wassoulou.js, front/src/data/revision/royaume-zoulou.js, front/src/data/revision/afrique-sud.js, front/src/data/revision/suede-empire.js, front/content/civs/espagne-contemp.json, front/content/civs/grece-moderne.json, front/content/civs/iran.json, front/content/civs/chine-contemp.json, front/content/civs/canada.json, front/content/civs/singapour.json, front/content/civs/kenya.json, front/content/civs/algerie.json, front/content/civs/empire-wassoulou.json, front/content/civs/kongo-mod.json, front/content/people/cetshwayo.json, front/content/events/massacre-de-sook-ching.json]
+fichiers: [front/src/data/revision/union-europeenne.js, front/src/data/revision/espagne-contemp.js, front/src/data/revision/grece-moderne.js, front/src/data/revision/iran.js, front/src/data/revision/autriche-hongrie.js, front/src/data/revision/turquie.js, front/src/data/revision/viet-nam.js, front/src/data/revision/japon.js, front/src/data/revision/singapour.js, front/src/data/revision/chine-contemp.js, front/src/data/revision/indonesie.js, front/src/data/revision/canada.js, front/src/data/revision/etats-unis.js, front/src/data/revision/argentine.js, front/src/data/revision/mexique.js, front/src/data/revision/kenya.js, front/src/data/revision/algerie.js, front/src/data/revision/empire-wassoulou.js, front/src/data/revision/royaume-zoulou.js, front/src/data/revision/afrique-sud.js, front/src/data/revision/suede-empire.js, front/content/civs/espagne-contemp.json, front/content/civs/grece-moderne.json, front/content/civs/iran.json, front/content/civs/chine-contemp.json, front/content/civs/canada.json, front/content/civs/singapour.json, front/content/civs/kenya.json, front/content/civs/algerie.json, front/content/civs/empire-wassoulou.json, front/content/civs/kongo-mod.json, front/content/conflicts.json, front/content/people/cetshwayo.json, front/content/events/massacre-de-sook-ching.json]
 ---
 ## Contexte
 Erreurs et formulations trop affirmatives vues par les rédacteurs et les testeurs des lots 108e (sprint 009), non corrigées car les cartes étaient hors périmètre. Détails, sources et textes proposés : notes des tickets 108e1 à 108e5.
@@ -140,6 +140,8 @@ Dernier moteur : agy-neon | Heure : 13:46 | En cours : terminé
 - [x] Étape 5 : lot 108e5 (`kenya`, `algerie`, `empire-wassoulou`, fiches comprises)
 - [x] Étape 6 : orthographes et Temps modernes (`royaume-zoulou`, `afrique-sud`, `cetshwayo`, `suede-empire`, `kongo-mod`)
 - [x] Étape 7 : Notes du développeur, `npm --prefix front run data` (0 erreur, 0 alerte), `npm test`, statut `review`. Seules ces deux commandes sont autorisées, telles quelles, depuis la racine ; toute autre commande (`node`, `grep`, `git`…) arrête le relais : `biais` et les `grep` seront lancés par le chef de projet.
+- [ ] Étape 8 : `front/content/conflicts.json`, l. 296 : `"lieu": "Isandlwana"` → `"lieu": "Isandhlwana"` (ce seul mot).
+- [ ] Étape 9 : `front/src/data/revision/viet-nam.js`, carte `carte` : « ; en 1960, il est en réalité coupé en deux » → « ; en 1960, le Viêt Nam est en réalité coupé en deux ». Puis statut `review`. Ne lancer aucune commande : le chef de projet lance les tests.
 
 ## Notes du développeur
 - **Moteur** : `agy-neon` (Gemini Neon High) a réalisé toutes les étapes 1 à 7.

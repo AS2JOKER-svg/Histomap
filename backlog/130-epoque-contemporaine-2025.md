@@ -1,7 +1,7 @@
 ---
 id: 130
 titre: Fin de l'époque contemporaine à 2025 (données et générateur du quiz express)
-statut: ready
+statut: en-cours
 executant: dev-moteur
 complexite: standard
 ux: oui

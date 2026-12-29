@@ -1,7 +1,7 @@
 ---
 id: 108e5
 titre: Questions du Contemporain, lot 5 — Afrique (10 salles)
-statut: ready
+statut: review
 executant: redacteur
 complexite: haute
 ux: non
@@ -167,7 +167,6 @@ Dernier moteur : - | Heure : - | En cours : terminé, en revue
 ### Points moins sûrs
 - `algerie/evian` : « met fin à la guerre », comme sur `main` ; des violences continuent après mars 1962.
 - `algerie/fln` : le MTLD et l'UDMA sont des partis d'avant la guerre ; le MNA, qui combat aussi, est écarté.
-- `kenya/turkana` : « jeune homme fossile » reprend la carte (voir plus bas).
 - `afrique-sud/boers` : « premiers colons » au lieu de « colons néerlandais », pour ne pas souffler `fondation`.
 - `algerie/capitale` : Alger est cité dans d'autres énoncés, jamais comme capitale ; déjà le cas sur `main`.
 - `empire-wassoulou/ennemi` : les autres énoncés ne nomment plus la France, sauf le leurre « En France » d'`exil`.
@@ -187,6 +186,19 @@ Dernier moteur : - | Heure : - | En cours : terminé, en revue
 - `kenya/independance` : le parti unique existe de fait dès 1969 (de mémoire). Texte proposé : « Daniel arap Moi inscrit le parti unique dans la loi, de 1982 à 1991 ».
 - `algerie/depart` : les harkis sont surtout des supplétifs (source lue). Texte proposé : « harkis, Algériens engagés comme auxiliaires de l'armée française ».
 - `dahomey/restitution` (2021), `ethiopie-contemp/depuis-1991` (2022) et `afrique-sud/de-klerk` (mort en 2021) dépassent la limite de 2020 : à voir avec le ticket 110.
+- `empire-wassoulou/est` et `chronologie` : date de la prise de Bissandougou à contrôler (1891 ou 1892 selon les sources).
+- Orthographe à unifier : « Isandlwana » (`afrique-sud`) et « Isandhlwana » (`royaume-zoulou`).
+
+### Corrections après revue
+- Les 2 bloquantes et les 3 retouches sont appliquées mot pour mot : `algerie/harkis`, `kenya/turkana`, `algerie/fln`, `ethiopie-contemp/occupation`, `royaume-zoulou/formation`. Pour `turkana`, l'explication et les leurres restent accordés (32 caractères contre 33, 33 et 30).
+- Mêmes défauts cherchés dans les 177 questions ; 6 cas nets corrigés, bonnes réponses inchangées :
+  - leurre d'une tout autre époque : `ethiopie-contemp/princes` (« Les Royaumes combattants », « La dynastie des Zagwé », « Le Grand Interrègne » → « Le siècle des Lumières », « L'ère des Tulipes », « L'époque d'Edo » ; l'énoncé précise « l'empereur d'Éthiopie », car le Japon d'Edo a aussi un empereur sans pouvoir) ; `royaume-zoulou/regiments` (« Les légions » → « Les askaris ») ;
+  - leurre éliminé par son seul adjectif : `kenya/mau-mau` (« L'insurrection malgache » → « La rébellion Simba », au Congo, dans les années 1960) ; `ethiopie-contemp/sdn` (« L'Union panaméricaine » → « La Petite Entente » ; « Le Commonwealth britannique » → « Le Commonwealth ») ;
+  - formulation inexacte ou fragile : `rd-congo/ebola` (« identifié au Congo en 1976 » → « identifié en 1976, après une épidémie dans le nord du pays », comme la carte) ; `empire-wassoulou/raison-est` (« à partir de 1891 » retiré, la date étant à contrôler) ;
+  - leurre ou explication qui contient la réponse d'une autre question : aucun autre cas net trouvé.
+- Sources lues (extraits) : « Rébellion Simba », « Petite Entente », « Askari », « Ebola virus disease ». Les autres nouveaux leurres sont vérifiés de mémoire.
+- Chiffres finaux (`lot.mjs`) : 177 questions, 0 signalée ; plus longue 26,0 %, strictement 15,1 % ; plus courte 13,7 % (au plus 3 par salle) ; stratégie 32,4 % ; « vrai » 12 sur 21 ; « structure : OK ».
+- `npm run data` → code 0, 0 erreur, 0 alerte ; `biais`, `eclairs`, `questions-cartes` → code 0, aucune des 10 salles signalée, `eclairs` et `questions-cartes` identiques à avant les corrections ; `verif.sh` → code 0 (lint 0 erreur et 19 avertissements, 100 tests unitaires, build, 6 e2e réussis en 53,1 s).
 
 ## Notes du testeur
 

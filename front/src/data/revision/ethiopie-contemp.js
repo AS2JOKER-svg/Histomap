@@ -152,7 +152,7 @@ export default {
   ],
 
   quiz: [
-    { id: 'princes', carte: 'princes', type: 'mcq', prompt: 'Comment appelle-t-on la période de 1769 à 1855, quand les seigneurs dominent l’empereur ?', options: ['Le temps des princes', 'Les Royaumes combattants', 'La dynastie des Zagwé', 'Le Grand Interrègne'], answer: 0 },
+    { id: 'princes', carte: 'princes', type: 'mcq', prompt: 'Comment appelle-t-on la période de 1769 à 1855, quand les seigneurs dominent l’empereur d’Éthiopie ?', options: ['Le temps des princes', 'Le siècle des Lumières', 'L’ère des Tulipes', 'L’époque d’Edo'], answer: 0 },
     { id: 'tewodros', carte: 'tewodros', type: 'mcq', prompt: 'Quel empereur, couronné en 1855, réunifie l’Éthiopie ?', options: ['Tewodros II', 'Haïlé Sélassié', 'Yohannès IV', 'Ménélik II'], answer: 0 },
     { id: 'magdala', carte: 'tewodros', type: 'mcq', prompt: 'Quel pays envoie une expédition contre l’empereur d’Éthiopie en 1868 ?', options: ['Le Royaume-Uni', 'L’Empire ottoman', 'La France', 'L’Italie'], answer: 0 },
     { id: 'raison-magdala', carte: 'tewodros', type: 'mcq', prompt: 'Pourquoi l’empereur d’Éthiopie est-il attaqué par une expédition militaire en 1868 ?', options: ['Il retient des envoyés étrangers', 'Il refuse de rembourser un emprunt', 'Il refuse d’acheter des canons', 'Il a chassé tous les marchands'], answer: 0 },
@@ -162,9 +162,9 @@ export default {
     { id: 'independants', carte: 'independants', type: 'mcq', prompt: 'Quel autre pays d’Afrique est resté indépendant en 1914, avec l’Éthiopie ?', options: ['Le Libéria', 'Le Soudan', 'Le Maroc', 'Le Kenya'], answer: 0 },
     { id: 'taytu', carte: 'taytu', type: 'tf', prompt: "L'impératrice Taytu participe à la campagne d'Adoua.", answer: true },
     { id: 'haile', carte: 'haile', type: 'mcq', prompt: 'Quel est le nom de naissance d’Haïlé Sélassié ?', options: ['Tafari Makonnen', 'Habte Giyorgis', 'Sahle Maryam', 'Kassa Haïlou'], answer: 0 },
-    { id: 'sdn', carte: 'haile', type: 'mcq', prompt: 'Devant quelle organisation Haïlé Sélassié demande-t-il de l’aide en 1936 ?', options: ['La Société des Nations', 'L’Internationale communiste', 'Le Commonwealth britannique', 'L’Union panaméricaine'], answer: 0 },
+    { id: 'sdn', carte: 'haile', type: 'mcq', prompt: 'Devant quelle organisation Haïlé Sélassié demande-t-il de l’aide en 1936 ?', options: ['La Société des Nations', 'L’Internationale communiste', 'La Petite Entente', 'Le Commonwealth'], answer: 0 },
     { id: 'invasion', carte: 'invasion', type: 'mcq', prompt: 'Qui dirige le pays qui envahit l’Éthiopie en 1935 ?', options: ['Benito Mussolini', 'Neville Chamberlain', 'Francisco Franco', 'Adolf Hitler'], answer: 0 },
-    { id: 'occupation', carte: 'invasion', type: 'tf', prompt: 'L’occupation étrangère de l’Éthiopie, commencée en 1936, dure jusqu’en 1960.', answer: false, explanation: 'Elle dure cinq ans : l’Éthiopie est libérée en 1941, avec l’aide de résistants éthiopiens, les « patriotes ».' },
+    { id: 'occupation', carte: 'invasion', type: 'tf', prompt: 'L’occupation étrangère de l’Éthiopie, commencée en 1936, dure jusqu’en 1960.', answer: false, explanation: 'Elle dure cinq ans : en 1941, des résistants éthiopiens, les « patriotes », et des troupes alliées libèrent le pays.' },
     { id: 'derg', carte: 'derg', type: 'mcq', prompt: 'Comment s’appelle la junte militaire qui renverse l’empereur en 1974 ?', options: ['Le Derg', 'Le Baas', 'Les Colonels', 'Les Khmers rouges'], answer: 0 },
     { id: 'mengistu', carte: 'derg', type: 'mcq', prompt: 'À quel pays le régime de Mengistu s’allie-t-il pendant la guerre froide ?', options: ['L’URSS', 'L’Égypte', 'La Chine', 'Les États-Unis'], answer: 0 },
     { id: 'erythree', carte: 'depuis-1991', type: 'mcq', prompt: "Quel pays devient indépendant de l'Éthiopie en 1993 ?", options: ["L'Érythrée", 'La Somalie', 'Djibouti', 'Le Soudan du Sud'], answer: 0 },

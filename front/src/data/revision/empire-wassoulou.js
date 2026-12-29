@@ -154,7 +154,7 @@ export default {
     { id: 'ennemi', carte: 'france', type: 'mcq', prompt: 'Contre quel pays européen Samory combat-il ?', options: ['La France', 'Le Portugal', 'L’Espagne', 'L’Italie'], answer: 0 },
     { id: 'duree', carte: 'france', type: 'mcq', prompt: 'Pendant combien de temps environ Samory résiste-t-il à la conquête coloniale ?', options: ['Seize ans', 'Trente ans', 'Deux ans', 'Dix ans'], answer: 0 },
     { id: 'est', carte: 'est', type: 'tf', prompt: 'Samory déplace son empire vers l’ouest, au bord de l’océan.', answer: false, explanation: 'Il le déplace vers l’est, dans le nord de la Côte d’Ivoire actuelle.' },
-    { id: 'raison-est', carte: 'est', type: 'mcq', prompt: 'Pourquoi Samory déplace-t-il son empire à partir de 1891 ?', options: ['Sa capitale vient d’être prise', 'Une sécheresse ruine ses terres', 'Un traité lui donne un royaume', 'Ses soldats refusent le combat'], answer: 0 },
+    { id: 'raison-est', carte: 'est', type: 'mcq', prompt: 'Pourquoi Samory déplace-t-il tout son empire ?', options: ['Sa capitale vient d’être prise', 'Une sécheresse ruine ses terres', 'Un traité lui donne un royaume', 'Ses soldats refusent le combat'], answer: 0 },
     { id: 'kong', carte: 'est', type: 'mcq', prompt: 'Quelle ville Samory détruit-il en 1897 ?', options: ['Kong', 'Ségou', 'Djenné', 'Gao'], answer: 0 },
     { id: 'capture', carte: 'chronologie', type: 'mcq', prompt: 'En quelle année Samory est-il capturé ?', options: ['1898', '1893', '1902', '1906'], answer: 0 },
     { id: 'exil', carte: 'capture', type: 'mcq', prompt: 'Où Samory meurt-il en exil ?', options: ['Au Gabon', 'En France', 'À Madagascar', 'En Algérie'], answer: 0 },

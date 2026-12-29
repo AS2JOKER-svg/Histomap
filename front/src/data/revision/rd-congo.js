@@ -161,7 +161,7 @@ export default {
     { id: 'guerre-mondiale', carte: 'guerres', type: 'mcq', prompt: 'Quelle guerre, commencée en 1998, est surnommée la « guerre mondiale africaine » ?', options: ['La deuxième guerre du Congo', 'La première guerre du Congo', 'La guerre entre l’Éthiopie et l’Érythrée', 'La guerre civile rwandaise'], answer: 0 },
     { id: 'cobalt', carte: 'richesses', type: 'mcq', prompt: 'En 2020, de quel métal utilisé dans les batteries la RD Congo produit-elle la plus grande part mondiale ?', options: ['Le cobalt', 'Le nickel', 'Le plomb', 'L’aluminium'], answer: 0 },
     { id: 'francophone', carte: 'carte', type: 'tf', prompt: 'La capitale de la RD Congo est souvent présentée comme la plus grande ville francophone du monde.', answer: true },
-    { id: 'ebola', carte: 'ebola', type: 'mcq', prompt: 'Quel virus est identifié au Congo en 1976 ?', options: ['Le virus Ebola', 'Le virus de Marburg', 'Le virus de Lassa', 'Le virus Zika'], answer: 0 },
+    { id: 'ebola', carte: 'ebola', type: 'mcq', prompt: 'Quel virus est identifié en 1976, après une épidémie dans le nord du pays ?', options: ['Le virus Ebola', 'Le virus de Marburg', 'Le virus de Lassa', 'Le virus Zika'], answer: 0 },
     { id: 'mukwege', carte: 'mukwege', type: 'mcq', prompt: 'Quel médecin congolais reçoit le prix Nobel de la paix en 2018 ?', options: ['Denis Mukwege', 'Jean-Jacques Muyembe', 'Simon Kimbangu', 'Papa Wemba'], answer: 0 },
     { id: 'ordre', carte: ['chronologie', 'lumumba', 'mobutu'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Création de l’État indépendant du Congo', 'Indépendance du pays', 'Assassinat du premier Premier ministre', 'Fin d’une dictature de trente-deux ans'] },
   ],

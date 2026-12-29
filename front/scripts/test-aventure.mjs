@@ -48,7 +48,7 @@ import { aRevoirParSalle, chiffresProfil, filsCollection, mondesCollection, text
 import { NUIT, ajouterJours, choisirRappel, derniereChance, etatRappels, fautInscrire, jourLocal, noterEnvoi, texteRappel } from '../src/lib/rappels.js'
 import { codeRappels, codeServiceWorker } from './lib/service-worker.mjs'
 import { analyserArguments, choisirVerifications, filtrerFichiersModifies } from './lib/test-cible.mjs'
-import { EXCEPTIONS_BIAIS, SEUILS_BIAIS, problemeBiaisEpoque, problemesBiaisSalle, problemesExceptionsBiais, signauxBiais } from './lib/biais.mjs'
+import { SEUILS_BIAIS, problemeBiaisEpoque, problemesBiaisSalle, problemesExceptionsBiais, signauxBiais } from './lib/biais.mjs'
 import { ORDRE_REPRISE, TITRES_REPRISE } from '../src/lib/ordreReprise.js'
 import { OPACITE_TEXTE_CARTE, contrasteBlancSur, fondCarteSalle } from '../src/lib/color.js'
 import { boiteAutour, chevauche as chevaucheBoite, placerEtiquettes } from '../src/lib/etiquettes.js'
@@ -1892,7 +1892,6 @@ test('biais : questions « pourquoi » (motifs et exclusions) et questions vrai 
 })
 
 test('biais : contrôles par salle (chaque règle passe puis échoue), exceptions et contrôle par époque', () => {
-  assert.deepEqual(EXCEPTIONS_BIAIS, {})
   assert.deepEqual(SEUILS_BIAIS, {
     partStrictementPlusLongueMax: 0.35,
     pourquoiMin: { tronc: 2, annexe: 1 },

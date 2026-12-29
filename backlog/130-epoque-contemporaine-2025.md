@@ -23,7 +23,7 @@ Préalable au 110 (repéré par le 128, sprint 010, 29/12/2026) : `front/content
 - [x] `grep -n '"end": 2020' front/content/epochs.json` → rien ; `grep -n "LAST_YEAR = 2025" front/scripts/lib/express.mjs` → 1 ligne.
 - [x] `npm run data` → 0 erreur, 0 alerte.
 - [x] Quiz express comparés à ceux de `main` : mêmes `id` de questions, mêmes bonnes réponses, aucune date après 2025.
-- [ ] La page de l'époque contemporaine et la frise affichent 2025 (testeur UX).
+- [x] La page de l'époque contemporaine et la frise affichent 2025 (testeur UX).
 - [x] `npm test` vert.
 
 ## Journal de relais

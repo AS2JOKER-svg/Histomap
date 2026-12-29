@@ -1,7 +1,7 @@
 ---
 id: 110a
 titre: Australie, Indonésie, Singapour, Thaïlande et Viêt Nam jusqu'en 2025
-statut: ready
+statut: en-cours
 executant: redacteur
 complexite: standard
 ux: non

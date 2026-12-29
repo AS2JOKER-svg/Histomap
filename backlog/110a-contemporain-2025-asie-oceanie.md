@@ -1,0 +1,117 @@
+---
+id: 110a
+titre: Australie, Indonésie, Singapour, Thaïlande et Viêt Nam jusqu'en 2025
+statut: ready
+executant: redacteur
+complexite: standard
+ux: non
+contenu: oui
+taille: M
+phase: 1
+fichiers: [front/content/civs/australie.json, front/content/civs/indonesie.json, front/content/civs/singapour.json, front/content/civs/thailande.json, front/content/civs/viet-nam.json, front/src/data/revision/australie.js, front/src/data/revision/indonesie.js, front/src/data/revision/singapour.js, front/src/data/revision/thailande.js, front/src/data/revision/viet-nam.js]
+---
+## Contexte
+Premier lot du 110 (calme, pour essayer les règles). Règles : `front/GUIDE_EDITION.md`, « Époque contemporaine : jusqu'en 2025 ». Décisions de l'utilisateur (sprint 011, 29/12/2026) : fiches mises à jour ; une carte de plus seulement pour un fait marquant, en `tier: 2` ; conflit Thaïlande – Cambodge sans bilan humain ni question ; pas de nouvelle carte pour Singapour et le Viêt Nam.
+À faire après : 130.
+
+Les textes ci-dessous sont **exacts : les recopier à la lettre**, sans rien ajouter. Dans les fiches, apostrophes courbes (’) ; dans les cartes (`body`, `caption`), garder l'apostrophe droite dans une chaîne entre guillemets doubles, comme le reste du fichier.
+
+## Spec
+### Règle commune aux 5 fiches (`content/civs/<id>.json`)
+`"period"` : « … à 2025 » ; `"end": 2025` ; chaque `"fin": 2020` d'une période, d'un régime ou d'une dynastie devient `"fin": 2025`. Les dirigeants suivent les listes ci-dessous. En tête des chapitres (`src/data/revision/<id>.js`), le commentaire « – 2020 » devient « – 2025 » (Indonésie et Singapour disent « aujourd'hui » : → « 2025 »).
+
+### 1. `australie`
+- `reperes.population` : valeur « Environ 27,6 millions en 2025 » ; précision « dont près de 4 % d’Aborigènes et d’insulaires du détroit de Torres (estimation de 2021) ».
+- `reperes.duree` : « Environ 240 ans dans cette fiche ».
+- `essentiel`, dernier point : ajouter à la fin « En 2023, un projet de « Voix » aborigène auprès du Parlement est rejeté par référendum. »
+- `datesCles`, à la fin : 2023, « Référendum sur la « Voix » », info « Les Australiens refusent d’inscrire dans la Constitution un conseil représentant les Aborigènes et les insulaires du détroit de Torres. »
+- période « Une société multiculturelle », `evenements` : `{ "annee": 2023, "evenement": "Référendum sur la « Voix »" }`.
+- `dirigeants` : Scott Morrison `fin: 2022`, sans `note` ; puis Anthony Albanese, « Premier ministre », 2022 → 2025, `dynastie: "premiers"`, note « en fonction fin 2025 ».
+- `sources`, à la fin : « Australian Parliament (PEO) — Aboriginal and Torres Strait Islander Voice referendum », https://peo.gov.au/understand-our-parliament/history-of-parliament/history-milestones/australian-parliament-history-timeline/events/aboriginal-and-torres-strait-islander-voice-referendum ; « Australian Bureau of Statistics — Population, June 2025 », https://www.abs.gov.au/media-centre/media-releases/population-15-june-2025
+- Chapitre, nouvelle carte à la fin de `cards` : `id: 'voix'`, `tier: 2`, `type: 'text'`, `kicker: 'Droits'`, `title: 'Le référendum sur la « Voix »'`, body :
+  > En 2023, les Australiens votent sur la « Voix » : un conseil inscrit dans la Constitution, qui aurait donné l'avis des Aborigènes et des insulaires du détroit de Torres au Parlement et au gouvernement. Environ 60 % des votants disent non : le projet est rejeté.
+- Chapitre, nouvelle question juste avant `ordre` : `id: 'voix'`, `carte: 'voix'`, `type: 'mcq'`, prompt « Que décident les Australiens lors du référendum de 2023 ? », options `['Ils rejettent la « Voix » aborigène', 'Ils remplacent le roi par un président', 'Ils quittent le Commonwealth britannique', 'Ils adoptent un nouveau drapeau']`, `answer: 0`.
+
+### 2. `indonesie`
+- `reperes.population` : valeur « Environ 285 millions en 2025 » (précision inchangée).
+- `reperes.capitale.precision` : « Yogyakarta pendant la guerre d’indépendance (1946-1949) ; une nouvelle capitale, Nusantara, est en chantier fin 2025 ».
+- `essentiel`, dernier point : ajouter à la fin « En 2022, une loi prévoit une nouvelle capitale, Nusantara, sur l’île de Bornéo. »
+- `datesCles`, à la fin : 2022, « Une nouvelle capitale », info « Une loi prévoit de déplacer la capitale de Jakarta à Nusantara, une ville à construire sur l’île de Bornéo. »
+- période « L’« Ordre nouveau » puis la démocratie », `evenements` : `{ "annee": 2022, "evenement": "Loi sur la nouvelle capitale" }`.
+- `dirigeants` : Joko Widodo `fin: 2024`, note « lance le projet d’une nouvelle capitale, Nusantara » ; puis Prabowo Subianto, « Président », 2024 → 2025, `dynastie: "presidents"`, note « ancien général ; en fonction fin 2025 ».
+- `sources`, à la fin : « Al Jazeera — Indonesia names new capital Nusantara (2022) », https://www.aljazeera.com/news/2022/1/18/nusantara-indonesias-parliament-passes-law-to-relocate-capital ; « The Jakarta Post — Nusantara (2025) », https://www.thejakartapost.com/indonesia/2025/09/23/prabowo-gives-nusantara-certainty-with-new-regulation
+- Chapitre, carte `iles`, `caption` : « L'Indonésie compte aujourd'hui environ 280 millions d'habitants : c'est le 4e pays le plus peuplé du monde. » → « En 2025, l'Indonésie compte environ 285 millions d'habitants : c'est le 4e pays le plus peuplé du monde. »
+- Chapitre, carte `pancasila`, `body` : le début « L'Indonésie compte plus de musulmans que tout autre pays, mais » → « En 2020, l'Indonésie compte plus de musulmans que tout autre pays, mais » (le Pakistan est tout près : 227 millions contre 239, Pew Research Center).
+- Chapitre, nouvelle carte à la fin de `cards` : `id: 'nusantara'`, `tier: 2`, `type: 'text'`, `kicker: 'Territoire'`, `title: 'Nusantara, une capitale à construire'`, body :
+  > Jakarta est surpeuplée et s'enfonce dans le sol. En 2022, le Parlement vote une loi pour construire une nouvelle capitale, Nusantara, dans la forêt de l'île de Bornéo. Fin 2025, le chantier continue et Jakarta reste la capitale.
+- Chapitre, nouvelle question juste avant `ordre` : `id: 'nusantara'`, `carte: 'nusantara'`, `type: 'mcq'`, prompt « Sur quelle île la loi de 2022 prévoit-elle de construire une nouvelle capitale ? », options `['Bornéo', 'Sumatra', 'Célèbes', 'Java']`, `answer: 0`.
+
+### 3. `singapour`
+- `reperes.population.valeur` : « Environ 6,1 millions en 2025 ».
+- `reperes.regimes.precision` : « dominée à partir de 1959 par le Parti d’action populaire ».
+- `dirigeants` : Lee Hsien Loong `fin: 2024`, note « fils de Lee Kuan Yew » (garder `cle`) ; juste après, Lawrence Wong, « Premier ministre », 2024 → 2025, `dynastie: "premiers-ministres"`, note « en fonction fin 2025 » ; Halimah Yacob `fin: 2023` ; juste après, Tharman Shanmugaratnam, « Président », 2023 → 2025, `dynastie: "presidents"`, note « en fonction fin 2025 ».
+- `datesCles`, à la fin : 2024, « Lawrence Wong, Premier ministre », info « Il succède à Lee Hsien Loong, au pouvoir pendant vingt ans. »
+- `sources`, à la fin : « PBS / AP — Singapore election (2025) », https://www.pbs.org/newshour/world/singapores-long-ruling-party-wins-another-election-landslide-in-boost-for-new-prime-minister ; « Singapore — Population in Brief 2025 », https://www.population.gov.sg/population-in-brief-2025-key-trends/ ; « Istana — Swearing-in of President Tharman (2023) », https://www.istana.gov.sg/newsroom/speech-by-president-tharman-shanmugaratnam-at-the-swearing-in-ceremony/
+- Chapitre, carte `lky`, `description` : « toujours au pouvoir depuis 1959 » → « au pouvoir sans interruption de 1959 à 2025 au moins ».
+- Chapitre, question `pap` : « de 1959 à 2020 » → « de 1959 à 2025 ».
+
+### 4. `thailande`
+- `reperes.population.valeur` : « Environ 72 millions en 2025 ».
+- `essentiel`, dernier point : ajouter à la fin « En 2025, des combats opposent la Thaïlande et le Cambodge le long de leur frontière, contestée par endroits. »
+- `datesCles`, à la fin : 2025, « Combats à la frontière du Cambodge », info « Les deux armées s’affrontent en juillet, puis en décembre ; un cessez-le-feu est signé le 27 décembre. »
+- période « Militaires et monarchie constitutionnelle », `evenements` : `{ "annee": 2025, "evenement": "Combats à la frontière du Cambodge" }`.
+- `dirigeants` : Prayut Chan-o-cha `fin: 2023`, note « général, auteur du coup d’État de 2014 » ; Vajiralongkorn (Rama X) `fin: 2025`, note « en fonction fin 2025 » ; puis, tous `dynastie: "premiers"` : Srettha Thavisin, « Premier ministre », 2023 → 2024, note « démis par la Cour constitutionnelle » ; Paetongtarn Shinawatra, « Première ministre », 2024 → 2025, note « démise par la Cour constitutionnelle » ; Anutin Charnvirakul, « Premier ministre », 2025 → 2025, note « en fonction fin 2025 ».
+- `sources`, à la fin : « Al Jazeera — Thailand and Cambodia agree on ceasefire (27/12/2025) », https://www.aljazeera.com/news/2025/12/27/thailand-and-cambodia-agree-on-ceasefire-cambodia-defence-ministry-says ; « PBS / AP — Thailand and Cambodia sign new ceasefire agreement », https://www.pbs.org/newshour/world/thailand-and-cambodia-sign-new-ceasefire-agreement-to-end-fighting-over-border-disputes ; « CSIS — New Thai prime minister (2025) », https://www.csis.org/analysis/new-thai-prime-minister-and-fall-shinawatras
+- Chapitre, nouvelle carte à la fin de `cards`, **sans question** : `id: 'frontiere-cambodge'`, `tier: 2`, `type: 'text'`, `kicker: 'Guerre'`, `title: 'Une frontière contestée'`, body :
+  > La frontière avec le Cambodge, tracée à l'époque de l'Indochine française, reste contestée par endroits, surtout autour d'anciens temples khmers. En 2025, les deux armées s'y affrontent, et chaque pays accuse l'autre. Un premier cessez-le-feu est conclu en juillet, mais les combats reprennent en décembre. Un nouveau cessez-le-feu est signé le 27 décembre.
+
+### 5. `viet-nam`
+- `reperes.population.valeur` : « Environ 101 millions en 2025 ».
+- `reperes.duree` : « Près de 170 ans dans cette fiche ».
+- `dirigeants` : Nguyễn Phú Trọng `fin: 2024`, note « aussi président de 2018 à 2021 ; mort en fonction » ; puis Tô Lâm, « Secrétaire général du Parti communiste », 2024 → 2025, `dynastie: "communistes"`, note « aussi président de mai à octobre 2024 ; en fonction fin 2025 ».
+- `sources`, à la fin : « PBS / AP — Vietnam’s president confirmed as new Communist Party chief (2024) », https://www.pbs.org/newshour/world/vietnams-president-confirmed-as-new-communist-party-chief-in-wake-of-predecessors-death
+- Chapitre : commentaire d'en-tête seulement.
+
+Hors périmètre : toute autre phrase, tout `id` existant, le code, le guide, les autres fiches.
+
+### Deuxième source de chaque fait postérieur à 2020 (pour la relecture)
+| Fait | Sources |
+|---|---|
+| Référendum australien du 14/10/2023 : 39,9 % de oui, majorité dans aucun État | PEO (Parlement) ; [Irish Times](https://www.irishtimes.com/world/australia/2023/10/14/australia-rejects-voice-referendum-to-recognise-indigenous-people-in-constitution) |
+| Albanese : mai 2022, réélu le 3/05/2025 | [PM Transcripts](https://pmtranscripts.pmc.gov.au/node/41094) ; [PBS / AP](https://www.pbs.org/newshour/world/australian-prime-minister-albanese-wins-election-for-second-3-year-term) |
+| Part des Aborigènes : 3,8 % en 2021 | [AIHW](https://www.aihw.gov.au/reports/australias-welfare/profile-of-australias-population) |
+| Loi de janvier 2022 sur Nusantara ; Jakarta toujours capitale | Al Jazeera ; [BenarNews](https://www.benarnews.org/english/news/indonesian/indonesian-parliament-passes-law-to-move-capital-01182022135945.html) ; [Jakarta Post, 2026](https://www.thejakartapost.com/indonesia/2026/05/15/court-ruling-raises-further-questions-over-nusantaras-future.html) |
+| Prabowo : octobre 2024 | Jakarta Post ; [SCMP](https://www.scmp.com/week-asia/politics/article/3327821/indonesias-grand-capital-plan-gets-downgrade-nusantara-redefined) |
+| Musulmans en 2020 : Indonésie 239 millions, Pakistan 227 | [Pew Research Center](https://www.pewresearch.org/religion/2025/06/09/muslim-population-change/) |
+| Lawrence Wong : mai 2024 ; PAP vainqueur le 3/05/2025 | PBS / AP ; [Al Jazeera](https://www.aljazeera.com/news/2025/5/3/governing-party-set-for-solid-win-in-singapore-vote-opposition-holds-firm) |
+| Tharman : 14/09/2023 | Istana ; [SCMP](https://amp.scmp.com/week-asia/politics/article/3234574/singapores-tharman-shanmugaratnam-sworn-ninth-president-after-resounding-win-based-his-merits) |
+| Srettha : 22/08/2023 – 14/08/2024 | [Al Jazeera](https://www.aljazeera.com/news/2023/8/22/srettha-thavisin-elected-thailand-pm-as-thaksin-returns-from-exile) ; [NBC](https://www.nbcnews.com/news/world/thai-court-dismisses-prime-minister-cabinet-appointment-rcna166523) |
+| Paetongtarn démise le 29/08/2025 ; Anutin élu le 5/09/2025 | CSIS ; [Al Jazeera](https://www.aljazeera.com/news/2025/9/6/thailands-pm-elect-names-veterans-to-cabinet-in-bid-to-bring-confidence) |
+| Combats de juillet et de décembre 2025, cessez-le-feu | Al Jazeera ; PBS / AP ; [RFA](https://rfa.org/english/cambodia/2025/07/28/cambodia-thailand-ceasefire-malaysia/) |
+| Trọng, mort le 19/07/2024 ; Tô Lâm, secrétaire général le 3/08/2024 | PBS / AP ; [RFA](https://rfa.org/english/news/vietnam/general-secretary-nguyen-phu-trong-dies-07192024074323.html) |
+| Lương Cường président le 21/10/2024 (fin de la présidence de Tô Lâm) | [ABC / AP](https://abcnews.go.com/International/wireStory/vietnam-appoints-army-general-new-president-after-months-114982116) ; [RFA](https://www.rfa.org/english/news/vietnam/luong-cuong-president-10212024055719.html) |
+| Populations 2025 (Indonésie 285,7 ; Thaïlande 71,6 ; Viêt Nam 101,6 millions) | [Banque mondiale](https://data.worldbank.org/?locations=VN-TH-ID), estimations de l'ONU |
+
+## Critères d'acceptation
+- [ ] `grep -nE "2020|période couverte" front/content/civs/{australie,indonesie,singapour,thailande,viet-nam}.json` → rien.
+- [ ] Les textes ajoutés ou changés sont ceux de la spec, à la lettre ; rien d'autre n'a changé (diff).
+- [ ] Aucun `id` disparu ; 3 cartes de plus (toutes `tier: 2`) et 2 questions de plus ; aucune question ne porte sur `frontiere-cambodge`, générée ou rédigée.
+- [ ] `npm run data` → 0 erreur, 0 alerte ; `npm test` vert.
+- [ ] Relecture factuelle séparée (testeur sur Opus) : 0 erreur, 0 formulation partisane, règles « jusqu'en 2025 » du guide respectées.
+
+## Journal de relais
+Dernier moteur : - | Heure : - | En cours : étape 1
+- [ ] Étape 1 : `front/content/civs/australie.json`
+- [ ] Étape 2 : `front/src/data/revision/australie.js`
+- [ ] Étape 3 : `front/content/civs/indonesie.json`
+- [ ] Étape 4 : `front/src/data/revision/indonesie.js`
+- [ ] Étape 5 : `front/content/civs/singapour.json`
+- [ ] Étape 6 : `front/src/data/revision/singapour.js`
+- [ ] Étape 7 : `front/content/civs/thailande.json`
+- [ ] Étape 8 : `front/src/data/revision/thailande.js`
+- [ ] Étape 9 : `front/content/civs/viet-nam.json`
+- [ ] Étape 10 : `front/src/data/revision/viet-nam.js`
+- [ ] Étape 11 : Notes du développeur, `npm run data`, `npm test`, statut `review`. Seules ces commandes sont autorisées, telles quelles ; toute autre (`node`, `grep`, `git`…) arrête le relais. Laisser décochés les critères qui demandent `grep`, le diff ou la relecture.
+
+## Notes du développeur
+## Notes du testeur

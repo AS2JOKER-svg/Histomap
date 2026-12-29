@@ -21,3 +21,9 @@
 - Antigravity : Gemini 96 % sur la semaine et 83 % sur 5 h ; Claude/GPT 59 % et 19 %. `agy-claude` en pause.
 
 ## Comptes rendus des tickets
+
+### 130 — Fin de l'époque contemporaine à 2025 (relais : `agy-neon`)
+- La page de l'époque et la frise vont jusqu'en 2025 (« 1789 → 2025 », 236 ans). Dans les quiz express, 9 questions de date ont d'autres leurres ; aucun `id` ni aucune bonne réponse ne change, aucune date après 2025.
+- Revue (Sonnet) : **validé sans réserve** du premier coup. UX : rien de bloquant, majeur ni mineur causé par le ticket. Les fiches encore à 2020 laissent environ 16 px vides à droite, le temps des lots du 110.
+- Tests : vert (101 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : 42110a7.
+- Idée créée : 131 (frise d'une époque : noms coupés au bord, petites dates).

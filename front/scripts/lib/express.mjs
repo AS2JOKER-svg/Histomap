@@ -13,7 +13,7 @@ import { rng, shuffle } from '../../src/lib/random.js'
 import { formatYear } from '../../src/lib/time.js'
 
 export const EXPRESS_LENGTH = 3
-const LAST_YEAR = 2020 // pas de leurre dans le futur
+const LAST_YEAR = 2025 // pas de leurre dans le futur
 
 const norm = (t) => stripLinks(String(t ?? '')).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 const STOP = new Set(['dans', 'avec', 'sous', 'pour', 'entre', 'vers', 'apres', 'avant', 'puis', 'leur', 'leurs', 'des', 'les', 'une', 'aux', 'surtout', 'notamment', 'pres', 'nord', 'sud', 'est', 'ouest', 'centre', 'actuel', 'actuelle', 'region', 'regions'])

@@ -1,7 +1,7 @@
 ---
 id: 023
 titre: Transformer les signaux de biais en alertes du validateur (après la passe 108)
-statut: ready
+statut: en-cours
 executant: dev-moteur
 complexite: standard
 ux: non

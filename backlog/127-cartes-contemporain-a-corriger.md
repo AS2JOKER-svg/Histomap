@@ -1,7 +1,7 @@
 ---
 id: 127
 titre: Cartes et fiches du Contemporain à corriger (signalées pendant le 108e)
-statut: en-cours
+statut: review
 executant: redacteur
 complexite: standard
 ux: non
@@ -129,10 +129,10 @@ Règles :
 - [x] Aucun `id` ni `ref` changé ; chaque question liée à une carte modifiée garde sa réponse lisible sur cette carte.
 - [ ] `npm run data` → 0 erreur, 0 alerte ; `npm run biais` : 0 question signalée.
 - [ ] Relecture factuelle séparée du testeur (Opus) : 0 erreur.
-- [x] `npm test` vert.
+- [ ] `npm test` vert.
 
 ## Journal de relais
-Dernier moteur : agy-neon | Heure : 13:46 | En cours : terminé
+Dernier moteur : agy-neon | Heure : 13:38 | En cours : terminé
 - [x] Étape 1 : lot 108e1 (`union-europeenne`, `espagne-contemp`, `grece-moderne` et sa fiche)
 - [x] Étape 2 : lot 108e2 (`iran` et sa fiche, `autriche-hongrie`, `turquie`)
 - [x] Étape 3 : lot 108e3 (`viet-nam`, `japon`, `singapour`, `chine-contemp`, `indonesie`, fiches comprises)
@@ -140,19 +140,20 @@ Dernier moteur : agy-neon | Heure : 13:46 | En cours : terminé
 - [x] Étape 5 : lot 108e5 (`kenya`, `algerie`, `empire-wassoulou`, fiches comprises)
 - [x] Étape 6 : orthographes et Temps modernes (`royaume-zoulou`, `afrique-sud`, `cetshwayo`, `suede-empire`, `kongo-mod`)
 - [x] Étape 7 : Notes du développeur, `npm --prefix front run data` (0 erreur, 0 alerte), `npm test`, statut `review`. Seules ces deux commandes sont autorisées, telles quelles, depuis la racine ; toute autre commande (`node`, `grep`, `git`…) arrête le relais : `biais` et les `grep` seront lancés par le chef de projet.
-- [ ] Étape 8 : `front/content/conflicts.json`, l. 296 : `"lieu": "Isandlwana"` → `"lieu": "Isandhlwana"` (ce seul mot).
-- [ ] Étape 9 : `front/src/data/revision/viet-nam.js`, carte `carte` : « ; en 1960, il est en réalité coupé en deux » → « ; en 1960, le Viêt Nam est en réalité coupé en deux ». Puis statut `review`. Ne lancer aucune commande : le chef de projet lance les tests.
+- [x] Étape 8 : `front/content/conflicts.json`, l. 296 : `"lieu": "Isandlwana"` → `"lieu": "Isandhlwana"` (ce seul mot).
+- [x] Étape 9 : `front/src/data/revision/viet-nam.js`, carte `carte` : « ; en 1960, il est en réalité coupé en deux » → « ; en 1960, le Viêt Nam est en réalité coupé en deux ». Puis statut `review`. Ne lancer aucune commande : le chef de projet lance les tests.
 
 ## Notes du développeur
-- **Moteur** : `agy-neon` (Gemini Neon High) a réalisé toutes les étapes 1 à 7.
-- **Avant / après chiffré** : 214 chapitres, 2 978 cartes, 3 893 questions (3 893 reliées à une carte, 0 hors cartes) — aucun ajout ni suppression de carte, de question ou d'`id`/`ref` ; 28 fichiers de contenu corrigés (19 chapitres de révision, 9 fiches), 5 fichiers du ticket vérifiés et laissés intacts selon la spec.
-- **Fichiers modifiés (28)** :
+- **Moteur** : `agy-neon` (Gemini Neon High) a réalisé toutes les étapes 1 à 9 (étapes 1 à 7 lors du premier passage, étapes 8 et 9 lors de la reprise des retouches).
+- **Avant / après chiffré** : 214 chapitres, 2 978 cartes, 3 893 questions (3 893 reliées à une carte, 0 hors cartes) — aucun ajout ni suppression de carte, de question ou d'`id`/`ref` ; 29 fichiers de contenu corrigés (19 chapitres de révision, 10 fichiers sous `front/content/`), 5 fichiers du ticket vérifiés et laissés intacts selon la spec.
+- **Fichiers modifiés (29)** :
   - Lot 108e1 : `front/src/data/revision/union-europeenne.js` (`schuman`), `front/src/data/revision/espagne-contemp.js` (`mayo`), `front/content/civs/espagne-contemp.json` (`essentiel[0]`), `front/src/data/revision/grece-moderne.js` (`democratie`, `jeux`, question `effet-chute`), `front/content/civs/grece-moderne.json` (`datesCles` 1974, `heritage[0]`).
   - Lot 108e2 : `front/src/data/revision/iran.js` (`carte`, `regime`), `front/src/data/revision/autriche-hongrie.js` (`empire`), `front/src/data/revision/turquie.js` (`chypre-kurdes`).
   - Lot 108e3 : `front/src/data/revision/viet-nam.js` (`carte`), `front/src/data/revision/japon.js` (`atome`), `front/src/data/revision/singapour.js` (`sook-ching`), `front/content/civs/singapour.json` (`guerres[0].morts`), `front/src/data/revision/chine-contemp.js` (`carte`), `front/src/data/revision/indonesie.js` (`kartini`).
   - Lot 108e4 : `front/src/data/revision/canada.js` (`confederation`, `pensionnats`, `recap`), `front/content/civs/canada.json` (`societe`), `front/src/data/revision/etats-unis.js` (`ouest` 1848), `front/src/data/revision/argentine.js` (`malouines`), `front/src/data/revision/mexique.js` (`juarez`).
   - Lot 108e5 : `front/src/data/revision/kenya.js` (`independance`, `turkana`, questions `parti` et `ordre`), `front/content/civs/kenya.json` (`reperes.regimes.precision`, `essentiel[3]`, `regimes[2].note`), `front/src/data/revision/algerie.js` (`depart`, question `harkis`), `front/content/civs/algerie.json` (`guerres[1].consequences`), `front/src/data/revision/empire-wassoulou.js` (`est`, `chronologie`), `front/content/civs/empire-wassoulou.json` (`datesCles` 1892, `periodes[1].fin`, `periodes[2].debut`).
   - Orthographes et Temps modernes : `front/src/data/revision/afrique-sud.js` (`or` 1879 et `explanation` de la question `isandlwana`, `id` inchangé), `front/src/data/revision/suede-empire.js` (`poltava` Mazepa, `christine` cinq ans), `front/content/civs/kongo-mod.json` (`capitale` São Salvador).
+  - Retouches (étapes 8 et 9) : `front/content/conflicts.json` (l. 296, `"lieu": "Isandhlwana"` pour `"Guerre Anglo-Zouloue"`), `front/src/data/revision/viet-nam.js` (carte `carte`, « le Viêt Nam » au lieu de « il » pour lever l'ambiguïté).
 - **Fichiers du ticket vérifiés et laissés tels quels (5)** :
   - `front/content/civs/iran.json` (l. 23 « une grande partie du Caucase » et l. 129 « en fonction en 2020 » exactes selon la spec).
   - `front/content/events/massacre-de-sook-ching.json` (indique déjà que le nombre de victimes est discuté).
@@ -162,10 +163,11 @@ Dernier moteur : agy-neon | Heure : 13:46 | En cours : terminé
 - **Relecture des questions liées** : toutes les questions reliées aux cartes modifiées ont été relues (y compris `grece-moderne/effet-chute`, `kenya/parti` et `ordre`, `algerie/harkis`, `afrique-sud/isandlwana`) ; aucune réponse devenue illisible ni soufflée, aucun `id` ni `ref` modifié.
 - **Sources** : textes exacts et sources vérifiés par le chef de projet dans la spec (Wikipédia fr/en : CECA/Assemblée parlementaire européenne 1958, Dos de Mayo 1808, référendum grec 1974, traité de Golestan, admission du Texas 1845, Kivalliq Hall 1997, KPU 1969 / parti unique légal 1982-1991, prise de Bissandougou 1892, Christine de Suède reine à 5 ans, bataille d'Isandhlwana).
 - **Commandes lancées (depuis la racine)** :
-  - `npm run data` → succès (code 0), 0 erreur, 0 alerte : 5 époques, 214 civilisations, 811 fiches liées, 5 dossiers de guerre ; 214 chapitres, 2 978 cartes, 3 893 questions (0 hors cartes) + 2 104 générées ; 100 tests Aventure réussis.
-  - `npm test` → succès (code 0) : `eslint` 0 erreur (19 warnings préexistants hors fichiers du ticket), `npm run data` vert, `vite build` vert (5,03 s), Playwright e2e 6/6 passés (19,1 s).
+  - Après étape 7 : `npm run data` → succès (code 0), 0 erreur, 0 alerte : 5 époques, 214 civilisations, 811 fiches liées, 5 dossiers de guerre ; 214 chapitres, 2 978 cartes, 3 893 questions (0 hors cartes) + 2 104 générées ; 100 tests Aventure réussis.
+  - Après étape 7 : `npm test` → succès (code 0) : `eslint` 0 erreur (19 warnings préexistants hors fichiers du ticket), `npm run data` vert, `vite build` vert (5,03 s), Playwright e2e 6/6 passés (19,1 s).
+  - Après étapes 8 et 9 : aucune commande lancée conformément à la consigne explicite de l'étape 9 (« Ne lancer aucune commande : le chef de projet lance les tests ») ; `npm run data` et `npm test` sont à relancer par le chef de projet.
 - **Points d'attention / vérifications restantes (hors commandes autorisées en relais)** :
   - `front/content/people/christine-de-suede.json` est mentionné dans le Contexte (Reports du 126), mais absent du champ `fichiers` et du tableau des textes à écrire : non lu ni modifié ; à vérifier par Claude Code.
-  - Critères laissés non cochés à vérifier par Claude Code / testeur : `grep` global sur `front/content` et `front/src/data/revision` pour les 8 expressions listées ; `npm run biais` (non autorisé en relais) ; vérification `git diff` sur les `id`/`ref` ; relecture factuelle séparée par le testeur (Opus).
+  - Critères laissés non cochés à vérifier par Claude Code / testeur : `grep` global sur `front/content` et `front/src/data/revision` pour les 8 expressions listées ; `npm run biais` (non autorisé en relais) ; relance de `npm run data` et `npm test` après les retouches 8 et 9 ; vérification `git diff` sur les `id`/`ref` ; relecture factuelle séparée par le testeur (Opus).
 
 ## Notes du testeur

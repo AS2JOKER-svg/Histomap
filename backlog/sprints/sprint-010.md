@@ -18,3 +18,10 @@
 - Antigravity : 100 % sur les deux réserves ; aucun moteur en pause.
 
 ## Comptes rendus des tickets
+
+### 109 — Questions « pourquoi » de la Préhistoire (relais : `agy-claude`, puis `agy-carbon` pour les corrections)
+- 10 questions ajoutées dans 7 salles, aucune question existante modifiée (3 883 → 3 893 questions). Chaque salle du jeu a maintenant ses questions « pourquoi » : 2 au moins par salle du tronc, 1 par annexe.
+- Avant la revue, corrections demandées par le chef de projet : bonne réponse presque toujours la plus courte, un leurre douteux (Néandertal), deux leurres anachroniques (Caral).
+- 1re revue (Opus) : **renvoyé** pour un leurre des mégalithes trop proche d'une hypothèse publiée. 2e revue : **validé sans réserve**.
+- `agy-claude` s'est arrêté deux fois sur une commande non autorisée : notes remplies par le chef de projet.
+- Tests : vert (100 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : ebca58b.

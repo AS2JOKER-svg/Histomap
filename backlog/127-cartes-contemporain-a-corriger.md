@@ -1,7 +1,7 @@
 ---
 id: 127
 titre: Cartes et fiches du Contemporain à corriger (signalées pendant le 108e)
-statut: ready
+statut: en-cours
 executant: redacteur
 complexite: standard
 ux: non

@@ -1,4 +1,4 @@
-/** Chapitre rédigé : la construction européenne (1951 – aujourd'hui). */
+/** Chapitre rédigé : la construction européenne (1951 – 2025). */
 export default {
   readingTime: 5,
   cards: [
@@ -144,6 +144,15 @@ export default {
       body:
         "En 2012, l'Union européenne reçoit le prix Nobel de la paix pour avoir contribué pendant plus de soixante ans à la paix, à la réconciliation et à la démocratie en Europe. Des pays autrefois ennemis, ou séparés par le rideau de fer, coopèrent désormais.",
     },
+    {
+      id: 'ukraine',
+      tier: 2,
+      type: 'text',
+      kicker: 'Monde',
+      title: 'Face à la guerre en Ukraine',
+      body:
+        "En février 2022, la Russie envahit l'Ukraine, un pays voisin de l'Union. L'Union prend des sanctions contre la Russie et aide l'Ukraine. En juin 2022, elle accorde à l'Ukraine et à la Moldavie le statut de pays candidat. En 2025, plus de quatre millions de personnes qui ont fui l'Ukraine sont protégées dans l'Union.",
+    },
   ],
 
   quiz: [
@@ -166,6 +175,7 @@ export default {
     { id: 'effet-schengen', carte: 'marche', type: 'mcq', prompt: 'Quelle est, en principe, la conséquence de l’espace Schengen pour les voyageurs ?', options: ['Ils passent les frontières sans contrôle', 'Ils paient partout avec la même monnaie', 'Ils prennent le train sans payer de billet', 'Ils logent gratuitement à l’étranger'], answer: 0 },
     { id: 'veil', carte: 'veil', type: 'mcq', prompt: 'Qui est la première présidente du Parlement européen élu par les citoyens ?', options: ['Simone Veil', 'Édith Cresson', 'Angela Merkel', 'Margaret Thatcher'], answer: 0 },
     { id: 'nobel', carte: 'nobel', type: 'tf', prompt: 'En 2012, l’Union européenne reçoit le prix Nobel d’économie.', answer: false, explanation: 'Elle reçoit le prix Nobel de la paix, pour plus de soixante ans d’efforts de réconciliation et de démocratie.' },
+    { id: 'candidat-2022', carte: 'ukraine', type: 'mcq', prompt: 'En juin 2022, quel pays attaqué par la Russie devient candidat à l’entrée dans l’Union européenne ?', options: ['L’Ukraine', 'La Turquie', 'La Biélorussie', 'La Norvège'], answer: 0 },
     { id: 'ordre', carte: ['traites', 'euro', 'membres'], type: 'order', prompt: 'Remets dans l’ordre.', items: ['Création de la CECA', 'Création de la CEE', 'Naissance de l’Union européenne', 'Mise en circulation des billets en euros', 'Départ du Royaume-Uni'] },
   ],
 

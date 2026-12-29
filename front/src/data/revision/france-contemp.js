@@ -1,4 +1,4 @@
-/** Chapitre rédigé : France contemporaine (1789 – aujourd'hui). */
+/** Chapitre rédigé : France contemporaine (1789 – 2025). */
 export default {
   readingTime: 5,
   cards: [
@@ -144,6 +144,15 @@ export default {
       body:
         "En 1950, Robert Schuman propose de mettre en commun le charbon et l'acier avec l'Allemagne : c'est la CECA (1951), puis le traité de Rome (1957). L'euro remplace le franc dans les porte-monnaie en 2002.",
     },
+    {
+      id: 'ivg',
+      tier: 2,
+      type: 'text',
+      kicker: 'Droits',
+      title: 'L’IVG dans la Constitution',
+      body:
+        "En 1975, la loi Veil autorise l'avortement, ou interruption volontaire de grossesse (IVG). Le 4 mars 2024, députés et sénateurs, réunis à Versailles, votent l'inscription dans la Constitution de la liberté d'y avoir recours, par 780 voix contre 72. La France est le premier pays du monde à le faire explicitement.",
+    },
   ],
 
   quiz: [
@@ -168,6 +177,7 @@ export default {
     { id: 'zola', carte: 'dreyfus', type: 'mcq', prompt: 'Quel écrivain signe « J’accuse… ! » pendant l’affaire Dreyfus ?', options: ['Émile Zola', 'Victor Hugo', 'Anatole France', 'Jules Verne'], answer: 0 },
     { id: 'algerie', carte: 'decolonisation', type: 'mcq', prompt: "En quelle année l'Algérie devient-elle indépendante ?", options: ['1962', '1954', '1945', '1958'], answer: 0 },
     { id: 'euro', carte: 'europe', type: 'tf', prompt: "L'euro remplace le franc dans les porte-monnaie en 2002.", answer: true },
+    { id: 'ivg', carte: 'ivg', type: 'mcq', prompt: 'Quelle liberté la France inscrit-elle dans sa Constitution en 2024 ?', options: ['Le recours à l’IVG', 'La liberté de la presse', 'Le mariage pour tous', 'La liberté de réunion'], answer: 0 },
   ],
 
   recap: [

@@ -1,4 +1,4 @@
-/** Chapitre rédigé : Pologne contemporaine (1918 – 2020). */
+/** Chapitre rédigé : Pologne contemporaine (1918 – 2025). */
 export default {
   readingTime: 4,
   cards: [

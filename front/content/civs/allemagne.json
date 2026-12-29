@@ -3,9 +3,9 @@
   "label": "Allemagne",
   "tier": 1,
   "region": "europe-centrale",
-  "period": "1871 à 2020",
+  "period": "1871 à 2025",
   "start": 1871,
-  "end": 2020,
+  "end": 2025,
   "trackId": "allemagne",
   "row": 3,
   "isRiver": false,
@@ -45,6 +45,11 @@
       "evenement": "Chute du mur de Berlin",
       "info": "Le 9 novembre, le mur s’ouvre ; l’Allemagne est réunifiée le 3 octobre 1990.",
       "ref": "chute-du-mur-de-berlin"
+    },
+    {
+      "annee": 2021,
+      "evenement": "Fin de l’ère Merkel",
+      "info": "Olaf Scholz succède à Angela Merkel, chancelière pendant seize ans."
     }
   ],
   "dirigeants": [
@@ -128,10 +133,19 @@
       "nom": "Angela Merkel",
       "titre": "Chancelière",
       "debut": 2005,
-      "fin": 2020,
+      "fin": 2021,
       "dynastie": "rfa",
-      "note": "première femme chancelière ; toujours en fonction en 2020 (jusqu’en 2021)",
+      "note": "première femme chancelière",
       "cle": true
+    },
+    { "nom": "Olaf Scholz", "titre": "Chancelier", "debut": 2021, "fin": 2025, "dynastie": "rfa" },
+    {
+      "nom": "Friedrich Merz",
+      "titre": "Chancelier",
+      "debut": 2025,
+      "fin": 2025,
+      "dynastie": "rfa",
+      "note": "en fonction fin 2025"
     },
     {
       "nom": "Walter Ulbricht",
@@ -226,7 +240,7 @@
       "valeur": "Vers 1900 et depuis 1990",
       "precision": "grande puissance industrielle, première économie d’Europe"
     },
-    "population": { "valeur": "Environ 83 millions en 2020", "precision": "contre 41 millions en 1871" },
+    "population": { "valeur": "Environ 83,6 millions en 2025", "precision": "contre 41 millions en 1871" },
     "monnaie": { "valeur": "Mark, Deutsche Mark, puis euro" },
     "duree": { "valeur": "Environ 150 ans dans cette fiche" },
     "aujourdhui": { "valeur": "Allemagne", "precision": "avec, jusqu’en 1945, des territoires aujourd’hui polonais et russes" }
@@ -282,7 +296,7 @@
     {
       "nom": "L’Allemagne réunifiée",
       "debut": 1990,
-      "fin": 2020,
+      "fin": 2025,
       "resume": "L’Allemagne réunifiée devient la première économie d’Europe et un acteur central de l’Union européenne."
     }
   ],
@@ -291,7 +305,7 @@
     { "id": "weimar", "nom": "République de Weimar", "debut": 1918, "fin": 1933 },
     { "id": "nazi", "nom": "Dictature nazie (IIIe Reich)", "debut": 1933, "fin": 1945 },
     { "id": "division", "nom": "RFA et RDA", "debut": 1945, "fin": 1990 },
-    { "id": "reunifiee", "nom": "République fédérale réunifiée", "debut": 1990, "fin": 2020 }
+    { "id": "reunifiee", "nom": "République fédérale réunifiée", "debut": 1990, "fin": 2025 }
   ],
   "dynasties": [
     { "id": "empire", "nom": "Les empereurs et le chancelier de fer", "debut": 1862, "fin": 1918, "regime": "empire" },
@@ -301,7 +315,7 @@
       "id": "rfa",
       "nom": "Chanceliers de la RFA et de l’Allemagne réunifiée",
       "debut": 1949,
-      "fin": 2020,
+      "fin": 2025,
       "regime": "division",
       "note": "C’est le chancelier qui gouverne ; sélection."
     },
@@ -330,6 +344,14 @@
     {
       "titre": "Encyclopædia Britannica — Germany, history",
       "url": "https://www.britannica.com/place/Germany/History"
+    },
+    {
+      "titre": "Bundesregierung — The new Federal Government (2021)",
+      "url": "https://www.bundesregierung.de/breg-en/service/archive/election-appointment-swearing-in-the-new-federal-government-1990064"
+    },
+    {
+      "titre": "PBS / AP — Friedrich Merz becomes Germany’s chancellor (2025)",
+      "url": "https://www.pbs.org/newshour/world/friedrich-merz-wins-on-second-ballot-to-become-germanys-chancellor"
     }
   ]
 }

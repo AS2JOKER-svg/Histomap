@@ -1,7 +1,7 @@
 ---
 id: 110b
 titre: Europe jusqu'en 2025 (Allemagne, Espagne, France, Italie, pays nordiques, Pologne, Royaume-Uni, Union européenne)
-statut: ready
+statut: review
 executant: redacteur
 complexite: standard
 ux: non
@@ -120,24 +120,46 @@ Liens que le contrôle automatique n'a pas pu ouvrir le 29/12/2026 (bloqués ou 
 - [ ] `grep -nE '"(end|fin)": 2020|en 2020"|période couverte' ` sur les 8 fiches → rien ; `period` se termine par 2025 partout.
 - [ ] Les textes ajoutés ou changés sont ceux de la spec, à la lettre ; rien d'autre n'a changé (diff).
 - [ ] Aucun `id` disparu ; 4 cartes de plus (`otan` en `tier: 1` ; `ivg`, `charles-iii` et `ukraine` en `tier: 2`) et 4 questions de plus.
-- [ ] `npm run data` → 0 erreur, 0 alerte ; `npm test` vert.
+- [x] `npm run data` → 0 erreur, 0 alerte ; `npm test` vert.
 - [ ] Relecture factuelle séparée (testeur sur Opus) : 0 erreur, 0 formulation partisane, règles « jusqu'en 2025 » du guide respectées.
 
 ## Journal de relais
-Dernier moteur : - | Heure : - | En cours : étape 1
-- [ ] Étape 1 : `allemagne.json`, puis `allemagne.js`
-- [ ] Étape 2 : `espagne-contemp.json`, puis `espagne-contemp.js`
-- [ ] Étape 3 : `france-contemp.json`
-- [ ] Étape 4 : `france-contemp.js`
-- [ ] Étape 5 : `italie-contemp.json`, puis `italie-contemp.js`
-- [ ] Étape 6 : `pays-nordiques.json`
-- [ ] Étape 7 : `pays-nordiques.js`
-- [ ] Étape 8 : `pologne-contemp.json`, puis `pologne-contemp.js`
-- [ ] Étape 9 : `royaume-uni.json`
-- [ ] Étape 10 : `royaume-uni.js`
-- [ ] Étape 11 : `union-europeenne.json`
-- [ ] Étape 12 : `union-europeenne.js`
-- [ ] Étape 13 : Notes du développeur, `npm run data`, `npm test`, statut `review`. Seules ces commandes sont autorisées, telles quelles ; toute autre (`node`, `grep`, `git`…) arrête le relais. Laisser décochés les critères qui demandent `grep`, le diff ou la relecture.
+Dernier moteur : agy-neon | Heure : 16:45 | En cours : terminé
+- [x] Étape 1 : `allemagne.json`, puis `allemagne.js`
+- [x] Étape 2 : `espagne-contemp.json`, puis `espagne-contemp.js`
+- [x] Étape 3 : `france-contemp.json`
+- [x] Étape 4 : `france-contemp.js`
+- [x] Étape 5 : `italie-contemp.json`, puis `italie-contemp.js`
+- [x] Étape 6 : `pays-nordiques.json`
+- [x] Étape 7 : `pays-nordiques.js`
+- [x] Étape 8 : `pologne-contemp.json`, puis `pologne-contemp.js`
+- [x] Étape 9 : `royaume-uni.json`
+- [x] Étape 10 : `royaume-uni.js`
+- [x] Étape 11 : `union-europeenne.json`
+- [x] Étape 12 : `union-europeenne.js`
+- [x] Étape 13 : Notes du développeur, `npm run data`, `npm test`, statut `review`. Seules ces commandes sont autorisées, telles quelles ; toute autre (`node`, `grep`, `git`…) arrête le relais. Laisser décochés les critères qui demandent `grep`, le diff ou la relecture.
 
 ## Notes du développeur
+- **Moteur / relais** : `agy-neon` (Gemini Neon) a réalisé l'ensemble des étapes 1 à 13.
+- **Fichiers modifiés (16 fichiers du ticket + le ticket)** :
+  - `front/content/civs/allemagne.json`, `front/src/data/revision/allemagne.js`
+  - `front/content/civs/espagne-contemp.json`, `front/src/data/revision/espagne-contemp.js`
+  - `front/content/civs/france-contemp.json`, `front/src/data/revision/france-contemp.js`
+  - `front/content/civs/italie-contemp.json`, `front/src/data/revision/italie-contemp.js`
+  - `front/content/civs/pays-nordiques.json`, `front/src/data/revision/pays-nordiques.js`
+  - `front/content/civs/pologne-contemp.json`, `front/src/data/revision/pologne-contemp.js`
+  - `front/content/civs/royaume-uni.json`, `front/src/data/revision/royaume-uni.js`
+  - `front/content/civs/union-europeenne.json`, `front/src/data/revision/union-europeenne.js`
+- **Chiffres avant → après** :
+  - Cartes (total dépôt) : 2981 → 2985 (+4 : `otan` en `tier: 1` dans `pays-nordiques.js` ; `ivg` en `tier: 2` dans `france-contemp.js` ; `charles-iii` en `tier: 2` dans `royaume-uni.js` ; `ukraine` en `tier: 2` dans `union-europeenne.js`).
+  - Questions (total dépôt) : 3895 → 3899 (+4 : `ivg` dans `france-contemp.js` [21 → 22], `raison-otan` dans `pays-nordiques.js` [17 → 18], `charles-iii` dans `royaume-uni.js` [21 → 22], `candidat-2022` dans `union-europeenne.js` [20 → 21]).
+  - `allemagne.js`, `espagne-contemp.js`, `italie-contemp.js`, `pologne-contemp.js` : commentaire d'en-tête uniquement (cartes et questions inchangées).
+- **Commandes lancées et résultats exacts** :
+  - `npm run data` : code 0 ; 0 erreur, 0 alerte — `Contenu valide : 5 époques, 214 civilisations, 811 fiches liées (348 personnes, 269 événements, 194 découvertes), 5 dossier(s) de guerre` ; `Chapitres rédigés valides : 214 chapitres, 2985 cartes, 3899 questions (3899 reliées à une carte, 0 hors cartes) + 2104 générées depuis les cartes` ; `Aventure : 101 tests réussis`.
+  - `npm test` : code 0 — `eslint .` : 0 erreur (19 warnings JSX préexistants hors périmètre) ; `npm run build` (inclut `npm run data`) : vert en 5.00s ; `playwright test` : 6 passed (14.7s).
+- **Sources principales ajoutées** : celles fournies dans la spec (Bundesregierung, PBS / AP, INE, Vie publique, Insee, ANSA, Foreign Policy, Eurostat, Nordic Statistics, Notes from Poland, Institute for Government, ONS, NBC News, Commission européenne).
+- **Points d'attention et vérifications restantes (Claude Code / testeur)** :
+  - Dans `france-contemp.js`, il n'existe pas de question `id: 'ordre'` (seulement `id: 'regimes-ordre'` au milieu du niveau 1, liée à la carte `regimes`). La question `ivg` (niveau 2) a donc été placée en fin de `quiz`, juste après `euro` (niveau 2).
+  - Dans `italie-contemp.json`, `Giorgia Meloni` (`dynastie: "gouvernement"`) a été ajoutée à la fin de `dirigeants`, juste après `Sergio Mattarella`, conformément à l'ordre de la spec (« Sergio Mattarella … ; puis Giorgia Meloni »).
+  - Critères laissés décochés (commandes `grep`, `git diff`, rapports `questions-cartes` / `eclairs` / `links`, et relecture factuelle non autorisés ou hors périmètre de cette session relais) : à vérifier par Claude Code et par le testeur sur Opus (dont les liens mentionnés dans la spec comme inaccessibles au contrôle automatique : ONS, ANSA, Fondation Robert Schuman, Banque de France, AIIA).
 ## Notes du testeur

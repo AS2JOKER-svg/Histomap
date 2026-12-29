@@ -1,4 +1,4 @@
-/** Chapitre rédigé : Allemagne (1871 – aujourd'hui). */
+/** Chapitre rédigé : Allemagne (1871 – 2025). */
 export default {
   readingTime: 6,
   cards: [

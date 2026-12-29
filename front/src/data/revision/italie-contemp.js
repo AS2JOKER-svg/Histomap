@@ -1,4 +1,4 @@
-/** Chapitre rédigé : Italie contemporaine (unification – aujourd'hui). */
+/** Chapitre rédigé : Italie contemporaine (unification – 2025). */
 export default {
   readingTime: 5,
   cards: [

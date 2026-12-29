@@ -5,9 +5,9 @@
   "label": "Pologne contemporaine",
   "tier": 2,
   "region": "europe-centrale",
-  "period": "1918 à 2020",
+  "period": "1918 à 2025",
   "start": 1918,
-  "end": 2020,
+  "end": 2025,
   "trackId": "pologne",
   "row": 7,
   "isRiver": false,
@@ -21,11 +21,11 @@
     "religion": { "valeur": "Catholicisme", "precision": "avant 1939, environ un Polonais sur dix est juif" },
     "apogee": { "valeur": "Depuis les années 1990", "precision": "forte croissance après la fin du communisme" },
     "population": {
-      "valeur": "Environ 38 millions en 2020",
+      "valeur": "Environ 37 millions en 2025",
       "precision": "environ 35 millions en 1939, dans d’autres frontières"
     },
     "monnaie": { "valeur": "Złoty" },
-    "duree": { "valeur": "Environ 100 ans dans cette fiche" },
+    "duree": { "valeur": "Un peu plus de 100 ans dans cette fiche" },
     "aujourdhui": { "valeur": "Pologne" }
   },
   "essentiel": [
@@ -74,7 +74,12 @@
       "evenement": "Élections du 4 juin",
       "info": "Solidarność remporte presque tous les sièges ouverts à la libre élection."
     },
-    { "annee": 2004, "evenement": "Union européenne", "info": "La Pologne entre dans l’Union européenne." }
+    { "annee": 2004, "evenement": "Union européenne", "info": "La Pologne entre dans l’Union européenne." },
+    {
+      "annee": 2022,
+      "evenement": "Accueil de réfugiés ukrainiens",
+      "info": "Après l’invasion de l’Ukraine par la Russie, la Pologne accueille environ un million de réfugiés."
+    }
   ],
   "periodes": [
     {
@@ -114,12 +119,13 @@
     {
       "nom": "La démocratie",
       "debut": 1989,
-      "fin": 2020,
+      "fin": 2025,
       "resume": "Démocratie, économie de marché et intégration à l’Europe de l’Ouest.",
       "evenements": [
         { "annee": 1989, "evenement": "Élections du 4 juin" },
         { "annee": 1999, "evenement": "Entrée dans l’OTAN" },
-        { "annee": 2004, "evenement": "Entrée dans l’Union européenne" }
+        { "annee": 2004, "evenement": "Entrée dans l’Union européenne" },
+        { "annee": 2022, "evenement": "Accueil de réfugiés ukrainiens" }
       ]
     }
   ],
@@ -139,9 +145,9 @@
       "note": "Un gouvernement polonais en exil siège à Londres."
     },
     { "id": "communisme", "nom": "Régime communiste", "debut": 1945, "fin": 1989 },
-    { "id": "republique3", "nom": "Troisième République", "debut": 1989, "fin": 2020 }
+    { "id": "republique3", "nom": "Troisième République", "debut": 1989, "fin": 2025 }
   ],
-  "dynasties": [{ "id": "chefs", "nom": "Chefs de l’État et du pouvoir", "debut": 1918, "fin": 2020, "note": "Sélection." }],
+  "dynasties": [{ "id": "chefs", "nom": "Chefs de l’État et du pouvoir", "debut": 1918, "fin": 2025, "note": "Sélection." }],
   "dirigeants": [
     {
       "nom": "Józef Piłsudski",
@@ -187,13 +193,14 @@
       "cle": true
     },
     { "nom": "Aleksander Kwaśniewski", "titre": "Président", "debut": 1995, "fin": 2005, "dynastie": "chefs" },
+    { "nom": "Andrzej Duda", "titre": "Président", "debut": 2015, "fin": 2025, "dynastie": "chefs" },
     {
-      "nom": "Andrzej Duda",
+      "nom": "Karol Nawrocki",
       "titre": "Président",
-      "debut": 2015,
-      "fin": 2020,
+      "debut": 2025,
+      "fin": 2025,
       "dynastie": "chefs",
-      "note": "toujours en fonction à la fin de la période couverte (2020)"
+      "note": "en fonction fin 2025"
     }
   ],
   "personnages": [
@@ -283,6 +290,14 @@
     {
       "titre": "Encyclopædia Britannica — Poland, History",
       "url": "https://www.britannica.com/place/Poland/History"
+    },
+    {
+      "titre": "Notes from Poland — President Karol Nawrocki (2025)",
+      "url": "https://notesfrompoland.com/2025/08/06/poland-swears-in-new-president-karol-nawrocki/"
+    },
+    {
+      "titre": "Eurostat — Temporary protection (2025)",
+      "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20250310-2"
     }
   ]
 }

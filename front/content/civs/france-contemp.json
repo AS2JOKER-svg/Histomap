@@ -3,9 +3,9 @@
   "label": "France",
   "tier": 1,
   "region": "europe-ouest",
-  "period": "1789 à 2020",
+  "period": "1789 à 2025",
   "start": 1789,
-  "end": 2020,
+  "end": 2025,
   "trackId": "france",
   "row": 1,
   "isRiver": false,
@@ -66,6 +66,11 @@
       "annee": 1962,
       "evenement": "Indépendance de l’Algérie",
       "info": "Après huit ans de guerre, l’Algérie devient indépendante."
+    },
+    {
+      "annee": 2024,
+      "evenement": "L’IVG dans la Constitution",
+      "info": "La liberté de recourir à l’avortement est inscrite dans la Constitution."
     }
   ],
   "dirigeants": [
@@ -334,9 +339,9 @@
       "nom": "Emmanuel Macron",
       "titre": "Président de la République",
       "debut": 2017,
-      "fin": 2020,
+      "fin": 2025,
       "dynastie": "presidents-5",
-      "note": "toujours en fonction à la fin de la période couverte (2020)"
+      "note": "réélu en 2022 ; en fonction fin 2025"
     }
   ],
   "personnages": [
@@ -430,7 +435,7 @@
       "valeur": "Plusieurs moments",
       "precision": "empire napoléonien, empire colonial vers 1930, « Trente Glorieuses »"
     },
-    "population": { "valeur": "Environ 67 millions en 2020", "precision": "contre 28 millions en 1789" },
+    "population": { "valeur": "Environ 68,6 millions en 2025", "precision": "contre 28 millions en 1789" },
     "monnaie": { "valeur": "Franc (1795), puis euro (2002)" },
     "duree": { "valeur": "Plus de 230 ans dans cette fiche" },
     "aujourdhui": { "valeur": "France", "precision": "avec ses territoires d’outre-mer" }
@@ -500,12 +505,13 @@
     {
       "nom": "IVe et Ve Républiques",
       "debut": 1946,
-      "fin": 2020,
+      "fin": 2025,
       "resume": "Reconstruction et croissance des « Trente Glorieuses », décolonisation, construction européenne et Ve République.",
       "evenements": [
         { "annee": 1951, "evenement": "Communauté européenne du charbon et de l’acier" },
         { "annee": 1962, "evenement": "Indépendance de l’Algérie" },
-        { "annee": 1981, "evenement": "Abolition de la peine de mort" }
+        { "annee": 1981, "evenement": "Abolition de la peine de mort" },
+        { "annee": 2024, "evenement": "L’IVG dans la Constitution" }
       ]
     }
   ],
@@ -523,7 +529,7 @@
       "note": "L’« État français » de Pétain gouverne la France occupée ; le Gouvernement provisoire de la République est installé à la Libération."
     },
     { "id": "quatrieme", "nom": "IVe République", "debut": 1946, "fin": 1958 },
-    { "id": "cinquieme", "nom": "Ve République", "debut": 1958, "fin": 2020 }
+    { "id": "cinquieme", "nom": "Ve République", "debut": 1958, "fin": 2025 }
   ],
   "dynasties": [
     {
@@ -544,7 +550,7 @@
     },
     { "id": "guerre", "nom": "La Seconde Guerre mondiale", "debut": 1940, "fin": 1946, "regime": "vichy" },
     { "id": "presidents-4", "nom": "Présidents de la IVe République", "debut": 1947, "fin": 1959, "regime": "quatrieme" },
-    { "id": "presidents-5", "nom": "Présidents de la Ve République", "debut": 1959, "fin": 2020, "regime": "cinquieme" }
+    { "id": "presidents-5", "nom": "Présidents de la Ve République", "debut": 1959, "fin": 2025, "regime": "cinquieme" }
   ],
   "societe": "La Révolution proclame l’égalité des citoyens. Au XIXe siècle, l’industrialisation fait naître une classe ouvrière ; le suffrage universel masculin s’impose en 1848, le vote des femmes en 1944. Au XXe siècle, l’exode rural, l’immigration et l’État-providence (Sécurité sociale, 1945) transforment la société.",
   "economie": "Agriculture, puis industrie (textile, chemins de fer, automobile, aéronautique, nucléaire) ; forte croissance des « Trente Glorieuses » (1945-1975), puis économie de services ; l’euro remplace le franc en 2002.",
@@ -573,6 +579,14 @@
     {
       "titre": "Encyclopædia Britannica — France, history",
       "url": "https://www.britannica.com/place/France/History"
+    },
+    {
+      "titre": "Vie publique — Loi constitutionnelle du 8 mars 2024",
+      "url": "https://www.vie-publique.fr/loi/292357-liberte-recours-ivg-dans-la-constitution-avortement-loi-du-8-mars-2024"
+    },
+    {
+      "titre": "Insee — Bilan démographique 2024",
+      "url": "https://www.insee.fr/fr/statistiques/8327319"
     }
   ]
 }

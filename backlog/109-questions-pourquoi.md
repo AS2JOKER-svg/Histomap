@@ -1,7 +1,7 @@
 ---
 id: 109
 titre: Au moins une question « pourquoi » par salle (cause, conséquence, rôle)
-statut: review
+statut: done
 executant: redacteur
 complexite: haute
 ux: non
@@ -30,7 +30,7 @@ Antiquité : fait dans les lots 108b1 à 108b5 (sprint 006). Moyen Âge, Temps m
 - [x] `npm run biais` : au moins 2 « pourquoi » dans chaque salle du tronc de la liste et 1 dans chaque annexe ; 0 question signalée sur les 7 salles.
 - [x] `git diff main` : seules des questions ajoutées dans les 7 fichiers, aucun `id` perdu, `cards` et `recap` inchangés.
 - [x] `npm run data` → 0 erreur, 0 alerte ; `npm run eclairs` et `npm run questions-cartes` sans régression (avant / après dans les notes).
-- [ ] Relecture factuelle séparée du testeur (Opus) : 0 erreur.
+- [x] Relecture factuelle séparée du testeur (Opus) : 0 erreur.
 - [x] `npm test` vert.
 
 ## Journal de relais
@@ -117,3 +117,19 @@ Une seule correction bloquante, sur un leurre de `megalithes-europe`. Tout le re
 - Caral : séismes parmi les causes proposées, et absence de mines d'or.
 - Rift : enfouissement par les lacs et rivières.
 - Fausseté des autres leurres (élevage de rennes, laine, cuivre, briques, premiers bijoux, etc.) et du leurre proposé en correction (poteries cuites dans un mégalithe).
+
+### Verdict du 2026-12-29 (2e revue) : VALIDÉ
+- Tests : `npm test` → code 0 (lint, contenu et chapitres valides, 100 tests Aventure réussis, build, 6 e2e passés). Ensuite, un par un : `npm run data` → code 0, 0 erreur, 0 alerte ; `biais`, `eclairs`, `questions-cartes`.
+- Critères :
+  - « Pourquoi » par salle ✅ (relancé sur les 2 salles modifiées : `mesopotamie-prehist` 2, `megalithes-europe` 1, 0 question signalée ; les 5 autres n'ont pas changé depuis la 1re revue ; total 297, 0 signalée)
+  - Seulement des ajouts ✅ (script de comparaison avec `main` relancé : 10 questions ajoutées, 0 ligne retirée, `cards`, `recap`, `id` et questions existantes identiques)
+  - `data`, `eclairs`, `questions-cartes` ✅ (214 salles à 3 questions éclair, 0 salle sous le seuil, comme avant)
+  - Relecture factuelle ✅ (0 erreur)
+  - `npm test` vert ✅
+- Diff depuis la 1re revue : 2 lignes de contenu, `megalithes-europe/territoire` et `mesopotamie-prehist/jetons-ecriture`, plus le ticket.
+- Relecture factuelle : 2 questions modifiées relues avec tout leur chapitre, 0 erreur.
+  - `territoire` : « Il servait à cuire les poteries du village » est faux (de mémoire : aucun usage de ce genre connu), sans lien avec une autre question ; une seule bonne réponse ; « selon des archéologues » convient à une interprétation.
+  - `jetons-ecriture` : « de lointains ancêtres » suit la carte ; une seule bonne réponse ; ne souffle pas `jetons` (« À compter des biens »).
+- Longueurs : bonne réponse strictement la plus courte dans 2 questions sur 10, la plus longue dans 2 (limite : 3).
+- `neandertal-froid` non repris : accepté, l'énoncé attribue déjà l'explication aux chercheurs.
+- Deux faits notés « de mémoire » en 1re revue ont maintenant une source : séismes, El Niño et sable à Caral (PNAS 2009, doi 10.1073/pnas.0812645106, résumé lu) ; Rift comblé par des sédiments favorables à la conservation des fossiles (Wikipédia en, « East African Rift »).

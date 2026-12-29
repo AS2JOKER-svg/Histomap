@@ -20,7 +20,7 @@ Les fiches contemporaines s'arrêtent en 2020 (`"period": "… à 2020"` : `fran
 - 110e (5) : `chine-contemp`, `coree-contemp`, `inde-contemp`, `japon`, `pakistan-bangladesh` ;
 - 110f (6, les plus sensibles) : `ethiopie-contemp`, `iran`, `israel-palestine`, `rd-congo`, `russie`, `ukraine`. À trancher avec l'utilisateur au cadrage : le mot « génocide » à propos de Gaza.
 
-Avant le premier lot, ticket technique (`dev-moteur`, S) : fin de l'époque contemporaine à 2025 (`front/content/epochs.json`) et `LAST_YEAR` (`front/scripts/lib/express.mjs`).
+Avant le premier lot, ticket technique 130 (`dev-moteur`, S) : fin de l'époque contemporaine à 2025 (`front/content/epochs.json`) et `LAST_YEAR` (`front/scripts/lib/express.mjs`).
 
 ## Spec
 - Lister les fiches contemporaines concernées (époque contemporaine dont `end` = 2020) au cadrage ; découper en lots de 5 à 8 fiches (110a, 110b…), les plus sensibles à part (Israël-Palestine, Ukraine, Russie).

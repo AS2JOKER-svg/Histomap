@@ -40,3 +40,28 @@
 - Découpage du 110 en 6 lots (39 fiches), reporté dans le ticket 110.
 - 1re revue (Opus) : **renvoyé** pour une précision technique (`npm run biais` compte les ex æquo, pas le seuil de 35 %). 2e revue : **validé sans réserve**.
 - Tests : vert (100 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : 493aff3.
+
+### 023 — Contrôle automatique des biais des questions (relais : `agy-neon`)
+- `npm run data`, donc `npm test` et la mise en ligne, échouent si une question est biaisée : réponse nettement trop longue, soufflée par l'énoncé, leurre suspect ; plus de 35 % de bonnes réponses strictement les plus longues dans une salle ; pas assez de « pourquoi » ; « vrai » hors de 40 à 60 % dans une époque. Le message nomme la salle ou l'époque.
+- Exceptions possibles, avec une raison obligatoire (`EXCEPTIONS_BIAIS`, vide aujourd'hui).
+- 10 essais fautifs par le chef de projet dans une copie du projet : tous bloqués. Une retouche avant la revue (un test aurait interdit toute exception).
+- Revue (Sonnet) : **validé sans réserve** du premier coup.
+- Tests : vert (101 tests unitaires, 6 e2e). Fusion identique à la branche testée : tests non relancés. Fusion : 8143b98.
+
+## Bilan (29/12/2026)
+- **Les 4 tickets du sprint sont faits** et fusionnés sur `main` : 109, 127, 128, 023.
+- Pour le joueur :
+  - 10 questions « pourquoi » de plus : les 214 salles en ont toutes (3 893 questions au total) ;
+  - une quarantaine de textes corrigés dans les cartes et les fiches, surtout du Contemporain.
+- Pour le projet : règles écrites pour étendre 39 fiches à 2025, et contrôle automatique qui garde la qualité obtenue par la passe 108.
+- Revues : 023 validé du premier coup ; 109, 127 et 128 renvoyés une fois. Aucun deuxième renvoi.
+- À retenir :
+  - 127 : chercher chaque fait dans **tout** le contenu avant d'écrire la spec, dossiers de guerre et fiches liées compris (3 contradictions trouvées par le testeur) ;
+  - un fichier indispensable hors du champ `fichiers` se demande à l'utilisateur **avant** d'être modifié (`conflicts.json`, accord donné après coup) ;
+  - des textes exacts et sourcés dans la spec : `agy-neon` les applique sans erreur, et à peu de frais ;
+  - `agy-claude` s'arrête sur toute commande non autorisée : dire dans le ticket lesquelles le sont.
+- Moteurs : `agy-claude` et `agy-carbon` (109), `agy-neon` (127, 023), agent `historien` (128). Aucun moteur en pause. Réserves Antigravity sur la semaine : Gemini 100 % → 96 %, Claude/GPT 100 % → 59 % pour le seul 109.
+- Vérifié de mémoire seulement : listes dans les notes des tickets 109 et 127.
+- Idées créées : **129** (bilan d'Hiroshima dans le dossier de guerre), **130** (fin de l'époque contemporaine à 2025, avant le 110). Test redondant à retirer : noté dans le 021.
+- Reste de la phase 1 : 110 (6 lots), 104, 016, 025, et les finitions d'écran 015, 119, 122.
+- Push de `main` : accordé par l'utilisateur au cadrage, `npm test` vert.

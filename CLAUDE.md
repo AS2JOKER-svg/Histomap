@@ -23,12 +23,12 @@ Docs de référence (lire seulement ce dont le ticket a besoin) : `docs/VISION.m
 ```bash
 npm --prefix front ci                # installation (ou : cd front && npm ci)
 npm run dev                          # compile le contenu puis lance le serveur (depuis la racine ou front/)
-npm run data                         # compile le contenu + valide (À LANCER APRÈS TOUTE MODIF DE CONTENU : 0 erreur, 0 alerte)
+npm run data                         # compile le contenu + valide (À LANCER APRÈS TOUTE MODIF DE CONTENU : 0 erreur, 0 alerte ; bloque aussi les questions biaisées, ticket 023)
 npm run build                        # compile, valide, construit front/dist/ (+ service worker)
 npm run preview                      # sert le build (tester le hors-ligne ici)
-npm test                             # LA vérification : lint + contenu + validateurs + 98 tests unitaires + build + 6 tests e2e, chaque étape une seule fois (≈ 40 s, port libre choisi au lancement depuis le ticket 017)
+npm test                             # LA vérification : lint + contenu + validateurs + 101 tests unitaires + build + 6 tests e2e, chaque étape une seule fois (≈ 40 s, port libre choisi au lancement depuis le ticket 017)
 npm run lint                         # ESLint seul (0 erreur exigée)
-npm --prefix front run test:unit     # tests unitaires de l'Aventure seuls (98 aujourd’hui)
+npm --prefix front run test:unit     # tests unitaires de l'Aventure seuls (101 aujourd’hui)
 npm run test:cible [-- --dry-run]    # pendant le travail : vérifications choisies d'après les fichiers modifiés par rapport à main (dans le doute : npm test) ; jamais à la place du npm test de la revue, de la fusion ni de la CI
 npm --prefix front run test:e2e      # build + Playwright (Chrome du Mac ; PW_CHROMIUM=1 pour le Chromium de Playwright)
 ```
